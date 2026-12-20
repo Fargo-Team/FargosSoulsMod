@@ -1,19 +1,22 @@
-﻿using Terraria;
+﻿using Fargowiltas.Common.Systems.Collections;
+
+using Terraria;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Buffs.Boss
 {
     public class BaronsBurdenBuff : ModBuff
     {
+        public override string Texture => FargoTexture.Content.Buffs.Boss.BaronsBurdenBuff.KEY;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Baron's Burden");
-            // Description.SetDefault("Gravity heavily increased outside water\nBreathe water instead of air\nGet back in!");
             Main.debuff[Type] = true;
             Main.buffNoSave[Type] = true;
             Main.buffNoTimeDisplay[Type] = true;
 
             Terraria.ID.BuffID.Sets.NurseCannotRemoveDebuff[Type] = true;
+
+            FargoBuffSets.BuffDisplayBlacklist[Type] = true;
         }
 
         public override void Update(Player player, ref int buffIndex)

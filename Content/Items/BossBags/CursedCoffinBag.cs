@@ -1,7 +1,7 @@
 ﻿using FargowiltasSouls.Content.Bosses.CursedCoffin;
+using FargowiltasSouls.Content.Bosses.CursedCoffin.Drops;
 using FargowiltasSouls.Content.Items.Accessories.Expert;
-using FargowiltasSouls.Content.Items.Armor;
-using FargowiltasSouls.Content.Items.Weapons.Challengers;
+using FargowiltasSouls.Content.Items.Vanity.Masks;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -14,11 +14,11 @@ namespace FargowiltasSouls.Content.Items.BossBags
         public override void ModifyItemLoot(ItemLoot itemLoot)
         {
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<CoffinMask>(), 7));
+            //itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<SoulLantern>()));
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<AccursedAnkh>()));
             itemLoot.Add(ItemDropRule.CoinsBasedOnNPCValue(ModContent.NPCType<CursedCoffin>()));
 
-            itemLoot.Add(ItemDropRule.OneFromOptions(1, ModContent.ItemType<SisypheanFist>(), ModContent.ItemType<SpiritLongbow>(), ModContent.ItemType<GildedSceptre>(), ModContent.ItemType<EgyptianFlail>()));
-            itemLoot.Add(ItemDropRule.Common(ItemID.OasisCrate, 1, 5, 5)); //oasis crate
+            itemLoot.Add(ItemDropRule.FewFromOptions(2, 1, ModContent.ItemType<SisypheanFist>(), ModContent.ItemType<SpiritLongbow>(), ModContent.ItemType<GildedSceptre>(), ModContent.ItemType<EgyptianFlail>()));
 
             // gems
             itemLoot.Add(ItemDropRule.Common(ItemID.Amethyst, 3, 2, 4));

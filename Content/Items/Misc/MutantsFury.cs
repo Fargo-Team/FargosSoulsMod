@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
@@ -11,18 +10,13 @@ namespace FargowiltasSouls.Content.Items.Misc
     public class MutantsFury : SoulsItem
     {
         public override string Texture => "FargowiltasSouls/Content/Items/Placeholder";
-
-        public override void SetStaticDefaults()
-        {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
+        public override bool IsLoadingEnabled(Mod mod) => false;
 
         public override void SetDefaults()
         {
             Item.width = 20;
             Item.height = 20;
             Item.rare = ItemRarityID.Purple;
-            Item.maxStack = 999;
             Item.useAnimation = 30;
             Item.useTime = 30;
             Item.useStyle = ItemUseStyleID.HoldUp;

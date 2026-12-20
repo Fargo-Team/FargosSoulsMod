@@ -1,5 +1,4 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
+﻿using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -9,11 +8,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
     public class DeviMedusa : ModProjectile
     {
         public override string Texture => "Terraria/Images/Item_3269";
-
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Medusa Head");
-        }
 
         public override void SetDefaults()
         {

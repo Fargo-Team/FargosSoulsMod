@@ -1,7 +1,8 @@
-using FargowiltasSouls.Content.Projectiles.Masomode;
+using FargowiltasSouls.Common.Graphics.Camera;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -16,7 +17,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Cosmic Moon");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 10;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -33,7 +33,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             Projectile.netImportant = true;
 
             Projectile.extraUpdates = 0;
-            CooldownSlot = 0;
+            CooldownSlot = ImmunityCooldownID.Bosses;
 
             Projectile.FargoSouls().TimeFreezeImmune = true;
             Projectile.FargoSouls().DeletionImmuneRank = 2;
@@ -87,6 +87,15 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                     offset += 150;
                     Projectile.ai[0] += 0.01f;
                     Projectile.Center = npc.Center + offset * Projectile.ai[0].ToRotationVector2();
+                    // Clamps within world bounds
+                    if (Projectile.position.X <= Main.leftWorld)
+                        Projectile.position.X = Main.leftWorld + 16;
+                    if (Projectile.position.X + Projectile.width >= Main.rightWorld)
+                        Projectile.position.X = Main.rightWorld - Projectile.width - 16;
+                    if (Projectile.position.Y <= Main.topWorld)
+                        Projectile.position.Y = Main.topWorld + 16;
+                    if (Projectile.position.Y + Projectile.height >= Main.bottomWorld)
+                        Projectile.position.Y = Main.bottomWorld - Projectile.height - 16;
                 }
                 else
                 {
@@ -104,12 +113,12 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             return base.TileCollideStyle(ref width, ref height, ref fallThrough, ref hitboxCenterFrac);
         }
 
-        public override void OnKill(int timeLeft) //vanilla explosion code echhhhhhhhhhh
+        public override void OnKill(int timeLeft)
         {
             SoundEngine.PlaySound(SoundID.Item89, Projectile.position);
 
-            if (!Main.dedServ && Main.LocalPlayer.active)
-                ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
+            if (Main.LocalPlayer.active)
+                CameraSystem.StartScreenshake(Projectile.Center, 10, 3);
 
             if (FargoSoulsUtil.HostCheck)
             {
@@ -121,102 +130,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                     Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<MoonLordMoonBlast>(), 0, Projectile.knockBack, Projectile.owner, rotation, 3);
                 }
 
-                if (!FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.moonBoss, NPCID.MoonLordCore))
+                if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.moonBoss, NPCID.MoonLordCore))
                     Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<MoonLordMoonBlast>(), 0, Projectile.knockBack, Projectile.owner, -Vector2.UnitY.ToRotation(), 32);
-            }
-
-            Vector2 size = new(500, 500);
-            Vector2 spawnPos = Projectile.Center;
-            spawnPos.X -= size.X / 2;
-            spawnPos.Y -= size.Y / 2;
-
-            for (int num615 = 0; num615 < 30; num615++)
-            {
-                int num616 = Dust.NewDust(spawnPos, (int)size.X, (int)size.Y, DustID.Smoke, 0f, 0f, 100, default, 1.5f);
-                Main.dust[num616].velocity *= 1.4f;
-            }
-
-            for (int num617 = 0; num617 < 20; num617++)
-            {
-                int num618 = Dust.NewDust(spawnPos, (int)size.X, (int)size.Y, DustID.Torch, 0f, 0f, 100, default, 3.5f);
-                Main.dust[num618].noGravity = true;
-                Main.dust[num618].velocity *= 7f;
-                num618 = Dust.NewDust(spawnPos, (int)size.X, (int)size.Y, DustID.Torch, 0f, 0f, 100, default, 1.5f);
-                Main.dust[num618].velocity *= 3f;
-            }
-
-            for (int num619 = 0; num619 < 2; num619++)
-            {
-                float scaleFactor9 = 0.4f;
-                if (num619 == 1) scaleFactor9 = 0.8f;
-                int num620 = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, default, Main.rand.Next(61, 64));
-                Main.gore[num620].velocity *= scaleFactor9;
-                Gore gore97 = Main.gore[num620];
-                gore97.velocity.X++;
-                Gore gore98 = Main.gore[num620];
-                gore98.velocity.Y++;
-                num620 = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, default, Main.rand.Next(61, 64));
-                Main.gore[num620].velocity *= scaleFactor9;
-                Gore gore99 = Main.gore[num620];
-                gore99.velocity.X--;
-                Gore gore100 = Main.gore[num620];
-                gore100.velocity.Y++;
-                num620 = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, default, Main.rand.Next(61, 64));
-                Main.gore[num620].velocity *= scaleFactor9;
-                Gore gore101 = Main.gore[num620];
-                gore101.velocity.X++;
-                Gore gore102 = Main.gore[num620];
-                gore102.velocity.Y--;
-                num620 = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, default, Main.rand.Next(61, 64));
-                Main.gore[num620].velocity *= scaleFactor9;
-                Gore gore103 = Main.gore[num620];
-                gore103.velocity.X--;
-                Gore gore104 = Main.gore[num620];
-                gore104.velocity.Y--;
-            }
-
-
-            for (int k = 0; k < 20; k++) //make visual dust
-            {
-                Vector2 dustPos = spawnPos;
-                dustPos.X += Main.rand.Next((int)size.X);
-                dustPos.Y += Main.rand.Next((int)size.Y);
-
-                for (int i = 0; i < 15; i++)
-                {
-                    int dust = Dust.NewDust(dustPos, 32, 32, DustID.Smoke, 0f, 0f, 100, default, 3f);
-                    Main.dust[dust].velocity *= 1.4f;
-                }
-
-                for (int i = 0; i < 10; i++)
-                {
-                    int dust = Dust.NewDust(dustPos, 32, 32, DustID.Torch, 0f, 0f, 100, default, 3.5f);
-                    Main.dust[dust].noGravity = true;
-                    Main.dust[dust].velocity *= 7f;
-                    dust = Dust.NewDust(dustPos, 32, 32, DustID.Torch, 0f, 0f, 100, default, 1.5f);
-                    Main.dust[dust].velocity *= 3f;
-                }
-
-                float scaleFactor9 = 0.5f;
-                for (int j = 0; j < 2; j++)
-                {
-                    int gore = Gore.NewGore(Projectile.GetSource_FromThis(), dustPos, default, Main.rand.Next(61, 64));
-                    Main.gore[gore].velocity *= scaleFactor9;
-                    Main.gore[gore].velocity.X += 1f;
-                    Main.gore[gore].velocity.Y += 1f;
-                }
-            }
-
-
-            const int num226 = 30;
-            for (int num227 = 0; num227 < num226; num227++)
-            {
-                Vector2 vector6 = Vector2.UnitX * 40f;
-                vector6 = vector6.RotatedBy((num227 - (num226 / 2 - 1)) * 6.28318548f / num226, default) + Projectile.Center;
-                Vector2 vector7 = vector6 - Projectile.Center;
-                int num228 = Dust.NewDust(vector6 + vector7, 0, 0, DustID.Torch, 0f, 0f, 0, default, 3f);
-                Main.dust[num228].noGravity = true;
-                Main.dust[num228].velocity = vector7;
             }
         }
 
@@ -227,10 +142,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
             {
-                target.AddBuff(BuffID.BrokenArmor, 300);
-                target.AddBuff(ModContent.BuffType<Buffs.Masomode.CurseoftheMoonBuff>(), 300);
+                target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 300);
             }
         }
 
@@ -249,17 +163,20 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             Color glow = new Color(Main.DiscoR + 210, Main.DiscoG + 210, Main.DiscoB + 210) * Projectile.Opacity;
             Color glow2 = new Color(Main.DiscoR + 50, Main.DiscoG + 50, Main.DiscoB + 50) * Projectile.Opacity;
 
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
             {
                 Vector2 value4 = Projectile.oldPos[i];
                 float num165 = Projectile.oldRot[i];
                 Main.spriteBatch.Draw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), glow2 * 0.35f, num165, origin2, Projectile.scale, SpriteEffects.None, 0);
             }
-            Main.spriteBatch.UseBlendState(BlendState.NonPremultiplied);
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             Main.spriteBatch.Draw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
 
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             Main.spriteBatch.Draw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), glow2 * 0.35f, Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
 
             Main.spriteBatch.ResetToDefault();

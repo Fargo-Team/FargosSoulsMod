@@ -1,102 +1,183 @@
-﻿using FargowiltasSouls.Content.Tiles;
+﻿using FargowiltasSouls.Content.Items.Placables.FramedTiles;
+using FargowiltasSouls.Content.Items.Placables.Furniture;
 using System.Collections.Generic;
+using System.Linq;
 using Terraria;
+using Terraria.GameContent.Generation;
 using Terraria.ID;
+using Terraria.IO;
+using Terraria.Localization;
 using Terraria.ModLoader;
+using Terraria.WorldBuilding;
 
 namespace FargowiltasSouls.Core.Systems
 {
     public class WorldGenSystem : ModSystem
     {
-        public static bool TryPlacingStatue(int baseCheckX, int baseCheckY)
+        public static bool ToggleWaterChestBait;
+        public static void AddBaitToWaterChests(GenerationProgress progress, GameConfiguration configuration)
         {
-            List<int> legalBlocks =
-                [
-                    TileID.Stone,
-                    TileID.Grass,
-                    TileID.Dirt,
-                    TileID.SnowBlock,
-                    TileID.IceBlock,
-                    TileID.ClayBlock,
-                    TileID.Mud,
-                    TileID.JungleGrass,
-                    TileID.Sand,
-                    TileID.Ash,
-                    TileID.AshGrass
-                ];
-
-            bool canPlaceStatueHere = true;
-            for (int i = 0; i < 3; i++) //check no obstructing blocks
-                for (int j = 0; j < 4; j++)
+            progress.Message = Language.GetTextValue("Mods.FargowiltasSouls.UI.ChestLootChangesGen");
+            int count = 0;
+            for (int i = 0; i < Main.maxChests; i++)
+            {
+                Chest chest = Main.chest[i];
+                if (chest == null)
                 {
-                    Tile tile = Framing.GetTileSafely(baseCheckX + i, baseCheckY + j);
-                    if (WorldGen.SolidOrSlopedTile(tile))
+                    continue;
+                }
+                Tile chestTile = Main.tile[chest.x, chest.y]; // Water Chest frameX
+                if (chestTile.TileType == TileID.Containers && chestTile.TileFrameX / 36 == 17)
+                {
+                    for (int j = 0; j < Chest.maxItems; j++)
                     {
-                        canPlaceStatueHere = false;
-                        break;
+                        Item item = chest.item[j];
+                        if (item.IsAir)
+                        {
+                            int stack = WorldGen.genRand.Next(2, 5);
+                            item.SetDefaults(ItemID.ApprenticeBait);
+                            item.stack = stack;
+                            count += stack;
+                            break;
+                        }
                     }
                 }
-            for (int i = 0; i < 3; i++) //check for solid foundation
-            {
-                Tile tile = Framing.GetTileSafely(baseCheckX + i, baseCheckY + 4);
-                if (!WorldGen.SolidTile(tile) || !legalBlocks.Contains(tile.TileType))
-                {
-                    canPlaceStatueHere = false;
-                    break;
-                }
             }
-
-            if (canPlaceStatueHere)
-            {
-                for (int i = 0; i < 3; i++) //MAKE SURE nothing in the way
-                    for (int j = 0; j < 4; j++)
-                        WorldGen.KillTile(baseCheckX + i, baseCheckY + j);
-
-                WorldGen.PlaceTile(baseCheckX, baseCheckY + 4, TileID.GrayBrick, false, true);
-                WorldGen.PlaceTile(baseCheckX + 1, baseCheckY + 4, TileID.GrayBrick, false, true);
-                WorldGen.PlaceTile(baseCheckX + 2, baseCheckY + 4, TileID.GrayBrick, false, true);
-                Tile tile = Main.tile[baseCheckX, baseCheckY + 4]; tile.Slope = 0;
-                tile = Main.tile[baseCheckX + 1, baseCheckY + 4]; tile.Slope = 0;
-                tile = Main.tile[baseCheckX + 2, baseCheckY + 4]; tile.Slope = 0;
-                WorldGen.PlaceTile(baseCheckX + 1, baseCheckY + 3, ModContent.TileType<MutantStatueGift>(), false, true);
-
-                return true;
-            }
-
-            return false;
+            if (count > 0)
+                FargowiltasSouls.Instance.Logger.Info($"Added {count} Apprentice Bait to various Water Chests");
         }
-        public override void PostWorldGen()
+        public override void ModifyWorldGenTasks(List<GenPass> tasks, ref double totalWeight)
         {
-            /*WorldGen.PlaceTile(Main.spawnTileX - 1, Main.spawnTileY, TileID.GrayBrick, false, true);
-            WorldGen.PlaceTile(Main.spawnTileX, Main.spawnTileY, TileID.GrayBrick, false, true);
-            WorldGen.PlaceTile(Main.spawnTileX + 1, Main.spawnTileY, TileID.GrayBrick, false, true);
-            Main.tile[Main.spawnTileX - 1, Main.spawnTileY].slope(0);
-            Main.tile[Main.spawnTileX, Main.spawnTileY].slope(0);
-            Main.tile[Main.spawnTileX + 1, Main.spawnTileY].slope(0);
-            WorldGen.PlaceTile(Main.spawnTileX, Main.spawnTileY - 1, ModContent.Find<ModTile>("Fargowiltas", "RegalStatueSheet"), false, true);*/
-
-
-            int positionX = Main.spawnTileX - 1; //offset by dimensions of statue
-            int positionY = Main.spawnTileY - 4;
-            int checkUp = -30;
-            int checkDown = 10;
-            bool placed = false;
-            for (int offsetX = -50; offsetX <= 50; offsetX++)
+            int mushroomIndex = getStepIndex(tasks, "Shinies");
+            tasks.Insert(mushroomIndex + 1, new PassLegacy("Bouncy Mushroom", addBouncyMushrooms));
+            if (ToggleWaterChestBait)
             {
-                for (int offsetY = checkUp; offsetY <= checkDown; offsetY++)
-                {
-                    if (TryPlacingStatue(positionX + offsetX, positionY + offsetY))
-                    {
-                        placed = true;
-                        WorldSavingSystem.PlacedMutantStatue = true;
-                        break;
-                    }
-                }
-
-                if (placed)
-                    break;
+                int waterChestIndex = getStepIndex(tasks, "Water Chests");
+                tasks.Insert(waterChestIndex + 1, new PassLegacy("Modifying Chest Loot", AddBaitToWaterChests));
             }
 
+        }
+
+        private int getStepIndex(List<GenPass> tasks, string name)
+        {
+            return tasks.FindIndex(genPass => genPass.Name.Equals(name));
+        }
+
+        public void addWaterToUGDesert()
+        {
+            Rectangle undergroundDesertLocation = GenVars.UndergroundDesertLocation;
+            int x15 = undergroundDesertLocation.Center.X;
+            int j4 = undergroundDesertLocation.Top - 10;
+        }
+
+        private void addBouncyMushrooms(GenerationProgress progress, GameConfiguration configuration)
+        {
+            for (int i = 0; i < GenVars.numMushroomBiomes; i++)
+            {
+                Point mushroomPoint = GenVars.mushroomBiomesPosition[i];
+
+                List<Vector2> spawnlist = new List<Vector2>();
+                spawnlist.Add(new(0, 0));
+
+
+                //pick some random points close by the center point
+                for (int j = 0; j < 30; j++)
+                {
+                    int x = WorldGen.genRand.Next(mushroomPoint.X - 50, mushroomPoint.X + 50);
+                    int y = WorldGen.genRand.Next(mushroomPoint.Y - 50, mushroomPoint.Y + 50);
+                    bool valid = false;
+
+                    //try to move to an open surface
+                    Tile tile;
+
+                    do
+                    {
+                        tile = Main.tile[x, y--];
+                    } while (tile.HasTile);
+
+                    y += 2;
+
+                    if (!Main.tile[x, y].HasTile)
+                    {
+                        continue;
+                    }
+
+
+                    foreach (Vector2 v in spawnlist) //basically just check if theres anything else close by. is this scuffed?
+                    {
+                        Vector2 testLocation = new(x, y);
+                        if (spawnlist.All(v => v.DistanceSQ(testLocation) > 35))
+                        {
+                            spawnlist.Add(testLocation);
+                            valid = true;
+                            break;
+                        }
+                    }
+                    if (!valid) continue;
+
+                    int height = WorldGen.genRand.Next(5, 12);
+                    int width = WorldGen.genRand.Next(5, 8);
+                    if (WorldGen.genRand.NextBool() && !Main.tile[x, y - height - 1].HasTile)
+                    {
+                        createMarioMushroom(x, y, height, width);
+                    }
+                    else if (WorldGen.genRand.NextBool() && !Main.tile[x, y - 2].HasTile)
+                    {
+                        WorldGen.PlaceTile(x, y - 1, ModContent.TileType<BigBounshroomTile>(), false, true);
+                    }
+                    else
+                    {
+                        createMushroomPlatform(x, y, width);
+                    }
+
+                }
+            }
+
+
+        }
+
+        private void createMushroomPlatform(int x, int y, int width)
+        {
+            for (int i = x - width / 2; i <= x + width / 2; i++)
+            {
+                addBlock(i, y, ModContent.TileType<BounshroomTile>());
+            }
+        }
+
+        private void createMarioMushroom(int x, int y, int height, int width)
+        {
+            if (width % 2 == 0)
+            {
+                width++;
+            }
+
+            y = y - height;
+
+            //surface
+            for (int i = x - width / 2; i <= x + width / 2; i++)
+            {
+                addBlock(i, y, ModContent.TileType<BounshroomTile>());
+
+            }
+            //second layer, random
+            if (WorldGen.genRand.NextBool())
+            {
+                for (int i = (x - width / 2) + 1; i <= (x + width / 2) - 1; i++)
+                {
+                    addBlock(i, y - 1, ModContent.TileType<BounshroomTile>());
+                }
+            }
+
+            //stalk
+            for (int i = y + 1; i < y + height; i++)
+            {
+                addBlock(x, i, TileID.MushroomBeam);
+            }
+        }
+
+        private void addBlock(int x, int y, int type)
+        {
+            WorldGen.PlaceTile(x, y, type, mute: true, forced: true);
         }
     }
 }

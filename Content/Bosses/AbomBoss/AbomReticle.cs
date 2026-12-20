@@ -1,4 +1,5 @@
 using FargowiltasSouls.Assets.Sounds;
+
 using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -11,10 +12,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 {
     public class AbomReticle : ModProjectile
     {
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Abominationn Reticle");
-        }
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.TargetingReticle.KEY;
 
         public override void SetDefaults()
         {
@@ -27,7 +25,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             Projectile.hostile = true;
             Projectile.alpha = 255;
             Projectile.timeLeft = 70;
-            //CooldownSlot = 1;
+            //CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
         public override bool? CanDamage()
@@ -37,7 +35,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public override void AI()
         {
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>())
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>())
                 && !Main.npc[EModeGlobalNPC.abomBoss].dontTakeDamage)
             {
                 if (Projectile.localAI[0] == 0)
@@ -85,7 +83,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
+            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Color.Yellow, Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
             return false;
         }
     }

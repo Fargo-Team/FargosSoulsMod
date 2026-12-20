@@ -1,4 +1,8 @@
-﻿using FargowiltasSouls.Content.Projectiles.BossWeapons;
+﻿using Fargowiltas.Content.Items.Summons.SwarmSummons.Energizers;
+using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Items.Weapons.BossDrops;
+using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
+using FargowiltasSouls.Content.Rarities;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -10,20 +14,20 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
 {
     public class HellZone : SoulsItem
     {
+        public override string Texture => FargoTexture.Content.Items.Weapons.SwarmDrops.HellZone.KEY;
         public int skullTimer;
 
         public override void SetStaticDefaults()
         {
             ItemID.Sets.IsRangedSpecialistWeapon[Item.type] = true;
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
         }
         private static readonly int[] RiffVariants = [1, 2, 3, 4];
         private static readonly SoundStyle badtothebone = new SoundStyle("FargowiltasSouls/Assets/Sounds/Boneriff/boneriff") with { Variants = RiffVariants, Volume = 0.2f, MaxInstances = 10, SoundLimitBehavior = SoundLimitBehavior.IgnoreNew };
         public override void SetDefaults()
         {
-            Item.damage = 75; //
+            Item.damage = 85;
             Item.knockBack = 4f;
-            Item.shootSpeed = 12f; //
+            Item.shootSpeed = 12f;
 
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.autoReuse = true;
@@ -32,37 +36,23 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.width = 54;
             Item.height = 14;
             Item.shoot = ModContent.ProjectileType<HellSkull2>();
-            Item.useAmmo = ItemID.Bone;
             Item.UseSound = badtothebone;//SoundID.Item38;//SoundID.Item34;
 
             Item.noMelee = true;
-            Item.value = Item.sellPrice(0, 10); //
-            Item.rare = ItemRarityID.Purple; //
+            Item.value = Item.sellPrice(0, 20);
+            Item.rare = ModContent.RarityType<CosmosRarity>();
             Item.DamageType = DamageClass.Ranged;
         }
 
         public override bool AltFunctionUse(Player player) => true;
 
-        public override bool CanUseItem(Player player)
-        {
-            if (player.altFunctionUse == 2)
-            {
-                Item.useAnimation = 40;
-                Item.useTime = 40;
-            }
-            else
-            {
-                Item.useAnimation = 4;
-                Item.useTime = 4;
-            }
-            return base.CanUseItem(player);
-        }
-
+        public override float UseTimeMultiplier(Player player) => player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed ? 10 : 1;
+        public override float UseAnimationMultiplier(Player player) => player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed ? 10 : 1;
         private int counter;
         public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {
             position += Vector2.Normalize(velocity) * 40f;
-            if (player.altFunctionUse == 2)
+            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
             {
                 type = ModContent.ProjectileType<HellGuardian>();
                 damage *= 4;
@@ -70,7 +60,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         }
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-            if (player.altFunctionUse == 2)
+            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
                 return true;
 
             int max = Main.rand.Next(1, 4);
@@ -97,8 +87,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             return false;
         }
 
-        public override bool CanConsumeAmmo(Item ammo, Player player) => Main.rand.NextBool(5);
-
         //make them hold it different
         public override Vector2? HoldoutOffset()
         {
@@ -108,11 +96,11 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(null, "BoneZone")
-            .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "EnergizerSkele"))
+            .AddIngredient<BoneZone>()
+            .AddIngredient<EnergizerSkele>()
             .AddIngredient(ItemID.LunarBar, 10)
 
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddTile<LuminiteOmniforgeTile>()
 
             .Register();
         }

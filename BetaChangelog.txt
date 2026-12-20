@@ -1,1 +1,260 @@
-﻿
+﻿eri
+	fix not despawning if you die during shen balls (the p2 attack after vortex)
+	fix doesn't despawn after rapid punches after timestop
+	has 4 moons in ftw p3
+empress ftw wheel has 7 streams instead of 3
+bbb spins slower when you're out of combat. speeds up again when in combat
+maso will champ p3 fireball trail lasts longer
+emode mutant giving mutants curse now only requires ml, previously abom (low%-ers rejoice)
+shimmering mutant trophy gets you Oncoming Mutant (yes the debug item)
+did some jank to try and make eow always despawn together? needs testing
+paladin's dungeon spirits on death have brief iframes so they dont get spawncamped instantly
+unconscious devi wakes up on her own if left alone, instead of despawning
+fixed ftw fishron not having arena damage.
+maso qb subject rain can have every individual bee hurt you exactly once (previously used random iframe timers)
+fixed royal subject gores being too big
+tried fixing mutant sometimes nicking you with his arena debuffs for 0.5sec while hes spawning in
+improved nuke fishron visuals and fixed it just disappearing when hitting surfaces
+you can now cancel your attack cooldown with a parry, but only when parry is actually available
+	(read: cant mash M1/M2 for infinity attack speed, also you still need to let go of m1 to parry)
+parrying freezes your momentum (big nerf - can't fall into an attack for an effortless parry, actually need good timing)
+
+retinazer aura inflicts hellfire during ray spin
+renamed our hellfire to black inferno
+made mutant p1 spear toss a little easier
+updated mutant nuke to use new nuke fishron visual
+bloodshed from dread parry lasts longer (doesnt disappear and deny you the buff uber fast)
+rockeater launcher now benefits from attack speed
+dragons demise now has inherent armor pen and benefits from attack speed (to compensate, has lower damage and fire rate)
+eri bg is a bit brighter
+eri p3 sucks you in harder as life decreases (sorry low%-ers)
+eri p3 black hole has contact damage
+fixed a texture error with lifelight blasters
+raised drakovi minion enemy detection range
+eri and mutant are now vulnerable to timestop (eri immune while doing his own timestop, mutant immune in p3)
+nano core bow isnt flaccid (fires faster arrows with less arc)
+eternal armor deathray revives extend your iframes for as long as the ray lasts
+you can now hot potato Fused debuff onto enemies and vice versa (also gives big contact damage resistance so you can do this)
+
+nano core scales with aspd in all forms except melee
+fixed nano core counting as always "attacking" because you always have a "held weapon projectile" even when not attacking
+fish ex arena is on its own iframe timer
+fish ex becomes unplayable in gfb
+
+mutant swoops out further when he's below you and trying to position for diagonal spears
+maso abom desperation never moves arena, starts 1st laevateinn in middle of arena instead
+maso ftw abom deathray run trail lasts extremely long, mainly for desp
+minor fix for silver ench forcing itself to parry for 1 tick while attacking with right click weapons
+made abom arena edge brighter at distance because it feels weird to see the eclipse dim like that
+implemented attack speed scaling on yoyos! (note: it is ATTACK speed, not melee speed) also on:
+	penetrator final spark
+	nano core blade
+	hell zone
+nvm penetrator cant be legendary, the game wipes the reforge on world reload
+
+removed yoyo hit rate aspd scaling
+yoyos move faster with melee speed
+ninja ench speedup works on yoyos
+fixed eri timestopping himself (he forgot not to do that)
+
+actually made mutant and eri immune to timestop when they should be (mutant phase transitions & desp, eris own timestop)
+the following now scale with attack speed
+	phoenix bow
+	charged blaster cannon
+	laser machinegun
+	vortex beater
+	phantasm
+dragons breath has hit rate aspd scaling
+
+mutant tentacle twins attack has been Terry Designed
+mutant SANS GOLEM feels more like ROARING KNIGHT
+fixed mutant being able to double nuke
+22 incident doesnt harass maso mutant testers forever
+nerfed maso plantwins anyway
+earth champ
+	fists glow brighter when punching
+	fists return to position better between punches, "feel" less slippery
+	replaced pallad balls with cool javyz fireballs
+	replaced cringe dinky little fireballs also with cool javyz fireballs
+	hand slam can stop on the surface of lava instead of sinking under
+	generally added more explosions
+destroyer no longer pierce resists held projectiles (read: yoyos)
+
+mutant sans golem is now dodgeable, probably
+removed debug text i forgot was left on released mutant
+added mainframe painting
+plat ench and sinister icon tooltips specify enemies "must be defeated by you" to work
+
+fixed the deerclops crash
+made nekomi take 2x more graze to charge, but deal 1.5x more damage (net nerf)
+ftw mutant throws one more pillar because funny
+added glow to devi moths for visibility
+made devi moths quieter
+dread shell blood drinker buff 15 -> 25, but vulrenability after parry 1sec -> 2sec
+pumpkings cape parry gives rapid healing buff, scales with damage
+nekomi wont lose hearts when hurt if you take 10 or less damage
+fixed deerclops only freezing you if you take LESS THAN 10 damage?? seems like it should freeze if you take OVER 10 damage
+buffed sinew freeze downside from 20t freeze 2sec cd to 10t freeze 4sec cd, trust me
+
+mutant qs maso has same spacing as emode... but you have to dodge on the outer layer instead
+baron does a bigger explode on death
+fixed destroyer instantly despawning any custom ai projectile on hit
+
+cultist ice tell is more obvious, marginally reduced emode rotational aim
+cultist has another stacking 30% DR against homing
+fixed fishron's spectral sharks exploding into full size fishron gores
+lightning portal new telegraph now fades in
+
+fixed mutant sword double hitting
+fixed mutant doing maso qs in emode oops!
+fixed rain ench cd sometimes being applied on world load
+
+replaced abom's sickle strong attack with flying dutchman bombardment (WIP)
+eri manually punches invaders into place during timestop
+adjusted eri glow trail
+
+shell smash is louder
+dungeon slime only spawns paladin on kill in dungeon
+pungent eyeball ray makes more dust and laser doesnt stretch past impact point when hitting blocks
+paladins actually give brief iframes to the spirits they spawn so you dont insta spawncamp
+abom ship tip hitbox only activates when actually moving forward during ram
+abom side flockos now spawn in p1 too, p2 side flockos alternate a 3-4-3-4 pattern
+raised golem all parts damage multiplier 1.1 -> 1.25
+reduced space suffocation rate
+tiny silly range check in gutted heart so it hopefully doesnt tile array OOB again
+removed devilstone drop & requirement for devilshield
+fishron contact damage disabled while spectral sharks are attacking (pls test in case i botched the check lol)
+
+adjusted numbers on abom ship
+maso terra champ coil lightning ball shoots lightning on every growing pulse
+maso terra champ spends less time doing the "watch out! here i come XD" coil
+terra champ S wave also makes extra lightning portals
+put accel startup on terra fireballs
+maso devi mega rays you for bribing her
+fixed breathing in space
+adjusted how mutant spawns deer hands
+adjusted deer hand visuals
+blood drops dont spawn during boss fights including eow
+some abom flockos are now ice queens (visual change only)
+
+cultist pillar moves faster, explodes into more fragments (even more in maso)
+cultist spawn anim is invul, longer when spawned near tablet
+fixed cultist having ...9999 hp
+fishron spectral sharks have uncanny good hitboxes (reused mothron zenith/mutant spear hitbox, much more sprite-accurate)
+regurgitator no longer has x1.5 damage guaranteed crit on full charge, instead produces a bunch of small homing hungries
+fixed devi big ray hitbox, fixed her drifting around during maso bribe
+mutant spins his spear to do okuu and boundary
+mutant now visibly starts spinning his spear whenever he spins it
+sparkling ado graze is kept if you get hit for 1 damage
+vortex set nerf, stealth has cooldown
+cosmo force moons dont explode immediately if released while in tiles
+corruption clingers now have snatcher ai (can grab you)
+abom ship
+	spawns in differently
+	shoots cannonballs instead of bullets
+	bobs while firing
+	fixed abom not showing his balls
+	added ghosts
+	smoothed abom movement
+
+replaced mutant okuu with helix
+mutant eyes have one (1) aura in performance mode (visibility is hurting without at least one)
+performance mode applies to mutant spheres
+mutant spear telegraphs have power sucky in animation to be more obvious
+gold to piggy moved from gold ench to security wallet
+penetrator can ACTUALLY get legendary for real this time
+box of gizmos can now store any item with a passive effect and will give those passive effects
+fixed mutant twins double hitting
+slight mutant SANSGOLEM nerf
+moved box of gizmos old effects to new squirrel charm, normal mode drop from ts (its like a tutorial to use your new box)
+marginal nerf to mutant plantwins orb accel in emode
+tiny adjustments to helix numbers, net mini nerf
+mutant spear tell spiral visual aim adjust
+fixed our maso call pointing to emode???????????
+fixed mutant p1 dive dematerializing from existence if you stand still
+raised pfruit chance from snatchers when you wear jungle rose
+SANSGOLEM cant combo to nuke
+adjusted how SANSGOLEM thinks (less likely to give basically a long straight free corridor)
+adjusted abom spacing from you while standing on ship
+preliminary abom hp and attack reduction
+
+mutant waits between attacks in true kirby boss fashion (not that much rn, delay goes down with life, no delay in maso)
+fixed SANSGOLEM beams desyncing from their heads slightly
+changed eri punch tells to purple
+made SANSGOLEM slower, maso changes speed instead of adjusting gap size
+restored okuu, adjusted how it spins to be the way it was always intended
+fixed abom ray run breaking if done at top of world
+maso has really long preserved scythes after ray run for specifically the last run of desp
+made mutant spear spin sucky tells even more obnoxiously bigger
+disabled abom contact damage during ship
+
+eri spams more punches after stardust a lot harder and more random to look a bit better
+maso mutant p2 direct spear dash can now start beside you sometimes instead of always above/below
+abom
+	now uses pumpking soft homing spread for p1 flaming scythes
+	does two scythe swings in p1 and p2 always, mostly for flavor
+	shotguns phoenixes after every dash
+	fires a lot more rockets during p1 laser spray (also in p2 maso)
+box of gizmos is now inventory only, not an acc
+
+added a glow on mutant dive spear aim
+plantwins twins do a double layer spray
+fixed sansgolem arena actually moving with you and altering the entire pattern echgun
+fixed sansgolem not actually having a limit to how far up/down it can go
+adjusted sansgolem numbers overall
+
+maso mutant spear heals are 2.5% p1, 5% p2
+pumpking cape parry makes a pumpscare
+spent way too much time and effort on a very small mutant p2 bg change
+eri punches devi way harder
+siblings have full size contact hitboxes in ftw
+moved eri spam punch from after timestop to before uppercut
+eri punch after timestop is different
+betrayed mutant and locked him in the hyperbolic flesh chamber (added wof attack)
+mutant twins gore on impact
+
+mutant twins double ring isolated to maso
+made mutant bg filter marginally slower and less visible
+adjusted numbers on rof
+fixed stuff with rof near world ceiling
+fixed eri rays disappearing
+
+fixed wof rays being broken
+fixed mutant not having a swirly tell on spear spins
+parries
+	did some jank fuckery to make parries not interact at all with usetime
+	this almost definitely broke something, test vigorously
+	nerfed frame data, 10/20 parry windows -> 8/16
+
+made eri rays brighter for visibility
+reduced the SANSGOLEM max up/down, basically trying to make him not give you The Staircase anymore
+abomship nerf, 2 less ghosts in emode
+fixed abom cannonballs being able to kaizo you if you exploded them by making abom die
+
+implemented framework for rumination tooltips
+fixed soe not being able to read full tooltips from ponderable materials
+fish ex p3 spawns invul bubble rings
+
+mutant dive nuke ends & explodes immediately if he falls to a certain height relative to player
+mutant rof cf tells are thicker
+tried fixing mutant rof rays drawing in front of ichor
+fixed ftw mutant still having contact damage in desp
+removed maso twins having double rings
+nerfed slime rain so you dont have to run as far
+adjusted number of dashes maso mutant can do for diagonal directs
+
+fixed mutant rof rays not rendering & adjusted color of rof rays
+actually fixed mutant chains not disappearing for desp trans
+
+flipped gizmos inputs (now left is box, right is unbox)
+gizmos wont box favorited items
+you can now consume the moon chalice (it doesnt do anything)
+
+slowed down emode mutant p1 a bit, longer window between some attacks
+tried fixing an extremely obscure edge case that caused mutant to do p2 boundary with no spin???
+
+nano core mage does 1.1x more damage, nobody uses this lol
+nano core summon probes inflict the kaleidoscope debuff (does anyone unironically use this?)
+dev aesth can have a little dust spam, as a treat
+nuke fishron does 3x damage, fires 3x slower, is bigger, nerfed homing detection range a lot, and screenshakes (diversifying it from ddemise and the best on tier takes SOME effort to use now)
+nerfed nano core ranged damage to 0.8x because apparently this does mind shattering damage??

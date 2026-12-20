@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Items.Materials;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
@@ -22,7 +21,7 @@ namespace FargowiltasSouls.Content.Items.BossBags
         }
         public override void ModifyItemLoot(ItemLoot itemLoot)
         {
-            itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<DeviatingEnergy>(), 1, 15, 30));
+            itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<DeviatingEnergy>(), 1, 30, 30));
             itemLoot.Add(ItemDropRule.CoinsBasedOnNPCValue(ModContent.NPCType<DeviBoss>()));
         }
     }

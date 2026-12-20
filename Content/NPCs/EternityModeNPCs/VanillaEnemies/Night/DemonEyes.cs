@@ -1,11 +1,12 @@
-using FargowiltasSouls.Content.Buffs.Masomode;
-using FargowiltasSouls.Content.Projectiles.Masomode;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.EyeOfCthulhu;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.IO;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
@@ -38,39 +39,45 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
         {
             base.SendExtraAI(npc, bitWriter, binaryWriter);
 
-            binaryWriter.Write7BitEncodedInt(AttackTimer);
+            binaryWriter.Write(AttackTimer);
         }
 
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
         {
             base.ReceiveExtraAI(npc, bitReader, binaryReader);
 
-            AttackTimer = binaryReader.Read7BitEncodedInt();
+            AttackTimer = binaryReader.ReadInt32();
         }
 
         public override void OnFirstTick(NPC npc)
         {
             base.OnFirstTick(npc);
-
-            if (Main.hardMode && Main.rand.NextBool(4))
-                npc.Transform(NPCID.WanderingEye);
         }
 
         public override void AI(NPC npc)
         {
             base.AI(npc);
-            AttackTimer++;
-            if (AttackTimer == 360) //warning dust
+            if (npc.HasPlayerTarget)
+                AttackTimer++;
+                
+            if (AttackTimer == 8 * 60) //warning flash
             {
-                FargoSoulsUtil.DustRing(npc.Center, 32, DustID.Torch, 5f, scale: 1.5f);
+                if (!Collision.CanHitLine(npc.Center, 0, 0, Main.player[npc.target].Center, 0, 0))
+                {
+                    AttackTimer = Main.rand.Next(0, 3 * 60);
+                }
+                else
+                {
+                    SoundEngine.PlaySound(SoundID.MaxMana with { Pitch = 0.8f, MaxInstances = 1 }, npc.Center);
+                }
                 npc.netUpdate = true;
                 NetSync(npc);
             }
-            else if (AttackTimer >= 420)
+            if (AttackTimer >= 8 * 60 + 30)
             {
                 npc.TargetClosest();
 
-                Vector2 velocity = Vector2.Normalize(Main.player[npc.target].Center - npc.Center) * 10;
+                Vector2 velocity = Vector2.Normalize(Main.player[npc.target].Center - npc.Center) * 7;
                 npc.velocity = velocity;
 
                 AttackTimer = Main.rand.Next(-300, 0);
@@ -80,19 +87,29 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
 
             if (Math.Abs(npc.velocity.Y) > 5 || Math.Abs(npc.velocity.X) > 5)
             {
-                int dustId = Dust.NewDust(new Vector2(npc.position.X, npc.position.Y + 2f), npc.width, npc.height + 5, DustID.Stone, npc.velocity.X * 0.2f,
+                int dustId = Dust.NewDust(npc.position, npc.width, npc.height, DustID.SomethingRed, npc.velocity.X * 0.2f,
                     npc.velocity.Y * 0.2f, 100, default, 1f);
                 Main.dust[dustId].noGravity = true;
-                int dustId3 = Dust.NewDust(new Vector2(npc.position.X, npc.position.Y + 2f), npc.width, npc.height + 5, DustID.Stone, npc.velocity.X * 0.2f,
-                    npc.velocity.Y * 0.2f, 100, default, 1f);
-                Main.dust[dustId3].noGravity = true;
+                Main.dust[dustId].noLight = true;
+                Main.dust[dustId].velocity *= 0.1f;
             }
         }
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
-            //target.AddBuff(BuffID.Obstructed, 15);
             target.AddBuff(ModContent.BuffType<BerserkedBuff>(), 120);
+        }
+
+        public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        {
+            if (AttackTimer >= 8 * 60 && AttackTimer <= 8 * 60 + 30)
+            {
+                Vector2 position = npc.Center + npc.rotation.ToRotationVector2() * npc.spriteDirection * npc.width * 0.4f;
+                float lerp = Utils.Remap(AttackTimer, 8 * 60 + 30, 8 * 60, 0f, 1f);
+                if (!npc.IsABestiaryIconDummy)
+                    Main.DrawPrettyStarSparkle(lerp, SpriteEffects.None, position - screenPos, new(255, 255, 255, 0), Color.Crimson, lerp, 0.5f, (600f - 30f) / 600f, (600f - 30f) / 600f, 1f, (float)Math.PI * 2f * lerp, new(2f), new(2f));
+            }
+            base.PostDraw(npc, spriteBatch, screenPos, drawColor);
         }
     }
 
@@ -103,8 +120,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
         public override void SetDefaults(NPC npc)
         {
             base.SetDefaults(npc);
-
-            npc.lifeMax *= 2;
         }
 
         public override void OnFirstTick(NPC npc) { }
@@ -114,7 +129,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
             if (npc.life < npc.lifeMax / 2)
             {
                 npc.knockBackResist = 0f;
-                if (++AttackTimer > 20)
+                if (++AttackTimer > 40)
                 {
                     AttackTimer = 0;
                     if (FargoSoulsUtil.HostCheck)
@@ -127,7 +142,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 120);
+            //target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 120);
         }
     }
 
@@ -142,18 +157,22 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
             base.SetDefaults(npc);
 
             npc.lifeMax *= 2;
+            if (npc.damage < 20)
+                npc.damage = 20;
         }
 
         public override void AI(NPC npc)
         {
             npc.position += npc.velocity;
+
+            Lighting.AddLight(npc.Center, 0.75f / 3, 1.35f / 3, 1.5f / 3);
         }
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 120);
+            //target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 120);
         }
 
         public override void LoadSprites(NPC npc, bool recolor)

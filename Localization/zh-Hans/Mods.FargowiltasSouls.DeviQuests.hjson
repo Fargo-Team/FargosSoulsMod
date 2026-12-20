@@ -1,0 +1,107 @@
+// Quest Display Text
+// RewardSingle: "{0} [i:{1}]"
+RewardStack: "{0}x {1} [i:{2}]"
+HuntTask: "{0}已击败{1}/{2}"
+CraftTask: 制作{0}
+CollectSingle: 获得{0}
+CollectPlural: "{0}已获得：{1}/{2}"
+NewQuests: 新任务开启！
+QuestComplete: 任务完成！
+
+// DO NOT ADD QUESTS ABOVE
+// Fargo Quests
+Dandelion: {
+	Name: 愤怒的蒲公英
+	// Description: TODO
+}
+
+Pinky: {
+	// Name: Pinky
+	// Description: TODO
+}
+
+Nymph: {
+	// Name: With You in the Dark
+	// Description: TODO
+}
+
+Tim: {
+	// Name: I Can Smell You From A Mile Away
+	// Description: TODO
+}
+
+Mimic: {
+	// Name: Mimic
+	// Description: TODO
+}
+
+UndeadMiners: {
+	// Name: Undead Miners
+	// Description: TODO
+}
+
+Tyrantlion: {
+	// Name: Ruler of the Sands
+	// Description: TODO
+}
+
+Wyvern: {
+	// Name: Wyvern
+	// Description: TODO
+}
+
+DoctorBones: {
+	// Name: Finder's Keepers
+	// Description: TODO
+}
+
+RainbowSlime: {
+	// Name: Gelatin Parfait
+	// Description: TODO
+}
+
+RuneWizard: {
+	// Name: Rune Wizard
+	// Description: TODO
+}
+
+DungeonGuardian: {
+	// Name: Dungeon Guardian
+	// Description: TODO
+}
+
+Dreadnautilus: {
+	// Name: Dreadnautilus
+	// Description: TODO
+}
+
+// TESTING
+Tutorial1: {
+	// Name: Tutorial Quest
+	// Description: My first tutorial quest!
+}
+
+Tutorial2: {
+	// Name: EchAscend
+	// Description: I Love Tutorials! I love getting told what to do in video games and getting rewarded for it!
+}
+
+Tutorial3: {
+	// Name: Multiple Tasks
+	// Description: Did you know a quest can have multiple tasks and rewards? Well you do now!
+}
+
+CraftTest: {
+	Name: 制作考验
+	Description: 此类任务你必须制作物品！
+}
+
+CustomTest: {
+	Name: 自由考验
+	Description: 对于此类任务，任何判断句都可以是任务！
+}
+
+CollectTest: {
+	Name: 收集考验
+	Description: 此类任务围绕收集物品展开！
+}

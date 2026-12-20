@@ -15,7 +15,17 @@ BetsyDashEffect: {
 	Tooltip:
 		'''
 		朝光标方向进行无敌火球冲刺
+		冲刺命中敌怪会减少冷却时间
 		和蜜蜂冲刺共用冷却时间
+		'''
+}
+
+SupremeDashEffect: {
+	DisplayName: 狂暴冲刺
+	Tooltip:
+		'''
+		[i:FargowiltasSouls/QueenStinger][i:FargowiltasSouls/NecromanticBrew][i:FargowiltasSouls/SlimyShield] 进行一次短程骨骼冲拳，造成高额击退
+		[i:FargowiltasSouls/AgitatingLens] 冲拳命中敌怪会使你狂暴，短暂提高攻击速度但无法停止移动
 		'''
 }
 
@@ -24,7 +34,7 @@ DiveEffect: {
 	Tooltip:
 		'''
 		在空中使用来快速下落
-		如果未绑定键位，默认为双击“下”键
+		下落着地会造成大量火焰喷发
 		'''
 }
 
@@ -40,11 +50,43 @@ GoldKeyEffect: {
 
 ParryEffect: {
 	DisplayName: 盾牌格挡
+	CombinedDisplayName: 格挡-招架反击
 	Tooltip:
 		'''
-		按住以格挡
+		按住以格挡并增加20点防御
 		在受击前短时间内格挡来招架这次攻击
-		如果未绑定键位，默认为右键
+		招架攻击的伤害越高，冷却越短
+		'''
+	PumpkingCape:
+		'''
+		按住以格挡，增加20防御并大幅提高生命再生
+		如果在格挡时正好受到攻击，反击并抵消伤害
+		根据被格挡的伤害治疗你
+		格挡抵消的伤害越高，冷却时间越长
+		'''
+	SilverDread:
+		'''
+		按住以格挡
+		如果在格挡时正好受到攻击，抵消伤害并发动强力反击
+		格挡抵消的伤害越高，冷却时间越长
+		'''
+	// silver + pumpking is just pumpking
+	DreadPumpking:
+		'''
+		按住以格挡，大幅提高生命再生
+		如果在格挡时正好受到攻击，抵消伤害并发动强力反击
+		根据被格挡的伤害治疗你
+		格挡抵消的伤害越高，冷却时间越长
+		'''
+}
+
+DreadShellEffect: {
+	DisplayName: 招架反击
+	Tooltip:
+		'''
+		按住以举盾，减少20防御力
+		在受击前举盾可以招架攻击
+		冷却随招架的攻击伤害延长
 		'''
 }
 
@@ -52,22 +94,76 @@ StardustEffect: {
 	DisplayName: 星尘静滞
 	Tooltip:
 		'''
-		冻结时间
+		冻结6秒时间
 		你的召唤物不受时间冻结影响
+		90秒冷却时间
 		'''
 }
 
-DebuffInstallKeyEffect: {
-	DisplayName: 减益负载
-	Tooltip: 为自身附加减益，根据饰品的不同，获得不同效果
-}
-
-FrigidGemstoneKeyEffect: {
-	DisplayName: 寒霜咒语
+CosmosMoonEffect: {
+	DisplayName: 星尘静滞
 	Tooltip:
 		'''
-		放置冰雪魔杖之冰
-		在困难模式中，你的冰块会造成霜冻减益
+		[i:FargowiltasSouls/StardustEnchant] 冻结6秒时间
+		时间冻结期间，你的召唤物仍会攻击
+		75秒冷却时间
+		'''
+}
+
+AgitatingLensInstall: {
+	DisplayName: 狂暴
+	Tooltip:
+		'''
+		进入狂暴状态，增加35%攻击速度和20%移动速度
+		狂暴时，大幅降低防御力，你无法停止移动
+		狂暴状态持续5秒，10秒冷却时间
+		'''
+}
+
+FusedLensInstall: {
+	DisplayName: 减益负载
+	Tooltip:
+		'''
+		降低5点防御力，缓慢失去生命
+		再次使用以清除此减益
+		'''
+}
+
+RemoteLightningEffect: {
+	DisplayName: 闪电打击
+	Tooltip:
+		'''
+		在光标处劈下闪电，对敌人和玩家造成大量伤害
+		闪电击中你会使你获得20秒超级充能
+		充能时，提高移动速度和攻击速度，并生成3个探测器为你而战
+		12秒冷却时间
+		'''
+}
+
+InstallLightningEffect: {
+	DisplayName: 闪电负载
+	Tooltip:
+		'''
+		在光标处劈下闪电，对敌人造成大量伤害
+		闪电击中你会造成1点伤害并使你获得10秒负载
+		负载时，降低5点防御力，缓慢失去生命，但提高移动速度和攻击速度
+		6秒冷却时间
+		'''
+}
+
+FreezingLungsKeyEffect: {
+	DisplayName: 寒霜咒语
+	Tooltip: 放置冰雪魔杖之冰
+}
+
+IceShieldEffect: {
+	DisplayName: 冰盾
+	Tooltip:
+		'''
+		按住以生成一面冰雪之盾，跟随你的光标方向
+		冰雪之盾受击时破碎，对一片扇形区域造成大量伤害
+		在破碎前释放技能键以手动打碎，造成更高伤害
+		10秒冷却时间
 		'''
 }
 
@@ -85,14 +181,14 @@ BulbKeyEffect: {
 	Tooltip:
 		'''
 		治愈你身上绝大多数的减益，此效果冷却时间较长
-		并使附近的敌人受到的减益伤害增加100%
+		并使附近的敌人受到的减益伤害增加500%
 		不攻击时，冷却速度更快
 		'''
 }
 
 AmmoCycleEffect: {
 	DisplayName: 切换弹药
-	Tooltip: 循环切换弹药（放在背包和时装栏中也可生效）
+	Tooltip: 循环切换弹药
 }
 
 GladiatorBanner: {
@@ -108,6 +204,17 @@ GladiatorBanner: {
 PalmwoodEffect: {
 	DisplayName: 棕榈木哨兵
 	Tooltip: 召唤一个会向敌人扔橡实的棕榈树哨兵
+}
+
+SpookyEffect: {
+	DisplayName: 死亡猎镰
+	Tooltip:
+		'''
+		挥舞一把巨型吸血镰刀
+		命中敌人施加6秒死亡标记，使它们受到1.15倍伤害
+		命中你的召唤物会使它们朝最近的敌人发射一把镰刀
+		12秒冷却时间
+		'''
 }
 
 ForbiddenEffect: {
@@ -129,5 +236,35 @@ SpiritTornadoEffect: {
 		召唤远古飓风，造成魔法和召唤伤害
 		穿过飓风的弹幕会造成1.4倍伤害
 		飓风会轻微地跟踪鼠标
+		'''
+}
+
+SoulLanternEffect: {
+	DisplayName: 灵魂囚笼
+	Tooltip: 对一个敌人使用以将其一部分灵魂收入灯笼中
+}
+
+TimsInspectEffect: {
+	DisplayName: 魔药感知
+	Tooltip: 获得一个显示附近敌人掉落的药水的光环
+}
+
+DCUEffect: {
+	DisplayName: 钻头控制装置
+	Tooltip: "[i:2768] 召唤强化钻头坐骑"
+}
+
+RunicCandleEffect: {
+	DisplayName: 符文仪式
+	Tooltip: 从你和附近敌人处汲取魔力以增强你武器的下一次攻击
+}
+
+AncientShadowBolt: {
+	DisplayName: 暗影爆发
+	Tooltip:
+		'''
+		以弧形轨迹朝你的光标发射一对暗影爆弹
+		命中敌人会使其8秒内受到的持续伤害提高40%
+		12秒冷却时间
 		'''
 }

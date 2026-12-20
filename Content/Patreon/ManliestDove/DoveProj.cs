@@ -38,11 +38,6 @@ namespace FargowiltasSouls.Content.Patreon.ManliestDove
             {
                 Projectile.timeLeft = 2;
             }
-
-            /*int num113 = Dust.NewDust(new Vector2(Projectile.Center.X - Projectile.direction * (Projectile.width / 2), Projectile.Center.Y + Projectile.height / 2), Projectile.width, 6, 76, 0f, 0f, 0, default(Color), 1f);
-            Main.dust[num113].noGravity = true;
-            Main.dust[num113].velocity *= 0.3f;
-            Main.dust[num113].noLight = true;*/
         }
     }
 }

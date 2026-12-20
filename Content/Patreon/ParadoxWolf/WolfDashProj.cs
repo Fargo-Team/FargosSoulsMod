@@ -1,6 +1,5 @@
 ﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.ID;
@@ -12,7 +11,6 @@ namespace FargowiltasSouls.Content.Patreon.ParadoxWolf
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Wolf Dash");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 8;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 0;
         }

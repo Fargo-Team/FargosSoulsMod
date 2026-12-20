@@ -1,21 +1,21 @@
-using System.IO;
-using Terraria.ModLoader.IO;
+using FargowiltasSouls.Common.Graphics.Camera;
+using FargowiltasSouls.Common.Utilities;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
-using FargowiltasSouls.Content.Projectiles.Masomode;
+using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Deerclops;
+using FargowiltasSouls.Content.Projectiles.Eternity.Environment;
+using FargowiltasSouls.Core;
+using FargowiltasSouls.Core.Globals;
+using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
 using System;
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using FargowiltasSouls.Content.Projectiles;
-using FargowiltasSouls.Content.Buffs.Masomode;
-using FargowiltasSouls.Core.Systems;
-using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Common.Utilities;
-using FargowiltasSouls.Core.NPCMatching;
-using FargowiltasSouls.Core;
-using Terraria.Graphics.CameraModifiers;
+using Terraria.ModLoader.IO;
 
 namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 {
@@ -23,7 +23,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
     {
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.Deerclops);
 
-        public int BerserkSpeedupTimer;
         public int TeleportTimer;
         public int WalkingSpeedUpTimer;
 
@@ -44,10 +43,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.SendExtraAI(npc, bitWriter, binaryWriter);
 
-            binaryWriter.Write7BitEncodedInt(BerserkSpeedupTimer);
-            binaryWriter.Write7BitEncodedInt(TeleportTimer);
-            binaryWriter.Write7BitEncodedInt(WalkingSpeedUpTimer);
-            binaryWriter.Write7BitEncodedInt(HandsCooldown);
+            binaryWriter.Write(TeleportTimer);
+            binaryWriter.Write(WalkingSpeedUpTimer);
+            binaryWriter.Write(HandsCooldown);
             bitWriter.WriteBit(EnteredPhase2);
             bitWriter.WriteBit(EnteredPhase3);
             bitWriter.WriteBit(DoLaserAttack);
@@ -59,10 +57,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.ReceiveExtraAI(npc, bitReader, binaryReader);
 
-            BerserkSpeedupTimer = binaryReader.Read7BitEncodedInt();
-            TeleportTimer = binaryReader.Read7BitEncodedInt();
-            WalkingSpeedUpTimer = binaryReader.Read7BitEncodedInt();
-            HandsCooldown = binaryReader.Read7BitEncodedInt();
+            TeleportTimer = binaryReader.ReadInt32();
+            WalkingSpeedUpTimer = binaryReader.ReadInt32();
+            HandsCooldown = binaryReader.ReadInt32();
             EnteredPhase2 = bitReader.ReadBit();
             EnteredPhase3 = bitReader.ReadBit();
             DoLaserAttack = bitReader.ReadBit();
@@ -73,8 +70,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public override void SetDefaults(NPC npc)
         {
             base.SetDefaults(npc);
-
-            npc.lifeMax = (int)Math.Round(npc.lifeMax * 1.25, MidpointRounding.ToEven);
+            if (npc.damage < 36)
+                npc.damage = 36;
+            npc.lifeMax = (int)Math.Round(npc.lifeMax * 1.1, MidpointRounding.ToEven);
         }
 
         public override void OnFirstTick(NPC npc)
@@ -83,8 +81,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             npc.buffImmune[BuffID.Frostburn] = true;
             npc.buffImmune[BuffID.Frostburn2] = true;
-            npc.buffImmune[BuffID.Chilled] = true;
-            npc.buffImmune[BuffID.Frozen] = true;
+
+            if (npc.HasPlayerTarget && npc.Bottom.Y > Main.player[npc.target].Bottom.Y)
+                npc.position.Y = Main.player[npc.target].Bottom.Y - 100 - npc.height;
+
+            HandsCooldown = Main.rand.NextBool() ? 2 : 3;
         }
 
         public override bool CanHitPlayer(NPC npc, Player target, ref int CooldownSlot)
@@ -94,29 +95,24 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (npc.frame.Y == 17)
                 return true;
             return false;
-            /*
-            if (npc.alpha > 0)
-                return false;
-
-            return base.CanHitPlayer(npc, target, ref CooldownSlot);
-            */
         }
 
         public override bool SafePreAI(NPC npc)
         {
             bool result = base.SafePreAI(npc);
 
+            NPC.deerclopsBoss = npc.whoAmI;
             EModeGlobalNPC.deerBoss = npc.whoAmI;
 
-            const int MaxBerserkTime = 600;
-
-            BerserkSpeedupTimer -= 1;
+            // npc.wet doesn't get updated if an NPC has tile collision disabled, so just constantly set it false
+            // This fixes friendly bees not homing in on it
+            npc.wet = false;
 
             if (npc.localAI[3] > 0 || EnteredPhase3)
                 npc.localAI[2]++; //cry about it
 
             const int TeleportThreshold = 800;
-            
+
             if (npc.ai[0] != 0)
             {
                 npc.alpha -= 10;
@@ -137,8 +133,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             if (Main.LocalPlayer.active && !Main.LocalPlayer.ghost && !Main.LocalPlayer.dead && npc.Distance(Main.LocalPlayer.Center) < 1000)
             {
                 Main.LocalPlayer.AddBuff(ModContent.BuffType<LowGroundBuff>(), 2);
-                Main.LocalPlayer.buffImmune[BuffID.Frozen] = true;
-                Main.LocalPlayer.buffImmune[BuffID.Slow] = true;
             }
             if (npc.ai[0] != 1)
                 HandsCheck = true;
@@ -162,8 +156,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         {
                             if (EnteredPhase2)
                                 npc.position.X += npc.velocity.X;
-                            if (BerserkSpeedupTimer > 0)
-                                npc.position.X += npc.velocity.X * 4f * BerserkSpeedupTimer / MaxBerserkTime;
                         }
                     }
 
@@ -203,8 +195,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             }
 
                             npc.alpha += 5;
-                            if (WorldSavingSystem.SwarmActive)
-                                npc.alpha -= 2;
                             if (npc.alpha > 255)
                             {
                                 npc.alpha = 255;
@@ -237,12 +227,16 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                     int addedThreshold = 180;
                                     if (EnteredPhase3)
                                         addedThreshold -= 30;
-                                    if (WorldSavingSystem.MasochistModeReal)
+                                    if (ModeHandler.MasochistMode)
                                         addedThreshold -= 30;
 
                                     if (TeleportTimer > TeleportThreshold + addedThreshold)
                                     {
                                         TeleportTimer = 0;
+                                        if (EnteredPhase3)
+                                        {
+                                            TeleportTimer = -TeleportThreshold / 2;
+                                        }
                                         npc.velocity.X = 0;
                                         npc.ai[0] = 4;
                                         npc.ai[1] = 0;
@@ -273,68 +267,64 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     break;
 
                 case 1: //ice wave, npc.localai[1] counts them, attacks at ai1=30, last spike 52, ends at ai1=80
-
+                    
+                    if (EnteredPhase3)
+                    {
+                        HandsCheck = false;
+                        if (npc.localAI[1] == 1)
+                        {
+                            npc.localAI[1] = 2;
+                            npc.netUpdate = true;
+                        }
+                    }
+                        
                     if (HandsCheck)
                     {
                         if (!npc.HasPlayerTarget)
                         {
-                            HandsCooldown = 3;
+                            HandsCooldown = Main.rand.NextBool() ? 2 : 3;
                             HandsCheck = false;
                             npc.netUpdate = true;
                         }
                         else
                         {
-                            if (HandsCooldown <= 0 && npc.ai[1] == 0 && Main.rand.NextBool(2))
-                            {
-                                HandsCooldown = 1;
-                            }
                             if (HandsCooldown <= 0)
                             {
                                 npc.velocity.X = 0;
-                                int attackDuration = 140;
-                                int firstVolleyTime = 10;
-                                int secondVolleyTime = 85;
-                                float distance = 300;
+                                int attackDuration = ModeHandler.MasochistMode ? 105 : 115;
+                                int attackStart = 10;
+                                int endlag = 30;
                                 void SpawnHand(Vector2 dir)
                                 {
                                     if (!FargoSoulsUtil.HostCheck)
                                         return;
-                                    Vector2 spawnposition = Main.player[npc.target].Center + dir.SafeNormalize(-Vector2.UnitY) * distance;
-                                    float angle = -dir.ToRotation();
-                                    Vector2 spawnvelocity = Vector2.Zero; // angle.ToRotationVector2() * velocity;
-                                    Projectile.NewProjectile(npc.GetSource_FromAI(), spawnposition, spawnvelocity, ModContent.ProjectileType<DeerclopsDarknessHand>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 1f), 0f, Main.myPlayer, ai2: 1);
+                                    Vector2 spawnposition = npc.Center + dir.SafeNormalize(-Vector2.UnitY) * npc.width * 1.5f;
+                                    Vector2 spawnvelocity = dir;
+                                    Projectile.NewProjectile(npc.GetSource_FromAI(), spawnposition, spawnvelocity, ModContent.ProjectileType<DeerclopsDarknessHand>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, ai2: 1);
                                 }
-                                if (npc.ai[1] == firstVolleyTime) // first volley
-                                {
+                                if (npc.ai[1] == attackStart)
                                     npc.TargetClosest();
-                                    for (int i = -1; i <= 1; i += 2)
-                                    {
-                                        SpawnHand(Vector2.UnitX * i);
-                                    }
-                                    if (EnteredPhase2)
-                                        SpawnHand(-Vector2.UnitY);
+                                if (npc.ai[1] >= attackStart && npc.ai[1] <= attackDuration - endlag)
+                                {
+                                    int attackTimer = (int)npc.ai[1] - attackStart;
+                                    int maxTime = attackDuration - attackStart - endlag;
 
-                                }
-                                if (npc.ai[1] == secondVolleyTime) // second volley
-                                {
-                                    npc.TargetClosest();
-                                    if (EnteredPhase2)
+                                    int divisor = 14;
+                                    if (attackTimer % divisor == 0)
                                     {
-                                        for (int i = -1; i <= 1; i += 2)
-                                        {
-                                            SpawnHand(Vector2.UnitX * i - Vector2.UnitY);
-                                        }
-                                    }
-                                    else
-                                    {
-                                        SpawnHand(-Vector2.UnitY);
+                                        float progress = (float)attackTimer / maxTime;
+                                        Vector2 angleStart = -Vector2.UnitY * 0.2f - npc.direction * Vector2.UnitX * 0.4f;
+                                        Vector2 angleEnd = npc.direction * Vector2.UnitX + Vector2.UnitY * 0.4f;
+                                        float dif = FargoSoulsUtil.RotationDifference(angleStart, angleEnd);
+                                        Vector2 dir = angleStart.RotatedBy(dif * progress);
+                                        SpawnHand(dir.SafeNormalize(Vector2.UnitX));
                                     }
                                 }
                                 npc.ai[1]++;
                                 if (npc.ai[1] > attackDuration)
                                 {
                                     HandsCheck = false;
-                                    HandsCooldown = 3;
+                                    HandsCooldown = Main.rand.NextBool() ? 2 : 3;
                                     npc.ai[1] = 0;
                                     npc.netUpdate = true;
                                 }
@@ -344,7 +334,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             else
                             {
                                 HandsCheck = false;
-                                HandsCooldown--;
                                 npc.netUpdate = true;
                             }
                         }
@@ -353,12 +342,12 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                     if (npc.ai[1] < 30)
                     {
-                        if (WorldSavingSystem.MasochistModeReal)
+                        if (ModeHandler.MasochistMode)
                         {
                             npc.ai[1] += 0.5f;
                             npc.frameCounter += 0.5;
-                            
-                            
+
+
                         }
                     }
                     break;
@@ -370,7 +359,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     if (FirstFrameOfRubble)
                     {
                         FirstFrameOfRubble = false;
-                        float mult = Main.getGoodWorld ? WorldSavingSystem.MasochistModeReal ? 0f : 0f : 0.3f;
+                        float mult = Main.getGoodWorld ? ModeHandler.MasochistMode ? 0f : 0f : 0.3f;
                         npc.ai[1] = (int)(-telegraphTime * mult);
                     }
                     if (timer < telegraphTime)
@@ -400,21 +389,21 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             int num4 = sourceTileCoords.Y + i;
                             Vector2 pos = new(num3 * 16 + 8, num4 * 16 - 8);
                             pos.Y -= 200;
-                            pos.Y = LumUtils.FindGroundVertical(pos.ToTileCoordinates()).ToWorldCoordinates().Y;
+                            pos.Y = FargoSoulsUtil.FindGround(pos).Y;
                             pos.X += Main.rand.NextFloat(-30, 30);
                             int d = Dust.NewDust(pos, 0, 0, DustID.SnowSpray);
                             Main.dust[d].velocity = new(Main.rand.NextFloat(-1, 1), Main.rand.NextFloat(-2, -1));
                             Main.dust[d].noGravity = false;
                         }
                     }
-                        
+
 
                     break;
 
                 case 3: //roar at 30, ends at ai1=60
                     WalkingSpeedUpTimer = 0;
 
-                    if (!WorldSavingSystem.MasochistModeReal && npc.ai[1] < 30)
+                    if (!ModeHandler.MasochistMode && npc.ai[1] < 30)
                     {
                         npc.ai[1] -= 0.5f;
                         npc.frameCounter -= 0.5;
@@ -439,8 +428,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                     if (EnteredPhase3)
                     {
-                        if (!Main.dedServ)
-                            FargoSoulsUtil.ScreenshakeRumble(6);
+                        CameraSystem.StartUniversalScreenshake(6, 5);
 
                         if (npc.ai[1] > 30) //roaring
                         {
@@ -453,9 +441,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         EnteredPhase3 = true;
                         NetSync(npc);
                     }
-
-                    if (EnteredPhase3 || WorldSavingSystem.MasochistModeReal)
-                        BerserkSpeedupTimer = MaxBerserkTime;
                     break;
 
                 case 4: //both sides ice wave, attacks at ai1=50, last spike 70, ends at ai1=90
@@ -471,6 +456,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         if (npc.ai[1] == 0)
                         {
                             LockDirection = npc.direction;
+                            if (HandsCooldown > 0)
+                                HandsCooldown--;
                             if (EnteredPhase2)
                             {
                                 if (npc.alpha == 0) //i.e. dont randomize when coming out of tp
@@ -492,9 +479,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         npc.direction = LockDirection;
                         Vector2 eye = npc.Center + new Vector2(64 * npc.direction, -24f) * npc.scale;
 
-                        if (WorldSavingSystem.MasochistModeReal)
+                        if (ModeHandler.MasochistMode)
                         {
-                            const int desiredStartup = 30; //effectively changes startup from 50 to this value
+                            const int desiredStartup = 40; //effectively changes startup from 50 to this value
                             const int threshold = 50 - desiredStartup / 2;
                             if (npc.ai[1] < threshold)
                                 npc.ai[1]++;
@@ -506,13 +493,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             {
                                 const float baseIncrement = 0.33f;
                                 float increment = baseIncrement;
-                                //if (WorldSavingSystem.MasochistModeReal) increment *= 2;
+                                //if (ModeHandler.MasochistMode) increment *= 2;
 
                                 if (npc.ai[1] == 70) //shoot laser
                                 {
                                     float time = (90 - 70) / baseIncrement - 5;
                                     time *= 5; //account for the ray having extra updates
-                                    float rotation = MathHelper.Pi * (WorldSavingSystem.MasochistModeReal ? 1f : 0.8f) / time * -npc.direction;
+                                    float rotation = MathHelper.Pi * (ModeHandler.MasochistMode ? 1f : 0.8f) / time * -npc.direction;
 
                                     if (FargoSoulsUtil.HostCheck)
                                         Projectile.NewProjectile(npc.GetSource_FromThis(), eye, Vector2.UnitY, ModContent.ProjectileType<DeerclopsDeathray>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 2f), 0f, Main.myPlayer, rotation, time);
@@ -573,8 +560,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     break;
             }
 
-            //FargoSoulsUtil.PrintAI(npc);
-
             if (EnteredPhase3 && !(npc.ai[0] == 0 && npc.alpha > 0))
             {
                 npc.localAI[3] += 3;
@@ -582,9 +567,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     npc.localAI[3] = 30;
             }
 
-            //FargoSoulsUtil.PrintAI(npc);
-
-            EModeUtils.DropSummon(npc, "DeerThing2", NPC.downedDeerclops, ref DroppedSummon);
+            EModeUtils.DropSummon(npc, ItemID.DeerThing, NPC.downedDeerclops, ref DroppedSummon);
 
             return result;
         }
@@ -606,7 +589,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 {
                     npc.frameCounter = 8;
                 }
-                    
+
             }
         }
         public static void SpawnFreezeHands(Entity source, Player targetPlayer)
@@ -626,11 +609,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            target.AddBuff(BuffID.Frostburn, 90);
+            target.AddBuff(BuffID.Frostburn, 180);
             target.AddBuff(BuffID.BrokenArmor, 90);
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
                 target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 600);
-            target.AddBuff(ModContent.BuffType<HypothermiaBuff>(), 1200);
         }
 
         public override void LoadSprites(NPC npc, bool recolor)

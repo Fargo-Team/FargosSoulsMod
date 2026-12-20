@@ -1,19 +1,16 @@
-﻿using FargowiltasSouls.Content.Buffs.Masomode;
-using FargowiltasSouls.Core.Systems;
+﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static FargowiltasSouls.Content.Projectiles.EffectVisual;
 
 namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 {
     public class NatureCrystalLeaf : MutantBoss.MutantCrystalLeaf
     {
-        public override string Texture => "Terraria/Images/Projectile_226";
+        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.CrystalLeaf);
 
         public override void SetStaticDefaults()
         {
@@ -42,7 +39,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                 }
             }
 
-            Lighting.AddLight(Projectile.Center, 0.1f, 0.4f, 0.2f);
+            //Lighting.AddLight(Projectile.Center, 0.1f, 0.4f, 0.2f);
             Projectile.scale = (Main.mouseTextColor / 200f - 0.35f) * 0.2f + 0.95f;
             Projectile.scale *= 2;
 
@@ -65,9 +62,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            target.AddBuff(BuffID.Poisoned, 300);
-            if (WorldSavingSystem.EternityMode)
-                target.AddBuff(ModContent.BuffType<InfestedBuff>(), 300);
+            target.AddBuff(ModContent.BuffType<IvyVenomBuff>(), 300);
         }
 
         public override bool PreDraw(ref Color lightColor)
@@ -77,7 +72,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             Rectangle frame = Projectile.GetDefaultFrame();
             SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             for (int j = 0; j < 12; j++)
             {
                 Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 2f * Projectile.scale;

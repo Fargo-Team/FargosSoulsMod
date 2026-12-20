@@ -1,10 +1,8 @@
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Buffs.Souls;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
-using FargowiltasSouls.Content.Projectiles.Souls;
+using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
-using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -13,12 +11,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 {
     public class ObsidianEnchant : BaseEnchant
     {
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-
-        }
-
+        internal const int LavaWetTime = 60 * 15;
         public override Color nameColor => new(69, 62, 115);
 
         public override void SetDefaults()
@@ -29,10 +22,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             Item.value = 50000;
         }
 
-        public override void UpdateInventory(Player player)
-        {
-            AshWoodEnchant.PassiveEffect(player);
-        }
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             AddEffects(player, Item);
@@ -41,8 +30,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             player.AddEffect<AshWoodEffect>(item);
-            player.AddEffect<AshWoodFireballs>(item);
+            //player.AddEffect<AshWoodFireballs>(item);
             player.AddEffect<ObsidianEffect>(item);
+            player.AddEffect<ObsidianProcEffect>(item);
 
             player.lavaImmune = true;
             player.fireWalk = true;
@@ -55,39 +45,40 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 player.ignoreWater = true;
                 player.accFlipper = true;
 
-                player.AddBuff(ModContent.BuffType<ObsidianLavaWetBuff>(), 600);
+                if (player.HasEffectEnchant<ObsidianEffect>())
+                    player.AddBuff(ModContent.BuffType<ObsidianLavaWetBuff>(), LavaWetTime);
             }
 
-            if (modPlayer.ObsidianCD > 0)
-                modPlayer.ObsidianCD--;
-
-            bool triggerFromDebuffs = false;
-            if (modPlayer.ForceEffect<ObsidianEnchant>())
-            {
-                for (int i = 0; i < Player.MaxBuffs; i++)
-                {
-                    int type = player.buffType[i];
-                    if (type > 0 && type is not BuffID.PotionSickness or BuffID.ManaSickness or BuffID.WaterCandle && Main.debuff[type] && FargowiltasSouls.DebuffIDs.Contains(type))
-                        triggerFromDebuffs = true;
-                }
-            }
-            if (triggerFromDebuffs || player.lavaWet || modPlayer.LavaWet)
-            {
-                player.AddEffect<ObsidianProcEffect>(item);
-            }
+            player.IncrementCooldownTowards<ObsidianEffect>(-1, 0);
         }
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(ItemID.ObsidianHelm)
-            .AddIngredient(ItemID.ObsidianShirt)
-            .AddIngredient(ItemID.ObsidianPants)
-            .AddIngredient(ItemID.MoltenSkullRose) //molten skull rose
-                                                   //.AddIngredient(ItemID.Cascade)
-            .AddIngredient(null, "AshWoodEnchant")
+                .AddIngredient(ItemID.ObsidianHelm)
+                .AddIngredient(ItemID.ObsidianShirt)
+                .AddIngredient(ItemID.ObsidianPants)
+                .AddIngredient<AshWoodEnchant>()
+                .AddIngredient(ItemID.ObsidianHorseshoe)
+                .AddIngredient(ItemID.Obsidifish)      //.AddIngredient(ItemID.Cascade)
 
-            .AddTile(TileID.DemonAltar)
-            .Register();
+                .AddTile<EnchantedTreeSheet>()
+
+                .Register();
+        }
+        public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
+        {
+            Player player = Main.LocalPlayer;
+            scaling = (int)((player.HeldItem.damage + player.FindAmmo([player.HeldItem.useAmmo]).damage) * player.ActualClassDamage(player.HeldItem.DamageType));
+            if (scaling < 0)
+                scaling = 0;
+
+            int softcapMult = (int)(player.ForceEffect<ObsidianProcEffect>() ? 2.5 : 1);
+            if (scaling > 50 * softcapMult)
+                scaling = ((100 * softcapMult) + scaling) / 3;
+
+            damageClass = DamageClass.Default;
+            tooltipColor = null;
+            return 100;
         }
     }
     public class ObsidianEffect : AccessoryEffect
@@ -102,28 +93,29 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override bool ExtraAttackEffect => true;
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
+            FargoSoulsPlayer modPlayer = player.FargoSouls();
+
             if (!HasEffectEnchant(player))
                 return;
-            if (player.FargoSouls().ObsidianCD == 0)
+
+            if (!(modPlayer.ForceEffect<ObsidianEnchant>() || AshWoodEffect.TriggerFromDebuffs(player) || player.lavaWet || modPlayer.LavaWet))
+                return;
+
+            if (player.GetCooldown<ObsidianEffect>() == 0)
             {
                 float explosionDamage = baseDamage;
-                FargoSoulsPlayer modPlayer = player.FargoSouls();
                 bool force = player.ForceEffect<ObsidianProcEffect>();
-                float softcapMult = force ? 4f : 1f;
+                float softcapMult = force ? 2.5f : 1f;
 
-                if (force) // this section is just imitating the previous version but cleaner
-                {
-                    explosionDamage *= 1.5f; // technically meant to result to 1.3f but we'll see
-                    if (!(player.lavaWet || modPlayer.LavaWet))
-                        explosionDamage *= 0.75f;
-                }
+                if (force && (AshWoodEffect.TriggerFromDebuffs(player) || player.lavaWet || modPlayer.LavaWet)) // this section is just imitating the previous version but cleaner
+                    explosionDamage *= 1.5f;
 
                 if (explosionDamage > 50f * softcapMult)
                     explosionDamage = ((100f * softcapMult) + explosionDamage) / 3f;
 
                 Projectile.NewProjectile(GetSource_EffectItem(player), target.Center, Vector2.Zero, ModContent.ProjectileType<ObsidianExplosion>(), (int)explosionDamage, 0, player.whoAmI);
 
-                modPlayer.ObsidianCD = 50;
+                player.SetCooldown<ObsidianEffect>(50);
             }
         }
     }

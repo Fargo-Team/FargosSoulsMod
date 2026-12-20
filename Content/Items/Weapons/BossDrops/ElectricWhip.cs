@@ -1,15 +1,14 @@
-﻿using Terraria.ModLoader;
-using Terraria.ID;
+﻿ 
+using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Terraria;
-using Terraria.DataStructures;
-using Microsoft.Xna.Framework;
-using FargowiltasSouls.Content.Projectiles.BossWeapons;
-using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 {
     public class ElectricWhip : SoulsItem
     {
+        public override string Texture => FargoTexture.Content.Items.Weapons.BossDrops.ElectricWhip.KEY;
         public override void SetStaticDefaults()
         {
             ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<DestroyerGun>();
@@ -18,12 +17,9 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
         {
             Item.DefaultToWhip(ModContent.ProjectileType<ElectricWhipProj>(), 69, 2, 10, 35);
             Item.rare = ItemRarityID.Pink;
-            Item.value = 100000;
+            Item.value = Item.sellPrice(0, 5);
         }
 
-        public override bool MeleePrefix()
-        {
-            return true;
-        }
+        public override bool MeleePrefix() => true;
     }
 }

@@ -1,3 +1,4 @@
+ 
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -8,13 +9,14 @@ namespace FargowiltasSouls.Content.Projectiles.JungleMimic
 {
     public class MahogunyLeafProjectile : ModProjectile
     {
+        public override string Texture => FargoTexture.Content.Projectiles.JungleMimic.MahogunyLeafProjectile.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 4;
         }
         public override void SetDefaults()
         {
-            AIType = 14;
+            AIType = ProjectileID.Bullet;
             Projectile.width = 5;
             Projectile.height = 9;
             Projectile.friendly = true;

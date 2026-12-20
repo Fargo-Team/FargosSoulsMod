@@ -1,5 +1,4 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
+﻿using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -9,11 +8,11 @@ namespace FargowiltasSouls.Content.Projectiles.JungleMimic
 {
     public class JungleMimicSummonCoin : ModProjectile
     {
+        public override string Texture => FargoTexture.Content.Projectiles.JungleMimic.JungleMimicSummonCoin.KEY;
         public int coinType = -1;
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Coin");
             ProjectileID.Sets.MinionShot[Projectile.type] = true;
             Main.projFrames[Projectile.type] = 4;
         }
@@ -22,7 +21,7 @@ namespace FargowiltasSouls.Content.Projectiles.JungleMimic
         {
             Projectile.width = 4;
             Projectile.height = 4;
-            Projectile.aiStyle = 1;
+            Projectile.aiStyle = ProjAIStyleID.Arrow;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Summon;
             Projectile.timeLeft = 600;
@@ -30,7 +29,6 @@ namespace FargowiltasSouls.Content.Projectiles.JungleMimic
             Projectile.alpha = 255;
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 15;
-            Projectile.FargoSouls().noInteractionWithNPCImmunityFrames = true;
         }
 
         public override bool PreAI()

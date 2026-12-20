@@ -1,5 +1,4 @@
-﻿using Microsoft.Xna.Framework;
-using Terraria;
+﻿using Terraria;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Patreon.Phupperbat
@@ -8,8 +7,6 @@ namespace FargowiltasSouls.Content.Patreon.Phupperbat
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Chibii Remii");
-            // Description.SetDefault("Devil 'Remilia Stretch'");
             Main.buffNoTimeDisplay[Type] = true;
             Main.vanityPet[Type] = true;
         }

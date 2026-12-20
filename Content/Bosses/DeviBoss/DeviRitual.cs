@@ -1,21 +1,28 @@
-﻿using FargowiltasSouls.Assets.ExtraTextures;
+﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles;
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.DeviBoss
 {
     public class DeviRitual : BaseArena
     {
-        public DeviRitual() : base(MathHelper.Pi / 140f, 1000f, ModContent.NPCType<DeviBoss>(), 86, 3) { }
+        public override string Texture => FargoSoulsUtil.EmptyTexture;
+        public DeviRitual() : base(MathHelper.Pi / 140f, 1000f, ModContent.NPCType<DeviBoss>(), -1, 3) { }
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Deviantt Seal");
             base.SetStaticDefaults();
+            A_SourceNPCGlobalProjectile.SourceNPCSync[Type] = true;
         }
 
+        public override void SetDefaults()
+        {
+            base.SetDefaults();
+            CooldownSlot = ImmunityCooldownID.Bosses;
+        }
         protected override void Movement(NPC npc)
         {
             if (npc.ai[0] <= 10)
@@ -26,16 +33,11 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         {
             base.OnHitPlayer(target, info);
 
-            target.AddBuff(ModContent.BuffType<Buffs.Masomode.LovestruckBuff>(), 240);
+            target.AddBuff(ModContent.BuffType<HexedBuff>(), 120);
+            if (Projectile.GetSourceNPC() != null)
+            target.FargoSouls().HexedInflictor = Projectile.GetSourceNPC().whoAmI;
         }
 
-        public override bool PreDraw(ref Color lightColor)
-        {
-            Color color = Color.White;
-            color.A = 0;
-            float rotation = 2f * MathHelper.Pi + Projectile.ai[0];
-            Main.EntitySpriteDraw(FargosTextureRegistry.DeviBorderTexture.Value, Projectile.Center - Main.screenPosition, null, color * 0.95f, rotation, FargosTextureRegistry.DeviBorderTexture.Value.Size() * 0.5f, 0.67f * Projectile.scale, Microsoft.Xna.Framework.Graphics.SpriteEffects.None, 0);
-            return false;
-        }
+        public override bool PreDraw(ref Color lightColor) => false;
     }
 }

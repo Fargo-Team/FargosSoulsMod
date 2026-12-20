@@ -1,5 +1,4 @@
-using FargowiltasSouls.Content.Buffs.Masomode;
-using Microsoft.Xna.Framework;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
@@ -14,7 +13,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Mini Saucer");
             NPCID.Sets.TrailCacheLength[NPC.type] = 5;
             NPCID.Sets.TrailingMode[NPC.type] = 1;
             NPCID.Sets.CantTakeLunchMoney[Type] = true;
@@ -23,19 +21,14 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             NPC.AddDebuffImmunities(
             [
                 BuffID.Confused,
-                    BuffID.Chilled,
                     BuffID.OnFire,
-                    BuffID.Suffocation,
-                    ModContent.BuffType<LethargicBuff>(),
-                    ModContent.BuffType<ClippedWingsBuff>(),
-                    ModContent.BuffType<MutantNibbleBuff>(),
                     ModContent.BuffType<OceanicMaulBuff>(),
                     ModContent.BuffType<LightningRodBuff>(),
             ]);
 
             NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, new NPCID.Sets.NPCBestiaryDrawModifiers()
             {
-                PortraitScale = 1f
+                Hide = true
             });
         }
 
@@ -73,7 +66,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
         {
             NPC.damage = (int)(NPC.damage * 0.5f);
-            NPC.lifeMax = (int)(NPC.lifeMax /** 0.5f*/ * balance);
+            NPC.lifeMax = (int)(NPC.lifeMax * balance);
         }
 
         public override bool CanHitPlayer(Player target, ref int CooldownSlot)
@@ -158,17 +151,17 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
         {
             for (int i = 0; i < 3; i++)
             {
-                int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.GemTopaz, 0f, 0f, 0, default, 1f);
+                int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.InfernoFork, 0f, 0f, 0, default, 1f);
                 Main.dust[d].noGravity = true;
-                Main.dust[d].velocity *= 3f;
+                Main.dust[d].velocity = Main.rand.NextVector2Circular(10, 10);
             }
             if (NPC.life <= 0)
             {
                 for (int i = 0; i < 30; i++)
                 {
-                    int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.GemTopaz, 0f, 0f, 0, default, 2.5f);
+                    int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.InfernoFork, 0f, 0f, 0, default, 2.5f);
                     Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 12f;
+                    Main.dust[d].velocity = Main.rand.NextVector2Circular(30, 30);
                 }
             }
         }

@@ -1,9 +1,10 @@
-﻿using FargowiltasSouls.Content.Buffs;
+﻿using Fargowiltas.Content.Items.Tiles;
+
+using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.ID;
@@ -42,15 +43,15 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             CreateRecipe()
 
-            .AddIngredient(ItemID.HuntressWig)
-            .AddIngredient(ItemID.HuntressJerkin)
-            .AddIngredient(ItemID.HuntressPants)
-            .AddIngredient(ItemID.IceBow)
-            .AddIngredient(ItemID.ShadowFlameBow)
-            .AddIngredient(ItemID.DD2PhoenixBow)
+                .AddIngredient(ItemID.HuntressWig)
+                .AddIngredient(ItemID.HuntressJerkin)
+                .AddIngredient(ItemID.HuntressPants)
+                .AddIngredient(ItemID.DD2PhoenixBow)
+                .AddIngredient(ItemID.Marrow)
+                .AddIngredient(ItemID.BloodRainBow)
 
-            .AddTile(TileID.CrystalBall)
-            .Register();
+                .AddTile<EnchantedTreeSheet>()
+                .Register();
         }
     }
     public class HuntressEffect : AccessoryEffect
@@ -61,10 +62,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override void PostUpdateEquips(Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.HuntressCD > 0)
-            {
-                modPlayer.HuntressCD--;
-            }
+            player.IncrementCooldownTowards<HuntressEffect>(-1, 0);
             if (modPlayer.HuntressMissCD > 0)
             {
                 modPlayer.HuntressMissCD--;
@@ -80,7 +78,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 soulsProj.HuntressProj = 2;
                 bool redRiding = player.HasEffect<RedRidingHuntressEffect>();
 
-                if (modPlayer.HuntressCD == 0)
+                if (player.GetCooldown<HuntressEffect>() == 0)
                 {
                     modPlayer.HuntressStage++;
 
@@ -88,22 +86,30 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     {
                         modPlayer.HuntressStage = 10;
 
-                        if (player.HasEffect<RedRidingEffect>() && modPlayer.RedRidingArrowCD == 0)
+                        if (player.HasEffect<RedRidingEffect>() && player.GetCooldown<RedRidingEffect>() == 0)
                         {
                             RedRidingEffect.SpawnArrowRain(modPlayer.Player, target);
                         }
                     }
 
-                    modPlayer.HuntressCD = 30;
+                    player.SetCooldown<HuntressEffect>(30);
 
                     if (player.whoAmI == Main.myPlayer)
-                        CooldownBarManager.Activate("HuntressBuildup", ModContent.Request<Texture2D>("FargowiltasSouls/Content/Items/Accessories/Enchantments/HuntressEnchant").Value, new(122, 192, 76),
-                            () => modPlayer.HuntressStage / 10f, true, activeFunction: () => player.HasEffect<HuntressEffect>());
+                    {
+                        Texture2D sprite = FargoTexture.Content.Items.Accessories.Enchantments.HuntressEnchant.Asset.Value;
+                        Color color = new(122, 192, 76);
+                        if (player.HasEffect<RedRidingHuntressEffect>())
+                        {
+                            sprite = FargoTexture.Content.Items.Accessories.Enchantments.RedRidingEnchant.Asset.Value;
+                            color = new(192, 27, 60);
+                        }
+                        CooldownBarManager.Activate("HuntressBuildup", sprite, color, () => modPlayer.HuntressStage / 10f, default, true, activeFunction: () => player.HasEffect<HuntressEffect>());
+                    }
                 }
                 int bonus = modPlayer.ForceEffect<HuntressEnchant>() || redRiding ? 5 : 3;
                 if (player.HasBuff<GladiatorSpiritBuff>())
                     bonus = 15;
-                proj.ArmorPenetration += bonus * 2 * modPlayer.HuntressStage;
+                //proj.ArmorPenetration += bonus * 2 * modPlayer.HuntressStage;
                 modifiers.SourceDamage.Flat += bonus * modPlayer.HuntressStage;
             }
         }

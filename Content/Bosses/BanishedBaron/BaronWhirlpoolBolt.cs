@@ -1,9 +1,8 @@
-﻿using FargowiltasSouls.Core.Systems;
+﻿using FargowiltasSouls.Core;
 using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Rectangle = Microsoft.Xna.Framework.Rectangle;
 
 namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 {
@@ -13,7 +12,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public override string Texture => "Terraria/Images/Projectile_385";
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Banished Baron Mine Shrapnel");
             Main.projFrames[Type] = 3;
             ProjectileID.Sets.TrailCacheLength[Type] = 10;
             ProjectileID.Sets.TrailingMode[Type] = 2;
@@ -33,11 +31,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            target.AddBuff(BuffID.Bleeding, 60 * 6);
-            if (!WorldSavingSystem.EternityMode)
-            {
-                return;
-            }
 
         }
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
@@ -52,7 +45,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 Projectile.Kill();
             }
             //a bit after spawning, become tangible when it finds an open space
-            if (!Projectile.tileCollide && Projectile.localAI[0] > 60 * Projectile.MaxUpdates && variant == 1 && !WorldSavingSystem.MasochistModeReal)
+            if (!Projectile.tileCollide && Projectile.localAI[0] > 60 * Projectile.MaxUpdates && variant == 1 && !ModeHandler.MasochistMode)
             {
                 Tile tile = Framing.GetTileSafely(Projectile.Center);
                 if (!(tile.HasUnactuatedTile && Main.tileSolid[tile.TileType] && !Main.tileSolidTop[tile.TileType]))
@@ -73,7 +66,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 case 1: //underwater whirlpool, go straight out
                     int sign = Math.Sign(Projectile.velocity.X);
-                    int maxSpeed = WorldSavingSystem.MasochistModeReal ? 16 : WorldSavingSystem.EternityMode ? 14 : 12;
+                    int maxSpeed = ModeHandler.MasochistMode ? 16 : ModeHandler.EternityMode ? 14 : 12;
                     if (Math.Abs(Projectile.velocity.X) < maxSpeed)
                     {
                         Projectile.velocity.X += sign * 0.06f;
@@ -81,7 +74,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     break;
                 case 2: //arena whirlpool, curve back in
                     int sign2 = Math.Sign(Projectile.ai[1]);
-                    int maxSpeed2 = WorldSavingSystem.MasochistModeReal ? 14 : WorldSavingSystem.EternityMode ? 12 : 10;
+                    int maxSpeed2 = ModeHandler.MasochistMode ? 14 : ModeHandler.EternityMode ? 12 : 10;
                     if (Math.Abs(Projectile.velocity.X) < maxSpeed2)
                     {
                         Projectile.velocity.X += sign2 * 0.12f;

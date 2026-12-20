@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Content.Projectiles;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 using Terraria;
@@ -10,13 +11,9 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
 {
     class NanoBlade : ModProjectile
     {
-        public override void SetStaticDefaults()           //320,47
+        public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Plasma Blade");
-            //DisplayName.AddTranslation(GameCulture.Chinese, "等离子能量刃");
             Main.projFrames[Projectile.type] = 4;
-            //ProjectileID.Sets.TrailCacheLength[Projectile.type] = 15;
-            //ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
         public override void SetDefaults()
         {
@@ -34,10 +31,15 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
             Projectile.DamageType = DamageClass.Melee;
             Projectile.light = 1.1f;
             Projectile.scale = 1.75f;
+            Projectile.usesLocalNPCImmunity = true;
+            Projectile.localNPCHitCooldown = 2;
 
             Projectile.FargoSouls().DeletionImmuneRank = 1;
             Projectile.FargoSouls().TimeFreezeImmune = true;
             Projectile.FargoSouls().CanSplit = false;
+            Projectile.FargoSouls().IsAHeldProj = true;
+
+            Projectile.GetGlobalProjectile<AttackSpeedScalingGlobalProjectile>().UseAttackSpeedToDoubleHit = true;
         }
 
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
@@ -73,7 +75,6 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
         }
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
-            target.AddBuff(BuffID.WitheredArmor, 600);
             target.AddBuff(BuffID.BrokenArmor, 600);
         }
 
@@ -81,8 +82,6 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            target.immune[Projectile.owner] = 2;
-
             if (chainsawSoundTimer <= 0)
             {
                 chainsawSoundTimer = 10;
@@ -90,13 +89,13 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
                 Terraria.Audio.SoundEngine.PlaySound(SoundID.Item22 with { Pitch = 0.5f }, Main.player[Projectile.owner].Center);
             }
 
-            for (int index1 = 0; index1 < 12; ++index1)
+            for (int index1 = 0; index1 < 6; ++index1)
             {
                 int index2 = Dust.NewDust(target.position, target.width, target.height, DustID.ChlorophyteWeapon, 0f, 0f, 100, new Color(), 2f);
-                Main.dust[index2].noGravity = true;
                 Main.dust[index2].noLight = true;
                 Main.dust[index2].velocity = Projectile.SafeDirectionTo(target.Center) * 9f + Main.rand.NextVector2Circular(12f, 12f);
-                Main.dust[index2].velocity *= 2;
+                Main.dust[index2].velocity *= 1.5f;
+                Main.dust[index2].noGravity = true;
             }
         }
         public override void AI()

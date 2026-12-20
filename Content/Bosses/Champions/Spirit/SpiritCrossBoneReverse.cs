@@ -2,8 +2,6 @@
 {
     public class SpiritCrossBoneReverse : SpiritCrossBone
     {
-        public override string Texture => "Terraria/Images/Projectile_532";
-
         public override void AI()
         {
             base.AI();

@@ -1,19 +1,19 @@
 ﻿using Microsoft.Xna.Framework;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Patreon.Tiger
 {
-    public  class MystiaNote : ModProjectile
+    public class MystiaNote : ModProjectile
     {
         public override string Texture => "Terraria/Images/Projectile_" + ProjectileID.QuarterNote;
-
+        public override void SetStaticDefaults()
+        {
+            ProjectileID.Sets.MinionShot[Type] = true;
+            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
+        }
         public override void SetDefaults()
         {
             Projectile.width = 10;
@@ -28,7 +28,6 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
             Projectile.tileCollide = false;
             Projectile.usesIDStaticNPCImmunity = true;
             Projectile.idStaticNPCHitCooldown = 20;
-            Projectile.FargoSouls().noInteractionWithNPCImmunityFrames = true;
         }
 
         public override void AI()
@@ -46,8 +45,8 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
                 Vector2 velocity = Projectile.velocity.RotatedByRandom(Math.PI / 4);
                 velocity *= 0.5f;
 
-                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<MystiaNote2>(), Projectile.damage / 2, 0, Projectile.owner);
-                
+                if (FargoSoulsUtil.HostCheck)
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, velocity, ModContent.ProjectileType<MystiaNote2>(), Projectile.damage / 2, 0, Projectile.owner);
             }
 
         }
@@ -56,7 +55,7 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
         {
             for (int num627 = 0; num627 < 5; num627++)
             {
-                int num628 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 27, 0f, 0f, 80, default(Color), 1.5f);
+                int num628 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Shadowflame, 0f, 0f, 80, default(Color), 1.5f);
                 Main.dust[num628].noGravity = true;
             }
         }

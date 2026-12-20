@@ -1,5 +1,4 @@
-﻿using FargowiltasSouls.Content.Items.Misc;
-using FargowiltasSouls.Content.Projectiles.Critters;
+﻿using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -8,14 +7,9 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 {
     public class TophatSquirrelWeapon : SoulsItem
     {
-        public override void SetStaticDefaults()
-        {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-            // DisplayName.SetDefault("Top Hat Squirrel");
-            // Tooltip.SetDefault("'Who knew this squirrel had phenomenal cosmic power?'");
-            //DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "高顶礼帽松鼠");
-            //Tooltip.AddTranslation((int)GameCulture.CultureName.Chinese, "'谁能知道,这只松鼠竟然有着非凡的宇宙力量呢?'");
-        }
+        public override string Texture => FargoTexture.Content.Items.Weapons.Misc.TophatSquirrelWeapon.KEY;
+
+        public override bool IsLoadingEnabled(Mod mod) => false;
 
         public override void SetDefaults()
         {
@@ -23,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
 
             Item.width = 20;
             Item.height = 20;
-            Item.rare = ItemRarityID.Yellow;
+            Item.rare = ItemRarityID.Lime;
             Item.useAnimation = 45;
             Item.useTime = 45;
 
@@ -54,7 +48,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Misc
         {
             CreateRecipe()
 
-            .AddIngredient(ModContent.ItemType<TopHatSquirrelCaught>(), 10)
+            .AddRecipeGroup("FargowiltasSouls:AnySquirrel")
+            .AddIngredient(ItemID.TopHat)
             .AddIngredient(ItemID.ChlorophyteBar, 5)
             .AddIngredient(ItemID.SoulofFright, 3)
             .AddIngredient(ItemID.SoulofSight, 3)

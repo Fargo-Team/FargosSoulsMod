@@ -1,5 +1,5 @@
-﻿using FargowiltasSouls.Content.Projectiles.Pets;
-using Microsoft.Xna.Framework;
+﻿
+using FargowiltasSouls.Content.Projectiles.Pets;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -7,16 +7,15 @@ namespace FargowiltasSouls.Content.Buffs.Pets
 {
     public class AccursedSarcophagusBuff : ModBuff
     {
+        public override string Texture => FargoTexture.Content.Buffs.Pets.AccursedSarcophagusBuff.KEY;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Accursed Sarcophagus");
-            // Description.SetDefault("It'll keep its hands off");
             Main.buffNoTimeDisplay[Type] = true;
             Main.vanityPet[Type] = true;
         }
 
         public override void Update(Player player, ref int buffIndex)
-        {
+        {   
             player.buffTime[buffIndex] = 18000;
             player.FargoSouls().AccursedSarcophagus = true;
             if (player.ownedProjectileCounts[ModContent.ProjectileType<AccursedSarcophagus>()] <= 0 && player.whoAmI == Main.myPlayer)

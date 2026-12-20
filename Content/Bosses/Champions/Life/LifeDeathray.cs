@@ -1,8 +1,10 @@
-﻿using FargowiltasSouls.Content.Buffs.Masomode;
-using FargowiltasSouls.Content.Projectiles.Deathrays;
-using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
+﻿
 using System;
+using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Projectiles.Deathrays;
+using FargowiltasSouls.Core;
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -12,14 +14,13 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 {
     public class LifeDeathray : BaseDeathray
     {
-        public override string Texture => "FargowiltasSouls/Content/Projectiles/Deathrays/AbomDeathray";
-        public LifeDeathray() : base(WorldSavingSystem.MasochistModeReal ? 75 : 60) { }
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.AbomDeathray.KEY;
+        public LifeDeathray() : base(ModeHandler.MasochistMode ? 75 : 60) { }
 
-        public override void SetStaticDefaults()
+        public override void SetDefaults()
         {
-            base.SetStaticDefaults();
-
-            // DisplayName.SetDefault("Holy Deathray");
+            base.SetDefaults();
+            CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
         public override void AI()
@@ -45,7 +46,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
             }
             if (Projectile.localAI[0] == 0f)
             {
-                SoundEngine.PlaySound(SoundID.Item12, Projectile.Center);
+                SoundEngine.PlaySound(FargosSoundRegistry.LifelightRuneSound with { Pitch = -0.25f }, Projectile.Center);
             }
             float num801 = 1f;
             Projectile.localAI[0] += 1f;
@@ -113,8 +114,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
-                target.AddBuff(ModContent.BuffType<PurifiedBuff>(), 300);
+            if (ModeHandler.EternityMode)
+                target.AddBuff(ModContent.BuffType<SmiteBuff>(), 600);
         }
     }
 }

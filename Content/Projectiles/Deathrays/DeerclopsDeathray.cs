@@ -1,5 +1,6 @@
-﻿using FargowiltasSouls.Content.Buffs.Masomode;
-using FargowiltasSouls.Core.Systems;
+﻿
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
@@ -11,14 +12,12 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
 {
     public class DeerclopsDeathray : BaseDeathray
     {
-        public override string Texture => "FargowiltasSouls/Content/Projectiles/Deathrays/PhantasmalDeathray";
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.PhantasmalDeathray.KEY;
         public DeerclopsDeathray() : base(300) { }
 
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-
-            // DisplayName.SetDefault("Ice Beam");
         }
 
         public override void SetDefaults()
@@ -26,7 +25,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             base.SetDefaults();
 
             Projectile.MaxUpdates = 5;
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode && Main.getGoodWorld)
                 Projectile.MaxUpdates *= 2;
         }
 
@@ -106,10 +105,9 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            target.AddBuff(BuffID.Frostburn, 90);
-            if (WorldSavingSystem.MasochistModeReal)
+            target.AddBuff(BuffID.Frostburn, 360);
+            if (ModeHandler.MasochistMode)
                 target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 600);
-            target.AddBuff(ModContent.BuffType<HypothermiaBuff>(), 1200);
         }
     }
 }

@@ -1,13 +1,11 @@
-﻿using FargowiltasSouls.Assets.ExtraTextures;
-using FargowiltasSouls.Content.Buffs.Masomode;
+﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles;
-using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.GameContent;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.Champions.Life
@@ -16,15 +14,19 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
     {
         public override string Texture => "Terraria/Images/Projectile_467";
 
-        public LifeRitual() : base(MathHelper.Pi / 140f, 1000f, ModContent.NPCType<LifeChampion>(), 87) { }
+        public LifeRitual() : base(MathHelper.Pi / 140f, 1000f, ModContent.NPCType<LifeChampion>(), DustID.Pixie) { }
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Life Seal");
             base.SetStaticDefaults();
             Main.projFrames[Projectile.type] = 4;
         }
 
+        public override void SetDefaults()
+        {
+            base.SetDefaults();
+            CooldownSlot = ImmunityCooldownID.Bosses;
+        }
         protected override void Movement(NPC npc)
         {
             if (npc.ai[0] != 2f && npc.ai[0] != 8f)
@@ -52,15 +54,15 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            base.OnHitPlayer(target, info);
-
-            if (WorldSavingSystem.EternityMode)
-                target.AddBuff(ModContent.BuffType<PurifiedBuff>(), 300);
+            if (ModeHandler.EternityMode)
+                target.AddBuff(ModContent.BuffType<SmiteBuff>(), 600);
         }
 
+        private static WrapperShaderData<ShaderEffect.Auras.WoFAuraShader.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
             Vector2 auraPos = Projectile.Center;
+            SpriteBatch sb = Main.spriteBatch;
 
             float leeway = Projectile.width / 2 * Projectile.scale;
             leeway *= 0.75f;
@@ -69,7 +71,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
             var target = Main.LocalPlayer;
 
             var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargosTextureRegistry.WavyNoise;
+            var diagonalNoise = FargoTexture.Noise.WavyNoise.Asset;
 
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return false;
@@ -77,21 +79,23 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
             var maxOpacity = Projectile.Opacity;
             float scale = Projectile.scale / 2;
 
-            ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.WoFAuraShader");
-            borderShader.TrySetParameter("colorMult", 7.35f);
-            borderShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly * 2);
-            borderShader.TrySetParameter("radius", radius * scale);
-            borderShader.TrySetParameter("anchorPoint", auraPos);
-            borderShader.TrySetParameter("screenPosition", Main.screenPosition);
-            borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-            borderShader.TrySetParameter("playerPosition", target.Center);
-            borderShader.TrySetParameter("maxOpacity", maxOpacity);
+            Shader ??= ShaderEffect.Auras.WoFAuraShader.CreateAutoloadPass();
+
+            Shader.Parameters.colorMult = 7.35f;
+            Shader.Parameters.time = Main.GlobalTimeWrappedHourly * 2;
+            Shader.Parameters.radius = radius * scale;
+            Shader.Parameters.anchorPoint = auraPos;
+            Shader.Parameters.screenPosition = Main.screenPosition;
+            Shader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+            Shader.Parameters.playerPosition = target.Center;
+            Shader.Parameters.maxOpacity = maxOpacity;
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Shader.Shader, Main.GameViewMatrix.TransformationMatrix);
             Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
+            Shader.Apply();
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
             Main.spriteBatch.End();
             Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);

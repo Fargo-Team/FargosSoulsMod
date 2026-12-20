@@ -1,10 +1,10 @@
 author = Fargowilta, Terry N. Muse and Javyz
-version = 1.7.3.9
-displayName = Fargo's Souls Mod
+version = 2.0.0.2
+displayName = Fargo's Souls: Returnal
 homepage = https://discord.gg/Rgen4Vv
-buildIgnore = *.csproj, *.user, obj\*, bin\*, .vs\*, .git\*, Folders to Port\*, Fargowiltas.dll, Luminance.dll
-languageVersion = 6
+buildIgnore = *.csproj, *.user, obj\*, bin\*, .vs\*, .git\*, lib\refs\*
 hideCode = false
 hideResources = false
-modReferences = Fargowiltas@3.3.6, Luminance@1.0.3
+modReferences = Fargowiltas@3.3.6, FargoSeeds@1.0, FargowiltasMusic, Daybreak
 dllReferences = StructureHelper
+sortAfter = SOTS

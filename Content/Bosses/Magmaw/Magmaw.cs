@@ -1,6 +1,4 @@
-﻿
-using FargowiltasSouls.Content.Buffs;
-using FargowiltasSouls.Content.Buffs.Masomode;
+﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -12,15 +10,14 @@ using Terraria.GameContent.Bestiary;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Color = Microsoft.Xna.Framework.Color;
-using Rectangle = Microsoft.Xna.Framework.Rectangle;
 
 namespace FargowiltasSouls.Content.Bosses.Magmaw
 {
     [AutoloadBossHead]
     public partial class Magmaw : ModNPC
     {
-        public override bool IsLoadingEnabled(Mod mod) => false;
+        public const bool LoadThis = false; // here to sync ModSceneEffect until manual fix
+        public override bool IsLoadingEnabled(Mod mod) => LoadThis;
         #region Variables
 
         //Visuals
@@ -106,13 +103,8 @@ namespace FargowiltasSouls.Content.Bosses.Magmaw
             NPC.AddDebuffImmunities(
             [
                 BuffID.Confused,
-                BuffID.Chilled,
-                BuffID.Suffocation,
                 BuffID.OnFire,
-                BuffID.OnFire3,
-                ModContent.BuffType<HellFireBuff>(),
-                ModContent.BuffType<LethargicBuff>(),
-                ModContent.BuffType<ClippedWingsBuff>()
+                BuffID.OnFire3
             ]);
             /*
             NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, new NPCID.Sets.NPCBestiaryDrawModifiers()
@@ -146,8 +138,8 @@ namespace FargowiltasSouls.Content.Bosses.Magmaw
             NPC.HitSound = SoundID.NPCHit2;
             NPC.DeathSound = SoundID.NPCDeath44;
 
-            Music = MusicID.Boss2; //ModLoader.TryGetMod("FargowiltasMusic", out Mod musicMod) ? MusicLoader.GetMusicSlot(musicMod, "Assets/Music/Baron") : MusicID.Boss2;
-            SceneEffectPriority = SceneEffectPriority.BossLow;
+            /*Music = MusicID.Boss2; //ModLoader.TryGetMod("FargowiltasMusic", out Mod musicMod) ? MusicLoader.GetMusicSlot(musicMod, "Assets/Music/Baron") : MusicID.Boss2;
+            SceneEffectPriority = SceneEffectPriority.BossLow;*/
 
             NPC.value = Item.buyPrice(0, 15);
 
@@ -171,9 +163,9 @@ namespace FargowiltasSouls.Content.Bosses.Magmaw
             writer.Write(NPC.localAI[1]);
             writer.Write(NPC.localAI[2]);
             writer.Write(NPC.localAI[3]);
-            writer.Write7BitEncodedInt(Phase);
-            writer.Write7BitEncodedInt(ChainDepth);
-            writer.Write7BitEncodedInt(MaxChainDepth);
+            writer.Write(Phase);
+            writer.Write(ChainDepth);
+            writer.Write(MaxChainDepth);
             writer.Write(IdleReposition);
             writer.WriteVector2(LockVector1);
             writer.WriteVector2(LockVector2);
@@ -186,9 +178,9 @@ namespace FargowiltasSouls.Content.Bosses.Magmaw
             NPC.localAI[1] = reader.ReadSingle();
             NPC.localAI[2] = reader.ReadSingle();
             NPC.localAI[3] = reader.ReadSingle();
-            Phase = reader.Read7BitEncodedInt();
-            ChainDepth = reader.Read7BitEncodedInt();
-            MaxChainDepth = reader.Read7BitEncodedInt();
+            Phase = reader.ReadInt32();
+            ChainDepth = reader.ReadInt32();
+            MaxChainDepth = reader.ReadInt32();
             IdleReposition = reader.ReadBoolean();
             LockVector1 = reader.ReadVector2();
             LockVector2 = reader.ReadVector2();
@@ -250,16 +242,11 @@ namespace FargowiltasSouls.Content.Bosses.Magmaw
         public override bool? CanFallThroughPlatforms() => true;
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
-            target.AddBuff(BuffID.OnFire3, 60 * 10);
-            if (!WorldSavingSystem.EternityMode)
-            {
-                target.AddBuff(BuffID.Oiled, 60 * 5);
-                return;
-            }
+            target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 60 * 4);
         }
         public override void ModifyHitByProjectile(Projectile projectile, ref NPC.HitModifiers modifiers)
         {
-            if (ProjectileID.Sets.CultistIsResistantTo[projectile.type] && !FargoSoulsUtil.IsSummonDamage(projectile))
+            if (projectile.FargoSouls().Homing == true && !FargoSoulsUtil.IsSummonDamage(projectile))
                 modifiers.FinalDamage *= 0.8f;
         }
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
@@ -294,7 +281,7 @@ namespace FargowiltasSouls.Content.Bosses.Magmaw
             NPC.SetEventFlagCleared(ref WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.Magmaw], -1);
             NPC.SetEventFlagCleared(ref NPC.downedGolemBoss, 6);
         }
-        public override void BossLoot(ref string name, ref int potionType)
+        public override void BossLoot(ref int potionType)
         {
             potionType = ItemID.GreaterHealingPotion;
         }
@@ -331,7 +318,6 @@ namespace FargowiltasSouls.Content.Bosses.Magmaw
 
             LeadingConditionRule rule = new LeadingConditionRule(new Conditions.NotExpert());
             rule.OnSuccess(ItemDropRule.OneFromOptions(1, ModContent.ItemType<TheBaronsTusk>(), ModContent.ItemType<RoseTintedVisor>(), ModContent.ItemType<NavalRustrifle>(), ModContent.ItemType<DecrepitAirstrikeRemote>()));
-            rule.OnSuccess(ItemDropRule.Common(5003, 1, 1, 5)); //seaside crate
             rule.OnSuccess(ItemDropRule.OneFromOptions(3, ItemID.Sextant, ItemID.WeatherRadio, ItemID.FishermansGuide));
             rule.OnSuccess(ItemDropRule.Common(ItemID.FishingBobber, 4, 1, 1));
             rule.OnSuccess(ItemDropRule.Common(ItemID.FishingPotion, 3, 2, 5));

@@ -9,10 +9,6 @@ namespace FargowiltasSouls.Content.Patreon.Catsounds
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-
-            // DisplayName.SetDefault("Medallion of the Fallen King");
-            /* Tooltip.SetDefault(
-@"Spawns a King Slime Minion that scales with summon damage"); */
         }
 
         public override void SetDefaults()
@@ -23,7 +19,14 @@ namespace FargowiltasSouls.Content.Patreon.Catsounds
             Item.rare = ItemRarityID.Blue;
             Item.value = 50000;
         }
-
+        public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
+        {
+            damageClass = DamageClass.Summon;
+            tooltipColor = null;
+            scaling = null;
+            return (int)(BaseDamage(Main.LocalPlayer) * Main.LocalPlayer.ActualClassDamage(DamageClass.Summon));
+        }
+        public static int BaseDamage(Player player) => 10;
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             player.AddBuff(ModContent.BuffType<KingSlimeMinionBuff>(), 2);

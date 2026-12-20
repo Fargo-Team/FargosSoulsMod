@@ -1,5 +1,5 @@
-﻿using FargowiltasSouls.Content.Projectiles.BossWeapons;
-using Microsoft.Xna.Framework;
+﻿
+using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -9,10 +9,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 {
     public class FishStick : SoulsItem
     {
+        public override string Texture => FargoTexture.Content.Items.Weapons.BossDrops.FishStick.KEY;
         public override void SetStaticDefaults()
         {
             ItemID.Sets.IsRangedSpecialistWeapon[Item.type] = true;
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
         }
 
         public override void SetDefaults()
@@ -28,7 +28,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             Item.noMelee = true;
             Item.knockBack = 2f;
             Item.UseSound = SoundID.Item1;
-            Item.value = Item.sellPrice(0, 6);
+            Item.value = Item.sellPrice(0, 10);
             Item.rare = ItemRarityID.Yellow;
             Item.autoReuse = true;
             Item.shoot = ModContent.ProjectileType<FishStickProj>();
@@ -40,7 +40,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 
         public override bool CanUseItem(Player player)
         {
-            Item.shoot = player.altFunctionUse == 2
+            Item.shoot = player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed
                 ? ModContent.ProjectileType<FishStickWhirlpool>()
                 : ModContent.ProjectileType<FishStickProj>();
 
@@ -48,7 +48,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
         }
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-            if (player.whoAmI == Main.myPlayer && player.altFunctionUse != 2)
+            if (player.whoAmI == Main.myPlayer && player.altFunctionUse != ItemAlternativeFunctionID.ActivatedAndUsed)
             {
                 FishStickProj.ShootSharks(Main.MouseWorld, velocity.Length(), source, damage, knockback);
             }

@@ -1,9 +1,12 @@
 ﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
+using FargowiltasSouls.Content.Items.Accessories.Souls;
 using FargowiltasSouls.Content.Items.Consumables;
+using FargowiltasSouls.Content.Patreon;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using System.Reflection;
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Core.Systems
@@ -14,6 +17,8 @@ namespace FargowiltasSouls.Core.Systems
         {
             None,
             Shadow,
+            Supersonic,
+            Valhalla,
             Monk,
             Jungle,
             Crystal,
@@ -24,10 +29,25 @@ namespace FargowiltasSouls.Core.Systems
             if (player.whoAmI != Main.myPlayer)
                 return;
 
+            if (Fargowiltas.Fargowiltas.SwarmActive)
+                return;
+
             // Furthest down = highest priority
             // Vanilla dashes are processed before this method
             // Other mods depends on their ordering
 
+            FargoSoulsPlayer modPlayer = player.FargoSouls();
+            modPlayer.XolrDashActive = false;
+
+            if (player.name == "xolr" && player.dashType == 0)
+            {
+                player.dashType = 1;
+                modPlayer.XolrDashActive = true;
+            }
+            if (player.name == "Hoshimi Miyabi" && player.dashType == 0)
+            {
+                player.dashType = DashID.CrystalAssassin;
+            }
             if (player.name == "Eight3One")
             {
                 PatreonPlayer.AddDash_Eight3One(player);
@@ -45,15 +65,17 @@ namespace FargowiltasSouls.Core.Systems
             {
                 MonkDashEffect.AddDash(player);
             }
-            /*
-            if (player.HasEffect<SolarEffect>())
+            if (player.HasEffect<SupersonicDashEffect>())
             {
-                SolarEffect.AddDash(player);
+                SupersonicDashEffect.AddDash(player);
             }
-            */
             if (player.HasEffect<ShadowForceDashEffect>())
             {
                 ShadowForceDashEffect.AddDash(player);
+            }
+            if (player.HasEffect<ValhallaDashEffect>())
+            {
+                ValhallaDashEffect.AddDash(player);
             }
             if (player.HasEffect<DeerSinewEffect>()) // Takes effect last, but doesn't do anything if you have another dash
             {
@@ -81,6 +103,11 @@ namespace FargowiltasSouls.Core.Systems
                         case DashType.Shadow:
                             {
                                 ShadowForceDashEffect.ShadowDash(Player, dir);
+                            }
+                            break;
+                        case DashType.Supersonic:
+                            {
+                                SupersonicDashEffect.SupersonicDash(Player, dir);
                             }
                             break;
                         case DashType.Monk:
@@ -115,6 +142,11 @@ namespace FargowiltasSouls.Core.Systems
             {
                 switch (modPlayer.FargoDash)
                 {
+                    case DashType.Supersonic:
+                        {
+                            SupersonicDashEffect.WhileDashing(Player);
+                        }
+                        break;
                     case DashType.Crystal:
                         {
                             CrystalAssassinDash.WhileDashing(Player);
@@ -122,12 +154,27 @@ namespace FargowiltasSouls.Core.Systems
                         break;
                 }
             }
+            if (Player.dashDelay == 0 && Player.mount.Active)
+            {
+                HandleDash(out bool dashing, out int dir);
+                if (dashing && dir != 0)
+                {
+                    switch (modPlayer.FargoDash)
+                    {
+                        case DashType.Valhalla:
+                            {
+                                ValhallaDashEffect.ValhallaDash(Player, dir);
+                            }
+                            break;
+                    }
+                }
+            }
         }
 
         public static MethodInfo DashHandleMethod { get; set; }
         public override void Load()
         {
-            DashHandleMethod = typeof(Player).GetMethod("DoCommonDashHandle", LumUtils.UniversalBindingFlags);
+            DashHandleMethod = typeof(Player).GetMethod("DoCommonDashHandle", FargoSoulsUtil.UniversalBindingFlags);
         }
         public static void HandleDash(out bool dashing, out int dir)
         {

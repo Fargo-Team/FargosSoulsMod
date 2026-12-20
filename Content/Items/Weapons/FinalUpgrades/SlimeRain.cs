@@ -1,8 +1,11 @@
-﻿using FargowiltasSouls.Content.Items.Materials;
+﻿using System.Collections.Generic;
+using Fargowiltas.Content.Items.Tiles;
+
+using FargowiltasSouls.Common.Collections;
+using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
-using FargowiltasSouls.Content.Projectiles.BossWeapons;
-using Microsoft.Xna.Framework;
-using System.Collections.Generic;
+using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
+using FargowiltasSouls.Content.Rarities;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -12,13 +15,11 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
 {
     public class SlimeRain : SoulsItem
     {
+        public override string Texture => FargoTexture.Content.Items.Weapons.FinalUpgrades.SlimeRain.KEY;
+
         public override void SetStaticDefaults()
         {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-            // DisplayName.SetDefault("Slime Rain");
-            // Tooltip.SetDefault("'The King's innards spread across the land..'");
-            //DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "史莱姆雨");
-            //Tooltip.AddTranslation((int)GameCulture.CultureName.Chinese, "史莱姆王的内腑撒得遍地都是..");
+            SoulsItemSets.BroadswordUsesBroadswordRework[Type] = true;
         }
 
         public override void SetDefaults()
@@ -31,14 +32,14 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             Item.DamageType = DamageClass.Melee;
             Item.knockBack = 6;
             Item.value = Item.sellPrice(1);
-            Item.rare = ItemRarityID.Purple;
+            Item.rare = ModContent.RarityType<EternitySoulRarity>();
             Item.UseSound = SoundID.Item34;
             Item.autoReuse = true;
             Item.shoot = ModContent.ProjectileType<SlimeRainBall>();
             Item.shootSpeed = 16f;
 
             Item.useTime = 4;
-            Item.useAnimation = 12;
+            Item.useAnimation = 40;
             Item.reuseDelay = 0;
         }
 
@@ -78,10 +79,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
         {
             CreateRecipe()
 
-            .AddIngredient(ModContent.ItemType<SlimeSlingingSlasher>(), 1)
-            .AddIngredient(ModContent.ItemType<EternalEnergy>(), 15)
+            .AddIngredient<SlimeSlingingSlasher>()
+            .AddIngredient<EternalEnergy>(15)
 
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddTile<CrucibleCosmosSheet>()
 
             .Register();
         }

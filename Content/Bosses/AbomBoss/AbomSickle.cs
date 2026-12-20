@@ -1,5 +1,5 @@
-﻿using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Content.Buffs.Boss;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
@@ -12,7 +12,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Abominationn Sickle");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -28,7 +27,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             Projectile.ignoreWater = true;
             Projectile.aiStyle = -1;
             Projectile.penetrate = -1;
-            CooldownSlot = 1;
+            CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
         public override void AI()
@@ -39,18 +38,12 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 SoundEngine.PlaySound(SoundID.Item8, Projectile.Center);
             }
             Projectile.rotation += 0.8f;
-            if (++Projectile.localAI[1] < 90)
+            if (++Projectile.localAI[1] < 90 && Projectile.ai[0] == 0)
                 Projectile.velocity *= 1.045f;
-            /*for (int i = 0; i < 6; i++)
+            if (Projectile.ai[0] == 1)
             {
-                Vector2 offset = new Vector2(0, -20).RotatedBy(Projectile.rotation);
-                offset = offset.RotatedByRandom(MathHelper.Pi / 6);
-                int d = Dust.NewDust(Projectile.Center, 0, 0, 87, 0f, 0f, 150);
-                Main.dust[d].position += offset;
-                float velrando = Main.rand.Next(20, 31) / 10;
-                Main.dust[d].velocity = Projectile.velocity / velrando;
-                Main.dust[d].noGravity = true;
-            }*/
+                Projectile.velocity.Y += 0.2f;
+            }
         }
 
         public override Color? GetAlpha(Color lightColor)
@@ -84,12 +77,9 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
-            {
-                target.AddBuff(ModContent.BuffType<Buffs.Boss.AbomFangBuff>(), 300);
-                //target.AddBuff(ModContent.BuffType<Buffs.Masomode.BerserkedBuff>(), 120);
-            }
-            target.AddBuff(BuffID.Bleeding, 600);
+            target.AddBuff(BuffID.Bleeding, 240);
+            if (ModeHandler.EternityMode && Projectile.ai[0] == 0)
+                target.AddBuff(ModContent.BuffType<AbomFangBuff>(), 240);
         }
     }
 }

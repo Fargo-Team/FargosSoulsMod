@@ -1,9 +1,7 @@
-﻿using FargowiltasSouls.Content.Buffs.Masomode;
-using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
+﻿using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
+using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -13,9 +11,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Champion of Terra");
-            //DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "泰拉英灵");
-
             NPCID.Sets.TrailCacheLength[NPC.type] = 5;
             NPCID.Sets.TrailingMode[NPC.type] = 1;
             NPCID.Sets.NoMultiplayerSmoothingByType[NPC.type] = true;
@@ -24,13 +19,13 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
 
             NPCID.Sets.ImmuneToAllBuffs[Type] = true;
 
-            this.ExcludeFromBestiary();
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
         }
 
         public override void SetDefaults()
         {
-            NPC.width = 45;
-            NPC.height = 45;
+            NPC.width = 56;
+            NPC.height = 56;
             NPC.damage = 140;
             NPC.defense = 80;
             NPC.lifeMax = 170000;
@@ -45,20 +40,18 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
             NPC.behindTiles = true;
             NPC.chaseable = false;
 
-            NPC.scale *= 1.25f;
             NPC.trapImmune = true;
             NPC.dontCountMe = true;
         }
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
         {
-            //NPC.damage = (int)(NPC.damage * 0.5f);
             NPC.lifeMax = (int)(NPC.lifeMax * balance);
         }
 
         public override bool CanHitPlayer(Player target, ref int CooldownSlot)
         {
-            CooldownSlot = 1;
+            CooldownSlot = ImmunityCooldownID.Bosses;
             return NPC.Distance(target.Center) < 30 * NPC.scale;
         }
 
@@ -66,7 +59,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
         {
             NPC segment = FargoSoulsUtil.NPCExists(NPC.ai[1], ModContent.NPCType<TerraChampion>(), ModContent.NPCType<TerraChampionBody>());
             NPC head = FargoSoulsUtil.NPCExists(NPC.ai[3], ModContent.NPCType<TerraChampion>());
-            if (segment == null || head == null || WorldSavingSystem.EternityMode && segment.life < segment.lifeMax / 10)
+            if (segment == null || head == null)
             {
                 SoundEngine.PlaySound(SoundID.Item14, NPC.Center);
 
@@ -96,8 +89,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
                         Main.gore[gore].velocity.Y += 1f;
                     }
 
-                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<TerraLightningOrb>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.ai[3]);
-
                     NPC.active = false;
                     if (Main.netMode == NetmodeID.Server)
                         NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, NPC.whoAmI);
@@ -118,47 +109,50 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
 
             NPC.Center = segment.oldPos[pastPos] + segment.Size / 2;
             NPC.rotation = NPC.SafeDirectionTo(segment.Center).ToRotation();
-            if (NPC.Distance(NPC.oldPos[pastPos - 1] + NPC.Size / 2) > 45 * NPC.scale)
+            if (NPC.Distance(NPC.oldPos[pastPos - 1] + NPC.Size / 2) > 45)
             {
-                NPC.oldPos[pastPos - 1] = NPC.position + Vector2.Normalize(NPC.oldPos[pastPos - 1] - NPC.position) * 45 * NPC.scale;
+                NPC.oldPos[pastPos - 1] = NPC.position + Vector2.Normalize(NPC.oldPos[pastPos - 1] - NPC.position) * 45;
             }
 
             NPC.timeLeft = segment.timeLeft;
-
-            /*if (head.ai[1] == 11)
-            {
-                Vector2 pivot = head.Center;
-                pivot += Vector2.Normalize(head.velocity.RotatedBy(Math.PI / 2)) * 600;
-                if (NPC.Distance(pivot) < 600) //make sure body doesnt coil into the circling zone
-                    NPC.Center = pivot + NPC.DirectionFrom(pivot) * 600;
-            }*/
         }
 
         public override bool CheckActive()
         {
             return false;
         }
-
-        public override void ModifyIncomingHit(ref NPC.HitModifiers modifiers)
+        public static int GlobalHitCD = 0;
+        public override void ModifyHitByProjectile(Projectile projectile, ref NPC.HitModifiers modifiers)
         {
-            modifiers.SetMaxDamage(1);
-            modifiers.DisableCrit();
-        }
-
-        public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position)
-        {
-            return false;
-        }
-
-        public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
-        {
-            target.AddBuff(BuffID.OnFire, 600);
-            if (WorldSavingSystem.EternityMode)
+            if (projectile.numHits > 0 || GlobalHitCD > 0)
             {
-                target.AddBuff(ModContent.BuffType<LivingWastelandBuff>(), 600);
-                target.AddBuff(ModContent.BuffType<LightningRodBuff>(), 600);
+                modifiers.Null();
+                modifiers.HideCombatText();
+                modifiers.DisableCrit();
+            }
+            else
+            {
+                modifiers.FinalDamage *= 0.5f;
+                GlobalHitCD = 10;
             }
         }
+
+        public override void ModifyHitByItem(Player player, Item item, ref NPC.HitModifiers modifiers)
+        {
+            if (GlobalHitCD > 0)
+            {
+                modifiers.Null();
+                modifiers.HideCombatText();
+                modifiers.DisableCrit();
+            }
+            else
+            {
+                modifiers.FinalDamage *= 0.5f;
+                GlobalHitCD = 10;
+            }
+        }
+
+        public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position) => false;
 
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
@@ -169,6 +163,18 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
             Main.EntitySpriteDraw(texture2D13, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), NPC.GetAlpha(drawColor), NPC.rotation, origin2, NPC.scale, effects, 0);
             Texture2D glowmask = ModContent.Request<Texture2D>($"FargowiltasSouls/Content/Bosses/Champions/Terra/{Name}_Glow", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
             Main.EntitySpriteDraw(glowmask, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Color.White, NPC.rotation, origin2, NPC.scale, effects, 0);
+
+            //lightning dash
+            NPC head = FargoSoulsUtil.NPCExists(NPC.ai[3], ModContent.NPCType<TerraChampion>());
+            if (head != null && head.localAI[1] > 0)
+            {
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
+                ArmorShaderData shader = GameShaders.Armor.GetShaderFromItemId(ItemID.CyanDye);
+                shader.Apply(NPC, new Terraria.DataStructures.DrawData?());
+                Main.spriteBatch.Draw(glowmask, NPC.GetDrawPosition(), rectangle, Color.White * head.localAI[1], NPC.rotation, origin2, NPC.scale, effects, 0);
+                Main.spriteBatch.ResetToDefault();
+            }
             return false;
         }
     }

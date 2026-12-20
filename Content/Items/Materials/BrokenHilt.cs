@@ -1,3 +1,4 @@
+ 
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
@@ -5,12 +6,9 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Materials
 {
-    public class BrokenHilt : SoulsItem
+    public class BrokenHilt : SoulsItem, IFloatingLootItem
     {
-        public override void SetStaticDefaults()
-        {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
+        public override string Texture => FargoTexture.Content.Items.Materials.BrokenHilt.KEY;
 
         public override void SetDefaults()
         {

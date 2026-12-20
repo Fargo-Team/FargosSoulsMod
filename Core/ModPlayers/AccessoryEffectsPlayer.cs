@@ -1,81 +1,37 @@
-﻿using FargowiltasSouls.Content.Projectiles.BossWeapons;
-using FargowiltasSouls.Content.Projectiles.Masomode;
-using FargowiltasSouls.Content.Projectiles.Souls;
+﻿using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Graphics.Camera;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using FargowiltasSouls.Content.Achievements.Gameplay;
+using FargowiltasSouls.Content.Buffs;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Buffs.Souls;
+using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Content.Items.Accessories.Eternity;
+using FargowiltasSouls.Content.Items.Accessories.Forces;
+using FargowiltasSouls.Content.Projectiles;
+using FargowiltasSouls.Content.Projectiles.Accessories;
+using FargowiltasSouls.Content.Projectiles.Accessories.HeartOfTheMaster;
+using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
+using FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFairy;
+using FargowiltasSouls.Content.Projectiles.Accessories.VerdantDoomsayerMask;
+using FargowiltasSouls.Content.Projectiles.Eternity.Buffs;
+using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
+using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameInput;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
-using FargowiltasSouls.Content.Projectiles;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.Buffs;
-using FargowiltasSouls.Content.Buffs.Souls;
-using FargowiltasSouls.Content.Buffs.Masomode;
-using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Content.Items.Accessories.Masomode;
-using Luminance.Core.Graphics;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
-using FargowiltasSouls.Content.UI.Elements;
-using Microsoft.Xna.Framework.Graphics;
 
 namespace FargowiltasSouls.Core.ModPlayers
 {
     public partial class FargoSoulsPlayer
     {
-
-        public void GoldKey(bool stunned)
-        {
-            if (!Player.HasBuff(ModContent.BuffType<GoldenStasisBuff>()) && !Player.HasBuff(ModContent.BuffType<GoldenStasisCDBuff>()))
-            {
-                if (stunned)
-                    return;
-                int duration = 300;
-
-                if (ForceEffect<GoldEnchant>())
-                {
-                    duration *= 2;
-                }
-
-                Player.AddBuff(ModContent.BuffType<GoldenStasisBuff>(), duration);
-                Player.AddBuff(ModContent.BuffType<GoldenStasisCDBuff>(), 3600);
-
-                goldHP = Player.statLife;
-
-                if (!Main.dedServ)
-                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Accessories/GoldEncase"), Player.Center);
-            }
-            //cancel it early
-            else
-            {
-                Player.ClearBuff(ModContent.BuffType<GoldenStasisBuff>());
-            }
-        }
-
-        public void GoldUpdate()
-        {
-            Player.immune = true;
-            Player.immuneTime = 90;
-            Player.hurtCooldowns[0] = 90;
-            Player.hurtCooldowns[1] = 90;
-            Player.stealth = 1;
-
-            //immune to DoT
-            if (Player.statLife < goldHP)
-                Player.statLife = goldHP;
-
-            if (Player.ownedProjectileCounts[ModContent.ProjectileType<GoldShellProj>()] <= 0)
-                Projectile.NewProjectile(Player.GetSource_Misc(""), Player.Center.X, Player.Center.Y, 0f, 0f, ModContent.ProjectileType<GoldShellProj>(), 0, 0, Main.myPlayer);
-        }
-
-        
-
-        public bool CanJungleJump = false;
         public bool JungleJumping = false;
-        public int savedRocketTime;
 
 
         private int GetNumSentries()
@@ -109,198 +65,101 @@ namespace FargowiltasSouls.Core.ModPlayers
         //        #endregion
 
         //        #region souls
-        
-
-        public bool extraCarpetDuration = true;
 
 
 
         //        #endregion
 
         #region maso acc
-
         public void OnLandingEffects()
         {
-            
-
-            //Player.justJumped use this tbh
-            if (SlimyShieldFalling) //landing
+            if (Falling)
             {
                 if (Player.velocity.Y < 0f)
-                    SlimyShieldFalling = false;
+                    Falling = false;
 
-                if (Player.velocity.Y == 0f)
+                if (Player.velocity.Y == 0f && Player.grapCount == 0f) //landing
                 {
-                    SlimyShieldFalling = false;
-                    if (Player.whoAmI == Main.myPlayer && Player.gravDir > 0)
-                    {
-                        if (SlimyShieldItem != null)
-                        {
-                            SoundEngine.PlaySound(SoundID.Item21 with { Volume = 0.5f }, Player.Center);
-                            Vector2 mouse = Main.MouseWorld;
-                            int damage = 8;
-                            if (SupremeDeathbringerFairy)
-                                damage = 16;
-                            if (MasochistSoul)
-                                damage = 80;
-                            damage = (int)(damage * Player.ActualClassDamage(DamageClass.Melee));
-                            for (int i = 0; i < 3; i++)
-                            {
-                                Vector2 spawn = new(mouse.X + Main.rand.Next(-200, 201), mouse.Y - Main.rand.Next(600, 901));
-                                if (Collision.CanHitLine(mouse, 0, 0, spawn, 0, 0))
-                                {
-                                    Vector2 speed = mouse - spawn;
-                                    speed.Normalize();
-                                    speed *= 10f;
-                                    int p = Projectile.NewProjectile(Player.GetSource_Accessory(SlimyShieldItem, "SlimyShield"), spawn, speed, ModContent.ProjectileType<SlimeBall>(), damage, 1f, Main.myPlayer);
-                                    if (p.IsWithinBounds(Main.maxProjectiles))
-                                    {
-                                        Main.projectile[p].DamageType = DamageClass.Generic;
-                                    }
-                                }
-                            }
-                        }
+                    Falling = false;
 
-                        if (GelicWingsItem != null && Player.HasEffect<GelicWingSpikes>())
-                        {
-                            int dam = 60; //deliberately no scaling
-                            for (int j = -1; j <= 1; j += 2)
-                            {
-                                Vector2 baseVel = Vector2.UnitX.RotatedBy(MathHelper.ToRadians(-10 * j));
-                                const int max = 8;
-                                for (int i = 0; i < max; i++)
-                                {
-                                    Vector2 vel = Main.rand.NextFloat(5f, 10f) * j * baseVel.RotatedBy(-MathHelper.PiOver4 * 0.8f / max * i * j);
-                                    Projectile.NewProjectile(Player.GetSource_Accessory(GelicWingsItem), Player.Bottom - Vector2.UnitY * 8, vel, ModContent.ProjectileType<GelicWingSpike>(), dam, 5f, Main.myPlayer);
-                                }
-                            }
-                        }
+                    if (Player.gravDir > 0 && Player.HasEffect<SlimyShieldEffect>())
+                    {
+                        SlimyShieldEffect.SlimyShieldBurst(Player);
                     }
                 }
             }
-            else if (Player.velocity.Y > 3f)
+            else if (Player.velocity.Y > 6f)
             {
-                SlimyShieldFalling = true;
+                Falling = true;
             }
         }
 
 
-        public void DarkenedHeartAttack(Projectile projectile)
+        public void FreezingLungsKey()
         {
-            if (DarkenedHeartCD <= 0)
-            {
-                DarkenedHeartCD = 60;
-
-                if (Player.HasEffect<DarkenedHeartEaters>() && (projectile == null || projectile.type != ProjectileID.TinyEater))
-                {
-                    SoundEngine.PlaySound(SoundID.NPCHit1, Player.Center);
-                    for (int index1 = 0; index1 < 20; ++index1)
-                    {
-                        int index2 = Dust.NewDust(Player.position, Player.width, Player.height, DustID.ScourgeOfTheCorruptor, 0.0f, 0.0f, 0, new Color(), 1f);
-                        Dust dust = Main.dust[index2];
-                        dust.scale *= 1.1f;
-                        Main.dust[index2].noGravity = true;
-                    }
-                    for (int index1 = 0; index1 < 30; ++index1)
-                    {
-                        int index2 = Dust.NewDust(Player.position, Player.width, Player.height, DustID.ScourgeOfTheCorruptor, 0.0f, 0.0f, 0, new Color(), 1f);
-                        Dust dust1 = Main.dust[index2];
-                        dust1.velocity *= 2.5f;
-                        Dust dust2 = Main.dust[index2];
-                        dust2.scale *= 0.8f;
-                        Main.dust[index2].noGravity = true;
-                    }
-                    int num = 2;
-                    if (Main.rand.NextBool(3))
-                        ++num;
-                    if (Main.rand.NextBool(6))
-                        ++num;
-                    if (Main.rand.NextBool(9))
-                        ++num;
-                    int dam = PureHeart ? 35 : 13;
-                    if (MasochistSoul)
-                        dam *= 2;
-                    for (int index = 0; index < num; ++index)
-                    {
-                        int p = Projectile.NewProjectile(Player.GetSource_Accessory(DarkenedHeartItem), Player.Center.X, Player.Center.Y, Main.rand.Next(-35, 36) * 0.02f * 10f,
-                            Main.rand.Next(-35, 36) * 0.02f * 10f, ProjectileID.TinyEater, (int)(dam * Player.ActualClassDamage(DamageClass.Melee)), 1.75f, Player.whoAmI);
-                        if (p.IsWithinBounds(Main.maxProjectiles))
-                        {
-                            Main.projectile[p].DamageType = DamageClass.Default;
-                        }
-                    }
-                        
-                }
-            }
-        }
-
-        public void FrigidGemstoneKey()
-        {
-            if (FrigidGemstoneCD > 0)
+            if (Player.GetCooldown<FreezingLungsKeyEffect>() > 0)
                 return;
 
-            if (!Player.CheckMana(6, true))
-                return;
-
-            FrigidGemstoneCD = 10;
-            Player.manaRegenDelay = Math.Max(Player.manaRegenDelay, 30);
+            Player.SetCooldown<FreezingLungsKeyEffect>(60 * 20);
 
             SoundEngine.PlaySound(SoundID.Item28, Player.Center);
-            int damage = (int)(14 * Player.ActualClassDamage(DamageClass.Magic));
-            if (!Main.hardMode)
-                damage = 0;
+            var dir = Player.SafeDirectionTo(Main.MouseWorld);
+            var target = Player.Center + dir * 120;
+            var perpendicular = dir.RotatedBy(MathHelper.PiOver2);
 
-            Projectile.NewProjectile(Player.GetSource_EffectItem<FrigidGemstoneKeyEffect>(), Player.Center, 12f * Player.SafeDirectionTo(Main.MouseWorld), ProjectileID.IceBlock, damage, 2f, Player.whoAmI, Player.tileTargetX, Player.tileTargetY);
+            for (int i = -2; i <= 2; i++)
+            {
+                var pos = target + perpendicular * i * 16;
+                var tilePos = pos.ToTileCoordinates();
+                Projectile.NewProjectile(Player.GetSource_EffectItem<FreezingLungsKeyEffect>(), Player.Center, Vector2.Zero, ModContent.ProjectileType<FreezingLungsProjectile>(), FreezingLungsKeyEffect.BaseDamage(Player), 2f, Player.whoAmI, tilePos.X, tilePos.Y);
+            }
+
         }
 
 
         public void SpecialDashKey(int type)
         {
-            if (SpecialDashCD <= 0)
+            Player player = Main.player[Main.myPlayer];
+            if (Player.GetCooldown<SpecialDashEffect>() <= 0)
             {
-                SpecialDashCD = LumUtils.SecondsToFrames(5);
+                Player.SetCooldown<SpecialDashEffect>(FargoSoulsUtil.SecondsToFrames(5));
 
                 if (Player.whoAmI == Main.myPlayer)
                 {
                     Player.RemoveAllGrapplingHooks();
 
-                    /*Player.controlLeft = false;
-                    Player.controlRight = false;
-                    Player.controlJump = false;
-                    Player.controlDown = false;*/
                     Player.controlUseItem = false;
                     Player.controlUseTile = false;
-                    Player.controlHook = false; 
-                    //Player.controlMount = false;
+                    Player.controlHook = false;
 
                     Player.itemAnimation = 0;
                     Player.itemTime = 0;
                     Player.reuseDelay = 0;
 
-                    if (Player.HasEffect<BetsyDashEffect>() && type == 2)
+                    if (player.HasEffect<BetsyDashEffect>() && type == 2)
                     {
                         Vector2 vel = Player.SafeDirectionTo(Main.MouseWorld) * 25;
-                        Projectile.NewProjectile(Player.GetSource_Accessory(BetsysHeartItem), Player.Center, vel, ModContent.ProjectileType<Content.Projectiles.BetsyDash>(), (int)(100 * Player.ActualClassDamage(DamageClass.Melee)), 6f, Player.whoAmI);
+                        Projectile.NewProjectile(Player.GetSource_Accessory(BetsysHeartItem), Player.Center, vel, ModContent.ProjectileType<BetsyDash>(), BetsyDashEffect.BaseDamage(player), 6f, Player.whoAmI);
 
                         Player.immune = true;
                         Player.immuneTime = Math.Max(Player.immuneTime, 2);
                         Player.hurtCooldowns[0] = Math.Max(Player.hurtCooldowns[0], 2);
                         Player.hurtCooldowns[1] = Math.Max(Player.hurtCooldowns[1], 2);
-
-                        CooldownBarManager.Activate("SpecialDashCooldown", ModContent.Request<Texture2D>("FargowiltasSouls/Content/Items/Accessories/Masomode/BetsysHeart").Value, Color.OrangeRed, 
-                            () => 1 - (float)SpecialDashCD / LumUtils.SecondsToFrames(5), activeFunction: () => BetsysHeartItem != null);
                     }
-                    else if (Player.HasEffect<SpecialDashEffect>() && type == 0)
+                    else if (player.HasEffect<SupremeDashEffect>() && type == 1)
                     {
-                        SpecialDashCD += LumUtils.SecondsToFrames(1);
+                        Player.IncrementCooldown<SpecialDashEffect>(FargoSoulsUtil.SecondsToFrames(1));
+
+                        Vector2 vel = Player.SafeDirectionTo(Main.MouseWorld) * 25;
+                        Projectile.NewProjectile(Player.GetSource_Accessory(QueenStingerItem), Player.Center, vel, ModContent.ProjectileType<SupremeDash>(), SupremeDashEffect.BaseDamage(player) * 3, 6f, Player.whoAmI);
+                    }
+                    else if (player.HasEffect<SpecialDashEffect>() && type == 0)
+                    {
+                        Player.IncrementCooldown<SpecialDashEffect>(FargoSoulsUtil.SecondsToFrames(1));
 
                         Vector2 vel = Player.SafeDirectionTo(Main.MouseWorld) * 20;
                         Projectile.NewProjectile(Player.GetSource_Accessory(QueenStingerItem), Player.Center, vel, ModContent.ProjectileType<BeeDash>(), (int)(44 * Player.ActualClassDamage(DamageClass.Melee)), 6f, Player.whoAmI);
-
-                        CooldownBarManager.Activate("SpecialDashCooldown", ModContent.Request<Texture2D>("FargowiltasSouls/Content/Items/Accessories/Masomode/QueenStinger").Value, Color.Yellow, 
-                            () => 1 - (float)SpecialDashCD / LumUtils.SecondsToFrames(6), activeFunction: () => QueenStingerItem != null);
                     }
-
                     Player.AddBuff(ModContent.BuffType<BetsyDashBuff>(), 20);
                 }
             }
@@ -349,33 +208,68 @@ namespace FargowiltasSouls.Core.ModPlayers
 
                 for (int i = 0; i < Main.maxNPCs; i++)
                 {
-                    if (Main.npc[i].active && !Main.npc[i].friendly && Main.npc[i].lifeMax > 5)
+                    if (Main.npc[i].Distance(Player.Center) < 2500 && Main.npc[i].active && !Main.npc[i].friendly && Main.npc[i].lifeMax > 5 && !Main.npc[i].dontTakeDamage)
                     {
-                        Main.npc[i].AddBuff(ModContent.BuffType<MagicalCurseBuff>(), LumUtils.SecondsToFrames(cdInSec + 5));
+                        Main.npc[i].AddBuff(ModContent.BuffType<MagicalCurseBuff>(), FargoSoulsUtil.SecondsToFrames(5));
+                        float speed = Main.npc[i].scale * 10;
+                        for (int p = 0; p < 10; p++)
+                        {
+                            Color color = Color.Lime;
+                            if (p % 2 == 0)
+                                color = Color.DeepPink;
+                            if (!Main.npc[i].buffImmune[ModContent.BuffType<MagicalCurseBuff>()])
+                            {
+                                SparkParticleEmitter.SpawnSparkWithBloom(new()
+                                {
+                                    SpawnPosition = Main.npc[i].Center,
+                                    Velocity = Main.rand.NextVector2CircularEdge(speed, speed) + Main.npc[i].velocity,
+                                    DrawColor = color,
+                                    Scale = new Vector2(1f),
+                                    Lifetime = 60,
+                                }, Color.White);
+                            }
+                        }
                     }
-                }    
+                }
 
-                Player.AddBuff(ModContent.BuffType<MagicalCleanseCDBuff>(), LumUtils.SecondsToFrames(cdInSec));
+                Player.AddBuff(ModContent.BuffType<MagicalCleanseCDBuff>(), FargoSoulsUtil.SecondsToFrames(cdInSec));
 
                 SoundEngine.PlaySound(SoundID.Item4, Player.Center);
 
-                for (int index1 = 0; index1 < 50; ++index1)
+                for (int i = 0; i < 8; ++i)
                 {
-                    int index2 = Dust.NewDust(Player.position, Player.width, Player.height, Main.rand.NextBool() ? 107 : 157, 0f, 0f, 0, new Color(), 3f);
-                    Main.dust[index2].noGravity = true;
-                    Main.dust[index2].velocity *= 8f;
+                    Color color = Color.Lime;
+                    if (i % 2 == 0)
+                        color = Color.DeepPink;
+                    // did this previous implementation ever work?? the method only runs for a frame..
+                    /* 
+                    Particle s = new SparkParticle(Player.Bottom, Vector2.UnitX.RotatedBy(MathHelper.PiOver4 * i) * 5, color, 1f, 60, true, Color.White);
+                    s.Velocity.Y -= 5;
+                    if (s.Velocity.Y == 0)
+                        s.Lifetime = 0; //kills bottom particle, pattern should look like a leaf or bulb kinda
+                    s.Spawn();
+                    */
+
+                    SparkParticleEmitter.SpawnSparkWithBloom(new()
+                    {
+                        SpawnPosition = Player.Bottom,
+                        Velocity = Vector2.UnitX.RotatedBy(MathHelper.PiOver4 * i) * 5,
+                        DrawColor = color,
+                        Scale = new Vector2(1f),
+                        Lifetime = 60,
+                    }, Color.White);
                 }
             }
         }
 
         public void BombKey()
         {
-            if (MutantEyeItem != null && MutantEyeCD <= 0)
+            if (MutantEyeItem != null && Player.GetCooldown<BombKeyEffect>() <= 0)
             {
-                MutantEyeCD = 3600;
+                Player.SetCooldown<BombKeyEffect>(3600);
 
-                if (!Main.dedServ && Main.LocalPlayer.active)
-                    ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
+                if (Main.LocalPlayer.active)
+                    CameraSystem.StartScreenshake(Player.Center, 10, 3);
 
                 const int invulTime = 90;
                 Player.immune = true;
@@ -422,74 +316,29 @@ namespace FargowiltasSouls.Core.ModPlayers
                 SpawnSphereRing(24, 12f, damage, -1f);
                 SpawnSphereRing(24, 12f, damage, 1f);
             }
-            else if (CirnoGraze)
-            {
-                Projectile cirnoBomb = Main.projectile.FirstOrDefault(p => p.active && p.friendly && p.owner == Player.whoAmI && p.type == ModContent.ProjectileType<CirnoBomb>());
-                if (cirnoBomb != null)
-                {
-                    cirnoBomb.ai[0] = 1;
-                    cirnoBomb.netUpdate = true;
-
-                    CirnoGrazeCounter = 0;
-                }
-            }
-        }
-
-        public void DebuffInstallKey()
-        {
-            if (Player.HasEffect<AgitatingLensInstall>())
-            {
-				if (!Player.HasBuff(ModContent.BuffType<BerserkerInstallBuff>())
-					&& !Player.HasBuff(ModContent.BuffType<BerserkerInstallCDBuff>()))
-				{
-					SoundEngine.PlaySound(SoundID.Item119, Player.Center);
-
-					Player.AddBuff(ModContent.BuffType<BerserkerInstallBuff>(), LumUtils.SecondsToFrames(8f));
-
-					for (int i = 0; i < 60; i++)
-					{
-						int index2 = Dust.NewDust(Player.position, Player.width, Player.height, DustID.RedTorch, 0f, 0f, 0, default, 3f);
-						Main.dust[index2].noGravity = true;
-						Main.dust[index2].velocity *= 9;
-					}
-				}
-                return;
-            }
-
-			if (Player.HasEffect<FusedLensInstall>())
-            {
-                int buffType = ModContent.BuffType<TwinsInstallBuff>();
-                if (Player.HasBuff(buffType))
-                {
-                    Player.ClearBuff(buffType);
-                }
-                else
-                {
-                    SoundEngine.PlaySound(SoundID.Item119, Player.Center);
-
-                    Player.AddBuff(buffType, 2);
-
-                    int max = 60;
-                    for (int i = 0; i < max; i++)
-                    {
-                        float scale = 3f;
-                        int index2 = Dust.NewDust(Player.position, Player.width, Player.height, Main.rand.NextBool() ? 90 : 89, 0f, 0f, 0, new Color(), scale);
-                        Main.dust[index2].noGravity = true;
-                        Main.dust[index2].velocity *= scale * 3;
-                    }
-                }
-            }
         }
 
         public void AmmoCycleKey()
         {
-            SoundEngine.PlaySound(SoundID.Unlock, Player.Center);
-
+            SoundEngine.PlaySound(SoundID.Item149, Player.Center);
+            Vector2 vel = new(Main.rand.NextFloat(-2, -6) * Player.direction, Main.rand.NextFloat(-5, -8));
+            Gore.NewGore(Player.GetSource_Accessory(Player.EffectItem<AmmoCycleEffect>()), Player.Top, vel, ModContent.Find<ModGore>(Mod.Name, "MartianCartridge").Type);
             for (int i = 54; i <= 56; i++)
             {
                 int j = i + 1;
-
                 (Player.inventory[j], Player.inventory[i]) = (Player.inventory[i], Player.inventory[j]);
+            }
+
+            if (Player.HasEffect<UfoMinionEffect>())
+            {
+                foreach (Projectile proj in Main.ActiveProjectiles)
+                {
+                    if (proj.type == ModContent.ProjectileType<MiniSaucer>() && proj.owner == Player.whoAmI)
+                    {
+                        Gore.NewGore(Player.GetSource_Accessory(Player.EffectItem<AmmoCycleEffect>()), proj.Top, new(Main.rand.NextFloat(-3, 3), vel.Y), ModContent.Find<ModGore>(Mod.Name, "MartianCartridge").Type);
+                        break;
+                    }
+                }
             }
         }
 
@@ -498,17 +347,15 @@ namespace FargowiltasSouls.Core.ModPlayers
         {
             if (fastFallCD > 0)
                 fastFallCD--;
-
-            bool canFastFall = Player.HasEffect<LihzahrdGroundPound>() || Player.HasEffect<DeerclawpsDive>();
-            if (!(Player.gravDir > 0 && Player.HasEffect<DiveEffect>() && canFastFall))
+            if (!(Player.gravDir > 0 && Player.HasEffect<DiveEffect>()))
                 return;
 
-            bool keying = Player.controlDown && Player.releaseDown && Player.doubleTapCardinalTimer[0] > 0 && Player.doubleTapCardinalTimer[0] != 15;
-            
+            bool keying = false;
+
             ModKeybind key = AccessoryEffectLoader.GetKeybind<DiveEffect>(this);
             if (key == null)
                 return;
-            if (key.GetAssignedKeys().Any())
+            if (key.GetAssignedKeys().Count != 0)
                 keying = key.JustPressed;
 
             if (fastFallCD <= 0 && !Player.mount.Active && !Player.controlJump && keying)
@@ -529,7 +376,7 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (GroundPound > 0)
             {
-                fastFallCD = 60;
+                fastFallCD = 90;
 
                 if (Player.velocity.Y == 0f && Player.controlDown)
                 {
@@ -541,52 +388,46 @@ namespace FargowiltasSouls.Core.ModPlayers
                     }
                 }
 
-                if (Player.velocity.Y < 0f || Player.mount.Active || (Player.controlJump && !Player.controlDown))
+                if (Player.velocity.Y < 0f || Player.grapCount > 0 || Player.mount.Active || (Player.controlJump && !Player.controlDown))
                 {
                     GroundPound = 0;
                 }
-                else if (Player.velocity.Y == 0f && Player.oldVelocity.Y == 0f)
+                else if (Player.velocity.Y == 0f)
                 {
-                    int x = (int)Player.Center.X / 16;
-                    int y = (int)(Player.position.Y + Player.height + 8) / 16;
-                    if (/*GroundPound > 15 && */x >= 0 && x < Main.maxTilesX && y >= 0 && y < Main.maxTilesY
-                        && Main.tile[x, y] != null && Main.tile[x, y].HasUnactuatedTile && Main.tileSolid[Main.tile[x, y].TileType])
+                    GroundPound = 0;
+
+                    if (Player.HasEffect<LihzahrdBoulders>())
                     {
-                        GroundPound = 0;
+                        CameraSystem.StartScreenshake(Player.Center, 10, 3);
 
-                        if (Player.HasEffect<DeerclawpsDive>())
-                        {
-                            DeerclawpsDive.DeerclawpsLandingSpikes(Player, Player.Bottom);
-                        }
-                        if (Player.HasEffect<LihzahrdBoulders>())
-                        {
-                            if (!Main.dedServ)
-                                ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
+                        Player.SetImmuneTimeForAllTypes(Player.longInvince ? 30 : 20);
 
-                            if (Player.whoAmI == Main.myPlayer)
+                        if (Player.whoAmI == Main.myPlayer)
+                        {
+                            //explosion
+                            int p = Projectile.NewProjectile(Player.GetSource_Accessory(LihzahrdTreasureBoxItem), Player.Center, Vector2.Zero, ModContent.ProjectileType<Explosion>(), LihzahrdGroundPound.BaseDamage(Player) * 3, 9f, Player.whoAmI);
+                            if (p != Main.maxProjectiles)
+                                Main.projectile[p].DamageType = DamageClass.Melee;
+
+                            //boulders
+                            for (int i = -5; i <= 5; i += 2)
                             {
-                                int baseDam = 500;
-                                if (MasochistSoul)
-                                    baseDam *= 3;
-
-                                //explosion
-                                Projectile.NewProjectile(Player.GetSource_Accessory(LihzahrdTreasureBoxItem), Player.Center, Vector2.Zero, ModContent.ProjectileType<MoonLordSunBlast>(), 0, 0f, Player.whoAmI);
-                                int p = Projectile.NewProjectile(Player.GetSource_Accessory(LihzahrdTreasureBoxItem), Player.Center, Vector2.Zero, ModContent.ProjectileType<Explosion>(), (int)(baseDam * 2 * Player.ActualClassDamage(DamageClass.Melee)), 9f, Player.whoAmI);
-                                if (p != Main.maxProjectiles)
-                                    Main.projectile[p].DamageType = DamageClass.Melee;
-
-                                //boulders
-                                int dam = baseDam;
-                                for (int i = -5; i <= 5; i += 2)
+                                int b = Projectile.NewProjectile(Player.GetSource_Accessory(LihzahrdTreasureBoxItem), Player.Center, -10f * Vector2.UnitY.RotatedBy(MathHelper.PiOver2 / 6 * i),
+                                    ProjectileID.BoulderStaffOfEarth, LihzahrdGroundPound.BaseDamage(Player), 7.5f, Player.whoAmI);
+                                if (b != Main.maxProjectiles)
                                 {
-                                    Projectile.NewProjectile(Player.GetSource_Accessory(LihzahrdTreasureBoxItem), Player.Center, -10f * Vector2.UnitY.RotatedBy(MathHelper.PiOver2 / 6 * i),
-                                        ModContent.ProjectileType<LihzahrdBoulderFriendly>(), (int)(dam * Player.ActualClassDamage(DamageClass.Melee)), 7.5f, Player.whoAmI);
+                                    Main.projectile[b].DamageType = DamageClass.Melee;
+                                    Main.projectile[b].usesIDStaticNPCImmunity = true;
+                                    Main.projectile[b].idStaticNPCHitCooldown = 20;
                                 }
+                            }
 
-                                //geysers
-                                int baseDamage = (int)(baseDam / 2 * Player.ActualClassDamage(DamageClass.Melee));
-                                if (MasochistSoul)
-                                    baseDamage *= 3;
+                            //geysers
+                            int x = (int)Player.Center.X / 16;
+                            int y = (int)(Player.position.Y + Player.height + 8) / 16;
+                            if (x >= 0 && x < Main.maxTilesX && y >= 0 && y < Main.maxTilesY
+                                && Main.tile[x, y] != null && Main.tile[x, y].HasUnactuatedTile && Main.tileSolid[Main.tile[x, y].TileType])
+                            {
                                 y -= 2;
                                 for (int i = -3; i <= 3; i++)
                                 {
@@ -601,13 +442,14 @@ namespace FargowiltasSouls.Core.ModPlayers
                                         {
                                             tilePosY++;
                                         }
-                                        Projectile.NewProjectile(Player.GetSource_Accessory(LihzahrdTreasureBoxItem), tilePosX * 16 + 8, tilePosY * 16 + 8, 0f, -8f, ModContent.ProjectileType<GeyserFriendly>(), baseDamage, 8f, Player.whoAmI);
+                                        int g = Projectile.NewProjectile(Player.GetSource_Accessory(LihzahrdTreasureBoxItem), tilePosX * 16 + 8, tilePosY * 16 + 8, 0f, -8f, ModContent.ProjectileType<GeyserFriendly>(), LihzahrdGroundPound.BaseDamage(Player) / 2, 8f, Player.whoAmI);
+                                        if (g != Main.maxProjectiles)
+                                            Main.projectile[g].DamageType = DamageClass.Melee;
                                     }
                                 }
                             }
                         }
                     }
-
                 }
                 else
                 {
@@ -616,26 +458,14 @@ namespace FargowiltasSouls.Core.ModPlayers
                         Player.velocity.Y = 15f;
                     }
 
-                    Player.maxFallSpeed = 15f;
+                    Player.maxFallSpeed = 20f;
                     GroundPound++;
-
-                    if (Player.HasEffect<LihzahrdGroundPound>())
+                    for (int i = 0; i < 5; i++)
                     {
-                        for (int i = 0; i < 5; i++)
-                        {
-                            int d = Dust.NewDust(Player.position, Player.width, Player.height, DustID.Torch, Scale: 1.5f);
-                            Main.dust[d].noGravity = true;
-                            Main.dust[d].velocity *= 0.2f;
-                        }
-                    }
-                    if (Player.HasEffect<DeerclawpsDive>())
-                    {
-                        for (int i = 0; i < 5; i++)
-                        {
-                            int d = Dust.NewDust(Player.position, Player.width, Player.height, LumpOfFlesh ? DustID.CrimsonTorch : DustID.IceTorch, Scale: 1.5f);
-                            Main.dust[d].noGravity = true;
-                            Main.dust[d].velocity *= 0.2f;
-                        }
+                        Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.OrangeTorch, Scale: 1.25f);
+                        d.noGravity = true;
+                        d.velocity.X = (Player.Center.X - d.position.X) / Main.rand.Next(12, 14);
+                        d.velocity.Y = -Player.velocity.Y / 3;
                     }
                 }
             }
@@ -643,11 +473,11 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public void AbomWandUpdate()
         {
-            if (AbominableWandRevived) //has been revived already
+            if (AnabasisCellRevived) //has been revived already
             {
                 if (Player.statLife >= Player.statLifeMax2 && Player.statLife >= 400) //can revive again
                 {
-                    AbominableWandRevived = false;
+                    AnabasisCellRevived = false;
 
                     SoundEngine.PlaySound(SoundID.Item28, Player.Center);
 
@@ -677,17 +507,15 @@ namespace FargowiltasSouls.Core.ModPlayers
                 const float speed = 12f;
                 Projectile.NewProjectile(Player.GetSource_EffectItem<DreadShellEffect>(), Player.Center, Main.rand.NextVector2Circular(speed, speed), type, 0, 0f, Main.myPlayer, 1f);
 
-                int projDamage = FargoSoulsUtil.HighestDamageTypeScaling(Player, 1000);
-
                 const int max = 20;
                 for (int i = 0; i < max; i++)
                 {
                     void SharpTears(Vector2 pos, Vector2 vel)
                     {
-                        int p = Projectile.NewProjectile(Player.GetSource_EffectItem<DreadShellEffect>(), pos, vel, ProjectileID.SharpTears, projDamage, 12f, Player.whoAmI, 0f, Main.rand.NextFloat(0.5f, 1f));
+                        int p = Projectile.NewProjectile(Player.GetSource_EffectItem<DreadShellEffect>(), pos, vel, ProjectileID.SharpTears, DreadShellEffect.BaseDamage(Player), 12f, Player.whoAmI, 0f, Main.rand.NextFloat(0.5f, 1f));
                         if (p != Main.maxProjectiles)
                         {
-                            Main.projectile[p].DamageType = DamageClass.Default;
+                            Main.projectile[p].DamageType = DamageClass.Melee;
                             Main.projectile[p].usesLocalNPCImmunity = false;
                             Main.projectile[p].usesIDStaticNPCImmunity = true;
                             Main.projectile[p].idStaticNPCHitCooldown = 60;
@@ -739,30 +567,64 @@ namespace FargowiltasSouls.Core.ModPlayers
             }
         }
 
+        public void ShadowParryCounter(bool dreadEffect)
+        {
+            SoundEngine.PlaySound(FargosSoundRegistry.CoffinBigShot, Player.Center);
+            Vector2 spawnpos = Player.Center;
+            foreach (Projectile p in Main.ActiveProjectiles)
+            {
+                if (p.type == ModContent.ProjectileType<GloomingLantern>() && p.owner == Player.whoAmI)
+                {
+                    spawnpos = p.Center;
+                    p.localAI[2] = 30;
+                    break;
+                }
+            }
+
+            if (dreadEffect)
+            {
+                for (int s = 0; s < 12; s++)
+                {
+                    Vector2 vel = Main.rand.NextFloat(7, 15) * Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi);
+                    int p = Projectile.NewProjectile(Player.GetSource_EffectItem<LithosphericEffect>(), spawnpos, vel, ModContent.ProjectileType<LithoFlame>(), LithosphericEffect.BaseDamage(Player) / 2, 0, Player.whoAmI);
+                }
+                foreach (NPC n in Main.ActiveNPCs)
+                {
+                    if (n.Distance(Player.Center) < 2500 && n.Hostile() && !n.dontTakeDamage)
+                        n.AddBuff(BuffID.Cursed, 360);
+                }
+            }
+        }
+
         public void PumpkingsCapeCounter(int damage)
         {
             SoundEngine.PlaySound(SoundID.Item62, Player.Center);
 
             if (Player.whoAmI == Main.myPlayer)
             {
-                int heal = GetHealMultiplier(damage);
+                int heal = GetHealMultiplier(damage) / 2;
                 Player.statLife += heal;
                 if (Player.statLife > Player.statLifeMax2)
                     Player.statLife = Player.statLifeMax2;
                 Player.HealEffect(heal);
 
-                int counterDamage = damage;
-
-                for (int i = 0; i < 30; i++)
+                for (int i = 0; i < 16; i++)
                 {
-                    Vector2 vel = Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi);
-                    vel *= Main.rand.NextFloat(12f, 24f);
-                    int p = FargoSoulsUtil.NewSummonProjectile(Player.GetSource_EffectItem<PumpkingsCapeEffect>(), Player.Center, vel, ModContent.ProjectileType<SpookyScythe>(), counterDamage, 6f, Player.whoAmI);
-                    if (p.IsWithinBounds(Main.maxProjectiles))
+                    Color color = Color.OrangeRed;
+                    if (i % 2 == 0)
+                        color = new Color(30, 0, 60);
+
+                    SparkParticleEmitter.SpawnSpark(new()
                     {
-                        Main.projectile[p].DamageType = DamageClass.Generic;
-                    }
+                        SpawnPosition = Player.Center,
+                        Velocity = Vector2.UnitX.RotatedBy(MathHelper.Pi / 8 * i) * 15,
+                        DrawColor = color,
+                        Scale = new Vector2(2f),
+                        Lifetime = 60,
+                    });
                 }
+
+                Projectile.NewProjectile(Player.GetSource_EffectItem<PumpkingsCapeEffect>(), Player.Center, Vector2.Zero, ModContent.ProjectileType<Pumpscare>(), 0, 0f, Main.myPlayer);
             }
         }
 
@@ -785,20 +647,21 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         #endregion maso acc
 
-        // TODO: rework this because we can only get final damage in hurtinfo hooks
-        public void TryParryAttack(ref Player.HurtInfo hurtInfo)
+        public bool TryParryAttack(ref Player.HurtInfo hurtInfo)
         {
-            bool silverEffect = Player.HasEffect<SilverEffect>();
-            bool dreadEffect = Player.HasEffect<DreadShellEffect>();
-            bool pumpkingEffect = Player.HasEffect<PumpkingsCapeEffect>();
-            if (GuardRaised && shieldTimer > 0 && !Player.immune)
+            if (GuardRaised && shieldTimer > 0)
             {
-                Player.immune = true;
+                bool silverEffect = Player.HasEffect<SilverEffect>();
+                bool dreadEffect = Player.HasEffect<DreadShellEffect>();
+                bool lithoEffect = Player.HasEffect<LithosphericEffect>();
+                bool pumpkingEffect = Player.HasEffect<PumpkingsCapeEffect>();
+                int parries = silverEffect.ToInt() + dreadEffect.ToInt() + pumpkingEffect.ToInt();
                 int invul = Player.longInvince ? 90 : 60;
                 int extrashieldCD = 40;
 
                 int damageBlockCap = 100;
                 const int higherCap = 200;
+                const int highererCap = 250;
 
                 if (dreadEffect || pumpkingEffect)
                 {
@@ -813,54 +676,51 @@ namespace FargowiltasSouls.Core.ModPlayers
                     extrashieldCD = BASE_SHIELD_COOLDOWN;
                 }
 
-                bool perfectParry = shieldHeldTime <= PERFECT_PARRY_WINDOW;
+                bool perfectParry = shieldHeldTime <= HARD_PARRY_WINDOW;
 
                 if (silverEffect)
                 {
-                    if (perfectParry || ForceEffect<SilverEnchant>())
+                    if (perfectParry)
                     {
-                        damageBlockCap = higherCap;
-                        Player.AddBuff(BuffID.ParryDamageBuff, 300);
-
+                        damageBlockCap = 150;
+                        if (Player.HasEffectEnchant<SilverEffect>())
+                            Player.AddBuff(ModContent.BuffType<SilverBuff>(), ForceEffect<SilverEnchant>() ? 180 : 60);
                         SoundEngine.PlaySound(SoundID.Item4, Player.Center);
-                        /*
-                        for (int i = 0; i < 50; i++)
-                        {
-                            int d = Dust.NewDust(Player.Center, 0, 0, DustID.GemDiamond, 0f, 0f, 0, default, 3f);
-                            Main.dust[d].noGravity = true;
-                            Main.dust[d].velocity *= 9f;
-                        }
-                        */
 
-                        if (Player.HasEffect<TerraLightningEffect>())
+                        if (Player.HasEffect<TerraEffect>())
                         {
-                            TerraProcCD = 0;
+                            Player.SetCooldown<TerraLightningEffect>(0);
                             int targetID = FargoSoulsUtil.FindClosestHostileNPC(Player.Center, 1000, true, true);
-                            if (targetID.IsWithinBounds(Main.maxNPCs) && Main.npc[targetID] is NPC target && target.Alive())
+                            if (Player.HasEffect<TinEffect>())
                             {
-                                TerraLightningEffect.LightningProc(Player, target, 7f);
+                                TinCrit += 25;
+                                if (TinCrit > TinCritMax)
+                                    TinCrit = TinCritMax;
+                                else
+                                    CombatText.NewText(Player.Hitbox, Color.Yellow, Language.GetTextValue("Mods.FargowiltasSouls.Items.TinEnchant.CritUp", 25));
                             }
-                            
                         }
                     }
+                    if (ForceEffect<SilverEnchant>())
+                        damageBlockCap = damageBlockCap == higherCap ? highererCap : higherCap;
+
                     int sheet = perfectParry ? 1 : 0; // which parry vfx sprite sheet to use
                     Projectile.NewProjectile(Player.GetSource_Misc(""), Player.Center, Vector2.Zero, ModContent.ProjectileType<IronParry>(), 0, 0f, Main.myPlayer, sheet);
                 }
 
                 int damageBlocked = Math.Min(damageBlockCap, hurtInfo.Damage);
                 var newDamage = hurtInfo.Damage - damageBlocked;
-                if (newDamage < 1)
-                {
-                    hurtInfo.Null();
-                }
-                else
-                {
-                    hurtInfo.Damage = newDamage;
-                }
+                float mult = 1f + newDamage / 175f + hurtInfo.Damage / 500f; // increase cd based on damage blocked
+                mult = Math.Min(mult, 2);
+                extrashieldCD = (int)(extrashieldCD * mult);
 
-                if (dreadEffect && perfectParry)
+                if (dreadEffect && !lithoEffect && perfectParry)
                 {
                     DreadParryCounter();
+                }
+                else if (lithoEffect && perfectParry)
+                {
+                    ShadowParryCounter(dreadEffect);
                 }
 
                 if (pumpkingEffect && perfectParry)
@@ -868,71 +728,72 @@ namespace FargowiltasSouls.Core.ModPlayers
                     PumpkingsCapeCounter(damageBlocked);
                 }
 
-                Player.immuneTime = invul;
-                Player.hurtCooldowns[0] = invul;
-                Player.hurtCooldowns[1] = invul;
-                ParryDebuffImmuneTime = invul;
+                Player.SetImmuneTimeForAllTypes(invul);
                 shieldCD = invul + extrashieldCD;
-
-                CooldownBarManager.Activate("ParryCooldown", ModContent.Request<Texture2D>("FargowiltasSouls/Content/Items/Accessories/Enchantments/SilverEnchant").Value, Color.Gray, 
-                    () => 1 - shieldCD / (float)(invul + extrashieldCD), activeFunction: () => Player.HasEffect<SilverEffect>() || Player.HasEffect<DreadShellEffect>() || Player.HasEffect<PumpkingsCapeEffect>());
-
-                foreach (int debuff in FargowiltasSouls.DebuffIDs) //immune to all debuffs
+                if (parries > 1)
                 {
-                    if (!Player.HasBuff(debuff))
-                        Player.buffImmune[debuff] = true;
+                    shieldCD -= (int)(shieldCD * 0.2f * (parries - 1));
                 }
+                ShieldCooldownMax = shieldCD;
+
+                if (perfectParry)
+                {
+                    if (Main.myPlayer != Player.whoAmI)
+                        return true;
+                    ModContent.GetInstance<PerfectParryAchievement>().Condition.Complete();
+                }
+                return true;
             }
+            return false;
         }
 
-        public const int BASE_PARRY_WINDOW = 20;
+        public const int BASE_PARRY_WINDOW = 16;
+        public const int HARD_PARRY_WINDOW = 9;
         public const int BASE_SHIELD_COOLDOWN = 100;
-        public const int HARD_PARRY_WINDOW = 10;
         public const int LONG_SHIELD_COOLDOWN = 360;
-        public const int PERFECT_PARRY_WINDOW = 10;
 
-        public static int ShieldCooldown(Player player) => player.HasEffect<DreadShellEffect>() || player.HasEffect<PumpkingsCapeEffect>() ? LONG_SHIELD_COOLDOWN : BASE_SHIELD_COOLDOWN;
+        public static int ShieldCooldownBase(Player player) => player.HasEffect<SilverEffect>() ? BASE_SHIELD_COOLDOWN : LONG_SHIELD_COOLDOWN;
+        public static int ShieldCooldown(Player player) => Math.Max(player.FargoSouls().ShieldCooldownMax, ShieldCooldownBase(player));
 
         void RaisedShieldEffects()
         {
             bool silverEffect = Player.HasEffect<SilverEffect>();
             bool dreadEffect = Player.HasEffect<DreadShellEffect>();
+            bool lithoEffect = Player.HasEffect<LithosphericEffect>();
             bool pumpkingEffect = Player.HasEffect<PumpkingsCapeEffect>();
-            if (dreadEffect)
-            {
-                if (!MasochistSoul)
-                    DreadShellVulnerabilityTimer = 60;
-            }
 
-            if (pumpkingEffect) //strong aura effect
+            if (dreadEffect) // should still apply in litho
             {
-                const float distance = 300f;
-                for (int i = 0; i < Main.maxNPCs; i++)
-                    if (Main.npc[i].active && !Main.npc[i].friendly && Main.npc[i].Distance(Player.Center) < distance)
-                        Main.npc[i].AddBuff(ModContent.BuffType<RottingBuff>(), 600);
-
-                for (int i = 0; i < 20; i++)
+                if (!SoulofTheMaster)
                 {
-                    Vector2 offset = new();
-                    double angle = Main.rand.NextDouble() * 2d * Math.PI;
-                    offset.X += (float)(Math.Sin(angle) * distance);
-                    offset.Y += (float)(Math.Cos(angle) * distance);
-                    Dust dust = Main.dust[Dust.NewDust(Player.Center + offset - new Vector2(4, 4), 0, 0, DustID.Ice_Pink, 0, 0, 100, Color.White, 1f)];
-                    dust.velocity = Player.velocity;
-                    if (Main.rand.NextBool(3))
-                        dust.velocity += Vector2.Normalize(offset) * -5f;
-                    dust.noGravity = true;
+                    Player.SetCooldown<DreadShellEffect>(120);
+                    if (!silverEffect && !pumpkingEffect)
+                        Player.statDefense -= 20; // counteract vanilla raised shield defense
                 }
             }
 
-            if ((dreadEffect || pumpkingEffect) && !silverEffect)
+            if (lithoEffect)
+            {
+                Player.FargoSouls().LanternGuarding = true;
+            }
+
+            if (pumpkingEffect)
+            {
+                Player.lifeRegen += 10;
+            }
+
+            if (shieldTimer > 0) // while parry window is up, you almost instantly freeze
+            {
+                Player.velocity *= 0.5f;
+            }
+            else // for when you keep holding shield after parry window ends
             {
                 Player.velocity.X *= 0.85f;
                 if (Player.velocity.Y < 0)
                     Player.velocity.Y *= 0.85f;
             }
 
-            int cooldown = ShieldCooldown(Player);
+            int cooldown = ShieldCooldownBase(Player);
 
             if (shieldCD < cooldown)
                 shieldCD = cooldown;
@@ -942,27 +803,28 @@ namespace FargowiltasSouls.Core.ModPlayers
         {
             bool silverEffect = Player.HasEffect<SilverEffect>();
             bool dreadEffect = Player.HasEffect<DreadShellEffect>();
+            bool lithoEffect = Player.HasEffect<LithosphericEffect>();
             bool pumpkingEffect = Player.HasEffect<PumpkingsCapeEffect>();
             GuardRaised = false;
             ModKeybind key = AccessoryEffectLoader.GetKeybind<ParryEffect>(this);
 
             //no need when player has brand of inferno
-            if ((!silverEffect && !dreadEffect && !pumpkingEffect) || key == null ||
-                Player.inventory[Player.selectedItem].type == ItemID.DD2SquireDemonSword || Player.inventory[Player.selectedItem].type == ItemID.BouncingShield)
+            if ((!silverEffect && !dreadEffect && !pumpkingEffect) || key == null)
             {
                 shieldTimer = 0;
                 shieldHeldTime = 0;
                 wasHoldingShield = false;
                 return;
             }
-            bool holdingKey = PlayerInput.Triggers.Current.MouseRight && Player.controlUseTile && Player.releaseUseItem && !Player.tileInteractionHappened && !Player.controlUseItem;
-            if (key.GetAssignedKeys().Any())
+            bool holdingKey = false;
+            if (key.GetAssignedKeys().Count != 0)
                 holdingKey = key.Current;
             bool preventRightClick = Main.HoveringOverAnNPC || Main.SmartInteractShowingGenuine;
             if (key != null)
                 preventRightClick = false;
-            Player.shieldRaised = Player.selectedItem != 58 && FargoSoulsUtil.ActuallyClickingInGameplay(Player)
-                && !preventRightClick && Player.itemAnimation == 0 && Player.itemTime == 0 && Player.reuseDelay == 0 && holdingKey;
+            Player.shieldRaised = (Player.selectedItem != 58 && FargoSoulsUtil.ActuallyClickingInGameplay(Player)
+                && !preventRightClick && holdingKey && Player.altFunctionUse != ItemAlternativeFunctionID.ActivatedAndUsed)
+                || (GuardRaised && shieldTimer > 0);
 
             if (Player.shieldRaised)
             {
@@ -981,42 +843,12 @@ namespace FargowiltasSouls.Core.ModPlayers
                 if (!wasHoldingShield)
                 {
                     wasHoldingShield = true;
-
-                    if (shieldCD == 0) //if cooldown over, enable parry
-                    {
+                    if (shieldCD == 0)
                         shieldTimer = silverEffect ? BASE_PARRY_WINDOW : HARD_PARRY_WINDOW;
-                    }
-
-                    Player.itemAnimation = 0;
-                    Player.itemTime = 0;
-                    Player.reuseDelay = 0;
                 }
                 else //doing this so that on the first tick, these things DO NOT run
                 {
                     RaisedShieldEffects();
-                }
-
-                if (shieldTimer == 1) //parry window over
-                {
-                    SoundEngine.PlaySound(SoundID.Item27, Player.Center);
-
-                    List<int> dusts = [];
-                    if (dreadEffect)
-                        dusts.Add(DustID.LifeDrain);
-                    if (pumpkingEffect)
-                        dusts.Add(87);
-                    if (silverEffect)
-                        dusts.Add(66);
-
-                    if (dusts.Count > 0)
-                    {
-                        for (int i = 0; i < 20; i++)
-                        {
-                            int d = Dust.NewDust(Player.position, Player.width, Player.height, Main.rand.Next(dusts), 0, 0, 0, default, 1.5f);
-                            Main.dust[d].noGravity = true;
-                            Main.dust[d].velocity *= 3f;
-                        }
-                    }
                 }
             }
             else
@@ -1033,23 +865,37 @@ namespace FargowiltasSouls.Core.ModPlayers
 
                 if (shieldCD == 1) //cooldown over
                 {
-                    SoundEngine.PlaySound(SoundID.Item28, Player.Center); //make a sound for refresh
+                    SoundEngine.PlaySound(SoundID.MaxMana, Player.Center); //make a sound for refresh
 
-                    List<int> dusts = [];
-                    if (dreadEffect)
-                        dusts.Add(DustID.LifeDrain);
+                    List<Color> colors = [];
+                    if (lithoEffect)
+                        colors.Add(Color.DarkMagenta);
+                    else if (dreadEffect)
+                        colors.Add(Color.DarkRed);
                     if (pumpkingEffect)
-                        dusts.Add(87);
-                    if (silverEffect)
-                        dusts.Add(66);
-                    
-                    if (dusts.Count > 0)
                     {
-                        for (int i = 0; i < 30; i++)
+                        colors.Add(Color.OrangeRed);
+                        colors.Add(new Color(30, 0, 60));
+                    }
+                    if (silverEffect)
+                        colors.Add(Color.Silver);
+
+                    if (colors.Count > 0)
+                    {
+                        for (int i = 0; i < 5; i++)
                         {
-                            int d = Dust.NewDust(Player.position, Player.width, Player.height, Main.rand.Next(dusts), 0, 0, 0, default, 2.5f);
-                            Main.dust[d].noGravity = true;
-                            Main.dust[d].velocity *= 6f;
+                            Vector2 spawnpos = Player.Center + Main.rand.NextVector2Circular(48, 48);
+                            Vector2 vel = new(Main.rand.NextFloat(-0.3f, 0.3f), Main.rand.NextFloat(-2, -3));
+                            ParticleSpawnSettings settings = new()
+                            {
+                                SpawnPosition = spawnpos,
+                                Velocity = vel,
+                                DrawColor = Main.rand.Next(colors),
+                                Scale = Vector2.One * Main.rand.NextFloat(1f, 1.5f),
+                                Lifetime = Main.rand.Next(20, 40),
+                                Rotation = 0
+                            };
+                            SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: 0);
                         }
                     }
                 }
@@ -1057,10 +903,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 if (shieldCD > 0)
                     shieldCD--;
             }
-
-            //Main.NewText($"{ironShieldCD}, {ironShieldTimer}");
         }
-
-        
     }
 }

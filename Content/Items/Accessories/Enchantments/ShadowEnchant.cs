@@ -1,8 +1,7 @@
-using FargowiltasSouls.Content.Items.Accessories.Forces;
-using FargowiltasSouls.Content.Projectiles.Souls;
+using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
 using System;
 using Terraria;
 using Terraria.ID;
@@ -35,15 +34,22 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(ItemID.ShadowHelmet)
-            .AddIngredient(ItemID.ShadowScalemail)
-            .AddIngredient(ItemID.ShadowGreaves)
-            .AddIngredient(ItemID.Musket)
-            .AddIngredient(ItemID.TheBreaker)
-            .AddIngredient(ItemID.ShadowOrb)
+                .AddIngredient(ItemID.ShadowHelmet)
+                .AddIngredient(ItemID.ShadowScalemail)
+                .AddIngredient(ItemID.ShadowGreaves)
+                .AddIngredient(ItemID.Musket)
+                .AddIngredient(ItemID.TheBreaker)
+                .AddIngredient(ItemID.ShadowOrb)
 
-            .AddTile(TileID.DemonAltar)
-            .Register();
+                .AddTile<EnchantedTreeSheet>()
+                .Register();
+        }
+        public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
+        {
+            damageClass = DamageClass.Generic;
+            tooltipColor = null;
+            scaling = null;
+            return ShadowBalls.BaseDamage(Main.LocalPlayer);
         }
     }
     public class ShadowBalls : AccessoryEffect
@@ -52,6 +58,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override Header ToggleHeader => Header.GetHeader<ShadowHeader>();
         public override int ToggleItemType => ModContent.ItemType<ShadowEnchant>();
         public override bool ExtraAttackEffect => true;
+        public static int BaseDamage(Player player)
+        {
+            int dmg = 25;
+            return FargoSoulsUtil.HighestDamageTypeScaling(player, dmg);
+        }
         public override void PostUpdateEquips(Player player)
         {
             if (!HasEffectEnchant(player))
@@ -62,38 +73,33 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 int currentOrbs = player.ownedProjectileCounts[ModContent.ProjectileType<ShadowEnchantOrb>()];
 
                 int max = 2;
-                bool ancientShadow = modPlayer.AncientShadowEnchantActive;
                 bool forceEffect = modPlayer.ForceEffect<ShadowEnchant>();
 
                 if (modPlayer.TerrariaSoul)
                 {
                     max = 5;
                 }
-                else if (forceEffect && ancientShadow) //ancient shadow force
-                {
-                    max = 4;
-                }
-                else if (ancientShadow || (forceEffect)) //ancient shadow or normal shadow force
+                else if (forceEffect)
                 {
                     max = 3;
                 }
 
                 //spawn for first time
-                if (currentOrbs == 0)
+                if (currentOrbs == 0 && player.GetCooldown<ShadowBalls>() <= 0)
                 {
                     float rotation = 2f * (float)Math.PI / max;
 
                     for (int i = 0; i < max; i++)
                     {
                         Vector2 spawnPos = player.Center + new Vector2(60, 0f).RotatedBy(rotation * i);
-                        int p = Projectile.NewProjectile(player.GetSource_Misc(""), spawnPos, Vector2.Zero, ModContent.ProjectileType<ShadowEnchantOrb>(), 0, 10f, player.whoAmI, 0, rotation * i);
+                        int p = Projectile.NewProjectile(player.GetSource_Misc(""), spawnPos, Vector2.Zero, ModContent.ProjectileType<ShadowEnchantOrb>(), 0, 10f, player.whoAmI, 60 * 2, rotation * i);
                         Main.projectile[p].FargoSouls().CanSplit = false;
                     }
                 }
                 //equipped somwthing that allows for more or less, respawn, only once every 10 seconds to prevent exploit
-                else if ((currentOrbs < max && modPlayer.ShadowOrbRespawnTimer <= 0) || currentOrbs > max)
+                else if ((currentOrbs < max && player.GetCooldown<ShadowBalls>() <= 0) || currentOrbs > max)
                 {
-                    modPlayer.ShadowOrbRespawnTimer = 60 * 10;
+                    player.SetCooldown<ShadowBalls>(600);
 
                     for (int i = 0; i < Main.maxProjectiles; i++)
                     {
@@ -110,11 +116,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     for (int i = 0; i < max; i++)
                     {
                         Vector2 spawnPos = player.Center + new Vector2(60, 0f).RotatedBy(rotation * i);
-                        int p = Projectile.NewProjectile(GetSource_EffectItem(player), spawnPos, Vector2.Zero, ModContent.ProjectileType<ShadowEnchantOrb>(), 0, 10f, player.whoAmI, 0, rotation * i);
+                        int p = Projectile.NewProjectile(GetSource_EffectItem(player), spawnPos, Vector2.Zero, ModContent.ProjectileType<ShadowEnchantOrb>(), 0, 10f, player.whoAmI, 60 * 2, rotation * i);
                         Main.projectile[p].FargoSouls().CanSplit = false;
                     }
                 }
-                modPlayer.ShadowOrbRespawnTimer--;
+                player.IncrementCooldown<ShadowBalls>(-1);
             }
         }
     }

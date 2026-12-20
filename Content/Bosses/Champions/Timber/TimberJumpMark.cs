@@ -1,5 +1,4 @@
-﻿using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Core;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -10,11 +9,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
     public class TimberJumpMark : ModProjectile
     {
         public override string Texture => FargoSoulsUtil.EmptyTexture;
-
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Timber Explosion");
-        }
 
         public override void SetDefaults()
         {
@@ -59,7 +53,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 
                 }
 
-                int max = WorldSavingSystem.MasochistModeReal ? 18 : 6;
+                int max = ModeHandler.MasochistMode ? 18 : 6;
                 if (++Projectile.localAI[1] > max)
                     Projectile.Kill();
             }

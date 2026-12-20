@@ -1,7 +1,6 @@
 ﻿using FargowiltasSouls.Content.Buffs.Boss;
-using FargowiltasSouls.Content.Buffs.Masomode;
-using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
@@ -12,14 +11,10 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantTyphoon : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.AprilFools ?
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantTyphoon_April" :
-            "Terraria/Images/Projectile_409";
-        //public Vector2 spawn = Vector2.Zero;
+        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.Typhoon);
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Razorblade Typhoon");
             Main.projFrames[Projectile.type] = 3;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 8;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
@@ -34,7 +29,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             Projectile.tileCollide = false;
             Projectile.timeLeft = 600;
             Projectile.alpha = 100;
-            CooldownSlot = 1;
+            CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
         public override bool CanHitPlayer(Player target)
@@ -44,22 +39,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void AI()
         {
-            //float ratio = Projectile.timeLeft / 600f;
-            //Projectile.velocity = Projectile.velocity.RotatedBy(Projectile.ai[0] * ratio + Projectile.ai[1] * (1 - ratio));
-            /*Projectile.localAI[0] += Projectile.ai[0] * Projectile.timeLeft / 300f;
-            Projectile.velocity.X = (float)(Math.Cos(Projectile.localAI[0] + Projectile.ai[1]) - Projectile.localAI[0] * Math.Sin(Projectile.localAI[0] + Projectile.ai[1]));
-            Projectile.velocity.Y = (float)(Math.Sin(Projectile.localAI[0] + Projectile.ai[1]) + Projectile.localAI[0] * Math.Cos(Projectile.localAI[0] + Projectile.ai[1]));*/
-            //Projectile.velocity *= (Projectile.timeLeft > 300 ? Projectile.timeLeft / 300f : 1f);
-            //Main.NewText(Projectile.velocity.Length().ToString());
-            //Projectile.velocity *= 1f + Projectile.ai[0];
-            //Projectile.velocity += Projectile.velocity.RotatedBy(Math.PI / 2) * Projectile.ai[1];
-            /*if (spawn == Vector2.Zero)
-                spawn = Projectile.position;
-            Projectile.localAI[0] += Projectile.ai[0] * (Projectile.timeLeft > 300 ? Projectile.timeLeft / 300f : 1f);
-            Vector2 vel = new Vector2(Projectile.localAI[0] * (float)Math.Cos(Projectile.localAI[0] + Projectile.ai[1]) * 120f,
-                Projectile.localAI[0] * (float)Math.Sin(Projectile.localAI[0] + Projectile.ai[1]) * 120f);
-            Projectile.position = spawn + vel;
-            vel = Projectile.position - Projectile.oldPosition;*/
             Projectile.velocity = Projectile.velocity.RotatedBy(Projectile.ai[1] / (2 * Math.PI * Projectile.ai[0] * ++Projectile.localAI[0]));
 
             //vanilla typhoon dust (ech)
@@ -89,14 +68,11 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
+            target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
+            if (ModeHandler.EternityMode)
             {
-                target.FargoSouls().MaxLifeReduction += 100;
-                target.AddBuff(ModContent.BuffType<OceanicMaulBuff>(), 5400);
                 target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
             }
-            target.AddBuff(ModContent.BuffType<DefenselessBuff>(), Main.rand.Next(600, 900));
-            target.AddBuff(BuffID.WitheredWeapon, Main.rand.Next(300, 600));
         }
 
         public override void OnKill(int timeLeft)
@@ -139,7 +115,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override Color? GetAlpha(Color lightColor)
         {
-            return FargoSoulsUtil.AprilFools ? new Color(250, 100, 100, 200) : new Color(100, 100, 250, 200);
+            return new Color(100, 100, 250, 200);
         }
     }
 }

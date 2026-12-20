@@ -1,4 +1,3 @@
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
@@ -11,10 +10,10 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
 
     public class LifeWave : ModProjectile
     {
+        public override string Texture => FargoTexture.Content.Bosses.Lifelight.LifeWave.KEY;
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Life Wave");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -24,7 +23,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             Projectile.height = 18;
             Projectile.aiStyle = 0;
             Projectile.hostile = true;
-            AIType = 14;
+            AIType = ProjectileID.Bullet;
             Projectile.penetrate = -1;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;

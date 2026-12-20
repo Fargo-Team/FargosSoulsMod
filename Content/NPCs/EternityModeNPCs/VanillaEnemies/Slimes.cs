@@ -1,10 +1,7 @@
-﻿using FargowiltasSouls.Content.Buffs.Masomode;
-using FargowiltasSouls.Core.Globals;
+﻿using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
-using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
 {
@@ -26,7 +23,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
             NPCID.BabySlime,
             NPCID.BlackSlime,
             NPCID.CorruptSlime,
-            NPCID.DungeonSlime,
             NPCID.DungeonSlime,
             NPCID.GoldenSlime,
             NPCID.GreenSlime,
@@ -52,7 +48,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
         );
 
         public int Counter;
-
         public override void OnFirstTick(NPC npc)
         {
             base.OnFirstTick(npc);
@@ -66,19 +61,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
                 return;
             }
 
-            if (npc.type == NPCID.JungleSlime && Main.rand.NextBool(5))
-                npc.Transform(NPCID.SpikedJungleSlime);
-
-            if (npc.type == NPCID.IceSlime && Main.rand.NextBool(5))
-                npc.Transform(NPCID.SpikedIceSlime);
-
             if (npc.type == NPCID.BlueSlime)
             {
-                if (Main.rand.NextBool(500))
-                {
-                    npc.Transform(NPCID.GoldenSlime);
-                }
-                else if (Main.slimeRain)
+                if (Main.slimeRain)
                 {
                     if (Main.rand.NextBool(8))
                     {
@@ -93,13 +78,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
                         if (Main.netMode == NetmodeID.Server)
                             NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npc.whoAmI);
                     }
-                    /*else if (Main.rand.NextBool(50))
-                    {
-                        npc.SetDefaults(NPCID.Pinky);
-
-                        if (Main.netMode == NetmodeID.Server)
-                            NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npc.whoAmI);
-                    }*/
                 }
             }
         }
@@ -107,13 +85,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
         public override void AI(NPC npc)
         {
             base.AI(npc);
-
-            if (npc.type == NPCID.BlueSlime && npc.netID == NPCID.Pinky)
-            {
-                //always be bouncing
-                npc.ai[0] = -2000;
-            }
-
             if (npc.type == NPCID.UmbrellaSlime)
             {
                 if (npc.wet)
@@ -131,64 +102,10 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            target.AddBuff(BuffID.Slimed, 60);
-
-            switch (npc.type)
-            {
-                case NPCID.BlueSlime:
-                    if (npc.type == NPCID.BlackSlime)
-                    {
-                        target.AddBuff(BuffID.Darkness, 300);
-                    }
-
-                    if (npc.netID == NPCID.Pinky)
-                    {
-                        target.FargoSouls().AddBuffNoStack(ModContent.BuffType<StunnedBuff>(), 60);
-                        target.velocity = Vector2.Normalize(target.Center - npc.Center) * 30;
-                    }
-                    break;
-
-                case NPCID.UmbrellaSlime:
-                    target.AddBuff(BuffID.Wet, 600);
-                    break;
-
-                case NPCID.IceSlime:
-                case NPCID.SpikedIceSlime:
-                    target.AddBuff(ModContent.BuffType<HypothermiaBuff>(), 300);
-                    break;
-
-                case NPCID.JungleSlime:
-                case NPCID.SpikedJungleSlime:
-                    target.AddBuff(BuffID.Poisoned, 180);
-                    break;
-
-                case NPCID.MotherSlime:
-                    target.AddBuff(ModContent.BuffType<AntisocialBuff>(), 1200);
-                    break;
-
-                case NPCID.ToxicSludge:
-                    target.AddBuff(ModContent.BuffType<InfestedBuff>(), 360);
-                    break;
-
-                case NPCID.CorruptSlime:
-                    target.AddBuff(ModContent.BuffType<RottingBuff>(), 1200);
-                    break;
-
-                case NPCID.Crimslime:
-                    target.AddBuff(ModContent.BuffType<BloodthirstyBuff>(), 300);
-                    break;
-
-                case NPCID.IlluminantSlime:
-                    target.AddBuff(ModContent.BuffType<PurifiedBuff>(), 300);
-                    break;
-
-                case NPCID.GoldenSlime:
-                    target.AddBuff(ModContent.BuffType<MidasBuff>(), 600);
-                    break;
-
-                default:
-                    break;
-            }
+            int duration = 60;
+            if (npc.netID == NPCID.Pinky)
+                duration = 180;
+            target.AddBuff(BuffID.Slimed, duration);
         }
 
         public override void OnKill(NPC npc)
@@ -197,50 +114,40 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
 
             if (npc.type == NPCID.BlueSlime)
             {
-                void SplitIntoSlimes(int type, int amount)
+                void SplitIntoSlimes(int type)
                 {
-                    if (FargoSoulsUtil.HostCheck)
-                    {
-                        for (int i = 0; i < amount; i++)
-                        {
-                            if (!Main.rand.NextBool(3))
-                                continue;
-
-                            int n = FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromAI(), npc.Center, type,
-                                velocity: new Vector2(npc.velocity.X * 2, npc.velocity.Y));
-
-                            if (n != Main.maxNPCs)
-                            {
-                                Main.npc[n].velocity.X += Main.rand.Next(-20, 20) * 0.1f + i * npc.direction * 0.3f;
-                                Main.npc[n].velocity.Y -= Main.rand.Next(0, 10) * 0.1f + i;
-                            }
-                        }
-                    }
+                    if (Main.rand.NextBool(3) && FargoSoulsUtil.HostCheck)
+                        FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromAI(), npc.Center, type);
                 }
 
                 switch (npc.netID)
                 {
                     case NPCID.YellowSlime:
-                        SplitIntoSlimes(NPCID.PurpleSlime, 2);
+                        SplitIntoSlimes(NPCID.PurpleSlime);
                         break;
 
                     case NPCID.PurpleSlime:
-                        SplitIntoSlimes(NPCID.RedSlime, 2);
+                        SplitIntoSlimes(NPCID.RedSlime);
                         break;
 
                     case NPCID.RedSlime:
-                        SplitIntoSlimes(NPCID.GreenSlime, 2);
+                        SplitIntoSlimes(NPCID.GreenSlime);
                         break;
 
                     case NPCID.Pinky:
-                        SplitIntoSlimes(NPCID.YellowSlime, 2);
-                        SplitIntoSlimes(NPCID.MotherSlime, 1);
+                        SplitIntoSlimes(NPCID.YellowSlime);
                         break;
 
                     default:
                         break;
                 }
             }
+        }
+
+        public override bool? CanFallThroughPlatforms(NPC npc)
+        {
+            if (Main.player[npc.target].Bottom.Y > npc.Bottom.Y + 10) return true;
+            return base.CanFallThroughPlatforms(npc);
         }
     }
 }

@@ -1,5 +1,4 @@
-﻿using Microsoft.Xna.Framework;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -24,17 +23,6 @@ namespace FargowiltasSouls.Core.Toggler
                 string desc = Language.GetTextValue($"Mods.{Mod.Name}.Toggler.{Name}");
                 if (Item <= 0) return desc;
                 string itemIcon = $"[i:{Item}]";
-                /*
-                ModItem modItem = ModContent.GetModItem(Item);
-                if (modItem == null)
-                {
-                    itemIcon = $"[i:{Item}]";
-                }
-                else
-                {
-                    itemIcon = $"[i:{modItem.Mod.Name}/{modItem.Name}]";
-                }
-                */
                 return $"{itemIcon} {desc}";
             }
         }

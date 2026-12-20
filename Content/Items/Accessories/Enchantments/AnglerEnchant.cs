@@ -1,11 +1,26 @@
-﻿using Microsoft.Xna.Framework;
+﻿using Fargowiltas.Content.Items.Tiles;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 {
     public class AnglerEnchant : BaseEnchant
     {
+        public override void Load()
+        {
+            base.Load();
+            On_Player.RemoveAnglerAccOptionsFromRewardPool += AnglerRewardHack_Detour;
+        }
+        private void AnglerRewardHack_Detour(On_Player.orig_RemoveAnglerAccOptionsFromRewardPool orig, Player self, List<int> rewards, Item duplicate)
+        {
+            orig(self, rewards, duplicate);
+            if (duplicate.type == ModContent.ItemType<AnglerEnchant>())
+            {
+                rewards.Remove(ItemID.FishingBobber);
+            }
+        }
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -23,15 +38,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.FargoSouls().FishSoul1 = true;
+            player.FargoSouls().AnglerEnchant = true;
             player.fishingSkill += 10;
 
-            //tackle bag
-            player.accFishingLine = true;
-            player.accTackleBox = true;
-            player.accLavaFishing = true;
-
-
+            //glowing fishing bobber
+            player.accFishingBobber = true;
+            player.overrideFishingBobber = 987;
         }
 
         public override void AddRecipes()
@@ -40,10 +52,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ItemID.AnglerHat)
                 .AddIngredient(ItemID.AnglerVest)
                 .AddIngredient(ItemID.AnglerPants)
-                .AddIngredient(ItemID.LavaproofTackleBag)
-                .AddIngredient(ItemID.BloodFishingRod)
+                .AddIngredient(ItemID.FishingBobberGlowingStar)
+                .AddIngredient(ItemID.Goldfish)
                 .AddIngredient(ItemID.FiberglassFishingPole)
-                .AddTile(TileID.DemonAltar)
+                .AddTile<EnchantedTreeSheet>()
                 .Register();
         }
     }

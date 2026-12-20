@@ -1,4 +1,4 @@
-﻿using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework.Graphics;
 using System.Linq;
 using Terraria;
 using Terraria.ModLoader;
@@ -24,14 +24,14 @@ namespace FargowiltasSouls.Content.Bosses.Magmaw
             HitPlayer = true;
 
             // Spawn jaw if none exists
-            if (!Main.projectile.Any(p => p.TypeAlive<MagmawJaw>() && p.As<MagmawJaw>().ParentID == NPC.whoAmI))
+            if (!Main.projectile.Any(p => p.TypeAlive<MagmawJaw>() && (p.ModProjectile as MagmawHand)?.ParentID == NPC.whoAmI))
                 if (FargoSoulsUtil.HostCheck)
                     Projectile.NewProjectile(NPC.GetSource_FromThis(), JawCenter, Vector2.Zero, ModContent.ProjectileType<MagmawJaw>(), NPC.damage, 2f, Main.myPlayer, NPC.whoAmI);
 
             // Spawn hands if they don't exist
             for (int side = -1; side < 2; side += 2)
             {
-                if (!Main.projectile.Any(p => p.TypeAlive<MagmawHand>() && p.As<MagmawHand>().ParentID == NPC.whoAmI && p.As<MagmawHand>().Side == side))
+                if (!Main.projectile.Any(p => p.TypeAlive<MagmawHand>() && (p.ModProjectile as MagmawHand)?.ParentID == NPC.whoAmI && (p.ModProjectile as MagmawHand)?.Side == side))
                     if (FargoSoulsUtil.HostCheck)
                     {
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + Vector2.UnitX * side * 400, Vector2.Zero, ModContent.ProjectileType<MagmawHand>(), NPC.damage, 2f, Main.myPlayer, NPC.whoAmI, side);

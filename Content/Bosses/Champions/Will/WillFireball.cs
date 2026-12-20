@@ -1,12 +1,11 @@
-using FargowiltasSouls.Content.Buffs.Masomode;
+using System;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -19,7 +18,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Fireball");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 10;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -33,9 +31,15 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             Projectile.timeLeft = 600;
             Projectile.alpha = 60;
             Projectile.ignoreWater = true;
-            //CooldownSlot = 1;
+            CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
+        public override void OnSpawn(IEntitySource source)
+        {
+            base.OnSpawn(source);
+            if (source is EntitySource_Parent parent && parent.Entity is NPC sourceNPC && sourceNPC.type is NPCID.DD2Betsy)
+                CooldownSlot = ImmunityCooldownID.General;
+        }
         public override void AI()
         {
             Projectile.rotation = Projectile.velocity.ToRotation() + (float)Math.PI / 2;
@@ -44,60 +48,32 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
         public override void OnKill(int timeLeft)
         {
             SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
-            bool recolor = WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors;
-            int dustID = recolor ? DustID.Shadowflame : DustID.Torch;
-
-            for (int i = 0; i < 30; i++)
-            {
-                int dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Smoke, 0f, 0f, 100, default, 3f);
-                Main.dust[dust].velocity *= 1.4f;
-            }
+            bool recolor = Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.betsyBoss, NPCID.DD2Betsy) && FargoSoulsUtil.EModeRespritesActive;
+            int dustID = recolor ? DustID.Shadowflame : DustID.SolarFlare;
 
             for (int i = 0; i < 20; i++)
             {
-                int dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, dustID, 0f, 0f, 100, default, 3.5f);
-                Main.dust[dust].noGravity = true;
-                Main.dust[dust].velocity *= 7f;
-                dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, dustID, 0f, 0f, 100, default, 1.5f);
-                Main.dust[dust].velocity *= 3f;
-            }
-
-            float scaleFactor9 = 0.5f;
-            for (int j = 0; j < 4; j++)
-            {
-                int gore = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center,
-                    default,
-                    Main.rand.Next(61, 64));
-
-                Main.gore[gore].velocity *= scaleFactor9;
-                Main.gore[gore].velocity.X += 1f;
-                Main.gore[gore].velocity.Y += 1f;
+                Vector2 pos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width, Projectile.height) / 2;
+                Dust d = Dust.NewDustPerfect(pos, dustID, Scale: Projectile.scale * 1.5f);
+                d.velocity = Main.rand.NextVector2Circular(Projectile.width, Projectile.height) / 4;
+                d.noGravity = true;
             }
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.championBoss, ModContent.NPCType<WillChampion>()))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<WillChampion>()))
             {
-                if (WorldSavingSystem.EternityMode)
+                if (ModeHandler.EternityMode)
                 {
-                    target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
-                    target.AddBuff(ModContent.BuffType<MidasBuff>(), 300);
+                    target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);
                 }
-                target.AddBuff(BuffID.Bleeding, 300);
             }
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.betsyBoss, NPCID.DD2Betsy))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.betsyBoss, NPCID.DD2Betsy))
             {
-                if (WorldSavingSystem.EternityMode)
+                if (ModeHandler.EternityMode)
                 {
-                    //target.AddBuff(BuffID.OnFire, 600);
-                    //target.AddBuff(BuffID.Ichor, 600);
-                    target.AddBuff(BuffID.WitheredArmor, Main.rand.Next(60, 300));
-                    target.AddBuff(BuffID.WitheredWeapon, Main.rand.Next(60, 300));
-                    target.AddBuff(BuffID.Burning, 300);
+                    target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);
                 }
             }
             Projectile.timeLeft = 0;
@@ -106,7 +82,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.betsyBoss, NPCID.DD2Betsy) && WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors)
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.betsyBoss, NPCID.DD2Betsy) && ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors)
             {
                 texture2D13 = TextureAssets.Projectile[ProjectileID.DD2BetsyFireball].Value;
             }

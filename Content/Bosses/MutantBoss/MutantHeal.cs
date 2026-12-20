@@ -1,9 +1,9 @@
-﻿using FargowiltasSouls.Assets.ExtraTextures;
+﻿
 
 
 using FargowiltasSouls.Content.Buffs.Boss;
-using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
+using FargowiltasSouls.Content.Dusts;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -15,12 +15,11 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
-	public class MutantHeal : ModProjectile, IPixelatedPrimitiveRenderer
+    public class MutantHeal : ModProjectile
     {
-
+        public override string Texture => FargoTexture.Content.Bosses.MutantBoss.MutantHeal.KEY;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Mutant Heal");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 20;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -102,7 +101,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 {
                     ai0 -= 1;
 
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                     {
                         Projectile.Kill();
                         return;
@@ -135,11 +134,14 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     {
                         if (FargoSoulsUtil.HostCheck)
                         {
-                            Main.npc[ai0].life += Projectile.damage;
-                            Main.npc[ai0].HealEffect(Projectile.damage);
-                            if (Main.npc[ai0].life > Main.npc[ai0].lifeMax || Main.npc[ai0].life < 0) //for overflow avoidance
-                                Main.npc[ai0].life = Main.npc[ai0].lifeMax;
-                            Main.npc[ai0].netUpdate = true;
+                            if (Projectile.damage > 0)
+                            {
+                                Main.npc[ai0].life += Projectile.damage;
+                                Main.npc[ai0].HealEffect(Projectile.damage);
+                                if (Main.npc[ai0].life > Main.npc[ai0].lifeMax || Main.npc[ai0].life < 0) //for overflow avoidance
+                                    Main.npc[ai0].life = Main.npc[ai0].lifeMax;
+                                Main.npc[ai0].netUpdate = true;
+                            }
                             Projectile.Kill();
                         }
                     }
@@ -165,17 +167,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void OnKill(int timeLeft)
         {
-            /*int ai0 = (int)Projectile.ai[0];
-            if (ai0 > -1 && ai0 < Main.maxNPCs && Main.npc[ai0].active && Main.npc[ai0].type == ModContent.NPCType<Bosses.MutantBoss.MutantBoss>())
-            {
-                CombatText.NewText(Main.npc[ai0].Hitbox, CombatText.HealLife, Projectile.damage);
-            }*/
-
-            for (int i = 0; i < 5; i++)
-            {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0f, 0f, 0, default, 1.5f);
-                Main.dust[d].noGravity = true;
-            }
+            MutantDust.ExplosionDust(3, Projectile.position, Projectile.width, Projectile.height, 1f, velocityMult: 3);
         }
 
         public override Color? GetAlpha(Color lightColor)
@@ -183,47 +175,25 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             return (new Color(51, 255, 191, 210)) * Projectile.Opacity * 0.8f;
         }
 
+        private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
+            Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
+            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+
+            Shader.Apply();
+
+            Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+            FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 5);
+
+
             Texture2D texture = TextureAssets.Projectile[Type].Value;
-            #region Old drawcode
-            //int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            //int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            //Rectangle rectangle = new Rectangle(0, y3, texture2D13.Width, num156);
-            //Vector2 origin2 = rectangle.Size() / 2f;
-
-            //Color color26 = lightColor;
-            //color26 = Projectile.GetAlpha(color26);
-
-            //for (float i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i += 0.2f)
-            //{
-            //    Texture2D glow = texture2D13; //ModContent.Request<Texture2D>("FargowiltasSouls/Content/Projectiles/BossWeapons/PenetratorSpinGlow", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
-            //    Color color27 = color26; //Color.Lerp(new Color(255, 255, 0, 210), Color.Transparent, 0.4f);
-            //    color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
-            //    float scale = Projectile.scale;
-            //    scale *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
-            //    int max0 = (int)i - 1;//Math.Max((int)i - 1, 0);
-            //    if (max0 < 0)
-            //        continue;
-            //    Vector2 center = Vector2.Lerp(Projectile.oldPos[(int)i], Projectile.oldPos[max0], 1 - i % 1);
-            //    float smoothtrail = i % 1 * MathHelper.Pi / 6.85f;
-
-            //    center += Projectile.Size / 2;
-
-            //    Main.EntitySpriteDraw(
-            //        glow,
-            //        center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY),
-            //        null,
-            //        color27,
-            //        Projectile.rotation,
-            //        glow.Size() / 2,
-            //        scale,
-            //        SpriteEffects.None,
-            //        0);
-            //}
-            #endregion
             // Draw the base sprite.
-            Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, null, FargoSoulsUtil.AprilFools ? Color.Orange : Color.Cyan, Projectile.rotation, texture.Size() * 0.5f, Projectile.scale, SpriteEffects.None, 0);
+            Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, null, Color.Cyan, Projectile.rotation, texture.Size() * 0.5f, Projectile.scale, SpriteEffects.None, 0);
             return false;
         }
 
@@ -235,13 +205,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public static Color ColorFunction(float completionRatio)
         {
-            return Color.Lerp(FargoSoulsUtil.AprilFools ? Color.Orange : Color.Cyan, Color.Transparent, completionRatio) * 0.7f;
-        }
-        public void RenderPixelatedPrimitives(SpriteBatch spriteBatch)
-        {
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.BlobTrail");
-            FargoSoulsUtil.SetTexture1(FargosTextureRegistry.FadedStreak.Value);
-            PrimitiveRenderer.RenderTrail(Projectile.oldPos, new(WidthFunction, ColorFunction, _ => Projectile.Size * 0.5f, Pixelate: true, Shader: shader), 25);
+            return Color.Lerp(Color.Cyan, Color.Transparent, completionRatio) * 0.7f;
         }
     }
 }

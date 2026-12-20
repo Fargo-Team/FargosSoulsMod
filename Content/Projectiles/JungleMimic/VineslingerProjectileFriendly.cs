@@ -1,3 +1,4 @@
+ 
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
@@ -9,13 +10,11 @@ namespace FargowiltasSouls.Content.Projectiles.JungleMimic
 {
     public class VineslingerProjectileFriendly : ModProjectile
     {
+        public override string Texture => FargoTexture.Content.Projectiles.JungleMimic.VineslingerProjectileFriendly.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 4;
-
-            // DisplayName.SetDefault("Living Leaf Projectile");
         }
-
         public override void SetDefaults()
         {
             Projectile.width = 18;
@@ -25,7 +24,7 @@ namespace FargowiltasSouls.Content.Projectiles.JungleMimic
             Projectile.DamageType = DamageClass.Melee;
             Projectile.ignoreWater = false;
             Projectile.tileCollide = false;
-            AIType = 88;
+            AIType = ProjectileID.PurpleLaser;
             Projectile.timeLeft = 120;
         }
 

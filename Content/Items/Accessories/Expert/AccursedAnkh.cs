@@ -1,5 +1,5 @@
-﻿using FargowiltasSouls.Content.Bosses.CursedCoffin;
-using Microsoft.Xna.Framework;
+﻿
+using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -8,15 +8,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
 {
     public class AccursedAnkh : SoulsItem
     {
+        public override string Texture => FargoTexture.Content.Items.Accessories.Expert.AccursedAnkh.KEY;
         public override void SetStaticDefaults()
         {
-
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 10));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
-        public override int NumFrames => 10;
         public override void SetDefaults()
         {
             Item.width = 20;
@@ -38,7 +35,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
         {
             if (!player.HandPosition.HasValue)
                 return;
-            player.direction = (int)player.HorizontalDirectionTo(Main.MouseWorld);
+            player.direction = (int)player.DirectionTo(Main.MouseWorld).X.NonZeroSign();
             player.itemLocation = player.HandPosition.Value - Vector2.UnitX * 15 * player.direction;
             player.itemLocation -= Vector2.UnitY * player.gfxOffY;
         }

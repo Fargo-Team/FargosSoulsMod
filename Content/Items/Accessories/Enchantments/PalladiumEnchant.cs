@@ -1,9 +1,9 @@
-using FargowiltasSouls.Content.Items.Accessories.Forces;
-using FargowiltasSouls.Content.Projectiles.Souls;
+using Fargowiltas.Content.Items.Tiles;
+
+using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
+using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
-using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -33,28 +33,42 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddRecipeGroup("FargowiltasSouls:AnyPallaHead")
-            .AddIngredient(ItemID.PalladiumBreastplate)
-            .AddIngredient(ItemID.PalladiumLeggings)
-            .AddIngredient(ItemID.BatBat)
-            .AddIngredient(ItemID.SoulDrain)
-            .AddIngredient(ItemID.UndergroundReward)
+                .AddRecipeGroup("FargowiltasSouls:AnyPallaHead")
+                .AddIngredient(ItemID.PalladiumBreastplate)
+                .AddIngredient(ItemID.PalladiumLeggings)
+                .AddIngredient(ItemID.BatBat)
+                .AddIngredient(ItemID.SoulDrain)
+                .AddIngredient(ItemID.LifeCrystal, 3)
 
-            .AddTile(TileID.CrystalBall)
-            .Register();
+                .AddTile<EnchantedTreeSheet>()
+                .Register();
+        }
+        public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
+        {
+            damageClass = DamageClass.Generic;
+            tooltipColor = null;
+            scaling = null;
+            return PalladiumEffect.BaseDamage(Main.LocalPlayer);
         }
     }
     public class PalladiumHealing : AccessoryEffect
     {
         public override Header ToggleHeader => null;
+        public override void PostUpdateEquips(Player player)
+        {
+            player.IncrementCooldownTowards<PalladiumHealing>(-1, 0);
+        }
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
             if (!HasEffectEnchant(player))
                 return;
 
-            if (!player.onHitRegen)
+            var modPlayer = player.FargoSouls();
+            if (player.GetCooldown<PalladiumHealing>() == 0)
             {
-                player.AddBuff(BuffID.RapidHealing, Math.Min(LumUtils.SecondsToFrames(5), hitInfo.Damage / 3)); //heal time based on damage dealt, capped at 5sec
+                player.SetCooldown<PalladiumHealing>(60 * 6);
+                int lifesteal = player.ForceEffect<PalladiumHealing>() ? 10 : 6;
+                modPlayer.HealPlayer(lifesteal);
             }
         }
     }
@@ -62,28 +76,34 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
     {
         public override Header ToggleHeader => Header.GetHeader<EarthHeader>();
         public override int ToggleItemType => ModContent.ItemType<PalladiumEnchant>();
+        public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, player.ForceEffect<PalladiumEffect>() ? 320 : 160);
         public override void PostUpdateEquips(Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
+            if (modPlayer.PalladiumDisable > 0)
+                return;
+
             int increment = player.statLife - modPlayer.StatLifePrevious;
             if (increment > 0)
             {
-                modPlayer.PalladCounter += increment;
-                if (modPlayer.PalladCounter > 80)
+                player.IncrementCooldown<PalladiumEffect>(increment);
+
+                if (player.GetCooldown<PalladiumEffect>() >= 80)
                 {
-                    modPlayer.PalladCounter = 0;
+                    player.IncrementCooldownTowards<PalladiumEffect>(-80, 0);
                     if (player.whoAmI == Main.myPlayer && player.statLife < player.statLifeMax2)
                     {
-                        int damage = player.ForceEffect<PalladiumEffect>() ? 100 : 50;
                         Projectile.NewProjectile(player.GetSource_Accessory(player.EffectItem<PalladiumEffect>()), player.Center, -Vector2.UnitY, ModContent.ProjectileType<PalladOrb>(),
-                            FargoSoulsUtil.HighestDamageTypeScaling(player, damage), 10f, player.whoAmI, -1);
+                            BaseDamage(player), 10f, player.whoAmI, -1);
                     }
                 }
+
+                if (player.whoAmI == Main.myPlayer)
+                    CooldownBarManager.Activate("PalladiumEnchantHeal", FargoTexture.Content.Items.Accessories.Enchantments.PalladiumEnchant.Asset.Value, new(245, 172, 40),
+                        () => Main.LocalPlayer.GetCooldown<PalladiumEffect>() / 80f, default, true, activeFunction: player.HasEffect<PalladiumEffect>);
             }
 
-            if (player.ForceEffect<PalladiumEffect>() || modPlayer.TerrariaSoul)
-                player.onHitRegen = true;
         }
     }
 }

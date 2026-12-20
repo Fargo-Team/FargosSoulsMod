@@ -1,5 +1,5 @@
-﻿using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
+﻿
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
@@ -11,11 +11,10 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 {
     public class DeviRainHeart : ModProjectile
     {
-        public override string Texture => "FargowiltasSouls/Content/Projectiles/Masomode/FakeHeart";
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern.FakeHeart.KEY;
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Fake Heart");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -28,7 +27,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
             Projectile.timeLeft = 600;
-            CooldownSlot = 1;
+            CooldownSlot = ImmunityCooldownID.Bosses;
 
             Projectile.FargoSouls().DeletionImmuneRank = 1;
         }
@@ -49,11 +48,9 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             }
             else
             {
-                //Projectile.tileCollide = true;
-
                 if (++Projectile.ai[0] < 61)
                 {
-                    Projectile.velocity *= WorldSavingSystem.MasochistModeReal ? 1.06f : 1.05f;
+                    Projectile.velocity *= ModeHandler.MasochistMode ? 1.06f : 1.05f;
                 }
 
                 if (npc != null && Projectile.Center.Y > Main.player[npc.target].Center.Y + 280) //break when far below player
@@ -70,24 +67,9 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             return Color.White * Projectile.Opacity;
         }
 
-        /*public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough)
-        {
-            int ai1 = (int)Projectile.ai[1];
-            if (Projectile.ai[1] >= 0f && Projectile.ai[1] < 200f &&
-                Main.npc[ai1].active && Main.npc[ai1].type == ModContent.NPCType<DeviBoss>())
-            {
-                fallThrough = Projectile.Center.Y < Main.player[Main.npc[ai1].target].Center.Y + 160;
-            }
-
-            return base.TileCollideStyle(ref width, ref height, ref fallThrough);
-        }*/
-
         public override void OnKill(int timeLeft)
         {
             SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
-
-            //FargoSoulsUtil.HeartDust(Projectile.Center);
-
             for (int i = 0; i < 10; i++)
             {
                 int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GemAmethyst, 0f, 0f, 0, default, 2.5f);

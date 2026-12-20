@@ -1,0 +1,40 @@
+﻿ 
+using Terraria;
+using Terraria.Audio;
+using Terraria.ID;
+using Terraria.Localization;
+using Terraria.ModLoader;
+
+namespace FargowiltasSouls.Content.Buffs.Eternity
+{
+    public class IvyVenomBuff : ModBuff
+    {
+        public override string Texture => FargoTexture.Content.Buffs.Eternity.IvyVenomBuff.KEY;
+        public override void SetStaticDefaults()
+        {
+            Main.debuff[Type] = true;
+            BuffID.Sets.GrantImmunityWith[Type] = [BuffID.Venom];
+            Main.pvpBuff[Type] = true;
+        }
+
+        public override bool ReApply(Player player, int time, int buffIndex)
+        {
+            player.buffTime[buffIndex] += time;
+            return false;
+        }
+
+        public override void Update(Player player, ref int buffIndex)
+        {
+            player.FargoSouls().IvyVenom = true;
+        }
+
+        public override void Update(NPC npc, ref int buffIndex)
+        {
+            npc.FargoSouls().IvyVenom = true;
+            if (npc.FargoSouls().IvyVenomTime < 540)
+                npc.FargoSouls().IvyVenomTime += 1;
+            if (npc.buffTime[buffIndex] == 0)
+                npc.FargoSouls().IvyVenomTime = 0;
+        }
+    }
+}

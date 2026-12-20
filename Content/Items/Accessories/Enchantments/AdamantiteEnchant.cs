@@ -1,19 +1,15 @@
-using FargowiltasSouls.Content.Items.Accessories.Forces;
+using Fargowiltas.Content.Items.Tiles;
+
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
 using FargowiltasSouls.Content.Projectiles;
-using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.ModPlayers;
 using FargowiltasSouls.Core.Toggler.Content;
 
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using Mono.Cecil;
 using System;
 using System.Linq;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -48,10 +44,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddRecipeGroup("FargowiltasSouls:AnyAdamHead")
                 .AddIngredient(ItemID.AdamantiteBreastplate)
                 .AddIngredient(ItemID.AdamantiteLeggings)
-                .AddIngredient(ItemID.Boomstick)
+                .AddIngredient(ItemID.Gatligator)
                 .AddIngredient(ItemID.QuadBarrelShotgun)
-                .AddIngredient(ItemID.DarkLance)
-                .AddTile(TileID.CrystalBall)
+                .AddIngredient(ItemID.Shotgun)
+                .AddTile<EnchantedTreeSheet>()
                 .Register();
         }
     }
@@ -62,12 +58,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override int ToggleItemType => ModContent.ItemType<AdamantiteEnchant>();
 
         public override bool ExtraAttackEffect => true;
-        public const float SpreadCap = 17; // spread cap in DEGREES
+        public const float SpreadCap = 14; // spread cap in DEGREES
         public static bool CanBeAffected(Projectile projectile, Player player)
         {
             var modProj = projectile.FargoSouls();
             var modPlayer = player.FargoSouls();
-            return 
+            return
                 projectile.owner == Main.myPlayer && FargoSoulsUtil.OnSpawnEnchCanAffectProjectile(projectile, false)
                 && modProj.CanSplit && Array.IndexOf(FargoSoulsGlobalProjectile.NoSplit, projectile.type) <= -1
                 && projectile.aiStyle != ProjAIStyleID.Spear
@@ -86,19 +82,18 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 return;
             if (!modPlayer.HeldItemAdamantiteValid)
                 return;
-            float maxSpeed = player.ForceEffect<AdamantiteEffect>() ? 0.5f : 0.3f;
-            if (ProjectileID.Sets.CultistIsResistantTo[item.shoot])
+            float maxSpeed = player.ForceEffect<AdamantiteEffect>() ? 0.33f : 0.2f;
+            bool[] homing = ProjectileID.Sets.CultistIsResistantTo;
+            if (item.useAmmo > AmmoID.None && player.PickAmmo(item, out int type, out _, out _, out _, out _, true) && type > 0 && homing[type])
+                maxSpeed /= 2;
+            else if (item.useAmmo == AmmoID.None && homing[item.shoot])
                 maxSpeed /= 2;
 
             float ratio = Math.Max((float)modPlayer.AdamantiteSpread / SpreadCap, 0);
             modPlayer.AttackSpeed += maxSpeed * ratio;
 
-            if (player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("AdamantiteEnchantCharge", ModContent.Request<Texture2D>("FargowiltasSouls/Content/Items/Accessories/Enchantments/AdamantiteEnchant").Value, new(221, 85, 125),
-                () => (float)Main.LocalPlayer.FargoSouls().AdamantiteSpread / SpreadCap, activeFunction: player.HasEffectEnchant<AdamantiteEffect>, displayAtFull: true);
-
         }
-        public override void PostUpdateEquips(Player player)
+        public override void PostUpdate(Player player)
         {
             if (!HasEffectEnchant(player))
                 return;
@@ -113,14 +108,14 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 modPlayer.AdamantiteItem = player.HeldItem;
             }
 
-            int adaCap = (int)SpreadCap; 
+            int adaCap = (int)SpreadCap;
 
             const float incSeconds = 10;
             const float decSeconds = 1.5f;
             if (modPlayer.WeaponUseTimer > 0)
-                modPlayer.AdamantiteSpread += (adaCap / 60f) / incSeconds; //ada spread change per frame, based on total amount of seconds to reach cap
+                modPlayer.AdamantiteSpread = adaCap; //ada spread change per frame, based on total amount of seconds to reach cap
             else
-                modPlayer.AdamantiteSpread -= (adaCap / 60f) / decSeconds;
+                modPlayer.AdamantiteSpread = 0;
 
             if (modPlayer.AdamantiteSpread < 0)
                 modPlayer.AdamantiteSpread = 0;

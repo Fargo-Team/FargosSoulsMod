@@ -1,11 +1,9 @@
-﻿
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.Items.Accessories.Masomode;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Items.Accessories.Eternity;
+using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Rarities;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.Toggler.Content;
-using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
@@ -15,7 +13,6 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using Terraria.UI.Chat;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Souls
 {
@@ -23,23 +20,22 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     public class EternitySoul : FlightMasteryWings
     {
 
+        public override string Texture => FargoTexture.Content.Items.Accessories.Souls.EternitySoulNew.KEY;
         public override bool Eternity => true;
-        public override int NumFrames => 10;
 
-        public static int WingSlotID
-        {
-            get;
-            private set;
-        }
+        public override float DrawScaleMultiplier => 3f;
 
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
 
-            WingSlotID = Item.wingSlot;
-
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 10));
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(4, 6, 10));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
+        }
+        public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
+        {
+            DrawWings(ref drawInfo, ref drawData);
+            return false;
         }
 
         public override void SafeModifyTooltips(List<TooltipLine> tooltips)
@@ -54,10 +50,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             string description = Language.GetTextValue("Mods.FargowiltasSouls.Items.EternitySoul.Extra.Additional");
             description += "                                                                                                                                                       "; // blankspaces for consistent box size lmao
 
-            if (Main.GameUpdateCount % 5 == 0 || EternitySoulSystem.TooltipLines == null)
+            if ((Main.GameUpdateCount % 7 == 0 && !Main.gamePaused) || EternitySoulSystem.TooltipLines == null)
             {
                 EternitySoulSystem.TooltipLines = [];
-                for (int i = 0; i < linesToShow; i++)
+                for (int i = 0; i < 12; i++)
                 {
                     string line = Main.rand.NextFromCollection(EternitySoulSystem.Tooltips.Where(s => s.Length < description.Length).ToList());
                     if (EternitySoulSystem.TooltipLines.Contains(line)) // duplicate
@@ -76,19 +72,25 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             tooltips.Add(new TooltipLine(Mod, "FlavorText", Language.GetTextValue("Mods.FargowiltasSouls.Items.EternitySoul.Extra.Flavor")));
         }
 
+        private static WrapperShaderData<ShaderEffect.UI.Text.Parameters> UITextPulse;
         public override bool PreDrawTooltipLine(DrawableTooltipLine line, ref int yOffset)
         {
             if (line.Name == "FlavorText")
             {
-                Main.spriteBatch.End(); //end and begin main.spritebatch to apply a shader
-                Main.spriteBatch.Begin(SpriteSortMode.Immediate, null, null, null, null, null, Main.UIScaleMatrix);
-                ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.Text");
-                shader.TrySetParameter("mainColor", new Color(42, 42, 99));
-                shader.TrySetParameter("secondaryColor", FargowiltasSouls.EModeColor());
-                shader.Apply("PulseUpwards");
-                Utils.DrawBorderString(Main.spriteBatch, line.Text, new Vector2(line.X, line.Y), Color.White, 1); //draw the tooltip manually
-                Main.spriteBatch.End(); //then end and begin again to make remaining tooltip lines draw in the default way
-                Main.spriteBatch.Begin(SpriteSortMode.Deferred, null, null, null, null, null, Main.UIScaleMatrix);
+                Color emodeColor = FargowiltasSouls.EModeColor();
+                SpriteBatch sb = Main.spriteBatch;
+                UITextPulse ??= ShaderEffect.UI.Text.CreatePulseUpwards();
+                UITextPulse.Parameters.mainColor = new Color(42, 42, 99).ToVector3();
+                UITextPulse.Parameters.secondaryColor = emodeColor.ToVector3();
+
+                RasterizerState rasterizerState = sb.GraphicsDevice.RasterizerState;
+                Main.spriteBatch.End();
+                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, rasterizerState, UITextPulse.Shader, Main.UIScaleMatrix);
+                UITextPulse.Apply();
+                Utils.DrawBorderString(Main.spriteBatch, line.Text, new Vector2(line.X, line.Y), Color.White, 1);
+                //draw the tooltip manually
+                sb.End();
+                sb.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.None, rasterizerState, null, Main.UIScaleMatrix);
                 return false;
             }
             return true;
@@ -103,37 +105,25 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             Item.shieldSlot = 5;
             Item.defense = 100;
 
-            Item.useStyle = ItemUseStyleID.HoldUp;
-            Item.useTime = 180;
-            Item.useAnimation = 180;
-            Item.UseSound = SoundID.Item6;
-        }
+            Item.width = 146;
+            Item.height = 194;
 
+            Item.useStyle = ItemUseStyleID.HoldUp;
+            Item.useAnimation = 20;
+            Item.useTime = 20;
+            Item.autoReuse = true;
+            Item.channel = true;
+            Item.noUseGraphic = true;
+            Item.UseSound = SoundID.DD2_BetsyFlameBreath with { MaxInstances = 1, SoundLimitBehavior = Terraria.Audio.SoundLimitBehavior.IgnoreNew, Pitch = -1f, Volume = 2f };
+        }
+        public override bool CanUseItem(Player player) => SandsofTime.CanUse(player);
         public override void UseItemFrame(Player player) => SandsofTime.Use(player);
         public override bool? UseItem(Player player) => true;
 
         void PassiveEffect(Player player)
         {
-            BionomicCluster.PassiveEffect(player, Item);
-            AshWoodEnchant.PassiveEffect(player);
-
-            player.AddEffect<AmmoCycleEffect>(Item);
-
-            player.FargoSouls().WoodEnchantDiscount = true;
-
-            //cell phone
-            player.accWatch = 3;
-            player.accDepthMeter = 1;
-            player.accCompass = 1;
-            player.accFishFinder = true;
-            player.accDreamCatcher = true;
-            player.accOreFinder = true;
-            player.accStopwatch = true;
-            player.accCritterGuide = true;
-            player.accJarOfSouls = true;
-            player.accThirdEye = true;
-            player.accCalendar = true;
-            player.accWeatherRadio = true;
+            MasochistSoul.PassiveEffect(player, ModContent.GetInstance<MasochistSoul>().Item);
+            ModContent.GetInstance<TerrariaSoul>().UpdateVanity(player);
         }
 
         public override void UpdateInventory(Player player) => PassiveEffect(player);
@@ -143,36 +133,36 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             PassiveEffect(player);
 
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            //auto use, debuffs, mana up
             modPlayer.Eternity = true;
-            player.AddEffect<EternityTin>(Item);
 
             //UNIVERSE
             modPlayer.UniverseSoul = modPlayer.UniverseSoulBuffer = true;
-            //modPlayer.UniverseCore = true;
-            player.GetDamage(DamageClass.Generic) += 2.5f;
+            player.GetDamage(DamageClass.Generic) += 2.5f; //250%
+            player.GetCritChance(DamageClass.Generic) += 100; //100%
             player.AddEffect<UniverseSpeedEffect>(Item);
-            player.maxMinions += 20;
-            player.maxTurrets += 10;
-            //accessorys
 
+            if (modPlayer.MinionSlotsNonstack < 20 && modPlayer.MinionSlotsNonstack >= 0)
+                modPlayer.MinionSlotsNonstack = 20;
+            if (modPlayer.SentrySlotsNonstack < 10 && modPlayer.SentrySlotsNonstack >= 0)
+                modPlayer.SentrySlotsNonstack = 10;
+            player.kbGlove = true;
+            player.autoReuseGlove = true;
+            player.meleeScaleGlove = true;
             player.counterWeight = 556 + Main.rand.Next(6);
             player.yoyoGlove = true;
             player.yoyoString = true;
-
             player.manaFlower = true;
             player.manaMagnet = true;
             player.magicCuffs = true;
-            player.manaCost -= 0.5f;
 
             //DIMENSIONS
             player.statLifeMax2 *= 5;
-            player.buffImmune[BuffID.ChaosState] = true;
-            ColossusSoul.AddEffects(player, Item, 0, 0.4f, 15);
-            SupersonicSoul.AddEffects(player, Item, hideVisual);
-            FlightMasterySoul.AddEffects(player, Item);
-            TrawlerSoul.AddEffects(player, Item, hideVisual);
-            WorldShaperSoul.AddEffects(player, Item, hideVisual);
+            modPlayer.DimensionSoul = true;
+            ColossusSoul.AddEffects(player, ModContent.GetInstance<DimensionSoul>().Item, 0, 0.4f, 8);
+            SupersonicSoul.AddEffects(player, ModContent.GetInstance<DimensionSoul>().Item, hideVisual);
+            FlightMasterySoul.AddEffects(player, ModContent.GetInstance<DimensionSoul>().Item);
+            TrawlerSoul.AddEffects(player, ModContent.GetInstance<DimensionSoul>().Item, hideVisual);
+            WorldShaperSoul.AddEffects(player, ModContent.GetInstance<DimensionSoul>().Item, hideVisual);
 
             //TERRARIA
             ModContent.GetInstance<TerrariaSoul>().UpdateAccessory(player, hideVisual);
@@ -183,14 +173,14 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(null, "UniverseSoul")
-            .AddIngredient(null, "DimensionSoul")
-            .AddIngredient(null, "TerrariaSoul")
-            .AddIngredient(null, "MasochistSoul")
+            .AddIngredient<UniverseSoul>()
+            .AddIngredient<DimensionSoul>()
+            .AddIngredient<MasochistSoul>()
+            .AddIngredient<TerrariaSoul>()
 
-            .AddIngredient(null, "EternalEnergy", 30)
+            .AddIngredient<EternalEnergy>(30)
 
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddTile<CrucibleCosmosSheet>()
 
             .Register();
         }
@@ -210,26 +200,28 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             string[] startsWithFilter = Language.GetTextValue("Mods.FargowiltasSouls.Items.EternitySoul.Extra.StartsWithFilter").Split("|", StringSplitOptions.RemoveEmptyEntries);
             string[] containsFilter = Language.GetTextValue("Mods.FargowiltasSouls.Items.EternitySoul.Extra.ContainsFilter").Split("|", StringSplitOptions.RemoveEmptyEntries);
 
-            foreach (Recipe recipe in Main.recipe.Where(r => r.createItem != null && r.createItem.ModItem is BaseSoul))
+            foreach (Recipe recipe in Main.recipe.Where(r => r.createItem != null && r.createItem.ModItem is EternitySoul))
             {
                 foreach (Item item in recipe.requiredItem)
                 {
                     if (item.ModItem is ModItem modItem)
                     {
-                        var tooltips = modItem.Tooltip.Value.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries) // trim lines start with whitespace
-                            .Where(line => !startsWithFilter.Any(line.StartsWith) && !containsFilter.Any(line.Contains)); // filter flavor text or undesired lines
+                        string tooltipToSplit = modItem.Tooltip.Value;
+
+                        string ruminateKey = $"Mods.FargowiltasSouls.Items.{modItem.Name}.RuminateTooltip";
+                        string rumination = Language.GetTextValue(ruminateKey);
+                        if (rumination != ruminateKey)
+                            tooltipToSplit = rumination;
+
+                        var tooltips = tooltipToSplit.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries) // trim lines start with whitespace
+                            .Where(line => !startsWithFilter.Any(line.StartsWith) && !containsFilter.Any(line.Contains)); // filter flavor text or undesired lines including stat lines
 
                         Tooltips.AddRange(tooltips);
                     }
                 }
             }
+
         }
-    }
-    public class EternityTin : AccessoryEffect
-    {
-        public override Header ToggleHeader => Header.GetHeader<EternityHeader>();
-        public override int ToggleItemType => ModContent.ItemType<EternitySoul>();
-        
     }
 
 }

@@ -1,20 +1,21 @@
-﻿using Terraria;
+﻿ 
+using Terraria;
 using Terraria.ID;
 
 namespace FargowiltasSouls.Content.Items.Dyes
 {
     public class LifeDye : SoulsItem
     {
-        //public override string Texture => "FargowiltasSouls/Content/Items/Dyes/LifeDye";
+        public override string Texture => FargoTexture.Content.Items.Dyes.LifeDye.KEY;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Heavenly Dye");
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 3;
+
+            Item.ResearchUnlockCount = 3;
         }
 
         public override void SetDefaults()
         {
-            Item.maxStack = 99;
+            Item.maxStack = Item.CommonMaxStack;
             Item.rare = ItemRarityID.Orange;
             Item.width = 20;
             Item.height = 20;
@@ -24,16 +25,15 @@ namespace FargowiltasSouls.Content.Items.Dyes
 
     public class WillDye : SoulsItem
     {
-        //public override string Texture => "FargowiltasSouls/Content/Items/Dyes/LifeDye";
+        public override string Texture => FargoTexture.Content.Items.Dyes.WillDye.KEY;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Willpower Dye");
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 3;
+            Item.ResearchUnlockCount = 3;
         }
 
         public override void SetDefaults()
         {
-            Item.maxStack = 99;
+            Item.maxStack = Item.CommonMaxStack;
             Item.rare = ItemRarityID.Orange;
             Item.width = 20;
             Item.height = 20;
@@ -43,16 +43,15 @@ namespace FargowiltasSouls.Content.Items.Dyes
 
     public class GaiaDye : SoulsItem
     {
-        //public override string Texture => "FargowiltasSouls/Content/Items/Dyes/LifeDye";
+        public override string Texture => FargoTexture.Content.Items.Dyes.GaiaDye.KEY;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Gaia Dye");
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 3;
+            Item.ResearchUnlockCount = 3;
         }
 
         public override void SetDefaults()
         {
-            Item.maxStack = 99;
+            Item.maxStack = Item.CommonMaxStack;
             Item.rare = ItemRarityID.Orange;
             Item.width = 20;
             Item.height = 20;

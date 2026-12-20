@@ -1,10 +1,10 @@
-﻿using FargowiltasSouls.Content.Buffs.Masomode;
+﻿using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -17,7 +17,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Dungeon Guardian");
             Main.projFrames[Projectile.type] = Main.npcFrameCount[NPCID.DungeonGuardian];
         }
 
@@ -30,13 +29,19 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.aiStyle = -1;
-            CooldownSlot = 1;
+            //CooldownSlot = ImmunityCooldownID.Bosses;
 
             Projectile.timeLeft = 600;
             Projectile.hide = true;
-            Projectile.light = 0.5f;
 
             Projectile.FargoSouls().DeletionImmuneRank = 1;
+        }
+
+        bool deathchamp;
+        public override void OnSpawn(IEntitySource source)
+        {
+            if (source is EntitySource_Parent parent && parent.Entity is NPC sourceNPC && sourceNPC.type == ModContent.NPCType<ShadowChampion>())
+                deathchamp = true;
         }
 
         public override void AI()
@@ -65,31 +70,30 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
                 int dust = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Blood, 0, 0, 100, default, 2f);
                 Main.dust[dust].noGravity = true;
             }
-
-            if (!Main.dedServ)
-                Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.velocity / 3, ModContent.Find<ModGore>(Mod.Name,
-                Main.rand.NextBool() ? "Gore_54" : "Gore_55").Type, Projectile.scale);
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            target.AddBuff(BuffID.Darkness, 300);
-            if (WorldSavingSystem.EternityMode)
+            if (deathchamp)
             {
-                target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 300);
-                target.AddBuff(BuffID.Blackout, 300);
-                target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
-                target.AddBuff(ModContent.BuffType<LethargicBuff>(), 300);
+                target.AddBuff(BuffID.Obstructed, 60);
             }
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.guardBoss, NPCID.DungeonGuardian))
-                target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 300);
+            else
+            {
+                if (ModeHandler.EternityMode)
+                {
+                    target.AddBuff(ModContent.BuffType<BoneFractureBuff>(), 300);
+                    if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.guardBoss, NPCID.DungeonGuardian))
+                        target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 300);
+                }
+            }
         }
 
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture2D13 = TextureAssets.Npc[NPCID.DungeonGuardian].Value;
 
-            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, texture2D13);
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, Color.Lerp(lightColor, Color.White, 0.5f), texture2D13);
             return false;
         }
     }

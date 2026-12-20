@@ -1,15 +1,13 @@
 ﻿
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Buffs.Souls;
-using FargowiltasSouls.Content.Items.Accessories.Masomode;
-using FargowiltasSouls.Content.Items.Accessories.Souls;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
+using Terraria.Graphics.Effects;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -33,11 +31,27 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             Item.rare = ItemRarityID.Purple;
             Item.value = 400000;
         }
+        private void ResetStardust(Player player)
+        {
+            player.FargoSouls().StardustQuickswap = true;
+            player.AddBuff(ModContent.BuffType<TimeStopCDBuff>(), 10 * 60);
+        }
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             player.AddEffect<StardustMinionEffect>(Item);
             player.AddEffect<StardustEffect>(Item);
+            if (!player.FargoSouls().StardustQuickswap)
+            {
+                if (player.HasBuff<TimeStopCDBuff>() && (player.buffTime[player.FindBuffIndex(ModContent.BuffType<TimeStopCDBuff>())] < 10 * 60))
+                {
+                    ResetStardust(player);
+                }
+                else
+                {
+                    ResetStardust(player);
+                }
+            }
         }
 
         public override void AddRecipes()
@@ -46,15 +60,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             .AddIngredient(ItemID.StardustHelmet)
             .AddIngredient(ItemID.StardustBreastplate)
             .AddIngredient(ItemID.StardustLeggings)
-            //stardust wings
-            //.AddIngredient(ItemID.StardustPickaxe);
-            .AddIngredient(ItemID.StardustCellStaff) //estee pet
+            .AddIngredient(ItemID.StardustCellStaff)
             .AddIngredient(ItemID.StardustDragonStaff)
             .AddIngredient(ItemID.RainbowCrystalStaff)
-            //MoonlordTurretStaff
-
-
-            .AddTile(TileID.LunarCraftingStation)
+            .AddTile<EnchantedTreeSheet>()
             .Register();
         }
     }
@@ -87,27 +96,16 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             {
                 player.buffImmune[ModContent.BuffType<TimeFrozenBuff>()] = true;
 
-                if (modPlayer.freezeLength > 0 && Main.netMode != NetmodeID.Server)
+                if (modPlayer.freezeLength > 0 && !Main.dedServ)
                 {
-                    ManagedScreenFilter filter = ShaderManager.GetFilter("FargowiltasSouls.Invert");
-                    filter.SetFocusPosition(player.Center);
-                    if (modPlayer.freezeLength > 60)
+                    if (modPlayer.freezeLength > 60) // TODO: hohwohwo how the fuck do i sync it with other clients
                     {
-                        filter.Activate();
+                        TimeFrozenFilter.Activate(player.Center);
                     }
 
                     if (SoulConfig.Instance.ForcedFilters && Main.WaveQuality == 0)
                         Main.WaveQuality = 1;
                 }
-
-                /*for (int i = 0; i < Main.maxPlayers; i++)
-                {
-                    Player p = Main.player[i];
-                    if (p.active && !p.dead && !p.ghost && !p.HasEffect<StardustEffect>())
-                    {
-                        p.AddBuff(ModContent.BuffType<TimeFrozenBuff>(), modPlayer.freezeLength);
-                    }
-                }*/
 
                 for (int i = 0; i < Main.maxNPCs; i++)
                 {
@@ -122,16 +120,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     if (p.active && !(p.minion && !ProjectileID.Sets.MinionShot[p.type]) && !p.FargoSouls().TimeFreezeImmune && p.FargoSouls().TimeFrozen == 0)
                     {
                         p.FargoSouls().TimeFrozen = modPlayer.freezeLength;
-
-                        /*if (p.owner == Player.whoAmI && p.friendly && !p.hostile)
-                        {
-                            //p.maxPenetrate = 1;
-                            if (!p.usesLocalNPCImmunity && !p.usesIDStaticNPCImmunity)
-                            {
-                                p.usesLocalNPCImmunity = true;
-                                p.localNPCHitCooldown = 1;
-                            }
-                        }*/
                     }
                 }
 
@@ -170,8 +158,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     cooldownInSeconds = 75;
                 if (modPlayer.TerrariaSoul)
                     cooldownInSeconds = 60;
-                if (modPlayer.Eternity)
-                    cooldownInSeconds = 30;
                 player.ClearBuff(ModContent.BuffType<TimeFrozenBuff>());
                 for (int i = 0; i < Main.maxPlayers; i++)
                 {

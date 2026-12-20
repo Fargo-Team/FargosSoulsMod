@@ -9,11 +9,6 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
 {
     public class PlasmaArrow : ModProjectile
     {
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Plasma Arrow");
-            //DisplayName.AddTranslation(GameCulture.Chinese, "等离子矢");
-        }
         public override void SetDefaults()
         {
             Projectile.width = 15;
@@ -80,7 +75,6 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
                 dust.velocity = Vector2.Normalize(dust.position - Projectile.Center) * Main.rand.Next(20);
                 dust.noGravity = true;
             }
-            target.AddBuff(BuffID.WitheredArmor, 600);
             target.AddBuff(BuffID.Confused, 600);
         }
     }

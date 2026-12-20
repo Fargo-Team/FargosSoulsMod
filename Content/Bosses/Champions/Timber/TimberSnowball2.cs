@@ -1,5 +1,4 @@
-using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
@@ -14,7 +13,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Snowball");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -30,7 +28,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
             Projectile.tileCollide = false;
             Projectile.coldDamage = true;
             Projectile.scale = 2f;
-            CooldownSlot = 1;
+            CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
         public override void AI()
@@ -59,9 +57,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
-                target.AddBuff(BuffID.Chilled, 180);
-            target.AddBuff(BuffID.Frostburn, 180);
+            if (ModeHandler.EternityMode)
+                FargoSoulsUtil.AddDebuffFixedDuration(target, BuffID.Chilled, 180);
+            //FargoSoulsUtil.AddDebuffFixedDuration(target, BuffID.Frostburn, 180);
         }
 
         public override void OnKill(int timeLeft)

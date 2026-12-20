@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.Projectiles.Masomode;
+﻿ 
+using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
@@ -10,9 +11,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantSpearMagical : MutantSpearThrown
     {
-        public override string Texture => FargoSoulsUtil.AprilFools ?
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantSpear_April" :
-            "FargowiltasSouls/Content/Projectiles/BossWeapons/Penetrator";
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.FinalUpgrades.Penetrator.KEY;
 
         public override void SetDefaults()
         {

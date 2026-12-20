@@ -1,0 +1,24 @@
+using Fargowiltas;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
+
+namespace FargowiltasSouls.Content.Buffs.Eternity
+{
+    public class RushJobBuff : ModBuff
+    {
+        public override string Texture => FargoTexture.Content.Buffs.Eternity.RushJobBuff.KEY;
+        public override void SetStaticDefaults()
+        {
+            Main.debuff[Type] = true;
+            Main.buffNoTimeDisplay[Type] = true;
+            BuffID.Sets.NurseCannotRemoveDebuff[Type] = true;
+        }
+
+        public override void Update(Player player, ref int buffIndex)
+        {
+            if (FargoUtils.AnyBossAlive() && player.buffTime[buffIndex] < 10)
+                player.buffTime[buffIndex] = 10;
+        }
+    }
+}

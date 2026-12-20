@@ -1,7 +1,5 @@
-﻿using FargowiltasSouls.Content.Projectiles.BossWeapons;
-using Microsoft.Xna.Framework;
-using System.Collections.Generic;
-using System.Linq;
+﻿
+using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -10,28 +8,23 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 {
     public class TheSmallSting : SoulsItem
     {
+        public override string Texture => FargoTexture.Content.Items.Weapons.BossDrops.TheSmallSting.KEY;
         public override void SetStaticDefaults()
         {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
             ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<HiveStaff>();
-            // DisplayName.SetDefault("The Small Sting");
-            /* Tooltip.SetDefault("Uses darts for ammo" +
-                "\n50% chance to not consume ammo" +
-                "\nStingers will stick to enemies, hitting the same spot again will deal extra damage" +
-                "\n'Repurposed from the abdomen of a defeated foe..'"); */
         }
 
         public override void SetDefaults()
         {
-            Item.damage = 45;
-            Item.crit = 0;
+            Item.damage = 30;
+            Item.crit = 10;
             Item.DamageType = DamageClass.Ranged;
             Item.useTime = 36;
             Item.useAnimation = 36;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.noMelee = true;
             Item.knockBack = 1.5f;
-            Item.value = 50000;
+            Item.value = Item.sellPrice(0, 2);
             Item.rare = ItemRarityID.Orange;
             Item.autoReuse = true;
             Item.shoot = ModContent.ProjectileType<SmallStinger>();
@@ -55,7 +48,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
         }
 
         // Remove the Crit Chance line because of a custom crit method
-        public override void SafeModifyTooltips(List<TooltipLine> tooltips) => tooltips.Remove(tooltips.FirstOrDefault(line => line.Name == "CritChance" && line.Mod == "Terraria"));
+        //public override void SafeModifyTooltips(List<TooltipLine> tooltips) => tooltips.Remove(tooltips.FirstOrDefault(line => line.Name == "CritChance" && line.Mod == "Terraria"));
 
         //make them hold it different
         public override Vector2? HoldoutOffset() => new Vector2(-10, 0);

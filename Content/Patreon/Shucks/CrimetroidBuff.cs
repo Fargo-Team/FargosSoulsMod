@@ -1,5 +1,4 @@
-﻿using Microsoft.Xna.Framework;
-using Terraria;
+﻿using Terraria;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Patreon.Shucks
@@ -8,8 +7,6 @@ namespace FargowiltasSouls.Content.Patreon.Shucks
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Baby Crimetroid");
-            // Description.SetDefault("The Baby is following you");
             Main.buffNoTimeDisplay[Type] = true;
             Main.vanityPet[Type] = true;
         }

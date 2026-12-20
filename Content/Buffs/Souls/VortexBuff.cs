@@ -1,11 +1,12 @@
-﻿using Terraria;
-using Terraria.ID;
+﻿ 
+using Terraria;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Buffs.Souls
 {
     public class VortexBuff : ModBuff
     {
+        public override string Texture => FargoTexture.Content.Buffs.Souls.VortexBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.buffNoSave[Type] = true;

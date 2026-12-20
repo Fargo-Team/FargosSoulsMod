@@ -1,14 +1,9 @@
-using Fargowiltas.Common.Configs;
-using FargowiltasSouls.Assets.ExtraTextures;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.Champions.Life;
 using FargowiltasSouls.Content.Bosses.Champions.Terra;
 using FargowiltasSouls.Content.Bosses.Lifelight;
-using FargowiltasSouls.Content.Bosses.VanillaEternity;
-using FargowiltasSouls.Content.Projectiles.ChallengerItems;
+using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -22,9 +17,9 @@ namespace FargowiltasSouls.Content.Projectiles
 {
     public class GlowRingHollow : ModProjectile
     {
+        public override string Texture => FargoTexture.Content.Projectiles.GlowRingHollow.KEY;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Glow Ring");
             ProjectileID.Sets.DrawScreenCheckFluff[Projectile.type] = 2400;
         }
 
@@ -111,7 +106,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
                 case 5: //mutant subphase transition
                     Projectile.FargoSouls().TimeFreezeImmune = true;
-                    color = FargoSoulsUtil.AprilFools ? Color.Red : new Color(51, 255, 191);
+                    color = new Color(51, 255, 191);
                     maxTime = 120;
                     radius = 1200 * (float)Math.Cos(Math.PI / 2 * Projectile.localAI[0] / maxTime);
                     alphaModifier = -1;
@@ -147,7 +142,7 @@ namespace FargowiltasSouls.Content.Projectiles
                             Projectile.Center = npc.Center;
 
                             maxTime = npc.localAI[2] == 1 ? 30 : 60;
-                            if (WorldSavingSystem.MasochistModeReal)
+                            if (ModeHandler.MasochistMode)
                                 maxTime = (int)(maxTime / 1.5f);
 
                             if (npc.ai[1] == 0)
@@ -232,7 +227,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         color = Color.DeepPink;
                         maxTime = 30;
                         alphaModifier = 3;
-                        NPC npc = FargoSoulsUtil.NPCExists(Projectile.ai[2], ModContent.NPCType<LifeChallenger>());
+                        NPC npc = FargoSoulsUtil.NPCExists(Projectile.ai[2], ModContent.NPCType<Lifelight>());
                         if (npc != null)
                         {
                             Projectile.Center = npc.Center;
@@ -244,7 +239,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 case 12: //terra champ tell
                     {
                         color = Color.OrangeRed;
-                        maxTime = 300 - 90;
+                        maxTime = 60;
                         alphaModifier = Projectile.localAI[0] > maxTime / 2 ? 10 : 1;
 
                         NPC npc = FargoSoulsUtil.NPCExists(Projectile.ai[1], ModContent.NPCType<TerraChampion>());
@@ -286,11 +281,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         color = Color.Red;
                         radius = DecrepitAirstrikeNuke.ExplosionDiameter / 2;
                         maxTime = (int)Projectile.ai[1];
-                        if (Projectile.timeLeft > maxTime)
-                        {
-                            Projectile.timeLeft = maxTime; //otherwise doesn't dissappear faster with ninja, ninja scales timeLeft tick speed
-                        }
-                        alphaModifier = 3;
+                        alphaModifier = 1;
                     }
                     break;
 
@@ -299,6 +290,15 @@ namespace FargowiltasSouls.Content.Projectiles
                         color = Color.Red;
                         maxTime = 15;
                         alphaModifier = 3;
+                        radius = Projectile.ai[1] * (float)Math.Sqrt(Math.Sin(Math.PI / 2 * Projectile.localAI[0] / maxTime));
+                    }
+                    break;
+
+                case 16: //dumbass patreon name effect
+                    {
+                        color = Color.Aqua;
+                        maxTime = 15;
+                        alphaModifier = 1;
                         radius = Projectile.ai[1] * (float)Math.Sqrt(Math.Sin(Math.PI / 2 * Projectile.localAI[0] / maxTime));
                     }
                     break;
@@ -354,9 +354,10 @@ namespace FargowiltasSouls.Content.Projectiles
             //spriteBatch.End(); spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
             return false;
         }
+        private static Core.WrapperShaderData<Core.AssetReferences.Assets.Effects.Shaders.DestroyerCircleTelegraph.Parameters> DestroyerCircleShader;
         public void DrawDestroyerTelegraph()
         {
-            bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+            bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
             Color color = Color.DeepSkyBlue;
             if (!recolor)
                 color = Color.Red;
@@ -366,27 +367,31 @@ namespace FargowiltasSouls.Content.Projectiles
             float radius = texture.Width * Projectile.scale / 2;
 
             var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargosTextureRegistry.Techno1Noise;
+            var diagonalNoise = FargoTexture.Noise.Techno1Noise.Asset;
             if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
                 return;
             var maxOpacity = 0.3f * Projectile.Opacity * (Main.mouseTextColor / 255f) * 0.9f;
 
-            ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.DestroyerCircleTelegraph");
-            borderShader.TrySetParameter("colorMult", 7.35f);
-            borderShader.TrySetParameter("time", Main.GlobalTimeWrappedHourly);
-            borderShader.TrySetParameter("radius", radius);
-            borderShader.TrySetParameter("anchorPoint", auraPos);
-            borderShader.TrySetParameter("screenPosition", Main.screenPosition);
-            borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-            borderShader.TrySetParameter("maxOpacity", maxOpacity);
-            borderShader.TrySetParameter("color", color.ToVector4());
+            DestroyerCircleShader ??= Core.AssetReferences.Assets.Effects.Shaders.DestroyerCircleTelegraph.CreateAutoloadPass();
+
+            DestroyerCircleShader.Parameters.time = Main.GlobalTimeWrappedHourly;
+            DestroyerCircleShader.Parameters.radius = radius;
+            DestroyerCircleShader.Parameters.anchorPoint = auraPos;
+            DestroyerCircleShader.Parameters.screenPosition = Main.screenPosition;
+            DestroyerCircleShader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+            DestroyerCircleShader.Parameters.maxOpacity = maxOpacity;
+            DestroyerCircleShader.Parameters.color = color.ToVector4();
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
 
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, DestroyerCircleShader.Shader, Main.GameViewMatrix.TransformationMatrix);
+
+            DestroyerCircleShader.Apply();
+
             Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
+
             Main.spriteBatch.End();
             Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
         }

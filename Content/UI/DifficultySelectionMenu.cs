@@ -1,34 +1,15 @@
-﻿using FargowiltasSouls.Assets.UI;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.Items.Accessories.Essences;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
-using FargowiltasSouls.Content.Items.Accessories.Masomode;
-using FargowiltasSouls.Content.Projectiles.Souls;
+﻿using Fargowiltas.Content.UI;
 using FargowiltasSouls.Content.UI.Elements;
-using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.ModPlayers;
-using FargowiltasSouls.Core.Toggler;
-using Humanizer;
-using Microsoft.CodeAnalysis.Options;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Graphics;
-using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Reflection;
-using System.Text.RegularExpressions;
 using Terraria;
-using Terraria.GameContent;
 using Terraria.GameContent.Creative;
 using Terraria.GameContent.UI.Elements;
-using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.Localization;
-using Terraria.ModLoader;
 using Terraria.UI;
-using static FargowiltasSouls.Content.UI.Elements.DifficultyOption;
 
 namespace FargowiltasSouls.Content.UI
 {
@@ -52,7 +33,7 @@ namespace FargowiltasSouls.Content.UI
         public static MethodInfo JourneyMode_SetValue;
         public override void OnLoad()
         {
-            JourneyMode_SetValue = typeof(CreativePowers.DifficultySliderPower).GetMethod("SetValueKeyboardForced", LumUtils.UniversalBindingFlags);
+            JourneyMode_SetValue = typeof(CreativePowers.DifficultySliderPower).GetMethod("SetValueKeyboardForced", FargoSoulsUtil.UniversalBindingFlags);
         }
         public override void UpdateUI()
         {
@@ -66,7 +47,7 @@ namespace FargowiltasSouls.Content.UI
         }
         public override void OnClose()
         {
-            
+
         }
         public void UpdateElements()
         {

@@ -5,7 +5,7 @@ AbomBoss: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.AbomBoss.DisplayName}"
-		SpawnInfo: Spawn by using [i:FargowiltasSouls/AbomsCurse]
+		SpawnInfo: Spawn by using [i:FargowiltasSouls/AbomsCurse].
 		DespawnMessage: Abominationn sees no worthy opponent...
 		KilledAllMessage: Abominationn has destroyed everyone.
 	}
@@ -18,7 +18,7 @@ TrojanSquirrel: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.TrojanSquirrel.DisplayName}"
-		SpawnInfo: Spawn by using [i:FargowiltasSouls/SquirrelCoatofArms]
+		SpawnInfo: Spawn by using [i:FargowiltasSouls/SquirrelCoatofArms].
 		DespawnMessage: Trojan Squirrel returns to its squirrel clan...
 	}
 }
@@ -138,7 +138,7 @@ BrainIllusion.DisplayName: Brain of Cthulhu
 BrainIllusion2.DisplayName: Brain of Cthulhu
 BrainIllusionAttack.DisplayName: Brain of Cthulhu
 CreeperGutted.DisplayName: Gutted Creeper
-CrystalLeaf.DisplayName: Crystal Leaf
+CrystalLeaf.DisplayName: Plantera Spore
 DetonatingBubble.DisplayName: Mods.FargowiltasSouls.NPCs.DetonatingBubble.DisplayName
 DetonatingBubbleEX.DisplayName: Detonating Bubble
 GelatinSlime.DisplayName: Crystal Slime
@@ -148,10 +148,11 @@ MutantBoss_April.DisplayName: Godkiller Yharim
 
 MutantBoss: {
 	DisplayName: Mutant
+	SurviveText: Survive!
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.MutantBoss.DisplayName}"
-		SpawnInfo: Throw [i:FargowiltasSouls/AbominationnVoodooDoll] into a pool of lava while Abominationn is alive in Mutant's presence.
+		SpawnInfo: Spawn by using [i:FargowiltasSouls/MutantsCurse].
 		DespawnMessage: Mutant seals its power once more...
 		KilledAllMessage: Mutant has eviscerated everyone under its hands.
 	}
@@ -201,7 +202,7 @@ MutantBoss: {
 		Random39: YOU WILL BECOME NAUGHT BUT MEMORIES!
 		Random40: I WILL MAKE SURE THERE IS NOTHING LEFT TO BURY!
 		Random41: THE VERY FIRES OF HELL CANNOT COMPARE!
-		Random42: I think your cells are a bit too far apart. How \'bout I fix that for you?
+		Random42: I think your cells are a bit too far apart. How 'bout I fix that for you?
 		Random43: I will tear apart your very atoms.
 		Random44: You are like a child, braying before an eternal god.
 		Random45: I'll stain those souls with your blood.
@@ -251,7 +252,7 @@ MutantBoss: {
 		Quote19: If you don't dodge this, you deserve it.
 		Quote20: Why am I using this?
 		Quote21: Can you keep up?
-		Quote22: No matter how many times you fight this battle, you will never win! I am a cruel god of eternity. I wield the branches of Yggdrasil and Ragnorak, the swirling brimstone of Calamity, the ceaseless shadows of Sacred Tools, the blue-tinted Magicks, the hallowed Spirits of arcane lands, the soaring power of ascended Avalon, the all-powerful blessing of the Ultraseer's Nova, the awakened essence of lost Ancients, the all-searing light and shade of the radiant universal Split, the world warping machines and city shaping tools of Lui, and the cosmic convergence that harkens the Old God's Hunt!
+		Quote22: No matter how many times you fight this battle, you will never win! I am a cruel god of eternity. I wield the branches of Yggdrasil and Ragnarok, the swirling brimstone of Calamity, the ceaseless shadows of Sacred Tools, the blue-tinted Magicks, the hallowed Spirits of arcane lands, the soaring power of ascended Avalon, the all-powerful blessing of the Ultraseer's Nova, the awakened essence of lost Ancients, the all-searing light and shade of the radiant universal Split, the world warping machines and city shaping tools of Lui, and the cosmic convergence that harkens the Old God's Hunt!
 		Quote23: Nature unites against you.
 		Quote24: The Empress' Excel Assault!
 		Quote25: You thought I was done?
@@ -259,7 +260,7 @@ MutantBoss: {
 		Quote27: DIE, FOOLISH TERRARIAN! THEY SAID THERE WAS 3 END BRINGERS, BUT I AM THE FOURTH, A BREAKER OF REALITY! HELL DOESN'T ACCEPT SCUM LIKE YOU, SO SUFFER FOREVER IN MY ENDLESS ONSLAUGHT OF INFINITE POWER, THE POTENTIAL OF ETERNITIES STRETCHED TO THE ABSOLUTE MAXIMUM APOTHEOSES! YOUR UNHOLY SOUL SHALL BE CONSUMED BY DEPTHS LOWER THAN THE DEEPEST REACHES OF HELL!
 		Quote28: I CONTROL THE POWER THAT HAS REACHED FROM THE FAR ENDS OF THE UNIVERSE, UNITING DIMENSIONS, MANIPULATING TERRARIA, SLAYING MASOCHISTS, AND JUDGING HEAVENS! FOR CENTURIES I HAVE TRAINED FOR ONE GOAL ONLY: PURGE THE WORLD OF THE UNWORTHY, SLAY THE WEAK, AND BRING FORTH TRUE POWER. IN THE HIGHEST REACHES OF HEAVEN, MY BROTHER RULES OVER THE SKY! SOON, ALL OF TERRARIA WILL BE PURGED OF THE UNWORTH AND A NEW AGE WILL START! A NEW AGE OF AWESOME! A GOLDEN AGE WHERE ONLY ABSOLUTE BEINGS EXIST!DEATH, INFERNO, TIDE; I AM THE OMEGA AND THE ALPHA, THE BEGINNING AND THE END! ALMIGHTY POWER; REVELATIONS.ABSOLUTE BEING, ABSOLUTE PURITY.
 		Quote29: WITHIN THE FOOLISH BANTERINGS OF THE MORTAL WORLD I HAVE ACHIEVED POWER THAT WAS ONCE BANISHED TO THE EDGE OF THE GALAXY! I BRING FORTH CALAMITIES, CATASTROPHES, AND CATACLYSM; ELDRITCH POWERS DERIVED FROM THE ABSOLUTE WORD OF FATE. FEEL MY UBIQUITOUS WRATH DRIVE YOU INTO THE GROUND AS A WORLD SHAPER DRIVES HIS WORLD INTO REALITY!
-		Quote30: THE SHARPSHOOTER'S EYE PALES IN COMPARISON OF MY PERCEPTION OF REALITY! BERSERKERS RAGE NAUGHT BUT A BUNNIES! OLYMPIANS A MINOR GOD, ARCH WIZARDS A POSER! A MASTERY OF FLIGHT, THE IRON WILL OF A COLOSSUS; BOTH ELEMENTARY CONCEPTS! A CONJUROR BUT A PEDDLING MAGICIAN, A TRAWLER, A SLIVER COMPARED TO MY LIFE MASTERY? SUPERSONIC SPEED, LIGHTSPEED TIME! GLORIOUS LIGHT SHALL ELIMINATE YOU, YOU FOOLISH BUFFOON!!
+		Quote30: THE SHARPSHOOTER'S EYE PALES IN COMPARISON OF MY PERCEPTION OF REALITY! BERSERKER'S RAGE IS NAUGHT BUT A BUNNIES! VAGABOND'S A MINOR GOD, ARCH WIZARD'S A POSER! A MASTERY OF FLIGHT, THE IRON WILL OF A COLOSSUS; BOTH ELEMENTARY CONCEPTS! A CONJUROR BUT A PEDDLING MAGICIAN, A TRAWLER, A SLIVER COMPARED TO MY LIFE MASTERY? SUPERSONIC SPEED, LIGHTSPEED TIME! GLORIOUS LIGHT SHALL ELIMINATE YOU, YOU FOOLISH BUFFOON!!
 		Quote31: AAAAAAAAAAAAAAAAAAAAAAAAAA
 		Quote32: I have not a single regret in my existence!
 		Quote33: Oh, right... my revive...
@@ -276,7 +277,7 @@ DeviBoss: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.DeviBoss.DisplayName}"
-		SpawnInfo: Spawn by using [i:FargowiltasSouls/DevisCurse]
+		SpawnInfo: Spawn by using [i:FargowiltasSouls/DevisCurse].
 		DespawnMessage: Deviantt bores of the battle...
 		KilledAllMessage: Deviantt is satisfied with its show of love.
 	}
@@ -291,17 +292,18 @@ DeviBoss: {
 		Reject1: Show you're tough enough and I won't mind, but not a second before!
 		Reject2: Here, you can have this back.
 		Reject3: Let's get this show back on the road!
+		Maso: Nah, who am I kidding? Get outta here!
 	}
 }
 
 ShadowOrbNPC.DisplayName: Shadow Orb
 
-LifeChallenger: {
+Lifelight: {
 	DisplayName: Lifelight
 
 	BossChecklistIntegration: {
-		EntryName: "{$Mods.FargowiltasSouls.NPCs.LifeChallenger.DisplayName}"
-		SpawnInfo: Spawn by using [i:FargowiltasSouls/FragilePixieLamp] in the Hallow at day.
+		EntryName: "{$Mods.FargowiltasSouls.NPCs.Lifelight.DisplayName}"
+		SpawnInfo: Spawn by using [i:FargowiltasSouls/CrystallineEffigy] in the Hallow at day.
 		DespawnMessage: Lifelight fades away...
 	}
 
@@ -318,6 +320,8 @@ BanishedBaron: {
 	}
 
 	Slurp: slurp
+	Weather: Hurricane
+	FablesTitle: Imperfect Mimicry
 }
 
 CursedCoffin: {
@@ -325,12 +329,12 @@ CursedCoffin: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.CursedCoffin.DisplayName}"
-		SpawnInfo: Awoken by using [i:FargowiltasSouls/CoffinSummon] in a special chamber in the Pyramid
+		SpawnInfo: Defeat 2 Vagrant Souls, spawned from [i:FargowiltasSouls/CursedUrn] Urns in the underground Desert, and then challenge in a special chamber in the Pyramid. Use [i:FargowiltasSouls/CursedArtifact] to resummon.
 		DespawnMessage: The Cursed Coffin burrows back into the sandy depths...
 	}
 }
 
-CursedSpirit.DisplayName: Cursed Spirit
+CursedSpirit.DisplayName: Cursed Soulmass
 DetonatingBubbleNPC.DisplayName: Detonating Bubble
 StardustMinion.DisplayName: Stardust Minion
 StardustDragon.DisplayName: Stardust Dragon
@@ -382,8 +386,12 @@ CursedCoffinInactive.DisplayName: Mysterious Coffin
 UnconsciousDeviantt: {
 	DisplayName: ???
 	Unconscious: ...
-	UnconsciousChatButton: Check for a pulse
-	Introduction: Huh? Am I okay? I guess my totally planned falling out of the sky trick looked like it hurt. I'm {0}, your new (and way cooler than the other) guide! Take these before you head off, I'm sure they'll be useful to you!
+	Button1: Poke
+	Button2: Continue
+	Button3: Okay!
+	Hat1: Ow, jeez, my head! What's with all the gravity here?
+	Hat2: W-wait, where's...? Uh, hey, you! You look sentient. Help me find my hat, and I'll make it worth your while!
+	HatReward: Matthew, there you are! Thanks for finding him. I was beginning to worry that nasty Eridanus kidnapped him... you know him, right?
 }
 
 ReleasedMutant: {
@@ -392,3 +400,73 @@ ReleasedMutant: {
 	TalkToHim: Who are you?
 	Introduction: You've already heard of me. But who are you? No, not your name, I don't really care. I'm asking how much money you're willing to spend on my wares.
 }
+
+ReleasedAbom: {
+	DisplayName: ???
+	Chat: Am I ok? What? Oh, that was all part of the plan! The plan that YOU ruined! Oh, forget it.
+	TalkToHim: Who are you?
+	Introduction: I kill people. I dont care about anything else. im just like get that fucking guy right now
+}
+
+Tyrantlion: {
+	DisplayName: Tyrantlion
+
+	BossChecklistIntegration: {
+		EntryName: "{$Mods.FargowiltasSouls.NPCs.Tyrantlion.DisplayName}"
+		SpawnInfo: Spawns after a while during a [i:Fargowiltas/ForbiddenScarab]Sandstorm, or can be spawned using [i:FargowiltasSouls/PortableAntColony].
+		DespawnMessage: Tyrantlion burrows back into the sand...
+		KilledAllMessage: Tyrantlion has protected its colony.
+	}
+}
+
+BloodPuddle.DisplayName: Blood Puddle
+SoulVortex.DisplayName: Soul Vortex
+CactusMimic.DisplayName: Cactus Mimic
+BowlingSpit.DisplayName: Spit Ball
+TavernkeepPortal.DisplayName: Tavernkeep Portal
+GoblinFlag.DisplayName: Goblin Flag
+GoblinBarrel.DisplayName: Goblin Barrel
+AbomCage.DisplayName: Caged Abominationn
+VagrantSoul.DisplayName: Vagrant Soul
+ShadowMaster.DisplayName: Shadow Master
+Harpoyle.DisplayName: Harpoyle
+
+Escarghost: {
+	DisplayName: Escarghost
+
+	BossChecklistIntegration: {
+		EntryName: "{$Mods.FargowiltasSouls.NPCs.Escarghost.DisplayName}"
+		SpawnInfo: Spawns after a while during a [i:Fargowiltas/WeatherBalloon]Blizzard, or can be spawned using [i:FargowiltasSouls/SlimyBranch].
+		DespawnMessage: Escarghost vanishes between the mist..
+		KilledAllMessage: Escarghost has led all to be lost in the mist.
+	}
+}
+
+Flonx.DisplayName: Flonx
+Flunx.DisplayName: Flunx
+GoblinFlagAura.DisplayName: Goblin Flag Aura
+SnowElemental.DisplayName: Snow Elemental
+Wendidog.DisplayName: Wendidog
+Chipmunk.DisplayName: Chipmunk
+SquirrelSquire.DisplayName: Squirrel Squire
+Bungus.DisplayName: Bungus
+SquirrelMage.DisplayName: Squirrel Mage
+Beehive.DisplayName: Beehive
+SquirrelBrute.DisplayName: Squirrel Brute
+
+DragonSnatcher: {
+	DisplayName: Dragon Snatcher
+
+	BossChecklistIntegration: {
+		EntryName: "{$Mods.FargowiltasSouls.NPCs.DragonSnatcher.DisplayName}"
+		SpawnInfo: Found in dens in the Underground Jungle, or can be spawned using [i:FargowiltasSouls/DragonSeed].
+		DespawnMessage: Dragon Snatcher returns to its den...
+		KilledAllMessage: Dragon Snatcher has devoured every player.
+	}
+}
+
+BabySnatcher.DisplayName: Baby Snatcher
+FaceMonsterHead.DisplayName: Face Monster
+ChipmunkAcorn.DisplayName: Chipmunk Acorn
+BrokenHero.DisplayName: Broken Hero
+Matthew.DisplayName: Matthew

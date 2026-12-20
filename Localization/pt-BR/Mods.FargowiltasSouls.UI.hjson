@@ -1,88 +1,158 @@
-SoulTogglerButton: Habilitador de Efeitos
-Standard: Modo Normal
-Eternity: Modo Eternidade
-Masochist: Modo Masoquista
+// SoulToggler: Effect Toggles
+// ActiveSkillMenu: Active Skills
+// CraftingTreeMenu: Crafting Tree
+
+DeviQuestBoard: {
+	// Menu: Quest Board
+	// Title: Quest Board
+	// InfoBlank: Select a Quest!
+	// TaskButton: Tasks
+	// RewardButton: Rewards
+	// SubmitButton: Submit
+	// TasksHeader: Current Tasks
+	// RewardsHeader: Completion Rewards
+}
+
+StatSheet: {
+	// AttackSpeed: Attack Speed: {0}%
+	// SummonCritical: Summon Critical: {0}%
+}
+
+// Biomes.SquirrelWorkshop: Squirrel Workshop
+// Standard: Standard Mode
+// Eternity: Eternity Mode
+// EternityShort: Eternity
+// Masochist: Masochist Mode
+// MasochistShort: Masochist
 EternityEnabled: Modo Eternidade está ativado
 MasochistEnabled: Modo Masoquista está ativado
-EternityDisabled: Modo Eternidade está desativado
-LeftClickEnable: Botão esquerdo para ativar
-RightClickSelectDifficulty: Botão direito para selecionar a dificuldade
-HoldShift: Segure Shift para ler sobre
-Close: Fechar
-OpenKeybinds: Abrir botões vínculados
+// EternityDisabled: Eternity Mode is disabled
+// LeftClickEnable: Left Click to enable
+// RightClickSelectDifficulty: Right Click to select difficulty
+// HoldShift: Hold Shift to read more
+// Close: Close
+// OpenKeybinds: Open Keybinds
+// ActiveSkillMenuButton: Open Active Skills
+// ModName: "[c/00FFFF:Fargo's Souls] "
+// ThreatTeleportDeny: Defeat the current threat before you can teleport here!
 
 TitleLinks: {
 	// Patreon: Patreon
 	// Github: Github
 }
 
-ExpandedStandard:
-	'''
-	Desabilita os modos Masoquista e Eternidade.
-	Dificuldade do mundo (perito, mestre) não muda.
-	'''
-ExpandedEternity:
-	'''
-	[c/00FFFF:Um novo modo acima do perito para veteranos do Terraria. A experiência pretendida do Fargo's]
-	Mundo deve estar no Modo perito
-	Habilita o Modo Masoquista caso o mundo esteja na dificuldade mestre ou superior 
-	'''
-ExpandedMasochist:
-	'''
-	[c/33ffbe:Um desafio bônus extremamente intenso. É altamente recomendado que jogue o Modo Eternidade primeiro!]
-	Mundo deve estar na dificuldade mestre ou superior
-	Habilita o Modo Eternidade caso o mundo esteja na dificuldade perito
-	'''
-EternityOption:
-	'''
-	[c/00FFFF:Um novo modo acima do perito para veteranos do Terraria. A experiência pretendida do Fargo's.]
-	Coloca a dificuldade do mundo no Modo Perito
-	'''
-MasochistOption:
-	'''
-	[c/33ffbe:Um desafio bônus extremamente intenso. É altamente recomendado que jogue o Modo Eternidade primeiro!]
-	Coloca a dificuldade do mundo no Modo Mestre
-	'''
-ExpandedFeatures:
-	'''
-	Características do Modo Eternidade incluem:
+Controls: {
+	// LeftClick: Left Click
+	// RightClick: Right Click
+}
 
-	-Retrabalha chefes e inimigos, os tornando mais poderosos
-	-Habilita itens do Modo Mestre
-	-Novos itens exclusivos ao Modo Eternidade
-	-Deviantt providencia um kit de iniciante e dicas baseadas em sua progressão
-	-Melhora as estatistícas básicas e limita a redução de danos do jogador para 75%
-	-Efeitos negativos acabam mais rapidamente quando você não ataca, efeitos negativos não podem te matar exceto no Modo Masoquista 
-	-Muda a funcionalidade e a força de certos itens
+// EternityDescriptionShort: The intended Fargo experience. (Requires Expert Mode)
+// MasochistDescriptionShort: Extremely intense bonus challenge. (Requires Eternity & Master Mode)
+/* ExpandedStandard:
 	'''
-MasochistMultiplayer: -No Masoquista multiplayer, cada jogador pode reviver apenas uma vez por luta
-SavedToSlot: Habilitações salvas para o conjunto personalizado {0}!
-NoTogglesFound: Nenhuma habilitação encontrada no conjunto {0}.
-TurnAllTogglesOff: Desligar todas as habilitações
-TurnAllTogglesOn: Ligar todas as habilitações
-SomeEffectsPreset: Conjunto de alguns efeitos
-MinimalEffectsPreset: Conjunto de efeitos mínimos
-CustomPreset: Conjunto personalizado {0} (botão direito para salvar)
-// Reload button is currently removed
-ReloadToggles: Recarregar habilitações (Botão direito para resetar)
-NoToggles: Nenhum efeito equipado para habilitar!
-DisplayAll: Mostrar todos
-DisplayEquipped: Mostrar equipados
-SearchText: Procurar...
-MainMenu: Fargo's
-DisabledUnequipped: Desabilitado: Não equipado
-ActiveSkills: Habilidades ativas
-AvailableSkills: Habilidades disponíveis
-SelectDifficulty: Selecionar dificuldade
-NoRespawn: Renascimento impedido: Apenas um renascimento permitido no Modo Masoquista Multiplayer!
-/* NoDLC:
-	'''
-	WARNING: You are playing Fargo's Souls Mod with the Calamity Mod without the compatibility mod!
-	We highly recommend you to install the "Calamity - Fargo's Souls DLC" mod for compatibility between these mods before proceeding!
-	The DLC mod also adds new content and optional Eternity reworks for Calamity bosses!
+	Disables Eternity or Masochist Mode.
+	World difficulty (Expert, Master) remains unchanged.
 	''' */
-/* NoMusic:
+/* ExpandedEternity:
 	'''
-	WARNING: Fargo's Music Mod not found!
-	Please install Fargo's Music Mod for the full experience!
+	[c/00FFFF:A new mode above Expert for Terraria veterans. The intended Fargo experience.]
+	World must be in Expert Mode
+	Enables Masochist Mode if world is in Master Mode or above
 	''' */
+/* ExpandedMasochist:
+	'''
+	[c/33ffbe:An extremely intense bonus challenge mode. It is highly recommended to play Eternity Mode first!]
+	World must be in Master Mode or above
+	Enables Eternity Mode if world is in Expert Mode
+	''' */
+/* EternityOption:
+	'''
+	[c/00FFFF:A new mode above Expert for Terraria veterans. The intended Fargo experience.]
+	Sets world difficulty to Expert Mode
+	''' */
+/* MasochistOption:
+	'''
+	[c/33ffbe:An extremely intense bonus challenge mode. It is highly recommended to play Eternity Mode first!]
+	Sets world difficulty to Master Mode
+	''' */
+/* ExpandedFeatures:
+	'''
+	Eternity features include:
+
+	-Reworks bosses, enemies, and other mechanics
+	-Enables Master Mode drops
+	-New Eternity-exclusive item drops
+	-Deviantt provides a starter pack and progress-based advice
+	-Improves base stats and you always respawn at max life
+	-Player damage reduction now scales multiplicatively, rather than additively
+	-Debuffs wear off faster when not attacking, you cannot die to damage over time debuffs
+	-Changes the functionality and strength of certain items
+	''' */
+// MasochistMultiplayer: -In Masochist multiplayer, each player can only respawn once per bossfight
+// SavedToSlot: Toggles saved to custom set {0}!
+// NoTogglesFound: No toggles found in custom set {0}.
+// TurnAllTogglesOff: Turn all toggles off
+// TurnAllTogglesOn: Turn all toggles on
+// SomeEffectsPreset: Some effects preset
+// MinimalEffectsPreset: Minimal effects preset
+// CustomPreset: Custom preset {0} (right click to save)
+// NoToggles: No toggleable effects equipped!
+// DisplayAll: Display All
+// DisplayEquipped: Display Equipped
+// SearchText: Search...
+// MainMenu: Fargo's
+// BaronMenu: Riptide
+// SelectDifficulty: Select Difficulty
+// NoRespawn: Respawn prevented: Only one respawn per boss in {0} multiplayer!
+// GameModeCategory: Game Modes
+/* TogglesEternity:
+	'''
+	Toggles the Eternity Mode, which overhauls many parts of the game. 
+	If combined with Master Mode, toggles Masochist Mode.
+	''' */
+// SquirrelWorkshop: Squirrel Workshop
+// TogglesSquirrelWorkshop: Toggles the Squirrel Workshop, an early-game dungeon.
+// SnatcherDen: Snatcher Dens
+// TogglesSnatcherDen: Toggles the Snatcher Dens, a small underground Jungle miniboss structure.
+// SquirrelWorkshopGen: Constructing a squirrely hideout...
+// ChestLootChanges: Chest Loot Changes
+// TogglesChestLootChanges: Toggles various changes to chest loot.
+// ChestLootChangesGen: Adding shinies to containers...
+
+EModeAdvisor: {
+	// Summon: Summon Method
+	// NoneText: No Recommendations
+	// NoDeviTip: Umm... I can't think of any good advice for this one. Sorry!
+	// NotUnlockedDevi_0: Um, let's come back to this one later!
+	// NotUnlockedDevi_1: I'm not sure you're ready for this one...
+	// NotUnlockedDevi_2: This one's a problem for future you!
+	// NotUnlockedDevi_3: I'll get back to you later on this one...
+	// DeviPoke_0: Hey!
+	// DeviPoke_1: Quit it!
+	// DeviPoke_2: Stop!
+	// DeviPoke_3: Knock it off!
+	// AbomPoke: ...
+	// EqualEntry: Can be fought interchangeably with:
+	// Defeated: You have defeated this foe!
+}
+
+Categories: {
+	// Movement: Movement
+	// Combat: Combat
+	// Melee: Melee
+	// Ranged: Ranged
+	// Magic: Magic
+	// Summon: Summoner
+}
+
+ActiveSkillsUI: {
+	// ActiveSkills: Active Skills
+	// AvailableSkills: Available Skills
+	// DisabledUnequipped: Disabled: Not equipped
+	// DragSkill: Drag Skill
+	// UnbindSkill: Unbind Skill
+	// Unbound: Unbound
+	// SkillUnbound: Skill is not bound!
+	// SkillBound: Skill is bound to {0}!
+	// SkillUnequipped: Skill is not equipped!
+}

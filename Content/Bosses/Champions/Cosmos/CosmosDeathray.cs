@@ -1,7 +1,8 @@
-﻿using Fargowiltas.NPCs;
+﻿using System;
+using Fargowiltas.Content.NPCs.DevianttNPC;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using Microsoft.Xna.Framework;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -11,19 +12,13 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 {
     public class CosmosDeathray : BaseDeathray
     {
-        public override string Texture => "FargowiltasSouls/Content/Projectiles/Deathrays/ShadowDeathray";
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.ShadowDeathray.KEY;
         public CosmosDeathray() : base(20, drawDistance: 3600) { }
-
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-
-            // DisplayName.SetDefault("Cosmic Deathray");
-        }
 
         public override void SetDefaults()
         {
             base.SetDefaults();
+            CooldownSlot = ImmunityCooldownID.Bosses;
             Projectile.friendly = true;
             Projectile.trap = true;
         }
@@ -42,15 +37,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             {
                 Projectile.velocity = -Vector2.UnitY;
             }
-            /*if (Main.npc[(int)Projectile.ai[1]].active && Main.npc[(int)Projectile.ai[1]].type == ModContent.NPCType<CosmosChampion>())
-            {
-                
-            }
-            else
-            {
-                Projectile.Kill();
-                return;
-            }*/
+
             if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
             {
                 Projectile.velocity = -Vector2.UnitY;
@@ -60,8 +47,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                 Vector2 spawnPos = Projectile.Center;
                 if (Projectile.ai[0] == 0f)
                     spawnPos += Projectile.velocity * 3000;
-                SoundEngine.PlaySound(SoundID.Item12, spawnPos);
-                SoundEngine.PlaySound(SoundID.Item14, spawnPos);
+                SoundEngine.PlaySound(SoundID.Item91 with { Volume = 0.75f }, spawnPos);
             }
             float num801 = 1f;
             Projectile.localAI[0] += 1f;
@@ -78,10 +64,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             float num804 = Projectile.velocity.ToRotation();
             //num804 += Projectile.ai[0];
             Projectile.rotation = num804 - 1.57079637f;
-            //float num804 = Main.npc[(int)Projectile.ai[1]].ai[3] - 1.57079637f + Projectile.ai[0];
-            //if (Projectile.ai[0] != 0f) num804 -= (float)Math.PI;
-            //Projectile.rotation = num804;
-            //num804 += 1.57079637f;
             Projectile.velocity = num804.ToRotationVector2();
             float num805 = 3f;
             float num806 = Projectile.width;
@@ -123,21 +105,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                 dust.velocity *= 0.5f;
                 Main.dust[num813].velocity.Y = -Math.Abs(Main.dust[num813].velocity.Y);
             }
-            //DelegateMethods.v3_1 = new Vector3(0.3f, 0.65f, 0.7f);
-            //Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.velocity * Projectile.localAI[1], (float)Projectile.width * Projectile.scale, new Utils.PerLinePoint(DelegateMethods.CastLight));
 
             Projectile.position -= Projectile.velocity;
 
             if (Projectile.scale == 1f)
             {
-                /*for (int i = 0; i < 150; i++)
-                {
-                    int d = Dust.NewDust(Projectile.position + Projectile.velocity * Main.rand.NextFloat(array3[0]),
-                        Projectile.width, Projectile.height, 229, 0f, 0f, 0, default(Color), 1.5f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 6f;
-                }*/
-
                 Projectile.FargoSouls().GrazeCD = 0;
             }
         }
@@ -152,8 +124,69 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            target.AddBuff(ModContent.BuffType<Buffs.Masomode.CurseoftheMoonBuff>(), 360);
+            target.AddBuff(ModContent.BuffType<FlamesoftheUniverseBuff>(), 120);
             hasHit = true;
         }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            return false;
+        }
+        /*private static Core.WrapperShaderData<ShaderEffect.Trails.EridanusDeathray.Parameters> Shader;
+        public override bool PreDraw(ref Color lightColor)
+        {
+            if (Projectile.hide)
+                return false;
+
+            Vector2 laserEnd = Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.UnitY) * Projectile.localAI[1] * 1.1f;
+
+            Vector2 initialDrawPoint = Projectile.Center - Projectile.velocity.SafeNormalize(Vector2.UnitY) * 100;
+            Vector2[] baseDrawPoints = new Vector2[80];
+            for (int i = 0; i < baseDrawPoints.Length; i++)
+            {
+                baseDrawPoints[i] = Vector2.Lerp(initialDrawPoint, laserEnd, i / (float)(baseDrawPoints.Length - 1f));
+                float dif = Projectile.localAI[1] * 1.1f / baseDrawPoints.Length;
+                if (offsets[i] == Vector2.Zero)
+                {
+                    offsets[i] = Main.rand.NextVector2Circular(dif * 0.5f, dif * 0.5f);
+                }
+                Vector2 offsetDir = offsets[i] - baseDrawPoints[i];
+                offsetDir.Normalize();
+                Vector2 spinny = Vector2.UnitX.RotatedBy(MathF.Tau * Main.GlobalTimeWrappedHourly * 60f / 57);
+                spinny *= MathF.Sin(MathF.Tau * (i % 4) * Main.GlobalTimeWrappedHourly * 60f / 67);
+                baseDrawPoints[i] += offsets[i] + 0.1f * dif * spinny;
+            }
+
+
+            Shader ??= ShaderEffect.Trails.EridanusDeathray.CreateAutoloadPass();
+            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+            Shader.Parameters.laserDirection = Projectile.velocity;
+
+            Shader.Apply();
+
+            Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Noise.CracksNoise.Asset.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+            FargoSoulsUtil.RenderTrail(baseDrawPoints, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 80, blendState: BlendState.AlphaBlend);
+
+
+            return false;
+        }
+
+        public float WidthFunction(float trailInterpolant)
+        {
+            return 1.1f * Projectile.width * Projectile.scale / 2;
+        }
+
+
+        public static Color ColorFunction(float trailInterpolant)
+        {
+            Color color = Color.DarkMagenta;
+            color.A = 100;
+            return color;
+        }
+        public Vector2[] offsets = new Vector2[80];*/
     }
 }

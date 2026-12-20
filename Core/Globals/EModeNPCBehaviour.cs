@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Core.NPCMatching;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System.Collections.Generic;
@@ -20,10 +19,10 @@ namespace FargowiltasSouls.Core.Globals
 
         public sealed override bool AppliesToEntity(NPC entity, bool lateInstantiation)
         {
-            return lateInstantiation && Matcher.Satisfies(entity.type);
+            return lateInstantiation && Matcher.Satisfies(entity.type); // IF THIS NULL ERRORS, Load has an override without calling Base. Load NEEDS to call Base for the Matcher.
         }
 
-        public override void Load()
+        public override void Load() // If this is overridden, call base.Load() !!!
         {
             Matcher = CreateMatcher();
             base.Load();
@@ -39,11 +38,11 @@ namespace FargowiltasSouls.Core.Globals
         public override GlobalNPC NewInstance(NPC target)
         {
             TryLoadSprites(target);
-            if (!WorldSavingSystem.EternityVanillaBehaviour && target.ModNPC == null)
+            if (!ModeHandler.EternityVanillaBehaviour && target.ModNPC == null)
             {
                 return null;
             }
-            return WorldSavingSystem.EternityMode && Matcher.Satisfies(target.type) ? base.NewInstance(target) : null;
+            return ModeHandler.EternityMode && Matcher.Satisfies(target.type) ? base.NewInstance(target) : null;
         }
 
         public bool FirstTick = true; //trying to set this false on spawn before it triggers results in a null instance error and other issues, assumedly because of the NewInstance method, so don't do that
@@ -60,7 +59,7 @@ namespace FargowiltasSouls.Core.Globals
             }
             if (!RunEmodeAI)
             {
-                return false;
+                return base.PreAI(npc);
             }
             return SafePreAI(npc);
         }
@@ -82,7 +81,7 @@ namespace FargowiltasSouls.Core.Globals
         {
             base.ModifyHitByItem(npc, player, item, ref modifiers);
 
-            if (!WorldSavingSystem.EternityMode)
+            if (!RunEmodeAI)
                 return;
 
             SafeModifyHitByItem(npc, player, item, ref modifiers);
@@ -94,7 +93,7 @@ namespace FargowiltasSouls.Core.Globals
         {
             base.ModifyHitByProjectile(npc, projectile, ref modifiers);
 
-            if (!WorldSavingSystem.EternityMode)
+            if (!RunEmodeAI)
                 return;
 
             SafeModifyHitByProjectile(npc, projectile, ref modifiers);
@@ -109,9 +108,9 @@ namespace FargowiltasSouls.Core.Globals
         {
             base.OnHitByItem(npc, player, item, hit, damageDone);
 
-            if (!WorldSavingSystem.EternityMode)
+            if (!RunEmodeAI)
                 return;
-
+            OnHitByAnything(npc, player, hit, damageDone);
             SafeOnHitByItem(npc, player, item, hit, damageDone);
             // ModifyHitByAnything(npc, player, hit);
         }
@@ -121,22 +120,20 @@ namespace FargowiltasSouls.Core.Globals
         {
             base.OnHitByProjectile(npc, projectile, hit, damageDone);
 
-            if (!WorldSavingSystem.EternityMode)
+            if (!RunEmodeAI)
                 return;
-
+            OnHitByAnything(npc, Main.player[projectile.owner], hit, damageDone);
             SafeOnHitByProjectile(npc, projectile, hit, damageDone);
             // ModifyHitByAnything(npc, Main.player[projectile.owner], ref damage, ref knockback, ref crit);
         }
 
 
-        protected static void NetSync(NPC npc, bool onlySendFromServer = true)
+        protected static void NetSync(NPC npc, bool sendFromServer = true)
         {
-            if (onlySendFromServer && Main.netMode != NetmodeID.Server)
+            if (Main.netMode == NetmodeID.SinglePlayer || (sendFromServer == true && Main.netMode == NetmodeID.MultiplayerClient) || (sendFromServer == false && Main.netMode == NetmodeID.Server))
                 return;
 
-            //npc.GetGlobalNPC<NewEModeGlobalNPC>().NetSync(npc);
-            if (Main.netMode != NetmodeID.SinglePlayer)
-                NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npc.whoAmI);
+            NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npc.whoAmI);
         }
 
         /// <summary>
@@ -146,7 +143,7 @@ namespace FargowiltasSouls.Core.Globals
         {
             if (!Main.dedServ)
             {
-                bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+                bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
                 if (recolor || FargowiltasSouls.Instance.LoadedNewSprites)
                 {
                     FargowiltasSouls.Instance.LoadedNewSprites = true;
@@ -160,7 +157,7 @@ namespace FargowiltasSouls.Core.Globals
         #region Sprite Loading
         protected static Asset<Texture2D> LoadSprite(string texture)
         {
-            if (ModContent.RequestIfExists("FargowiltasSouls/Assets/ExtraTextures/Resprites/" + texture, out Asset<Texture2D> asset, AssetRequestMode.ImmediateLoad))
+            if (ModContent.RequestIfExists("FargowiltasSouls/Assets/Textures/EModeResprites/" + texture, out Asset<Texture2D> asset, AssetRequestMode.ImmediateLoad))
             {
                 return asset;
             }

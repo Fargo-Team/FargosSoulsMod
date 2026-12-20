@@ -13,16 +13,17 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 {
     public abstract class BaseEnchant : SoulsItem
     {
+        public override string Texture => $"{Mod.Name}/Assets/Textures/Content/Items/Accessories/Enchantments/{Name}";
         public abstract Color nameColor { get; }
         public bool IsAccessory = false;
         public string wizardEffect()
         {
-            string key = $"Mods.{Mod.Name}.WizardEffect.{Name.Replace("Enchantment", "").Replace("Enchant", "")}";
+            string key = $"Mods.{Mod.Name}.Items.{Name}.WizardEffect";
             if (!Language.Exists(key)) // if there's no localization entry
-                return Language.GetTextValue($"Mods.FargowiltasSouls.WizardEffect.NoUpgrade");
+                return Language.GetTextValue($"Mods.FargowiltasSouls.Items.NoUpgrade");
             string text = Language.GetTextValue(key);
             if (text.Length <= 1) //if it's empty
-                return Language.GetTextValue($"Mods.FargowiltasSouls.WizardEffect.NoUpgrade");
+                return Language.GetTextValue($"Mods.FargowiltasSouls.Items.NoUpgrade");
             return text;
         }
 
@@ -31,7 +32,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             base.SetStaticDefaults();
 
             ItemID.Sets.ItemNoGravity[Type] = true;
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
         }
 
         public override void SafeModifyTooltips(List<TooltipLine> tooltips)
@@ -52,13 +52,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 if (localSoulsPlayer.ForceEffect(Type))
                 {
                     if (wizardEffect().Length != 0)
-                        tooltips.Add(new TooltipLine(Mod, "wizard", $"{Language.GetTextValue($"Mods.FargowiltasSouls.WizardEffect.Active")} [i:{ModContent.ItemType<WizardEnchant>()}]: " + wizardEffect()));
+                        tooltips.Add(new TooltipLine(Mod, "wizard", $"{Language.GetTextValue($"Mods.FargowiltasSouls.Items.Active")} [i:{ModContent.ItemType<WizardEnchant>()}]: " + wizardEffect()));
                 }
                 else
                 {
                     if (wizardEffect().Length != 0)
                     {
-                        tooltips.Add(new TooltipLine(Mod, "wizard", $"{Language.GetTextValue($"Mods.FargowiltasSouls.WizardEffect.Inactive")} [i:{ModContent.ItemType<WizardEnchant>()}]: " + wizardEffect()));
+                        tooltips.Add(new TooltipLine(Mod, "wizard", $"{Language.GetTextValue($"Mods.FargowiltasSouls.Items.Inactive")} [i:{ModContent.ItemType<WizardEnchant>()}]: " + wizardEffect()));
                         tooltips[tooltips.Count - 1].OverrideColor = Color.Gray;
                     }
                 }
@@ -93,12 +93,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             {
                 for (int j = 0; j < 12; j++)
                 {
-                    Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 1f;
+                    Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 4f;
                     float modifier = 0.5f + ((float)Math.Sin(drawTimer / 30f) / 6);
-                    Color glowColor = Color.Lerp(Color.Blue with { A = 0 }, Color.Silver with { A = 0 }, modifier) * 0.5f;
+                    Color glowColor = Color.Lerp(Color.Blue with { A = 0 }, Color.Silver with { A = 0 }, modifier) * 0.8f;
 
                     Texture2D texture = Terraria.GameContent.TextureAssets.Item[Item.type].Value;
-                    Main.EntitySpriteDraw(texture, position + afterimageOffset, null, glowColor, 0, texture.Size() * 0.5f, Item.scale, SpriteEffects.None, 0f);
+                    spriteBatch.Draw(texture, position + afterimageOffset, null, glowColor, 0, origin, scale, SpriteEffects.None, 0f);
                 }
             }
             drawTimer++;

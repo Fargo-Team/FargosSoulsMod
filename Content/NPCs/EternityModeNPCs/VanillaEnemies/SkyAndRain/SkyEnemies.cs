@@ -16,14 +16,13 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SkyAndRa
             NPCID.WyvernLegs,
             NPCID.WyvernTail,
             NPCID.AngryNimbus,
+            NPCID.MeteorHead,
             NPCID.MartianProbe
         );
 
         public override void OnFirstTick(NPC npc)
         {
             base.OnFirstTick(npc);
-
-            npc.buffImmune[BuffID.Suffocation] = true;
         }
     }
 }

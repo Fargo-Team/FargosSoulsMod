@@ -1,15 +1,23 @@
-using FargowiltasSouls.Content.Bosses.Champions.Cosmos;
+using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Common.Graphics.Camera;
+using FargowiltasSouls.Common.Utilities;
+using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
+using FargowiltasSouls.Content.Items.Materials;
+using FargowiltasSouls.Content.Items.Misc;
+using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using Terraria;
-using Terraria.Audio;
-using Terraria.Graphics.Shaders;
+using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -18,20 +26,20 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
     [AutoloadEquip(EquipType.Shield)]
     public class TerrariaSoul : BaseSoul
     {
+        public override float DrawScaleMultiplier => 1.2f;
         public override List<AccessoryEffect> ActiveSkillTooltips =>
-            [AccessoryEffectLoader.GetEffect<GoldKeyEffect>(),
-             AccessoryEffectLoader.GetEffect<ParryEffect>(),
+            [AccessoryEffectLoader.GetEffect<ParryEffect>(),
              AccessoryEffectLoader.GetEffect<StardustEffect>(),
              AccessoryEffectLoader.GetEffect<SpiritTornadoEffect>()];
 
-        public static List<int> Forces = 
+        public static List<int> Forces =
             [
             ModContent.ItemType<TimberForce>(),
             ModContent.ItemType<TerraForce>(),
             ModContent.ItemType<EarthForce>(),
             ModContent.ItemType<NatureForce>(),
             ModContent.ItemType<LifeForce>(),
-            ModContent.ItemType<ShadowForce>(),
+            ModContent.ItemType<DeathForce>(),
             ModContent.ItemType<SpiritForce>(),
             ModContent.ItemType<WillForce>(),
             ModContent.ItemType<CosmoForce>()
@@ -45,16 +53,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 
         public override bool PreDrawTooltipLine(DrawableTooltipLine line, ref int yOffset)
         {
-            if (line.Mod == "Terraria" && line.Name == "ItemName")
-            {
-                Main.spriteBatch.End(); //end and begin main.spritebatch to apply a shader
-                Main.spriteBatch.Begin(SpriteSortMode.Immediate, null, null, null, null, null, Main.UIScaleMatrix);
-                GameShaders.Armor.Apply(GameShaders.Armor.GetShaderIdFromItemId(ItemID.LivingRainbowDye), Item, null); //use living rainbow dye shader
-                Utils.DrawBorderString(Main.spriteBatch, line.Text, new Vector2(line.X, line.Y), Color.White, 1); //draw the tooltip manually
-                Main.spriteBatch.End(); //then end and begin again to make remaining tooltip lines draw in the default way
-                Main.spriteBatch.Begin(SpriteSortMode.Deferred, null, null, null, null, null, Main.UIScaleMatrix);
-                return false;
-            }
             return true;
         }
 
@@ -63,7 +61,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             base.SetDefaults();
 
             Item.value = 5000000;
-            Item.rare = -12;
+            Item.rare = ModContent.RarityType<AbominableRarity>();
         }
 
         public override void UpdateAccessory(Player player, bool hideVisual)
@@ -89,27 +87,25 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             //SPIRIT
             ModContent.GetInstance<SpiritForce>().UpdateAccessory(player, hideVisual);
             //SHADOW
-            ModContent.GetInstance<ShadowForce>().UpdateAccessory(player, hideVisual);
+            ModContent.GetInstance<DeathForce>().UpdateAccessory(player, hideVisual);
             //WILL
             ModContent.GetInstance<WillForce>().UpdateAccessory(player, hideVisual);
             //COSMOS
             ModContent.GetInstance<CosmoForce>().UpdateAccessory(player, hideVisual);
-            
+
         }
 
         public override void UpdateVanity(Player player)
         {
             player.FargoSouls().WoodEnchantDiscount = true;
-            player.AddEffect<GoldToPiggy>(Item);
-            AshWoodEnchant.PassiveEffect(player);
+            player.AddEffect<LightningImmunity>(Item);
             IronEnchant.PassiveEffects(player, Item);
         }
 
         public override void UpdateInventory(Player player)
         {
             player.FargoSouls().WoodEnchantDiscount = true;
-            player.AddEffect<GoldToPiggy>(Item);
-            AshWoodEnchant.PassiveEffect(player);
+            player.AddEffect<LightningImmunity>(Item);
             IronEnchant.PassiveEffects(player, Item);
         }
 
@@ -119,64 +115,248 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             foreach (int force in Forces)
                 recipe.AddIngredient(force);
 
-            recipe.AddIngredient(null, "AbomEnergy", 10)
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            recipe.AddIngredient<AbomEnergy>(10)
+            .AddTile<CrucibleCosmosSheet>()
             .Register();
         }
     }
-    /*
-    public class TerrariaMoonEffect : AccessoryEffect
-    {
-        public override Header ToggleHeader => Header.GetHeader<EternityHeader>();
-        public override int ToggleItemType => ModContent.ItemType<TerrariaSoul>();
-        public override bool ExtraAttackEffect => true;
-        
 
-        public override void PostUpdateEquips(Player player)
+    public class TerraBolt : ModProjectile
+    {
+        public override string Texture => FargoSoulsUtil.EmptyTexture;
+
+        public override void SetStaticDefaults()
         {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.TerrariaSoulProcCD > 0)
-                modPlayer.TerrariaSoulProcCD--;
+            ProjectileID.Sets.TrailCacheLength[Type] = 20;
+            ProjectileID.Sets.TrailingMode[Type] = 2;
         }
-        public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
+
+        public override void SetDefaults()
         {
-            if (hitInfo.Crit)
+            Projectile.width = 45;
+            Projectile.height = 45;
+            Projectile.aiStyle = ProjAIStyleID.Arrow;
+            Projectile.friendly = true;
+            Projectile.DamageType = DamageClass.Generic;
+            Projectile.penetrate = -1;
+            Projectile.timeLeft = 300;
+            Projectile.tileCollide = false;
+            AIType = ProjectileID.Bullet;
+
+            Projectile.usesLocalNPCImmunity = true;
+            Projectile.localNPCHitCooldown = -1;
+        }
+        public ref float Target => ref Projectile.ai[0];
+        public ref float Side => ref Projectile.ai[1];
+        public ref float Mult => ref Projectile.ai[2];
+        public ref float Timer => ref Projectile.localAI[2];
+        public override void OnSpawn(IEntitySource source)
+        {
+            if (Mult > 1)
             {
-                MoonProc(player, target);
+                Projectile.position = Projectile.Center;
+                Projectile.scale *= MathF.Sqrt(Mult);
+                Projectile.width = (int)(Projectile.width * Projectile.scale);
+                Projectile.height = (int)(Projectile.height * Projectile.scale);
+                Projectile.Center = Projectile.position;
             }
         }
-
-        public static void MoonProc(Player player, NPC target)
+        public override void AI()
         {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.TerrariaSoulProcCD == 0)
+            if (hitTimer > 0)
             {
-                int dmg = 1222;
-                int cdLength = 160;
+                Projectile.velocity = Vector2.Zero;
+                Projectile.Opacity = 0;
+                hitTimer++;
+                if (hitTimer > 30) // give time for trail to fade
+                    Projectile.Kill();
+                return;
+            }
 
-                // cooldown scaling from 2x to 1x depending on how recently you got hurt
-                int maxHurtTime = 60 * 30;
-                if (modPlayer.TimeSinceHurt < maxHurtTime)
+            Projectile.spriteDirection = Projectile.direction = Math.Sign(Projectile.velocity.X);
+            if (Projectile.direction < 0) Projectile.rotation = (float)Math.Atan2(0f - Projectile.velocity.Y, 0f - Projectile.velocity.X);
+            else Projectile.rotation = (float)Math.Atan2(Projectile.velocity.Y, Projectile.velocity.X);
+
+            NPC? ValidTarget(int index) => index.IsWithinBounds(Main.maxNPCs) && Main.npc[index].Hostile() && Main.npc[index].CanBeChasedBy(Projectile) ? Main.npc[index] : null;
+            var n = ValidTarget((int)Target);
+            if (n == null)
+            {
+                for (int i = 0; i < Main.maxNPCs; i++)
                 {
-                    float multiplier = 2f - (modPlayer.TimeSinceHurt / maxHurtTime) * 1f;
-                    cdLength = (int)(cdLength * multiplier);
+                    if (ValidTarget(i) is NPC nPC && nPC.Center.DistanceSQ(Projectile.Center) < 360000f)
+                    {
+                        n ??= nPC;
+                        break;
+                    }
+                }
+                if (n == null)
+                {
+                    Projectile.Kill();
+                    return;
+                }
+            }
+
+            if (Timer < 4)
+            {
+                Projectile.velocity = Projectile.velocity.RotateTowards(Projectile.DirectionTo(n.Center).ToRotation(), 0.12f);
+            }
+            else
+            {
+                Vector2 idlePosition = n.Center;
+                Vector2 toIdlePosition = idlePosition - Projectile.Center;
+                float distance = toIdlePosition.Length();
+                float speed = 60f;
+                float inertia = 6f;
+                toIdlePosition.Normalize();
+                toIdlePosition *= speed;
+                Projectile.velocity = (Projectile.velocity * (inertia - 1f) + toIdlePosition) / inertia;
+                if (distance == 0)
+                    Projectile.velocity = Vector2.Zero;
+                if (distance < Projectile.velocity.Length())
+                    Projectile.velocity = Vector2.Normalize(Projectile.velocity) * distance;
+                if (Projectile.velocity == Vector2.Zero && distance > 10)
+                {
+                    Projectile.velocity.X = -0.15f;
+                    Projectile.velocity.Y = -0.05f;
+                }
+            }
+
+            Timer++;
+        }
+
+        int hitTimer = 0;
+        public override bool? CanHitNPC(NPC target)
+        {
+            return hitTimer == 0;
+        }
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            if (Projectile.owner != Main.myPlayer)
+                return;
+            var modPlayer = Main.LocalPlayer.FargoSouls();
+            target.AddBuff(BuffID.ShadowFlame, 240);
+            hitTimer++;
+
+            // cosmos
+            if (Main.LocalPlayer.active)
+                CameraSystem.StartScreenshake(target.Center, 1, 8);
+
+            int solar = ModContent.ItemType<SolarBooster>();
+            int vortex = ModContent.ItemType<VortexBooster>();
+            int nebula = ModContent.ItemType<NebulaBooster>();
+            int stardust = ModContent.ItemType<StardustBooster>();
+
+            List<int> possibleBoosters = [solar, vortex, nebula, stardust];
+
+            int itemType = possibleBoosters[modPlayer.CosmosMoonCycle];
+            if (!Main.item.Any(n => n.type == itemType))
+            {
+                int n = Item.NewItem(Projectile.GetSource_FromThis(), Main.player[Projectile.owner].Hitbox, itemType, noGrabDelay: true);
+
+                if (Main.netMode == NetmodeID.MultiplayerClient)
+                    NetMessage.SendData(MessageID.SyncItem, -1, -1, null, n, 1f);
+            }
+
+            // terra
+            target.AddBuff(BuffID.Electrified, 60 * 5);
+            if (Projectile.owner.IsWithinBounds(Main.maxProjectiles) && Main.player[Projectile.owner].HasEffect<LeadEffect>())
+                target.AddBuff(ModContent.BuffType<LeadPoisonBuff>(), 60 * 5);
+
+            if (Projectile.owner.IsWithinBounds(Main.maxProjectiles) && Main.player[Projectile.owner].HasEffect<ObsidianEffect>())
+            {
+                if (FargoSoulsUtil.HostCheck)
+                {
+                    Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Zero,
+                    ModContent.ProjectileType<TerrariaExplosion>(), Projectile.damage / 2, Projectile.knockBack, Projectile.owner);
+                }
+            }
+
+
+            // nature
+            target.AddBuff(BuffID.Frostburn2, 120);
+            target.AddBuff(BuffID.OnFire3, 120);
+
+            if (Main.LocalPlayer.Distance(target.Center) < 400) // nature
+            {
+                if (Main.LocalPlayer.HasEffect<MoltenEffect>())
+                {
+                    int moltenDebuff = ModContent.BuffType<Buffs.Souls.MoltenAmplifyBuff>();
+                    if (target.FindBuffIndex(moltenDebuff) == -1)
+                        target.AddBuff(moltenDebuff, 20);
                 }
 
-                Vector2 ai = target.Center - player.Center;
-                Vector2 velocity = Vector2.Normalize(ai) * 0.1f;
+                if (Main.LocalPlayer.HasEffect<CrimsonEffect>() && !Main.LocalPlayer.HasBuff(BuffID.PotionSickness))
+                {
+                    modPlayer.HealPlayer(3);
+                }
 
-                int damage = FargoSoulsUtil.HighestDamageTypeScaling(modPlayer.Player, dmg);
-                SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/ThrowShort") with { Volume = 0.5f }, player.Center);
-                FargoSoulsUtil.NewProjectileDirectSafe(modPlayer.Player.GetSource_ItemUse(player.HeldItem), player.Center, velocity, ModContent.ProjectileType<TerrariaSoulMoon>(), damage, 0f, player.whoAmI, ai1: target.whoAmI);
+                if (Main.LocalPlayer.HasEffect<RainUmbrellaEffect>())
+                {
+                    modPlayer.RainDRTimer = 120;
+                }
+            }
 
-                modPlayer.TerrariaSoulProcCD = cdLength;
+            // timber
+            if (Main.LocalPlayer.GetCooldown<PearlwoodEffect>() > 0)
+            {
+                var modNPC = target.FargoSouls();
+                modNPC.TimberArmorPen += 1f / 4;
+                if (modNPC.TimberArmorPen > 1)
+                    modNPC.TimberArmorPen = 1;
             }
         }
-        public override void OnHurt(Player player, Player.HurtInfo info)
+
+        public float WidthFunction(float completionRatio)
         {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            modPlayer.TerrariaSoulProcCD = 160 * 2;
+            float baseWidth = Projectile.scale * Projectile.width * 1.3f;
+            float threshold = 0.1f;
+            if (completionRatio < threshold)
+            {
+
+                return MathHelper.SmoothStep(3.5f, baseWidth, completionRatio / 0.1f);
+            }
+            completionRatio = (completionRatio - threshold) / (1 - threshold);
+            return MathHelper.SmoothStep(baseWidth, 0f, completionRatio);
+        }
+        public static readonly Color blackColor = new(23, 26, 76);
+        public static readonly Color[] LunarColors = [Color.Yellow, Color.LightCyan, Color.Magenta, Color.Cyan];
+
+        static Color multiColorLerp(float interpolant, params Color[] colors)
+        {
+            interpolant %= 0.999f;
+
+            int gradientStartingIndex = (int)(interpolant * colors.Length);
+            float currentColorInterpolant = interpolant * colors.Length % 1f;
+            Color gradientSubdivisionA = colors[gradientStartingIndex];
+            Color gradientSubdivisionB = colors[(gradientStartingIndex + 1) % colors.Length];
+            return Color.Lerp(gradientSubdivisionA, gradientSubdivisionB, currentColorInterpolant);
+        }
+        public static Color ColorFunction(float completionRatio)
+        {
+            Color color = multiColorLerp((completionRatio + 10f * Main.GlobalTimeWrappedHourly) % 1, LunarColors);
+            return Color.Lerp(color, Color.Transparent, completionRatio) * 0.7f;
+        }
+        private static Core.WrapperShaderData<ShaderEffect.Trails.TerraBoltTrail.Parameters> Shader;
+        public override bool PreDraw(ref Color lightColor)
+        {
+            Shader ??= ShaderEffect.Trails.TerraBoltTrail.CreateAutoloadPass();
+            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+            Shader.Parameters.baseColor = blackColor.ToVector4();
+
+            Shader.Apply();
+
+            Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
+            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+            FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 20);
+            return false;
         }
     }
-    */
+
+    public class TerrariaExplosion : ObsidianExplosion
+    {
+        public override string Texture => FargoTexture.Content.Items.Accessories.Souls.TerrariaExplosion.KEY;
+    }
 }

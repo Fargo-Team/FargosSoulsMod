@@ -22,14 +22,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Mushroom
         {
             base.AI(npc);
 
-            npc.dontTakeDamage = ++Counter < 60;
+            //npc.dontTakeDamage = ++Counter < 60;
         }
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            target.AddBuff(BuffID.Poisoned, 300);
+            //target.AddBuff(BuffID.Poisoned, 300);
         }
     }
 }

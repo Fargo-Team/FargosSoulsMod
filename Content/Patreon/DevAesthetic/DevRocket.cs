@@ -12,27 +12,21 @@ namespace FargowiltasSouls.Content.Patreon.DevAesthetic
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Dev Rocket");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 24;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
             ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
-            //ProjectileID.Sets.MinionShot[Projectile.type] = true;
         }
 
         public override void SetDefaults()
         {
             Projectile.CloneDefaults(ProjectileID.VortexBeaterRocket);
             Projectile.aiStyle = -1;
-            //AIType = ProjectileID.VortexBeaterRocket;
-
             Projectile.DamageType = DamageClass.Summon;
-            //Projectile.MaxUpdates = 1;
             Projectile.penetrate = 1;
 
             Projectile.timeLeft = 75 * (Projectile.extraUpdates + 1);
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 10;
-            //Projectile.FargoSouls().noInteractionWithNPCImmunityFrames = true;
         }
 
         private Color color;
@@ -91,7 +85,7 @@ namespace FargowiltasSouls.Content.Patreon.DevAesthetic
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(SoundID.DD2_KoboldExplosion with {MaxInstances = 2, Volume = 0.5f}, Projectile.Center);
+            SoundEngine.PlaySound(SoundID.DD2_KoboldExplosion with { MaxInstances = 2, Volume = 0.5f }, Projectile.Center);
             if (Projectile.owner == Main.myPlayer && Projectile.localAI[1] == 1)
             {
                 Projectile[] projs = FargoSoulsUtil.XWay(Main.rand.Next(1, 3), Projectile.GetSource_FromThis(), Projectile.Center, Projectile.type, 6, Projectile.damage, Projectile.knockBack);
@@ -110,9 +104,9 @@ namespace FargowiltasSouls.Content.Patreon.DevAesthetic
             dustColor.A = 100;
             for (int i = 0; i < 2; i++)
             {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Snow, Projectile.velocity.X, Projectile.velocity.Y, 100, dustColor, 2f);
-                Main.dust[d].velocity *= 2f;
-                Main.dust[d].noGravity = true;
+                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.FireworksRGB, Projectile.velocity.X, Projectile.velocity.Y, 100, dustColor, 1.2f);
+                Main.dust[d].velocity.Y -= 1;
+                //Main.dust[d].noGravity = true;
             }
         }
 
@@ -129,7 +123,6 @@ namespace FargowiltasSouls.Content.Patreon.DevAesthetic
         {
             if (Projectile.localAI[1] == 0 && Main.rand.NextBool(2))
                 Projectile.localAI[1] = 1;
-            //target.immune[Projectile.owner] = 3;
         }
 
         public override Color? GetAlpha(Color lightColor)

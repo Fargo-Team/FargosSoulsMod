@@ -1,7 +1,6 @@
-﻿using FargowiltasSouls.Content.Buffs.Masomode;
+﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -14,14 +13,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
         public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.Pixie);
 
         public int Counter;
-
-        public override void SetDefaults(NPC npc)
-        {
-            base.SetDefaults(npc);
-
-            npc.noTileCollide = true;
-            npc.lifeMax = (int)(npc.lifeMax * 1.5f);
-        }
 
         public override void AI(NPC npc)
         {
@@ -44,20 +35,18 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hallow
                 if (Vector2.Distance(Main.player[npc.target].Center, npc.Center) < 200)
                     Counter++;
             }
-            if (Counter >= 60)
+            if (Counter >= 120 && Main.rand.NextBool(1000))
             {
                 if (!Main.dedServ)
-                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/VanillaEternity/Navi") { Pitch = 0.5f }, npc.Center);
+                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/VanillaEternity/Navi"), npc.Center);
                 Counter = 0;
             }
-            EModeGlobalNPC.Aura(npc, 100, ModContent.BuffType<SqueakyToyBuff>());
+            //EModeGlobalNPC.Aura(npc, 100, ModContent.BuffType<SqueakyToyBuff>());
         }
 
-        public override void OnHitNPC(NPC npc, NPC target, NPC.HitInfo hit)
+        public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
         {
-            base.OnHitNPC(npc, target, hit);
-
-            target.AddBuff(ModContent.BuffType<UnluckyBuff>(), 60 * 30);
+            target.AddBuff(ModContent.BuffType<SqueakyToyBuff>(), 180);
         }
     }
 }

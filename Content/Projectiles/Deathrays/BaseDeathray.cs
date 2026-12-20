@@ -1,5 +1,4 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
+﻿using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Terraria;
 using Terraria.Enums;
@@ -52,7 +51,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             Projectile.tileCollide = false;
             Projectile.timeLeft = 3600;
 
-            CooldownSlot = 1; //not in warning line, test?
+            //CooldownSlot = ImmunityCooldownID.Bosses; //not in warning line, test?
 
             Projectile.FargoSouls().GrazeCheck =
                 Projectile =>

@@ -1,10 +1,10 @@
-using FargowiltasSouls.Common.Graphics.Particles;
+using Fargowiltas.Common.Systems.Collections;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
 using FargowiltasSouls.Content.UI.Elements;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -15,13 +15,15 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
 {
     public class RoseTintedVisor : SoulsItem
     {
+        public override string Texture => FargoTexture.Content.Items.Weapons.Challengers.RoseTintedVisor.KEY;
 
         public override void SetStaticDefaults()
         {
+            base.SetStaticDefaults();
 
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+            FargoItemSets.HardmodeSacrifice[Type] = true;
+            FargoItemSets.SacrificeCountDefault[Type] = 1;
         }
-
         public override void SetDefaults()
         {
             Item.damage = 158;
@@ -34,9 +36,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
             Item.useStyle = ItemUseStyleID.HiddenAnimation;
             Item.knockBack = 6;
             Item.value = Item.sellPrice(0, 5);
-            Item.rare = ItemRarityID.LightRed;
-            //Item.UseSound = SoundID.Item40;
-            Item.shoot = ModContent.ProjectileType<RoseTintedVisorDeathray>(); //guns just have this, don't ask
+            Item.rare = ItemRarityID.Pink;
+            Item.shoot = ModContent.ProjectileType<RoseTintedVisorDeathray>();
             Item.shootSpeed = 3f;
             Item.channel = true;
             Item.noUseGraphic = true;
@@ -46,23 +47,40 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         int Charges = 0;
         public override void ModifyWeaponCrit(Player player, ref float crit)
         {
-            crit += Charges * (100f / 6);
+            crit = Charges * (100f / 6);
+        }
+        public override void ModifyManaCost(Player player, ref float reduce, ref float mult)
+        {
+            if (Charges >= 6)
+            {
+                mult *= 0;
+                player.manaRegenDelay = player.maxRegenDelay;
+            }
         }
         public override void HoldItem(Player player)
         {
+            Vector2 pos = player.RotatedRelativePoint(player.MountedCenter, true) + new Vector2(8 * player.direction, player.gravDir * -10);
+            Lighting.AddLight(pos + player.velocity, TorchID.Pink);
+
+            if (player.itemAnimation > 0)
+            {
+                float armrot = MathHelper.Lerp(120, 180, MathHelper.Clamp((float)player.itemAnimation / player.itemAnimationMax, 0.75f, 1));
+                if (Charges >= 6) armrot = 165;
+                player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, MathHelper.ToRadians(armrot) * player.direction);
+                player.SetCompositeArmBack(true, Player.CompositeArmStretchAmount.Full, MathHelper.ToRadians(200) * player.direction);
+            }
+
             if (Charges == 6)
             {
-                Vector2 pos = (player.gravDir > 0 ? player.Top + Vector2.UnitY * 7 : player.Bottom - Vector2.UnitY * 7);
-                Particle p = new SmallSparkle(pos, Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) * Main.rand.NextFloat(2, 5), Color.DeepPink, 1f, 10,
-                    Main.rand.NextFloat(MathHelper.TwoPi), Main.rand.NextFloat(-MathHelper.Pi / 24, MathHelper.Pi / 24));
-                p.Spawn();
+                ParticleSpawnSettings settings = new() { SpawnPosition = pos, Velocity = Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) * Main.rand.NextFloat(2, 5), DrawColor = Color.DeepPink, Scale = Vector2.One, Lifetime = 10, Rotation = Main.rand.NextFloat(MathHelper.TwoPi) };
+                SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: Main.rand.NextFloat(-MathHelper.Pi / 24, MathHelper.Pi / 24));
             }
-            if ((Main.mouseLeftRelease || player.dead) && Charges > 0 && player.whoAmI == Main.myPlayer)
+            if ((!player.channel || player.WillSwapItemNextUse() || !player.Alive()) && Charges > 0 && player.whoAmI == Main.myPlayer)
             {
                 for (int i = 0; i < Charges; i++)
                 {
                     Vector2 vel = Vector2.Normalize(Main.MouseWorld - player.Center).RotatedByRandom(MathHelper.Pi / 32) * Item.shootSpeed;
-                    Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Top + Vector2.UnitY * 8, vel, Item.shoot, (int)(player.ActualClassDamage(DamageClass.Magic) * Item.damage), Item.knockBack, player.whoAmI);
+                    Projectile.NewProjectile(player.GetSource_ItemUse(Item), pos with { X = player.MountedCenter.X }, vel, Item.shoot, (int)(player.ActualClassDamage(DamageClass.Magic) * Item.damage), Item.knockBack, player.whoAmI);
                     player.velocity -= vel * 0.8f;
                 }
                 if (Charges >= 6)
@@ -73,14 +91,22 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
                 Charges = 0;
             }
             if (Charges > 0 && player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("RoseTintedVisorCharge", ModContent.Request<Texture2D>("FargowiltasSouls/Content/Items/Weapons/Challengers/RoseTintedVisor").Value, Color.Pink, () => (float)Charges / 6f, true, 60, () => Main.LocalPlayer.HeldItem == Item);
+                CooldownBarManager.Activate("RoseTintedVisorCharge", FargoTexture.Content.Items.Weapons.Challengers.RoseTintedVisor.Asset.Value, Color.Pink, () => (float)Charges / 6f, new(0, 5), true, 60, () => Main.LocalPlayer.HeldItem == Item);
         }
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
             if (Charges < 6)
             {
-                SoundEngine.PlaySound(SoundID.Item25 with { Pitch = -0.5f + (Charges / 6f) }, player.Center);
+                SoundEngine.PlaySound(SoundID.Item75 with { Pitch = -0.5f + (Charges / 6f) }, player.Center);
                 Charges++;
+
+                Vector2 pos = player.RotatedRelativePoint(player.MountedCenter, true) + new Vector2(-5 * player.direction, player.gravDir * -14);
+                for (int i = 0; i < 4; i++)
+                {
+                    Dust d = Dust.NewDustPerfect(pos - player.velocity, DustID.AncientLight, -Vector2.UnitY * i * player.gravDir, newColor: Color.Pink, Scale: 2f - (i * 0.2f));
+                    d.noGravity = true;
+                    d.customData = player;
+                }
             }
             return false;
         }

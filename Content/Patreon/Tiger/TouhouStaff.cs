@@ -1,9 +1,6 @@
 ﻿using FargowiltasSouls.Content.Items.Materials;
-using FargowiltasSouls.Content.Patreon.Tiger;
 using FargowiltasSouls.Core;
-using Microsoft.Xna.Framework;
 using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -31,7 +28,7 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
             Item.useStyle = ItemUseStyleID.Swing;
             Item.noMelee = true;
             Item.knockBack = 3f;
-            Item.rare = ItemRarityID.Pink;
+            Item.rare = ItemRarityID.LightRed;
             Item.UseSound = SoundID.Item44;
             Item.shoot = ModContent.ProjectileType<CirnoMinion>();
             Item.shootSpeed = 10f;
@@ -40,18 +37,43 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
             Item.value = Item.sellPrice(0, 8);
         }
 
+        public override bool CanUseItem(Player player)
+        {
+            if (player.slotsMinions < player.maxMinions)
+            {
+                List<int> minionList = new List<int>();
+                minionList.Add(ModContent.ProjectileType<CirnoMinion>());
+                minionList.Add(ModContent.ProjectileType<DaiyouseiMinion>());
+                minionList.Add(ModContent.ProjectileType<MystiaMinion>());
+                minionList.Add(ModContent.ProjectileType<RumiaMinion>());
+                minionList.Add(ModContent.ProjectileType<WriggleMinion>());
+
+                int minionType = -1;
+
+                foreach (int checkMinion in minionList)
+                {
+                    if (!hasMinion(player, checkMinion))
+                    {
+                        minionType = checkMinion;
+                        break;
+                    }
+                }
+
+                if (minionType == -1 && player.altFunctionUse != ItemAlternativeFunctionID.ActivatedAndUsed)
+                {
+                    return false;
+                }
+            }
+
+            return base.CanUseItem(player);
+        }
+
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
             player.AddBuff(ModContent.BuffType<TouhouHoardBuff>(), 2);
-
-
             Vector2 spawnPos = Main.MouseWorld;
-            float usedminionslots = 0;
-            var minions = Main.projectile.Where(x => x.minionSlots > 0 && x.owner == player.whoAmI && x.active);
-            foreach (Projectile minion in minions)
-                usedminionslots += minion.minionSlots;
 
-            if (usedminionslots < player.maxMinions)
+            if (player.slotsMinions < player.maxMinions)
             {
                 List<int> minionList = new List<int>();
                 minionList.Add(ModContent.ProjectileType<CirnoMinion>());
@@ -90,13 +112,11 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
         {
             if (SoulConfig.Instance.PatreonTouhou)
             {
-
                 CreateRecipe()
-                .AddIngredient(ModContent.ItemType<DeviatingEnergy>(), 10)
-                .AddIngredient(ItemID.FlinxFur, 10)
-                .AddIngredient(ItemID.ZebraSwallowtailButterfly, 10)//recipe group tm
-                .AddIngredient(ItemID.Firefly, 10)
-                .AddIngredient(ItemID.Feather, 10)
+                .AddRecipeGroup(RecipeGroupID.IronBar, 10)
+                .AddIngredient<DeviatingEnergy>(10)
+                .AddIngredient(ItemID.Leather, 3)
+                .AddRecipeGroup("FargowiltasSouls:AnyFairy", 5)
                 .AddTile(TileID.Anvils)
                 .Register();
             }

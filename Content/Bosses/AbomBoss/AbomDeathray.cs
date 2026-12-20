@@ -1,6 +1,8 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Graphics.Camera;
+using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
@@ -12,37 +14,25 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 {
     public class AbomDeathray : BaseDeathray
     {
-        public override string Texture => "FargowiltasSouls/Content/Projectiles/Deathrays/AbomDeathray";
-        public AbomDeathray() : base(120) { }
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.AbomDeathray.KEY;
+        public AbomDeathray() : base(120, drawDistance: 6000) { }
         private Vector2 spawnPos;
         public bool fadeStart = false;
-
-        public override void SetStaticDefaults()
+        public override void SetDefaults()
         {
-            base.SetStaticDefaults();
-
-            // DisplayName.SetDefault("Abominable Deathray");
+            base.SetDefaults();
+            CooldownSlot = ImmunityCooldownID.Bosses;
         }
-
         public override void AI()
         {
-            if (!Main.dedServ && Main.LocalPlayer.active)
-                FargoSoulsUtil.ScreenshakeRumble(5);
+            if (Main.LocalPlayer.active)
+                CameraSystem.StartUniversalScreenshake(5, 5);
 
             Vector2? vector78 = null;
             if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
             {
                 Projectile.velocity = -Vector2.UnitY;
             }
-            /*if (Main.npc[(int)Projectile.ai[1]].active && Main.npc[(int)Projectile.ai[1]].type == ModContent.\1Type<\2>\(\))
-            {
-                Projectile.Center = Main.npc[(int)Projectile.ai[1]].Center;
-            }
-            else
-            {
-                Projectile.Kill();
-                return;
-            }*/
             if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
             {
                 Projectile.velocity = -Vector2.UnitY;
@@ -77,10 +67,11 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 {
                     if (FargoSoulsUtil.HostCheck)
                     {
-                        for (int i = Main.rand.Next(150); i < 3000; i += 300)
+                        for (int i = Main.rand.Next(150); i < 6000; i += 300)
                         {
+                            float ai0 = Projectile.ai[0];
                             Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center + Projectile.velocity * i, Vector2.Zero,
-                                ModContent.ProjectileType<AbomScytheSplit>(), Projectile.damage, Projectile.knockBack, Projectile.owner, Projectile.ai[0], -1f);
+                                ModContent.ProjectileType<AbomScytheSplit>(), Projectile.damage, Projectile.knockBack, Projectile.owner, ai0, -1f);
                         }
                     }
 
@@ -88,14 +79,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 }
             }
 
-            //float num804 = Projectile.velocity.ToRotation();
-            //num804 += Projectile.ai[0];
-            //Projectile.rotation = num804 - 1.57079637f;
-            //float num804 = Main.npc[(int)Projectile.ai[1]].ai[3] - 1.57079637f;
-            //if (Projectile.ai[0] != 0f) num804 -= (float)Math.PI;
-            //Projectile.rotation = num804;
-            //num804 += 1.57079637f;
-            //Projectile.velocity = num804.ToRotationVector2();
             float num805 = 3f;
             float num806 = Projectile.width;
             Vector2 samplingPoint = Projectile.Center;
@@ -136,32 +119,29 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 dust.velocity *= 0.5f;
                 Main.dust[num813].velocity.Y = -Math.Abs(Main.dust[num813].velocity.Y);
             }
-            //DelegateMethods.v3_1 = new Vector3(0.3f, 0.65f, 0.7f);
-            //Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.velocity * Projectile.localAI[1], (float)Projectile.width * Projectile.scale, new Utils.PerLinePoint(DelegateMethods.CastLight));
 
             Projectile.position -= Projectile.velocity;
             Projectile.rotation = Projectile.velocity.ToRotation() - 1.57079637f;
         }
-
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
-            {
-                target.AddBuff(ModContent.BuffType<Buffs.Boss.AbomFangBuff>(), 300);
-                target.AddBuff(BuffID.Burning, 180);
-            }
-            target.AddBuff(BuffID.WitheredArmor, 600);
-            target.AddBuff(BuffID.WitheredWeapon, 600);
+            target.AddBuff(BuffID.Bleeding, 240);
+            if (ModeHandler.EternityMode)
+                target.AddBuff(ModContent.BuffType<AbomFangBuff>(), 240);
         }
 
-        public float WidthFunction(float _) => Projectile.width * Projectile.scale * 2;
+        public float WidthFunction(float _) => Projectile.width * Projectile.scale;
 
-        public static Color ColorFunction(float _) => new(253, 254, 32, 100);
+        public static Color ColorFunction(float _) => AbomSword.darkColor * 2;
 
         public override bool PreDraw(ref Color lightColor)
         {
-            AbomSword.DrawStyxGazerDeathray(Projectile, drawDistance, WidthFunction, false, fadeStart);
             return false;
+        }
+
+        internal void PreparePrimitiveRender()
+        {
+
         }
     }
 }

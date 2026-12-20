@@ -1,6 +1,9 @@
 using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -11,6 +14,7 @@ namespace FargowiltasSouls.Content.Items.Summons
 {
     public class MechLureProjectile : ModProjectile
     {
+        public override string Texture => FargoTexture.Content.Items.Summons.MechLureProjectile.KEY;
 
         public override void SetStaticDefaults()
         {
@@ -24,7 +28,7 @@ namespace FargowiltasSouls.Content.Items.Summons
             Projectile.height = 42;
             Projectile.hostile = false;
             Projectile.friendly = false;
-            Projectile.tileCollide = false;
+            Projectile.tileCollide = true;
             Projectile.penetrate = -1;
             Projectile.timeLeft = 60 * 8;
             Projectile.light = 1;
@@ -34,6 +38,19 @@ namespace FargowiltasSouls.Content.Items.Summons
         {
             SoundEngine.PlaySound(FargosSoundRegistry.BaronAmbience, Projectile.Center);
             base.OnSpawn(source);
+        }
+        private float panInterpolant;
+        public override bool OnTileCollide(Vector2 oldVelocity)
+        {
+            if (Projectile.velocity.X != oldVelocity.X && Math.Abs(oldVelocity.X) > 1f)
+            {
+                Projectile.velocity.X = oldVelocity.X * -0.9f;
+            }
+            if (Projectile.velocity.Y != oldVelocity.Y && Math.Abs(oldVelocity.Y) > 1f)
+            {
+                Projectile.velocity.Y = oldVelocity.Y * -0.9f;
+            }
+            return false;
         }
         public override void AI()
         {
@@ -51,7 +68,6 @@ namespace FargowiltasSouls.Content.Items.Summons
                     Projectile.Kill();
                     return;
                 }
-                SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Baron/BaronSummon"), Projectile.Center);
 
                 int playerID = Player.FindClosest(Projectile.Center, 1, 1);
                 if (FargoSoulsUtil.HostCheck && Main.player[playerID] != null && Main.player[playerID].active)
@@ -60,6 +76,11 @@ namespace FargowiltasSouls.Content.Items.Summons
                 }
             }
             Projectile.velocity *= 0.978f;
+
+            if (!Collision.WetCollision(Projectile.position, Projectile.width, Projectile.height))
+            {
+                Projectile.velocity.Y += 0.4f;
+            }
 
             if (Projectile.velocity.ToRotation() > MathHelper.Pi)
             {
@@ -70,7 +91,14 @@ namespace FargowiltasSouls.Content.Items.Summons
                 Projectile.rotation = 0f + MathHelper.Pi * Projectile.velocity.X / 25;
             }
 
-
+            if (CrossMod.CalamityFables.Loaded)
+            {
+                panInterpolant += 0.01f;
+                if (panInterpolant >= 0.5f)
+                    panInterpolant = 0.5f;
+                CameraSystem.SlideCameraToPosition(Projectile.Center, panInterpolant);
+                CameraSystem.ZoomIn(panInterpolant / 3f);
+            }
 
             if (baronID >= 0 && baronID < Main.maxNPCs)
             {

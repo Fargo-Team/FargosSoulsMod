@@ -1,6 +1,5 @@
-﻿using FargowiltasSouls.Content.UI;
-using FargowiltasSouls.Core.ModPlayers;
-using Microsoft.Xna.Framework;
+using Fargowiltas.Content.UI;
+using FargowiltasSouls.Content.UI.ActiveSkills;
 using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;
@@ -18,6 +17,7 @@ namespace FargowiltasSouls.Core.AccessoryEffectSystem
         public bool[] DeactivatedEffects = [];
         public bool[] EquippedEffects = [];
         public Item[] EffectItems = [];
+        public float[] Cooldowns = [];
 
         private static readonly Dictionary<Expression<Func<AccessoryEffect, Delegate>>, List<AccessoryEffect>> Hooks = [];
 
@@ -38,6 +38,7 @@ namespace FargowiltasSouls.Core.AccessoryEffectSystem
             DeactivatedEffects = new bool[effectCount];
             EquippedEffects = new bool[effectCount];
             EffectItems = new Item[effectCount];
+            Cooldowns = new float[effectCount];
         }
         #region Overrides
 
@@ -73,6 +74,10 @@ namespace FargowiltasSouls.Core.AccessoryEffectSystem
         private static List<AccessoryEffect> HookPostUpdateEquips = AddHook<Action<Player>>(p => p.PostUpdateEquips);
         public override void PostUpdateEquips()
         {
+            if (Player.FargoSouls().LivingWoodLure && !Player.accFishingLine)
+                Player.accFishingLine = true;
+            else Player.FargoSouls().LivingWoodLure = false;
+            
             foreach (AccessoryEffect effect in HookPostUpdateEquips)
             {
                 if (Active(effect))
@@ -98,7 +103,7 @@ namespace FargowiltasSouls.Core.AccessoryEffectSystem
                 {
                     effect.PostUpdate(Player);
                 }
-                    
+
             }
 
             FargoSoulsPlayer modPlayer = Player.FargoSouls();
@@ -108,7 +113,7 @@ namespace FargowiltasSouls.Core.AccessoryEffectSystem
                 {
                     if (Active(effect) && effect.ActiveSkill)
                     {
-                        FargoUIManager.Open<ActiveSkillMenu>();
+                        FargoUIManager.Open<ActiveSkillUI>();
                         modPlayer.HasEquippedSkill = true;
                     }
                 }
@@ -186,7 +191,7 @@ namespace FargowiltasSouls.Core.AccessoryEffectSystem
         private static List<AccessoryEffect> HookOnHitNPCWithProj = AddHook<Action<Player, Projectile, NPC, NPC.HitInfo, int>>(p => p.OnHitNPCWithProj);
         public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone)
         {
-            if (target.type == NPCID.TargetDummy || target.friendly)
+            if (!target.Hostile())
                 return;
 
             foreach (AccessoryEffect effect in HookOnHitNPCWithProj)
@@ -195,8 +200,8 @@ namespace FargowiltasSouls.Core.AccessoryEffectSystem
                     effect.OnHitNPCWithProj(Player, proj, target, hit, damageDone);
             }
 
-          //if (proj.minion)// && proj.type != ModContent.ProjectileType<CelestialRuneAncientVision>() && proj.type != ModContent.ProjectileType<SpookyScythe>())
-          //    TryAdditionalAttacks(proj.damage, proj.DamageType);
+            //if (proj.minion)// && proj.type != ModContent.ProjectileType<CelestialRuneAncientVision>() && proj.type != ModContent.ProjectileType<SpookyScythe>())
+            //    TryAdditionalAttacks(proj.damage, proj.DamageType);
 
             OnHitNPCEither(target, hit, proj.DamageType, projectile: proj);
 
@@ -204,7 +209,7 @@ namespace FargowiltasSouls.Core.AccessoryEffectSystem
         private static List<AccessoryEffect> HookOnHitNPCWithItem = AddHook<Action<Player, Item, NPC, NPC.HitInfo, int>>(p => p.OnHitNPCWithItem);
         public override void OnHitNPCWithItem(Item item, NPC target, NPC.HitInfo hit, int damageDone)
         {
-            if (target.type == NPCID.TargetDummy || target.friendly)
+            if (!target.Hostile())
                 return;
 
             foreach (AccessoryEffect effect in HookOnHitNPCWithItem)
@@ -220,7 +225,7 @@ namespace FargowiltasSouls.Core.AccessoryEffectSystem
         {
 
             //doing this so that damage-inheriting effects dont double dip or explode due to taking on crit boost
-            int GetBaseDamage()
+            /*int GetBaseDamage()
             {
                 // TODO: I guess? test this
                 int baseDamage = hitInfo.SourceDamage;
@@ -230,11 +235,11 @@ namespace FargowiltasSouls.Core.AccessoryEffectSystem
                     baseDamage = Player.GetWeaponDamage(item);
                 return baseDamage;
             }
-            int baseDamage = GetBaseDamage();
+            int baseDamage = GetBaseDamage();*/
             foreach (AccessoryEffect effect in HookOnHitNPCEither)
             {
                 if (Active(effect))
-                    effect.OnHitNPCEither(Player, target, hitInfo, damageClass, baseDamage, projectile, item);
+                    effect.OnHitNPCEither(Player, target, hitInfo, damageClass, hitInfo.SourceDamage, projectile, item);
             }
         }
         private static List<AccessoryEffect> HookMeleeEffects = AddHook<Action<Player, Item, Rectangle>>(p => p.MeleeEffects);
@@ -354,7 +359,7 @@ namespace FargowiltasSouls.Core.AccessoryEffectSystem
         }
         private delegate void DelegateModifyHurt(Player player, ref Player.HurtModifiers modifiers);
         private static List<AccessoryEffect> HookModifyHurt = AddHook<DelegateModifyHurt>(p => p.ModifyHurt);
-        public override void ModifyHurt(ref Player.HurtModifiers modifiers)/* tModPorter Override ImmuneTo, FreeDodge or ConsumableDodge instead to prevent taking damage */
+        public override void ModifyHurt(ref Player.HurtModifiers modifiers)
         {
             foreach (AccessoryEffect effect in HookModifyHurt)
             {
@@ -371,6 +376,25 @@ namespace FargowiltasSouls.Core.AccessoryEffectSystem
                     effect.OnHurt(Player, info);
             }
         }
+
+        private static readonly int[] LureJunk = [ItemID.OldShoe, ItemID.FishingSeaweed, ItemID.TinCan];
+
+        public override void CatchFish(FishingAttempt attempt, ref int itemDrop, ref int npcSpawn, ref AdvancedPopupRequest sonar, ref Vector2 sonarPosition)
+        {
+            if (Player.FargoSouls().LivingWoodLure && Main.rand.NextBool(7))
+            {
+                if (Main.rand.NextBool(8))
+                {
+                    itemDrop = ItemID.JojaCola;
+                }
+                else
+                {
+                    itemDrop = Main.rand.NextFromList(LureJunk);
+                }
+                npcSpawn = -1;
+            }
+        }
+
         private delegate bool DelegatePreKill(Player player, double damage, int hitDirection, bool pvp, ref bool playSound, ref bool genGore, ref PlayerDeathReason damageSource);
         private static List<AccessoryEffect> HookPreKill = AddHook<DelegatePreKill>(p => p.PreKill);
         public override bool PreKill(double damage, int hitDirection, bool pvp, ref bool playSound, ref bool genGore, ref PlayerDeathReason damageSource)

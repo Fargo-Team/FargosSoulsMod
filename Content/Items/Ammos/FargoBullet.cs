@@ -1,5 +1,5 @@
-﻿using FargowiltasSouls.Content.Items.Materials;
-using FargowiltasSouls.Content.Projectiles.Ammos;
+﻿ 
+using FargowiltasSouls.Content.Projectiles.Weapons.Ammos;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -7,10 +7,8 @@ namespace FargowiltasSouls.Content.Items.Ammos
 {
     public class FargoBullet : SoulsItem
     {
-        public override void SetStaticDefaults()
-        {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
+        public override string Texture => FargoTexture.Content.Items.Ammos.FargoBullet.KEY;
+
 
         public override void SetDefaults()
         {
@@ -27,25 +25,25 @@ namespace FargowiltasSouls.Content.Items.Ammos
 
         public override void AddRecipes()
         {
-            CreateRecipe()
-            .AddIngredient(ItemID.EndlessMusketPouch)
-            .AddRecipeGroup("Fargowiltas:AnySilverPouch")
-            //.AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "SilverPouch").Type)
-            .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "MeteorPouch").Type)
-            .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "CursedPouch").Type)
-            .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "IchorPouch").Type)
-            .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "CrystalPouch").Type)
-            .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "VelocityPouch").Type)
-            .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "VenomPouch").Type)
-            .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "ExplosivePouch").Type)
-            .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "GoldenPouch").Type)
-            .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "PartyPouch").Type)
-            .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "ChlorophytePouch").Type)
-            .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "NanoPouch").Type)
-            .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "LuminitePouch").Type)
-            .AddIngredient(ModContent.ItemType<EternalEnergy>(), 15)
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
-            .Register();
+            //CreateRecipe()
+            //.AddIngredient(ItemID.EndlessMusketPouch)
+            //.AddRecipeGroup("Fargowiltas:AnySilverPouch")
+            ////.AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "SilverPouch").Type)
+            //.AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "MeteorPouch").Type)
+            //.AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "CursedPouch").Type)
+            //.AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "IchorPouch").Type)
+            //.AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "CrystalPouch").Type)
+            //.AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "VelocityPouch").Type)
+            //.AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "VenomPouch").Type)
+            //.AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "ExplosivePouch").Type)
+            //.AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "GoldenPouch").Type)
+            //.AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "PartyPouch").Type)
+            //.AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "ChlorophytePouch").Type)
+            //.AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "NanoPouch").Type)
+            //.AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "LuminitePouch").Type)
+            //.AddIngredient(ModContent.ItemType<EternalEnergy>(), 15)
+            //.AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            //.Register();
         }
     }
 }

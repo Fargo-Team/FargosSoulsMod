@@ -1,23 +1,25 @@
-﻿using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework;
-using System;
-using System.Linq;
-using Terraria.ID;
-using Terraria;
-using Terraria.ModLoader;
-using FargowiltasSouls.Content.Buffs.Masomode;
+﻿
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Boss;
-using System.IO;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.WorldGeneration;
+using FargowiltasSouls.Core;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.IO;
+using System.Linq;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 {
     public class CoffinHand : ModProjectile
     {
+        public override string Texture => FargoTexture.Content.Bosses.CursedCoffin.CoffinHand.KEY;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Banished Baron Scrap");
             ProjectileID.Sets.TrailCacheLength[Type] = 10;
             ProjectileID.Sets.TrailingMode[Type] = 2;
             Main.projFrames[Type] = 2;
@@ -32,11 +34,11 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.scale = 1f;
-            Projectile.light = 1;
             Projectile.timeLeft = 60 * 6;
 
             Projectile.Opacity = 0.2f;
         }
+        public int FrameX = 0;
         public ref float Timer => ref Projectile.localAI[0];
         public ref float RotDir => ref Projectile.localAI[1];
         public ref float State => ref Projectile.ai[1];
@@ -49,20 +51,22 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             writer.Write(RotDir);
             writer.Write(Timer);
             writer.Write(TargetPlayer);
+            writer.Write(FrameX);
         }
         public override void ReceiveExtraAI(BinaryReader reader)
         {
             RotDir = reader.ReadSingle();
             Timer = reader.ReadSingle();
             TargetPlayer = reader.ReadInt32();
+            FrameX = reader.ReadInt32();
         }
-        
+
         public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
         {
             if (target.HasBuff<GrabbedBuff>())
                 return;
             target.buffImmune[ModContent.BuffType<CoffinTossBuff>()] = true;
-            Projectile.frame = 1;
+            FrameX = 1;
             Timer = 0;
             if (State == 44)
                 State = 66;
@@ -105,12 +109,19 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 State = 1;
                 Projectile.netUpdate = true;
             }
-                
+
             if (State != 1 && State != 10)
                 Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
 
             Projectile.Opacity = (float)Utils.Lerp(Projectile.Opacity, 1, 0.1f);
             Projectile.scale = (float)Utils.Lerp(Projectile.scale, 1f, 0.1f);
+
+            if (++Projectile.frameCounter >= 4)
+            {
+                Projectile.frameCounter = 0;
+                if (++Projectile.frame >= Main.projFrames[Type])
+                    Projectile.frame = 0;
+            }
 
             NPC owner = Main.npc[(int)Projectile.ai[0]];
             if (!owner.TypeAlive<CursedCoffin>())
@@ -118,7 +129,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 Projectile.Kill();
                 return;
             }
-            CursedCoffin coffin = owner.As<CursedCoffin>();
+            CursedCoffin? coffin = owner.ModNPC as CursedCoffin;
             Entity target = Main.player[owner.target];
             if (State == 22 || State == 44)
             {
@@ -148,10 +159,10 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                         if (!coffin.StateMachine.StateStack.Any() || coffin.StateMachine.CurrentState.Identifier != CursedCoffin.BehaviorStates.GrabbyHands)
                             Projectile.Kill();
                     }
-                    break;  
+                    break;
                 case 10:
                     {
-                        float divisor = WorldSavingSystem.MasochistModeReal ? 2f : 3f;
+                        float divisor = ModeHandler.MasochistMode ? 2f : 3f;
                         float speed = (Timer - 25) / divisor;
                         const int cap = 24;
                         if (speed > cap)
@@ -166,7 +177,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     {
                         if (Projectile.velocity.Length() < 30f)
                             Projectile.velocity *= 1.08f;
-                        if (WorldSavingSystem.EternityMode && ++Timer < 60)
+                        if (ModeHandler.EternityMode && ++Timer < 60)
                             Projectile.velocity = Projectile.velocity.RotateTowards(Projectile.DirectionTo(target.Center).ToRotation(), 0.01f);
                     }
                     break;
@@ -183,10 +194,10 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                             Projectile.velocity.X = -0.15f;
                             Projectile.velocity.Y = -0.05f;
                         }
-                        
+
                     }
                     break;
-                
+
                 case 66: // pull back into arena
                 case 100: //grabbed player, toss
                     {
@@ -219,7 +230,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                         else
                         {
                             int mashCap = coffin.MashTimer;
-                            if (WorldSavingSystem.MasochistModeReal) // practically inescapable on maso
+                            if (ModeHandler.MasochistMode) // practically inescapable on maso
                                 mashCap += 666;
 
                             Vector2 arenaCenter = CoffinArena.FightCenter;
@@ -250,7 +261,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                                     NetMessage.SendData(MessageID.SyncProjectile, -1, -1, null, Projectile.whoAmI);
                             }
                         }
-                        
+
                         Timer++;
                     }
                     break;
@@ -266,15 +277,16 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             }
         }
         private static readonly Color GlowColor = Color.Purple with { A = 0 }; //new(224, 196, 252, 0);
+        public override Color? GetAlpha(Color lightColor) => Color.White;
         public override bool PreDraw(ref Color lightColor)
         {
             //draw projectile
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
             int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
+            Rectangle rectangle = new((texture2D13.Width / 2) * FrameX, y3, texture2D13.Width / 2, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
-            Vector2 drawOffset = Projectile.rotation.ToRotationVector2() * (texture2D13.Width - Projectile.width) / 2;
+            Vector2 drawOffset = Projectile.rotation.ToRotationVector2() * (texture2D13.Width / 2 - Projectile.width) / 2;
 
             SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 

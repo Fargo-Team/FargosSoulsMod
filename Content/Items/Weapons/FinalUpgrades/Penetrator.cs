@@ -1,27 +1,33 @@
-﻿using FargowiltasSouls.Content.Items.Accessories.Masomode;
+﻿using System;
+using Daybreak.Common.Features.Rarities;
+using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Materials;
-using FargowiltasSouls.Content.Projectiles.BossWeapons;
-using Luminance.Core.Graphics;
+using FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
+using ReLogic.Graphics;
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.GameContent.Prefixes;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
 {
-    [LegacyName("HentaiSword")]
+    [LegacyName("HentaiSpear")]
     public class Penetrator : SoulsItem
     {
+        public override string Texture => FargoTexture.Content.Items.Weapons.FinalUpgrades.Penetrator.KEY;
+
         public override void SetStaticDefaults()
         {
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(3, 10));
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(3, 11));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
             ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
 
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+            PrefixLegacy.ItemSets.ItemsThatCanHaveLegendary2[Type] = true;
         }
 
         public override void SetDefaults()
@@ -34,18 +40,15 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             Item.knockBack = 7f;
             Item.width = 72;
             Item.height = 72;
-            //Item.scale = 1.3f;
-            Item.rare = ItemRarityID.Purple;
+            Item.rare = ModContent.RarityType<PenetratorRarity>();
             Item.UseSound = SoundID.Item1;
-            Item.shoot = ModContent.ProjectileType<Projectiles.BossWeapons.Penetrator>();
-            Item.value = Item.sellPrice(0, 70);
+            Item.shoot = ModContent.ProjectileType<Content.Projectiles.Weapons.FinalUpgrades.Penetrator>();
+            Item.value = Item.sellPrice(1);
             Item.noMelee = true;
             Item.noUseGraphic = true;
             Item.DamageType = DamageClass.Melee;
             Item.autoReuse = true;
         }
-
-        public override Color? GetAlpha(Color lightColor) => Color.White;
 
         public override bool AltFunctionUse(Player player) => true;
 
@@ -58,7 +61,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
 
             if (forceSwordTimer > 0)
             {
-                Item.shoot = ModContent.ProjectileType<HentaiSword>();
+                Item.shoot = ModContent.ProjectileType<PenetratorSword>();
                 Item.shootSpeed = 6f;
 
                 Item.useAnimation = 16;
@@ -67,7 +70,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
                 Item.useStyle = ItemUseStyleID.Swing;
                 Item.DamageType = DamageClass.Melee;
             }
-            else if (player.altFunctionUse == 2)
+            else if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
             {
                 if (player.controlUp && player.controlDown)
                 {
@@ -78,11 +81,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
                 }
                 else if (player.controlUp && !player.controlDown)
                 {
-                    /*Item.shoot = ModContent.ProjectileType<PenetratorSpinThrown>();
-                    Item.shootSpeed = 6f;
-                    Item.useAnimation = 16;
-                    Item.useTime = 16;*/
-
                     Item.shoot = ModContent.ProjectileType<PenetratorSpinBoundary>();
                     Item.shootSpeed = 1f;
                     Item.useAnimation = 16;
@@ -117,17 +115,19 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
                 }
                 else if (player.controlDown && !player.controlUp)
                 {
+                    if (player.velocity.Y == 0)
+                        return false;
                     Item.shoot = ModContent.ProjectileType<PenetratorDive>();
                     Item.shootSpeed = 6f;
                 }
                 else if (player.controlDown && player.controlUp)
                 {
-                    Item.shoot = ModContent.ProjectileType<Projectiles.BossWeapons.Penetrator>();
+                    Item.shoot = ModContent.ProjectileType<Content.Projectiles.Weapons.FinalUpgrades.Penetrator>();
                     Item.shootSpeed = 6f;
                 }
                 else
                 {
-                    Item.shoot = ModContent.ProjectileType<HentaiSword>();
+                    Item.shoot = ModContent.ProjectileType<PenetratorSword>();
                     Item.shootSpeed = 6f;
                     Item.useStyle = ItemUseStyleID.Swing;
                 }
@@ -146,39 +146,28 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             if (forceSwordTimer > 0)
                 forceSwordTimer -= 1;
 
-            if (player.ownedProjectileCounts[ModContent.ProjectileType<HentaiSword>()] > 0)
+            if (player.ownedProjectileCounts[ModContent.ProjectileType<PenetratorSword>()] > 0)
                 forceSwordTimer = 3;
         }
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-            if (forceSwordTimer > 0 || (player.altFunctionUse != 2 && !player.controlUp && !player.controlDown))
+            if (forceSwordTimer > 0 || (player.altFunctionUse != ItemAlternativeFunctionID.ActivatedAndUsed && !player.controlUp && !player.controlDown))
             {
                 velocity = new Vector2(velocity.X < 0 ? 1 : -1, -1);
                 velocity.Normalize();
-                velocity *= HentaiSword.MUTANT_SWORD_SPACING;
+                velocity *= PenetratorSword.MUTANT_SWORD_SPACING;
                 Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI, -Math.Sign(velocity.X));
                 return false;
             }
-            else if (player.altFunctionUse == 2) // Right-click
+            else if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed) // Right-click
             {
                 if (player.controlUp)
                 {
                     if (player.controlDown) // Giga-beam
                         return player.ownedProjectileCounts[Item.shoot] < 1;
 
-                    /*if (player.ownedProjectileCounts[Item.shoot] < 1) // Remember to transfer any changes here to Penetratorspinthrown!
-                    {
-                        Vector2 speed = Main.MouseWorld - player.MountedCenter;
-
-                        if (speed.Length() < 360)
-                            speed = Vector2.Normalize(speed) * 360;
-
-                        Projectile.NewProjectile(source, position, Vector2.Normalize(speed), Item.shoot, damage, knockback, player.whoAmI, speed.X, speed.Y);
-                    }*/
-
                     Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI, ai2: 1);
-
                     return false;
                 }
 
@@ -221,35 +210,42 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             return false;
         }
 
-        public override bool PreDrawTooltipLine(DrawableTooltipLine line, ref int yOffset)
-        {
-            if (line.Mod == "Terraria" && line.Name == "ItemName")
-            {
-                Main.spriteBatch.End(); //end and begin main.spritebatch to apply a shader
-                Main.spriteBatch.Begin(SpriteSortMode.Immediate, null, null, null, null, null, Main.UIScaleMatrix);
-                ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.Text");
-                shader.TrySetParameter("mainColor", new Color(28, 222, 152));
-                shader.TrySetParameter("secondaryColor", new Color(168, 245, 228));
-                shader.Apply("PulseUpwards");
-                Utils.DrawBorderString(Main.spriteBatch, line.Text, new Vector2(line.X, line.Y), Color.White, 1); //draw the tooltip manually
-                Main.spriteBatch.End(); //then end and begin again to make remaining tooltip lines draw in the default way
-                Main.spriteBatch.Begin(SpriteSortMode.Deferred, null, null, null, null, null, Main.UIScaleMatrix);
-                return false;
-            }
-            return true;
-        }
-
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "EnergizerMoon"))
-                .AddIngredient(ModContent.ItemType<EternalEnergy>(), 30)
-                .AddIngredient(ModContent.ItemType<AbomEnergy>(), 30)
-                .AddIngredient(ModContent.ItemType<DeviatingEnergy>(), 30)
-                .AddIngredient(ModContent.ItemType<BrokenSpearhead>())
-                .AddIngredient(ModContent.ItemType<MutantEye>())
-                .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+                .AddIngredient<EternalEnergy>(30)
+                .AddIngredient<AbomEnergy>(30)
+                .AddIngredient<DeviatingEnergy>(30)
+                .AddIngredient<BrokenSpearhead>()
+                .AddIngredient<MutantEye>()
+                .AddTile<CrucibleCosmosSheet>()
                 .Register();
+        }
+    }
+
+    public class PenetratorRarity : ModRarity, IRarityTextRenderer
+    {
+        public override Color RarityColor => Color.White;
+
+
+        private static WrapperShaderData<ShaderEffect.UI.Text.Parameters> UITextPulse;
+        void IRarityTextRenderer.RenderText(SpriteBatch sb, DynamicSpriteFont font, string text, Vector2 position, Color color, float rotation, Vector2 origin, Vector2 scale, SpriteEffects effects, RarityDrawContext drawContext, float maxWidth, float spread)
+        {
+            bool popup = drawContext.DrawKind == RarityDrawContext.Kind.PopupText;
+            UITextPulse ??= ShaderEffect.UI.Text.CreateAutoloadPass();
+            UITextPulse.Parameters.mainColor = new Color(28, 222, 152).ToVector3();
+            UITextPulse.Parameters.secondaryColor = new Color(168, 145, 228).ToVector3();
+
+            RasterizerState rasterizerState = sb.GraphicsDevice.RasterizerState;
+            Matrix matrix = popup ? Main.GameViewMatrix.TransformationMatrix : Main.UIScaleMatrix;
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, rasterizerState, UITextPulse.Shader, matrix);
+
+            UITextPulse.Apply();
+            Utils.DrawBorderStringFourWay(sb, font, text, position.X, position.Y, Color.White, Color.Black, origin, scale.X);
+
+            sb.End();
+            sb.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.None, rasterizerState, null, matrix);
         }
     }
 }

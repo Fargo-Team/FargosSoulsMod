@@ -1,5 +1,5 @@
-﻿using FargowiltasSouls.Content.Projectiles.Pets;
-using Microsoft.Xna.Framework;
+﻿
+using FargowiltasSouls.Content.Projectiles.Pets;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -7,10 +7,9 @@ namespace FargowiltasSouls.Content.Buffs.Pets
 {
     public class BabySilhouetteBuff : ModBuff
     {
+        public override string Texture => FargoTexture.Content.Buffs.Pets.BabySilhouetteBuff.KEY;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Baby Silhouette");
-            // Description.SetDefault("Won't see the light until it's already grown up");
             Main.buffNoTimeDisplay[Type] = true;
             Main.vanityPet[Type] = true;
         }

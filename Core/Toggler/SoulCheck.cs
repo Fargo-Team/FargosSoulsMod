@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Terraria;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Core.Toggler
@@ -19,19 +18,6 @@ namespace FargowiltasSouls.Core.Toggler
                 return false;
             if (!skipChecks)
             {
-                /*
-                if (effect.MinionEffect)
-                {
-                    FargoSoulsPlayer modPlayer = player.FargoSouls();
-                    AccessoryEffectPlayer effectPlayer = player.AccessoryEffects();
-                    if (modPlayer.GalacticMinionsDeactivated && !effectPlayer.DeactivatedEffects[effect.Index])
-                    {
-                        effectPlayer.DeactivatedEffects[effect.Index] = true;
-                        modPlayer.DeactivatedMinionEffectCount++;
-                        return false;
-                    }
-                }
-                */
                 if (player.FargoSouls().MutantPresence)
                     if (effect.MutantsPresenceAffects || effect.MinionEffect)
                         return false;

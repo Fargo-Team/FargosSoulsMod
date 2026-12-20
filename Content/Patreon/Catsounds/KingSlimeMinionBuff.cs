@@ -1,5 +1,4 @@
-﻿using Microsoft.Xna.Framework;
-using Terraria;
+﻿using Terraria;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Patreon.Catsounds
@@ -8,8 +7,6 @@ namespace FargowiltasSouls.Content.Patreon.Catsounds
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Mini King Slime");
-            // Description.SetDefault("This Mini King Slime will protect you");
             Main.buffNoTimeDisplay[Type] = true;
             Main.buffNoSave[Type] = true;
         }
@@ -20,7 +17,7 @@ namespace FargowiltasSouls.Content.Patreon.Catsounds
             if (player.whoAmI == Main.myPlayer)
             {
                 if (player.ownedProjectileCounts[ModContent.ProjectileType<KingSlimeMinion>()] < 1)
-                    FargoSoulsUtil.NewSummonProjectile(player.GetSource_Buff(buffIndex), player.Center, Vector2.Zero, ModContent.ProjectileType<KingSlimeMinion>(), 15, 3f, player.whoAmI);
+                    FargoSoulsUtil.NewSummonProjectile(player.GetSource_Buff(buffIndex), player.Center, Vector2.Zero, ModContent.ProjectileType<KingSlimeMinion>(), MedallionoftheFallenKing.BaseDamage(player), 3f, player.whoAmI);
             }
         }
     }

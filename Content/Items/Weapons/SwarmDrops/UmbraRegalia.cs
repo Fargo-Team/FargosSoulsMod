@@ -1,10 +1,10 @@
-using Fargowiltas.Items.Summons.SwarmSummons.Energizers;
-using Fargowiltas.Items.Tiles;
+using Fargowiltas.Content.Items.Summons.SwarmSummons.Energizers;
+using Fargowiltas.Content.Items.Tiles;
+
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
-using FargowiltasSouls.Content.Projectiles.BossWeapons;
-using Microsoft.Build.Tasks.Deployment.ManifestUtilities;
-using Microsoft.Xna.Framework;
+using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
+using FargowiltasSouls.Content.Rarities;
 using System.Linq;
 using Terraria;
 using Terraria.DataStructures;
@@ -15,10 +15,9 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
 {
     public class UmbraRegalia : SoulsItem
     {
-
+        public override string Texture => FargoTexture.Content.Items.Weapons.SwarmDrops.UmbraRegalia.KEY;
         public override void SetStaticDefaults()
         {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
             ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
         }
 
@@ -26,15 +25,15 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         {
             Item.mana = 0;
             Item.damage = 480;
-            Item.DamageType = DamageClass.MeleeNoSpeed;
+            Item.DamageType = DamageClass.Melee;
             Item.width = 64;
             Item.height = 64;
-            Item.useTime = 18;
-            Item.useAnimation = 18;
+            Item.useTime = 27;
+            Item.useAnimation = 27;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.knockBack = 6;
-            Item.value = Item.sellPrice(0, 25);
-            Item.rare = ItemRarityID.Purple;
+            Item.value = Item.sellPrice(0, 50);
+            Item.rare = ModContent.RarityType<AbominableRarity>();
             Item.UseSound = null;
             Item.autoReuse = true;
             Item.channel = true;
@@ -42,6 +41,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.shootSpeed = 4f;
             Item.noUseGraphic = true;
             Item.noMelee = true;
+            Item.autoReuse = true;
         }
         public override bool AltFunctionUse(Player player) => true;
         public override bool CanUseItem(Player player)
@@ -51,13 +51,13 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
         }
         public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {
-            //if (player.altFunctionUse == 2) damage *= 4;
+            //if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed) damage *= 4;
         }
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-            float ai0 = 0;
-            if (player.altFunctionUse == 2)
-                ai0 = 1;
+            float ai0 = 1;
+            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
+                ai0 = 0;
             Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI, ai0);
             return false;
         }

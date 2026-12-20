@@ -1,5 +1,6 @@
+using FargowiltasSouls.Content.Buffs.Boss;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -15,7 +16,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Abominationn Scythe");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -29,13 +29,13 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             Projectile.timeLeft = 720;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
-            CooldownSlot = 1;
+            CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
         public override bool? CanDamage()
         {
             return null;
-            //return Projectile.ai[1] <= 0 || WorldSavingSystem.MasochistModeReal;
+            //return Projectile.ai[1] <= 0 || ModeHandler.MasochistMode;
         }
         public ref float TargetID => ref Projectile.ai[2];
         public Vector2 StartPosition = Vector2.Zero;
@@ -48,7 +48,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 Projectile.localAI[1] = Projectile.ai[1] - Projectile.ai[0]; //store difference for animated spin startup
                 Projectile.rotation = Main.rand.NextFloat(MathHelper.TwoPi);
 
-                if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>()) && Main.npc[EModeGlobalNPC.abomBoss].localAI[3] > 1) // phase 2
+                if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>()) && Main.npc[EModeGlobalNPC.abomBoss].localAI[3] > 1) // phase 2
                 {
                     float speed = Projectile.velocity.Length();
                     StartPosition = Projectile.Center;
@@ -59,10 +59,10 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                     Projectile.netUpdate = true;
 
 
-                    if (WorldSavingSystem.EternityMode)
+                    if (ModeHandler.EternityMode)
                     {
                         Projectile.timeLeft = 200 + 80 * (5 - (int)Main.npc[EModeGlobalNPC.abomBoss].ai[2]);
-                        if (WorldSavingSystem.MasochistModeReal)
+                        if (ModeHandler.MasochistMode)
                             Projectile.timeLeft += 30;
                     }
                 }
@@ -87,13 +87,13 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 if (!target.Alive())
                     return;
                 Projectile.velocity = Projectile.SafeDirectionTo(target.Center);
-                if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>()) && Main.npc[EModeGlobalNPC.abomBoss].localAI[3] > 1)
+                if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>()) && Main.npc[EModeGlobalNPC.abomBoss].localAI[3] > 1)
                 {
                     Projectile.velocity *= 7f;
                 }
                 else
                 {
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                         Projectile.velocity = Projectile.SafeDirectionTo(target.Center + target.velocity * 25);
                     Projectile.velocity *= 24f;
                 }
@@ -111,13 +111,13 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public override void OnKill(int timeLeft)
         {
-            
+
             int dustMax = 4;
             float speed = 3;
             for (int i = 0; i < dustMax; i++)
             {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GemTopaz, Scale: 1f);
-                Main.dust[d].velocity *= speed;
+                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.InfernoFork, Scale: 1f);
+                Main.dust[d].velocity = Main.rand.NextVector2Circular(10, 10);
                 Main.dust[d].noGravity = true;
             }
             for (int i = 0; i < dustMax; i++)
@@ -126,20 +126,14 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 Main.dust[d].velocity *= speed;
                 Main.dust[d].noGravity = true;
             }
-            
+
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
-            {
-                target.AddBuff(ModContent.BuffType<Buffs.Boss.AbomFangBuff>(), 300);
-                //target.AddBuff(BuffID.Burning, 180);
-                //target.AddBuff(ModContent.BuffType<Rotting>(), 900);
-                //target.AddBuff(ModContent.BuffType<LivingWasteland>(), 900);
-            }
-            target.AddBuff(BuffID.OnFire, 900);
-            target.AddBuff(BuffID.Weak, 900);
+            target.AddBuff(BuffID.Bleeding, 240);
+            if (ModeHandler.EternityMode)
+                target.AddBuff(ModContent.BuffType<AbomFangBuff>(), 240);
         }
 
         public override bool PreDraw(ref Color lightColor)

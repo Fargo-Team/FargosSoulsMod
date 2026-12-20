@@ -1,8 +1,7 @@
-using Fargowiltas.Items.Tiles;
-using FargowiltasSouls.Content.Items.Accessories.Expert;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Items.Materials;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.Toggler.Content;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -12,6 +11,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
 {
     public class UniverseSoul : BaseSoul
     {
+        public override float DrawScaleMultiplier => 1.15f;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -20,16 +20,15 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 7));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
-        public override int NumFrames => 7;
 
         public override void SetDefaults()
         {
             base.SetDefaults();
 
             Item.value = 5000000;
-            Item.rare = -12;
-            Item.expert = true;
-            Item.defense = 4;
+            Item.rare = ModContent.RarityType<AbominableRarity>();
+            //Item.expert = true;
+            //Item.defense = 0;
 
             Item.width = 5;
             Item.height = 5;
@@ -42,14 +41,16 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             player.GetCritChance(damageClass) += 25;
 
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            //use speed, velocity, debuffs, crit dmg, mana up, double knockback
+            //use speed, velocity, crit dmg, mana up, double knockback
             modPlayer.UniverseSoul = modPlayer.UniverseSoulBuffer = true;
             //modPlayer.UniverseCore = true;
 
             player.AddEffect<UniverseSpeedEffect>(Item);
 
-            player.maxMinions += 2;
-            player.maxTurrets += 1;
+            if (modPlayer.MinionSlotsNonstack < 3 && modPlayer.MinionSlotsNonstack >= 0)
+                modPlayer.MinionSlotsNonstack = 3;
+            if (modPlayer.SentrySlotsNonstack < 1 && modPlayer.SentrySlotsNonstack >= 0)
+                modPlayer.SentrySlotsNonstack = 1;
 
             player.kbGlove = true;
             player.autoReuseGlove = true;
@@ -58,18 +59,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             player.counterWeight = 556 + Main.rand.Next(6);
             player.yoyoGlove = true;
             player.yoyoString = true;
-
-            //celestial shell
-            player.wolfAcc = true;
-            player.accMerman = true;
-
-            if (hideVisual)
-            {
-                player.hideMerman = true;
-                player.hideWolf = true;
-            }
-
-            player.lifeRegen += 2;
 
             player.manaFlower = true;
             player.manaMagnet = true;
@@ -89,16 +78,16 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             recipe.Register();
         }
     }
-    
+
     public class UniverseSpeedEffect : AccessoryEffect
     {
-        public override Header ToggleHeader => Header.GetHeader<UniverseHeader>();
+        public override Header ToggleHeader => null;
         public override int ToggleItemType => ModContent.ItemType<UniverseSoul>();
         public override void PostUpdateEquips(Player player)
         {
-            float speed = player.FargoSouls().Eternity ? 2.5f : 0.25f;
+            float speed = player.FargoSouls().Eternity ? 1f : 0.25f;
             player.FargoSouls().AttackSpeed += speed;
         }
     }
-    
+
 }

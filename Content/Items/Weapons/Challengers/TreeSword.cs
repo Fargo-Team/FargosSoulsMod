@@ -1,5 +1,6 @@
-﻿using FargowiltasSouls.Content.Items.BossBags;
-using FargowiltasSouls.Content.Projectiles.ChallengerItems;
+﻿ 
+using FargowiltasSouls.Content.Items.BossBags;
+using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -8,15 +9,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
 {
     public class TreeSword : SoulsItem
     {
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Tree Sword");
-            // Tooltip.SetDefault("Shoots an acorn");
-            //DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "树剑");
-            //Tooltip.AddTranslation((int)GameCulture.CultureName.Chinese, "射出橡实");
-
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
+        public override bool IsLoadingEnabled(Mod mod) => false;
+        public override string Texture => FargoTexture.Content.Items.Weapons.Challengers.TreeSword.KEY;
 
         public override void SetDefaults()
         {

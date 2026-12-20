@@ -1,7 +1,10 @@
-﻿using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Utilities;
+using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Terraria;
@@ -18,7 +21,25 @@ namespace FargowiltasSouls.Content.Patreon.Potato
 
         int MaxDistance = 100;
         public bool Retreating => Projectile.ai[0] == 2 && MathF.Abs(Projectile.velocity.ToRotation() - Projectile.DirectionTo(Main.player[Projectile.owner].Center).ToRotation()) % MathF.Tau < MathF.PI;
+        public static readonly SoundStyle RazorContainerTink = new("FargowiltasSouls/Assets/Sounds/Accessories/RazorTink") { PitchVariance = 0.25f };
 
+        private static List<int> CanLaunchByType = [];
+        private static List<int> CanLaunchByAIStyle = [];
+
+        public override void SetStaticDefaults()
+        {
+            CanLaunchByType = [
+                ProjectileID.Arkhalis,
+                ProjectileID.Terragrim,
+                ModContent.ProjectileType<SlimeKingSlasherProj>(),
+                ModContent.ProjectileType<EyeleashFlail>()
+            ];
+            CanLaunchByAIStyle = [
+                ProjAIStyleID.Spear,
+                ProjAIStyleID.ShortSword,
+                ProjAIStyleID.Flail
+            ];
+        }
         public override void SetDefaults()
         {
             Projectile.width = 28;
@@ -57,13 +78,13 @@ namespace FargowiltasSouls.Content.Patreon.Potato
         {
             Player player = Main.player[Projectile.owner];
 
-            if (!player.Alive() || !player.GetModPlayer<PatreonPlayer>().RazorContainer  || Projectile.hostile) // if it was turned hostile by something
+            if (!player.Alive() || !player.GetModPlayer<PatreonPlayer>().RazorContainer || Projectile.hostile) // if it was turned hostile by something
                 Projectile.Kill();
 
             if (Main.projectile.Any(p => p.TypeAlive(Type) && p.owner == Projectile.owner && p.whoAmI < Projectile.whoAmI)) // if this is a duplicate
                 Projectile.Kill();
 
-            Projectile.timeLeft++;
+            Projectile.timeLeft = 2;
             Projectile.rotation += 0.3f;
 
             if (Projectile.ai[0] != 1)
@@ -73,6 +94,14 @@ namespace FargowiltasSouls.Content.Patreon.Potato
                 Projectile.Center = player.Center + player.DirectionTo(Projectile.Center) * 750;
 
             Projectile.tileCollide = true;
+
+            foreach (Projectile p in Main.ActiveProjectiles)
+            {
+                if (p.Distance(Projectile.Center) < 100 && (CanLaunchByType.Contains(p.type) || CanLaunchByAIStyle.Contains(p.aiStyle)))
+                {
+                    Launch(player, Projectile);
+                }
+            }
 
             switch (Projectile.ai[0])
             {
@@ -130,7 +159,36 @@ namespace FargowiltasSouls.Content.Patreon.Potato
                     break;
             }
             //if (Collision.SolidTiles(Projectile.position - Projectile.velocity, Projectile.width, Projectile.height))
-                //Projectile.tileCollide = false;
+            //Projectile.tileCollide = false;
+        }
+        public static void Launch(Player player, Projectile projectile)
+        {
+            PatreonPlayer modplayer = player.GetModPlayer<PatreonPlayer>();
+            if (modplayer.RazorCD > 0)
+                return;
+            Vector2 velocity = Vector2.Normalize((Main.MouseWorld - player.Center)) * 30;
+
+            for (int j = 0; j < 3; j++)
+            {
+                Vector2 pos = projectile.Center + Main.rand.NextVector2Circular(projectile.width / 2, projectile.height / 2);
+                SparkParticleEmitter.SpawnSpark(new()
+                {
+                    SpawnPosition = pos,
+                    Velocity = Vector2.Normalize(pos - projectile.Center) * Main.rand.NextFloat(2, 5),
+                    DrawColor = Color.Lerp(Color.Orange, Color.Red, Main.rand.NextFloat()),
+                    Scale = new(0.2f),
+                    Lifetime = 20
+                });
+            }
+            SoundEngine.PlaySound(RazorContainerTink with { Volume = 0.25f }, projectile.Center);
+            projectile.velocity = velocity;
+            projectile.ai[0] = 1;
+            projectile.ai[1] = 0;
+            projectile.ResetLocalNPCHitImmunity();
+            projectile.netUpdate = true;
+            NetMessage.SendData(MessageID.SyncProjectile, -1, -1, null, projectile.whoAmI);
+
+            modplayer.RazorCD = 60;
         }
         public override bool OnTileCollide(Vector2 oldVelocity)
         {

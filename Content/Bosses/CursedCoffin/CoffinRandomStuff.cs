@@ -1,27 +1,28 @@
-﻿using Microsoft.Xna.Framework.Graphics;
+﻿ 
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System;
-using Terraria.ID;
 using Terraria;
-using Terraria.ModLoader;
+using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 {
     public class CoffinRandomStuff : ModProjectile
     {
-        public const int Frames = 7;
+        public override string Texture => FargoTexture.Content.Bosses.CursedCoffin.CoffinRandomStuff.KEY;
+        public const int Frames = 11;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Banished Baron Scrap");
             ProjectileID.Sets.TrailCacheLength[Type] = 6;
             ProjectileID.Sets.TrailingMode[Type] = 2;
             Main.projFrames[Type] = Frames;
         }
         public override void SetDefaults()
         {
-            Projectile.width = 32;
-            Projectile.height = 32;
+            Projectile.width = Projectile.height = 28;
             Projectile.aiStyle = -1;
             Projectile.hostile = true;
             Projectile.penetrate = -1;
@@ -32,23 +33,17 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         }
         public ref float ObjectType => ref Projectile.ai[0];
         public ref float StartHeight => ref Projectile.ai[1];
-        public static float Gravity(float objectType) => 
+        public static float Gravity(float objectType) =>
             objectType switch
             {
-                5 => 0.15f, // vase
-                6 => 0.17f, // bone
+                5 or 6 or 7 => 0.15f, // vase
+                >= 8 => 0.17f, // bone
                 _ => 0.2f // gem
             };
         public override void OnSpawn(IEntitySource source)
         {
             StartHeight = Projectile.Center.Y;
             Projectile.position = Projectile.Center;
-            Projectile.width = Projectile.height = ObjectType switch
-            {
-                5 => 28,
-                6 => 16,
-                _ => 32
-            };
             Projectile.Center = Projectile.position;
         }
         public override void AI()
@@ -67,6 +62,54 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Projectile.velocity.Y += Gravity(ObjectType);
             Projectile.tileCollide = Projectile.Center.Y > StartHeight;
             Projectile.frame = (int)ObjectType;
+        }
+        public override void OnKill(int timeLeft)
+        {
+            switch (ObjectType)
+            {
+                case 5 or 6 or 7:
+                    if (!Main.dedServ)
+                    {
+                        SoundEngine.PlaySound(SoundID.Shatter with { Volume = 0.5f, MaxInstances = 2 }, Projectile.Center);
+                        for (int i = -1; i < 2; i++)
+                        {
+                            if (Main.rand.NextBool(2))
+                            {
+                                int p = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.position, new(1.5f * i, -2), 218 + i);
+                                if (p.IsWithinBounds(Main.maxGore))
+                                    Main.gore[p].timeLeft = 1;
+                            }
+                            int c = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.DesertPot, Scale: 0.8f);
+                            if (c.IsWithinBounds(Main.maxDust))
+                                Main.dust[c].velocity /= 2;
+                        }
+                    }
+                    break;
+                case >= 8:
+                    if (!Main.dedServ)
+                    {
+                        SoundEngine.PlaySound(SoundID.Dig with { Volume = 0.5f, MaxInstances = 2 }, Projectile.Center);
+                        for (int i = 0; i < 5; i++)
+                            Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Bone, Scale: 0.8f);
+                    }
+                    break;
+                default:
+                    int type = DustID.GemSapphire;
+                    switch (ObjectType)
+                    {
+                        case 1: type = DustID.GemAmber; break;
+                        case 2: type = DustID.GemAmethyst; break;
+                        case 3: type = DustID.GemEmerald; break;
+                        case 4: type = DustID.GemRuby; break;
+                    }
+                    if (!Main.dedServ)
+                    {
+                        SoundEngine.PlaySound(SoundID.Shatter with { Volume = 0.5f, MaxInstances = 2 }, Projectile.Center);
+                        for (int i = 0; i < 5; i++)
+                            Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, type, Scale: 0.8f);
+                    }
+                    break;
+            }
         }
         public override bool PreDraw(ref Color lightColor)
         {
@@ -92,7 +135,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             }
             for (int j = 0; j < 12; j++)
             {
-                Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * 2f *  Projectile.scale;
+                Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12f).ToRotationVector2() * Projectile.scale;
                 Color glowColor = CoffinDarkSouls.GlowColor;
 
 

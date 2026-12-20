@@ -1,10 +1,8 @@
-﻿using FargowiltasSouls.Content.Buffs.Masomode;
+﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Core.AccessoryEffectSystem;
+using FargowiltasSouls.Content.Items;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
 using System;
 using System.Linq;
 using Terraria;
@@ -19,18 +17,42 @@ namespace FargowiltasSouls.Content.Buffs
     {
         public override void ModifyBuffText(int type, ref string buffName, ref string tip, ref int rare)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
             {
                 switch (type)
                 {
                     case BuffID.ShadowDodge:
-                        tip += "\n" + Language.GetTextValue("Mods.FargowiltasSouls.EModeBalance.ShadowDodge");
-                        break;
-                    case BuffID.IceBarrier:
-                        tip += "\n" + Language.GetTextValue("Mods.FargowiltasSouls.EModeBalance.IceBarrier");
+                        if (EmodeItemBalance.HasEmodeChange(Main.LocalPlayer, ItemID.HallowedPlateMail).Contains("HolyDodge"))
+                        {
+                            tip += "\n" + Language.GetTextValue("Mods.FargowiltasSouls.EModeBalance.ShadowDodge");
+                        }
                         break;
                     case BuffID.ChaosState:
-                        tip += "\n" + Language.GetTextValue("Mods.FargowiltasSouls.EModeBalance.RodofDiscord");
+                        if (EmodeItemBalance.HasEmodeChange(Main.LocalPlayer, ItemID.RodofDiscord).Contains("RodofDiscord"))
+                        {
+                            tip += "\n" + Language.GetTextValue("Mods.FargowiltasSouls.EModeBalance.RodofDiscord");
+                        }
+                        break;
+                    case BuffID.Wrath:
+                        if (EmodeItemBalance.HasEmodeChange(Main.LocalPlayer, ItemID.WrathPotion).Contains("EarlyPotionsWrath"))
+                        {
+                            if (tip.Contains("10"))
+                                tip = tip.Replace("10", "5");
+                        }
+                        break;
+                    case BuffID.Rage:
+                        if (EmodeItemBalance.HasEmodeChange(Main.LocalPlayer, ItemID.RagePotion).Contains("EarlyPotionsRage"))
+                        {
+                            if (tip.Contains("10"))
+                                tip = tip.Replace("10", "5");
+                        }
+                        break;
+                    case BuffID.Ironskin:
+                        if (EmodeItemBalance.HasEmodeChange(Main.LocalPlayer, ItemID.IronskinPotion).Contains("Ironskin"))
+                        {
+                            if (tip.Contains('8'))
+                                tip = tip.Replace("8", "4");
+                        }
                         break;
                 }
             }
@@ -42,6 +64,7 @@ namespace FargowiltasSouls.Content.Buffs
             BuffID.Cursed,
             BuffID.ChaosState,
             ModContent.BuffType<FusedBuff>(),
+            ModContent.BuffType<TwinsInstallBuff>(),
             ModContent.BuffType<TimeFrozenBuff>(),
             ModContent.BuffType<StunnedBuff>()
         ];
@@ -55,23 +78,18 @@ namespace FargowiltasSouls.Content.Buffs
             {
                 case BuffID.Slimed:
                     Main.buffNoTimeDisplay[type] = false;
-                    if (WorldSavingSystem.EternityMode)
+                    if (ModeHandler.EternityMode)
                         player.FargoSouls().Slimed = true;
                     break;
 
-                //case BuffID.BrainOfConfusionBuff:
-                    //if (WorldSavingSystem.EternityMode)
-                        //player.AddBuff(ModContent.BuffType<BrainOfConfusionBuff>(), player.buffTime[buffIndex] * 2);
-                    //break;
-
                 case BuffID.OnFire:
-                    if (WorldSavingSystem.EternityMode && Main.raining && player.position.Y < Main.worldSurface * 16
+                    if (ModeHandler.EternityMode && Main.raining && player.position.Y < Main.worldSurface * 16
                         && Framing.GetTileSafely(player.Center).WallType == WallID.None && player.buffTime[buffIndex] > 2)
                         player.buffTime[buffIndex] -= 1;
                     break;
 
                 case BuffID.Chilled:
-                    if (WorldSavingSystem.EternityMode && player.buffTime[buffIndex] > 60 * 15)
+                    if (ModeHandler.EternityMode && player.buffTime[buffIndex] > 60 * 15)
                         player.buffTime[buffIndex] = 60 * 15;
                     break;
 
@@ -80,14 +98,19 @@ namespace FargowiltasSouls.Content.Buffs
                         SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Debuffs/DizzyBird"));
                     break;
 
+                case BuffID.Tipsy:
+                    if (player.whoAmI == Main.myPlayer && EmodeItemBalance.HasEmodeChange(player, ItemID.Ale).Contains("Tipsy"))
+                        player.statDefense -= 2;
+                    break;
+
                 default:
                     break;
             }
-            if ((WorldSavingSystem.EternityMode || modPlayer.UsingAnkh) && player.buffTime[buffIndex] > 5 && Main.debuff[type] && emodePlayer.ShorterDebuffsTimer <= 0
+            if ((ModeHandler.EternityMode || modPlayer.UsingAnkh) && player.buffTime[buffIndex] > 5 && Main.debuff[type] && emodePlayer.ShorterDebuffsTimer <= 0
                 && !Main.buffNoTimeDisplay[type]
                 && type != BuffID.Tipsy && (!BuffID.Sets.NurseCannotRemoveDebuff[type] || type == BuffID.ManaSickness || type == BuffID.PotionSickness)
                 && !DebuffsToLetDecreaseNormally.Contains(type)
-                && !(type == BuffID.Confused && FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.brainBoss, NPCID.BrainofCthulhu)))
+                && !(type == BuffID.Confused && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.brainBoss, NPCID.BrainofCthulhu)))
             {
                 player.buffTime[buffIndex] -= 1;
                 if (modPlayer.UsingAnkh && player.itemTime % 2 == 1)
@@ -107,56 +130,20 @@ namespace FargowiltasSouls.Content.Buffs
                     npc.FargoSouls().BrokenArmor = true;
                     break;
 
-                //                //case BuffID.Chilled: npc.GetGlobalNPC<NPCs.FargoSoulsGlobalNPC>().Chilled = true; break;
-
-                case BuffID.Darkness:
-                    npc.color = Color.Gray;
-
-                    if (npc.buffTime[buffIndex] % 30 == 0)
-                    {
-                        if (FargoSoulsUtil.HostCheck)
-                        {
-                            Player player = Main.player.FirstOrDefault(p => p.active && !p.dead && p.HasEffect<AncientShadowDarkness>());
-                            if (player != null && player.active && !player.dead)
-                            {
-                                FargoSoulsPlayer modPlayer = player.FargoSouls();
-                                if (modPlayer.AncientShadowFlameCooldown <= 0)
-                                {
-                                    modPlayer.AncientShadowFlameCooldown = 30;
-                                    for (int i = 0; i < Main.maxNPCs; i++)
-                                    {
-                                        NPC target = Main.npc[i];
-                                        if (target.active && !target.friendly && Vector2.Distance(npc.Center, target.Center) < 250)
-                                        {
-                                            Vector2 velocity = Vector2.Normalize(target.Center - npc.Center) * 5;
-                                            int p = Projectile.NewProjectile(player.GetSource_FromThis(), npc.Center, velocity, ProjectileID.ShadowFlame, (int)((30 + FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage)) * player.ActualClassDamage(DamageClass.Magic)), 0, Main.myPlayer);
-                                            if (p.IsWithinBounds(Main.maxProjectiles))
-                                            {
-                                                Main.projectile[p].friendly = true;
-                                                Main.projectile[p].hostile = false;
-                                            }
-                                            if (Main.rand.NextBool(3))
-                                                break;
-                                        }
-                                    }
-                                }
-                                
-                            }
-                        }
-
-                    }
+                case BuffID.Cursed:
+                    npc.FargoSouls().Cursed = true;
                     break;
 
                 case BuffID.Electrified:
                     npc.FargoSouls().Electrified = true;
                     break;
 
-                case BuffID.Suffocation:
-                    npc.FargoSouls().Suffocation = true;
+                case BuffID.Slimed:
+                    npc.FargoSouls().Slimed = true;
                     break;
 
                 case BuffID.OnFire:
-                    if (WorldSavingSystem.EternityMode && Main.raining && npc.position.Y < Main.worldSurface * 16
+                    if (ModeHandler.EternityMode && Main.raining && npc.position.Y < Main.worldSurface * 16
                         && Framing.GetTileSafely(npc.Center).WallType == WallID.None && npc.buffTime[buffIndex] > 2)
                         npc.buffTime[buffIndex] -= 1;
                     break;

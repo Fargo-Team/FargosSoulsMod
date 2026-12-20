@@ -1,7 +1,8 @@
-﻿using FargowiltasSouls.Content.Items.Materials;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Patreon.Volknet.Projectiles;
+using FargowiltasSouls.Content.Rarities;
 using FargowiltasSouls.Core;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
@@ -15,13 +16,6 @@ namespace FargowiltasSouls.Content.Patreon.Volknet
 {
     public class NanoCore : PatreonModItem
     {
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Nano Core");
-            // Tooltip.SetDefault("When holding this, 7 nano units will appear and construct weapons.\nLeft click to attack and right click to switch weapons.\n\'The science sits in our side.\'");
-            //DisplayName.AddTranslation(GameCulture.Chinese, "纳米核心");
-            //Tooltip.AddTranslation(GameCulture.Chinese, "手持时可以产生7个纳米单元组成武器。\n左键发动攻击，右键切换形态。\n\'科学站在我们这边\'");
-        }
 
         public override void SetDefaults()
         {
@@ -34,7 +28,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet
             Item.useAnimation = 6;
             Item.value = Item.sellPrice(0, 15);
             Item.shoot = ModContent.ProjectileType<NanoBase>();
-            Item.rare = ItemRarityID.Purple;
+            Item.rare = ModContent.RarityType<AbominableRarity>();
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.noUseGraphic = true;
             Item.noMelee = true;
@@ -66,7 +60,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet
 
         public override bool CanUseItem(Player player)
         {
-            if (player.altFunctionUse == 2)             //switch phase
+            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)             //switch phase
             {
                 Item.autoReuse = false;
                 Item.channel = false;
@@ -77,7 +71,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet
                 Item.channel = true;
             }
 
-            if (player.GetModPlayer<NanoPlayer>().NanoCoreMode == 1 && player.altFunctionUse != 2)                //Use ammo
+            if (player.GetModPlayer<NanoPlayer>().NanoCoreMode == 1 && player.altFunctionUse != ItemAlternativeFunctionID.ActivatedAndUsed)                //Use ammo
             {
                 Item.useAmmo = AmmoID.Arrow;
             }
@@ -117,7 +111,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet
                 player.itemRotation = RotV.ToRotation();
             }
 
-            if (nanoCoreMode == 1 && player.altFunctionUse != 2)                //Use ammo
+            if (nanoCoreMode == 1 && player.altFunctionUse != ItemAlternativeFunctionID.ActivatedAndUsed)                //Use ammo
             {
                 Item.useAmmo = AmmoID.Arrow;
             }
@@ -135,7 +129,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-            if (player.altFunctionUse == 2 && switchCD <= 0)            //switch phase
+            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed && switchCD <= 0)            //switch phase
             {
                 switchCD = 12;
 
@@ -160,12 +154,12 @@ namespace FargowiltasSouls.Content.Patreon.Volknet
                 .AddIngredient(ItemID.FairyQueenRangedItem)
                 .AddIngredient(ItemID.ChargedBlasterCannon)
                 .AddIngredient(ItemID.XenoStaff)
-                .AddIngredient(ModContent.ItemType<Eridanium>(), 99)
-                .AddIngredient(ModContent.ItemType<AbomEnergy>(), 99)
+                .AddIngredient<Eridanium>(99)
+                .AddIngredient<AbomEnergy>(99)
                 .AddIngredient(ItemID.MartianSaucerTrophy, 1)
                 .AddIngredient(ItemID.LunarBar, 99)
                 .AddIngredient(ItemID.Nanites, 999)
-                .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+                .AddTile<CrucibleCosmosSheet>()
                 .Register();
             }
         }
@@ -186,7 +180,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet
 
                 packet.Write((byte)FargowiltasSouls.PacketID.SyncNanoCoreMode);
                 packet.Write((byte)Player.whoAmI);
-                packet.Write7BitEncodedInt(NanoCoreMode);
+                packet.Write(NanoCoreMode);
 
                 packet.Send(toWho, fromWho);
             }
@@ -204,5 +198,40 @@ namespace FargowiltasSouls.Content.Patreon.Volknet
             //    modifiers.FinalDamage /= 2;
         }
     }
-}
 
+    public class NanoCoreArrowGlobalProjectile : GlobalProjectile
+    {
+        public override bool InstancePerEntity => true;
+
+        bool noGravArrow;
+
+        public override void OnSpawn(Projectile projectile, IEntitySource source)
+        {
+            if (projectile.aiStyle == ProjAIStyleID.Arrow && (projectile.arrow || projectile.type == ProjectileID.MoonlordArrowTrail))
+            {
+                if (source is EntitySource_ItemUse itemUse && itemUse.Item.ModItem is NanoCore)
+                {
+                    noGravArrow = true;
+                    projectile.extraUpdates += 1;
+                }
+                else if (source is EntitySource_Parent parent && parent.Entity is Projectile)
+                {
+                    Projectile sourceProj = parent.Entity as Projectile;
+                    if (sourceProj != null && sourceProj.GetGlobalProjectile<NanoCoreArrowGlobalProjectile>().noGravArrow)
+                    {
+                        noGravArrow = true;
+                        projectile.extraUpdates += 1;
+                    }
+                }
+            }
+        }
+
+        public override bool PreAI(Projectile projectile)
+        {
+            if (noGravArrow)
+                projectile.velocity.Y -= 0.1f;
+
+            return base.PreAI(projectile);
+        }
+    }
+}

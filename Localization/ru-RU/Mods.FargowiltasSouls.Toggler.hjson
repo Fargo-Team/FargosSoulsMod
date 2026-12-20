@@ -1,278 +1,189 @@
-DisableAllAttackEffects: Отключить все эффекты с доп. атаками
-DisableAllMinionEffects: Отключить все эффекты с прислужниками
-TimberHeader: "{$Mods.FargowiltasSouls.Items.TimberForce.DisplayName}"
-WoodCompletionEffect: Ускоренное заполнение дерева
-BorealEffect: Снежки заснеженной древесины
-MahoganyEffect: Скорость крюков красной древесины
-EbonwoodEffect: Увядание чёрной древесины
-ShadewoodEffect: Кровотечение мрачной древесины
-PalmwoodEffect: Часовой-пальма
-PearlwoodStarEffect: Звёзды жемчужной древесины
-PearlwoodManaEffect: Звёзды маны жемчужной древесины
-PearlwoodRainbowEffect: Радужный хвост жемчужной древесины
-TimberEffect: Сжатый артефакт Леса
-EarthHeader: "{$Mods.FargowiltasSouls.Items.EarthForce.DisplayName}"
-AdamantiteEffect: Скорость и разброс адамантита
-CobaltEffect: Усиленные прыжки кобальта
-AncientCobaltEffect: Взрывной прыжок др. кобальта
-AncientCobaltFallEffect: Быстрое падение др. кобальта
-MythrilEffect: Скорость оружий мифрила
-OrichalcumEffect: Лепестки орихалка
-PalladiumHealing: Лечение палладия
+Disable: Выкл.
+Enable: Вкл.
+DisableAllAttackEffects: Отключить доп. атаки: {0}
+DisableAllMinionEffects: Отключить миньонов: {0}
+DisableAllExtraJumpEffects: Отключить прыжки с крыльями: {0}
+OpenTabs: Открыть все вкладки
+CloseTabs: Закрыть все вкладки
+DisabledByToggle: Выключено переключателем «{0}»
+DisabledByPresence: Выключено «Присутствием Мутанта»
+// TimberHeader: "{$Mods.FargowiltasSouls.Items.TimberForce.DisplayName}"
+WoodCompletionEffect: Заполнение бестиария
+BorealEffect: Снежки
+MahoganyEffect: Скорость крюков
+EbonwoodEffect: Аура увядания
+ShadewoodEffect: Аура кровотечения
+PalmwoodEffect: Стражник-пальма
+PearlwoodStarEffect: Самонаводящиеся звёзды
+PearlwoodManaEffect: Звёзды маны
+PearlwoodRainbowEffect: Радужный хвост
+LeafStormEffect: Шторм из листьев
+// EarthHeader: "{$Mods.FargowiltasSouls.Items.EarthForce.DisplayName}"
+AdamantiteEffect: Скорость и разброс
+CobaltEffect: Усиленные прыжки
+AncientCobaltEffect: Взрывной прыжок
+AncientCobaltFallEffect: Ускоренное падение
+MythrilEffect: Скорость оружия
+OrichalcumEffect: Орихалковое отравление
+PalladiumHealing: Кража здоровья
 PalladiumEffect: Палладиевые сферы
 TitaniumEffect: Титановые осколки
-EarthForceEffect: Сжатый артефакт Земли
-TerraHeader: "{$Mods.FargowiltasSouls.Items.TerraForce.DisplayName}"
-CopperEffect: Молния меди
-IronPassiveEffect: Перековки железа
-IronEffect: Магнит железа
+// TerraHeader: "{$Mods.FargowiltasSouls.Items.TerraForce.DisplayName}"
+CopperEffect: Молния
+IronPassiveEffect: Улучшенные перековки
+IronEffect: Магнит для предметов
 LeadPoisonEffect: Свинцовое отравление
-SilverEffect: Парирование серебра
-TinEffect: Криты олова
-TungstenEffect: Увеличение вольфрама
-TungstenShockwaveEffect: Ударная волна вольфрама
-ObsidianProcEffect: Взрыв обсидиана
-AshWoodFireballs: Шары огня ясеня
-TerraLightningEffect: Сжатый артефакт Терры
-WillHeader: "{$Mods.FargowiltasSouls.Items.WillForce.DisplayName}"
-GladiatorSpears: Копья гладиатора
-GladiatorBanner: Аура гёадиатора
-GoldEffect: Золотая счастливая монета
+SilverEffect: Парирование
+TinEffect: Увеличивающиеся криты
+TungstenEffect: Увеличение оружия
+TungstenShockwaveEffect: Ударная волна
+ObsidianProcEffect: Лавовые взрывы
+AshWoodFireballs: Огненные шары
+// WillHeader: "{$Mods.FargowiltasSouls.Items.WillForce.DisplayName}"
+GladiatorSpears: Дождь из копий
+GladiatorBanner: Знамя и аура
+GoldEffect: Счастливая монета
 GoldToPiggy: Золото в свинью-копилку
-HuntressEffect: Способность охотница
-RedRidingEffect: Дождь стрел красного наездника
-ValhallaDash: Ездовой рывок вальгаллы
-SquireMountJump: Ездовой прыжок оруженосца
-SquireMountSpeed: Скорость езд. предметов оруженосца
-WillEffect: Сжатый артефакт Воли
-LifeHeader: "{$Mods.FargowiltasSouls.Items.LifeForce.DisplayName}"
-BeeEffect: Цветы пчелы
+HuntressEffect: Усиления при попадании
+RedRidingEffect: Дождь из стрел
+ValhallaDashEffect: Ездовой рывок
+SquireMountJump: Ездовой прыжок
+SquireMountSpeed: Скорость передвижения
+// LifeHeader: "{$Mods.FargowiltasSouls.Items.LifeForce.DisplayName}"
+BeeEffect: Цветы
 BeetleEffect: Жуки
-CactusEffect: Иглы кактуса
+CactusEffect: Кактусовые иглы
 PumpkinEffect: Растущие тыквы
-SpiderEffect: Криты паука
+SpiderEffect: Криты призывателя
 TurtleEffect: Черепаший панцирь
-LifeForceEffect: Сжатый артефакт Жизни
-NatureHeader: "{$Mods.FargowiltasSouls.Items.NatureForce.DisplayName}"
-ChloroMinion: Кристальный лист хлорофита
-CrimsonEffect: Лечение багрянца
-RainUmbrellaEffect: Мягкое падение дождя
+TurtleSmashEffect: Разбитый панцирь
+// NatureHeader: "{$Mods.FargowiltasSouls.Items.NatureForce.DisplayName}"
+JungleDashCooldownEffect: Задержка рывков
+CrimsonEffect: Лечение
+RainUmbrellaEffect: Зонт
 RainInnerTubeEffect: Воздушная камера
-RainFeatherfallEffect: Мягкое падение дождя
-SnowEffect: Замораживающие снежки
-JungleJump: Прыжок и споры джунглей
-JungleDashEffect: Рывок джунглей
-MoltenEffect: Литое инферно
-ShroomiteHealEffect: Бафф за поедание грибов
-ShroomiteMushroomPriority: Приоритет грибов при быстром лечении
+RainFeatherfallEffect: Мягкое падение
+SnowEffect: Морозный туман
+JungleDashEffect: Рывок
+JungleSporesEffect: Отравление
+MoltenEffect: Инферно
+ShroomiteHealEffect: Улучшенные грибы
+ShroomiteMushroomPriority: Грибы в приоритете
 ShroomiteShroomEffect: Грибные облака
-NatureEffect: Сжатый артефакт Природы
-ShadowHeader: "{$Mods.FargowiltasSouls.Items.ShadowForce.DisplayName}"
+// ShadowHeader: "{$Mods.FargowiltasSouls.Items.DeathForce.DisplayName}"
 DarkArtistMinion: Огнемётный миньон
-ApprenticeSupport: Эффект ученика
-NecroEffect: Могилы некро
+ApprenticeSupport: Оружие поддержки
+NecroEffect: Кучи костей
 ShadowBalls: Теневые сферы
-AncientShadowDarkness: Тьма древней тени
+AncientShadowBolt: Теневые выстрелы
 MonkDashEffect: Рывок монаха
-ShinobiDashEffect: Рывок монаха: улучшение шиноби
-ShinobiThroughWalls: Шиноби через стены
-SpookyEffect: Косы жути
-NinjaEffect: Скорость ниндзя
-CrystalAssassinDash: Рывок хрустального убийцы
+ShinobiDashEffect: Улучшенный рывок синоби
+ShinobiThroughWalls: Рывок через стены
+SpookyEffect: Коса смертельной охоты
+NinjaEffect: Сюрикены
+CrystalAssassinDash: Кристальный рывок
 CrystalDiagonalDash: Диагональный рывок
+ShadowForceTendrilEffect: Теневые усики
 ShadowForceDashEffect: Теневой рывок
-ShadowForceEffect: Сжатый артефакт Смерти
-SpiritHeader: "{$Mods.FargowiltasSouls.Items.SpiritForce.DisplayName}"
-FossilBones: Ископаемые кости при ударе
-HallowEffect: Лечебные зелья освящения
-AncientHallowMinion: Клинок древнего освящения
-SpectreOnHitEffect: Духи при ударе
+// SpiritHeader: "{$Mods.FargowiltasSouls.Items.SpiritForce.DisplayName}"
+FossilBones: Кости при ударе
+HallowEffect: Отражение зелий
+AncientHallowMinion: Отражающий меч
+SpectreOnHitEffect: Духи при уроне
 ForbiddenEffect: Запретный шторм
-TikiEffect: Миньоны тики
-SpiritTornadoEffect: Сжатый артефакт Духа
-CosmoHeader: "{$Mods.FargowiltasSouls.Items.CosmoForce.DisplayName}"
-MeteorMomentumEffect: Скорость метеора
-MeteorEffect: Метеоритный удар
-MeteorTrailEffect: След из искр метеора
-NebulaEffect: Усилители туманности
-SolarEffect: Щит и рывок солнечной вспышки
+TikiEffect: Хлысты
+// CosmoHeader: "{$Mods.FargowiltasSouls.Items.CosmoForce.DisplayName}"
+MeteorMomentumEffect: Магосвет
+MeteorEffect: Падающий метеор
+NebulaEffect: Выстрелы туманности
+SolarEffect: Щит и рывок
 SolarFlareEffect: Солнечная вспышка
 StardustMinionEffect: Защитник звёздной пыли
-VortexEffect: Лазер вихря
-CosmosMoonEffect: Луны космоса
-CosmoForceEffect: Сжатый артефакт Космоса
+VortexEffect: Прошивающий лазер
+CosmosMoonEffect: Луны Космоса
 DeviEnergyHeader: Аксессуары режима Вечность
-DeerSinewEffect: Рывок сухожилия оленя
-ZephyrJump: Пердёжный прыжок
+MasoCarrotEffect: Отдаление обзора
+RainbowHealEffect: Автом. зелья лечения
+DeerSinewEffect: Морозный рывок
+ZephyrJump: Прыжок Зефира
 MasoAeolusFlower: Цветочные сапоги
 MasoAeolusFrog: Лягушачий прыжок
 SinisterIconEffect: Скорость появления врагов
 SinisterIconDropsEffect: Выпадение предметов
-MasoGraze: Грэйз
-MasoGrazeRing: Визуал радиуса грэйза
-DevianttHearts: Самонавод. сердца при атаке
-AbomWandCrit: Поддержка призрачного Выродкка
-SupremeFairyHeader: "{$Mods.FargowiltasSouls.Items.SupremeDeathbringerFairy.DisplayName}"
+MasoGraze: грейз
+MasoGrazeRing: Визуал радиуса грейза
+DevianttHearts: Сердца при атаке
+// SupremeFairyHeader: "{$Mods.FargowiltasSouls.Items.SupremeDeathbringerFairy.DisplayName}"
 SlimyShieldEffect: Слизневые шары
 PlatformFallthroughEffect: Падение через платформы
-SlimeFallEffect: Увеличенная скорость падения
-AgitatingLensEffect: Косы при рывках
+SlimeFallEffect: Увелич. скорость падения
 AgitatingLensInstall: Установка свирепости
-SkeleMinionEffect: Прислужники руки Скелетрона
-NecroBrewSpin: Крутящийся рывок Скелетрона
-BionomicHeader: "{$Mods.FargowiltasSouls.Items.BionomicCluster.DisplayName}"
+LensDashBoost: Увелич. скорость рывков
+SkeleMinionEffect: Миньоны-руки
+DeerclawpsEffect: След из шипов при рывке
+// BionomicHeader: "{$Mods.FargowiltasSouls.Items.BionomicCluster.DisplayName}"
 TimsConcoctionEffect: Смесь Тима
-MasoCarrotEffect: Увеличенный обзор морковки
-RainbowSlimeMinion: Прислужник радужный слизень
-RainbowHealEffect: Автом. лечебные зелья
 NymphPerfumeEffect: Атаки создают сердца
 SqueakEffect: Игрушка-пищалка при уроне
+// LithosphericHeader: "{$Mods.FargowiltasSouls.Items.LithosphericLantern.DisplayName}"
+PungentMinion: Прислужник-кусок плоти
 WretchedPouchEffect: Теневое пламя несчастья
+DreadShellEffect: Парирование панциря ужаса
 WyvernBalls: Светлые сферы полёта
-TribalCharmClickBonus: Бонус кликов амулета племени
-StabilizedGravity: Стабилизированная гравитация
-DubiousHeader: "{$Mods.FargowiltasSouls.Items.DubiousCircuitry.DisplayName}"
+StabilizedGravity: Стабилизацмя гравитации
+// DubiousHeader: "{$Mods.FargowiltasSouls.Items.DubiousCircuitry.DisplayName}"
 FusedLensInstall: Установка близнецов
-GroundStickDR: Подзарядка при уроне
-ProbeMinionEffect: Прислужник дрон
-PureHeartHeader: "{$Mods.FargowiltasSouls.Items.PureHeart.DisplayName}"
-DarkenedHeartEaters: Маленькие пожиратели
-GuttedHeartMinions: Щит из ползунов
+RemoteControlDR: Подзарядка при уроне
+ProbeMinionEffect: Прислужник-зонд
+RemoteLightningEffect: Удары молний
+InstallLightningEffect: Насыщение молнии
+// PureHeartHeader: "{$Mods.FargowiltasSouls.Items.PureHeart.DisplayName}"
+RottingHeartEaters: Маленькие пожиратели
+GuttedHeartEffect: Щит из зрящих
 GelicWingSpikes: Гелеподобные шипы
 GelicWingJump: Гелеподобный прыжок
-LumpofFleshHeader: "{$Mods.FargowiltasSouls.Items.LumpOfFlesh.DisplayName}"
-PungentEyeballCursor: Курсор едкого глазного яблока
-PungentMinion: Прислужник кусок плоти
-DeerclawpsDive: Пикирование циклешненя
-DeerclawpsEffect: След из шипов при рывке циклешненя
-DreadShellEffect: Парирование панциря ужаса
-ChaliceHeader: "{$Mods.FargowiltasSouls.Items.ChaliceoftheMoon.DisplayName}"
-PlantMinionEffect: Прислужник Плантера
-LihzahrdGroundPound: Быстрое падение ящщеров
+PungentEyeballCursor: Едкий курсор
+// VerdantHeader: "{$Mods.FargowiltasSouls.Items.VerdantDoomsayerMask.DisplayName}"
+IvyVenomEffect: Яд плюща
 LihzahrdBoulders: Валуны и гейзеры топота
 CelestialRuneAttacks: Поддержка небесной руны
-// CelestialRuneOnhit: Ancient Visions On Hit
-MinionsDeactivatedEffect: Отключить эффекты миньонов для урона
-HeartHeader: "{$Mods.FargowiltasSouls.Items.HeartoftheMasochist.DisplayName}"
-PrecisionSealHurtbox: Уменьшенный размер хёртбокса
-PumpkingsCapeEffect: Парирование плаща Тыквенного короля
-IceQueenGraze: Грэйз
-UfoMinionEffect: Прислужник тарелка
-ChalicePotionEffect: Бесплатные баффы зелий
-MasoTrueEyeMinion: Истинные глаза-миньоны
+// HeartHeader: "{$Mods.FargowiltasSouls.Items.MarkoftheMaster.DisplayName}"
+PrecisionSealHurtbox: Уменьшенный хёртбокс
+PumpkingsCapeEffect: Парирование плаща
+UfoMinionEffect: Прислужник-тарелка
+ChalicePotionEffect: Бесплатные зелья
+MasoTrueEyeMinion: Вечный глаз
 MutantArmorHeader: Вечная броня
-MasoAbom: Прислужник Выродокк
+MasoAbom: Прислужник-Отвратт
 MasoRing: Фантазматическое кольцо
-UniverseHeader: "{$Mods.FargowiltasSouls.Items.UniverseSoul.DisplayName}"
+// UniverseHeader: "{$Mods.FargowiltasSouls.Items.UniverseSoul.DisplayName}"
 MeleeSpeedEffect: Ближняя скорость
-SniperScopeEffect: Снайперский прицел
 UniverseSpeedEffect: Скорость атаки Вселенной
-WorldShaperHeader: "{$Mods.FargowiltasSouls.Items.WorldShaperSoul.DisplayName}"
-MiningHunt: Бафф охотника
-MiningDanger: Бафф чувства опасности
-MiningSpelunk: Бафф шахтёра
-MiningShine: Бафф света
+// WorldShaperHeader: "{$Mods.FargowiltasSouls.Items.WorldShaperSoul.DisplayName}"
+MiningSpelunk: Зелье сияния и шахтёра
+MiningArea: Увеличенная площадь копания
 BuilderEffect: Режим строителя
-ColossusHeader: "{$Mods.FargowiltasSouls.Items.ColossusSoul.DisplayName}"
-DefenseStarEffect: Звёзды при уроне
-DefenseBrainEffect: Мозги запутанности
-DefenseBeeEffect: Пчёлы при уроне
+// ColossusHeader: "{$Mods.FargowiltasSouls.Items.ColossusSoul.DisplayName}"
 FleshKnuckleEffect: Агро кастета из плоти
 PaladinShieldEffect: Щит паладина
-FrozenTurtleEffect: Ледяной черепаший панцирь
-ShimmerImmunityEffect: Иммунитет к симмеру
-FlightMasteryHeader: "{$Mods.FargowiltasSouls.Items.FlightMasterySoul.DisplayName}"
-FlightMasteryInsignia: Ускорение парящей эмблемы
+ShimmerImmunityEffect: Иммунитет к фазированию
+// FlightMasteryHeader: "{$Mods.FargowiltasSouls.Items.FlightMasterySoul.DisplayName}"
+FlightMasteryInsignia: Ускорение полёта
 FlightMasteryGravity: Усиленная гравитация
-JumpsDisabled: Отключить все прыжки
-SupersonicHeader: "{$Mods.FargowiltasSouls.Items.SupersonicSoul.DisplayName}"
-RunSpeed: Увеличенная базовая скорость бега
+// SupersonicHeader: "{$Mods.FargowiltasSouls.Items.SupersonicSoul.DisplayName}"
+RunSpeed: Увеличенная скорость
 NoMomentum: Нет инерции
-SupersonicTabi: Рывок таби
+SupersonicDashEffect: Сверхзвуковой рывок
 SupersonicClimbing: Альпинистский набор тигра
 SupersonicJumps: Прыжки
 SupersonicRocketBoots: Реактивные сапоги
 SupersonicCarpet: Ковёр-самолёт
 CthulhuShield: Щит Ктулху
-BlackBelt: Чёрный пояс
+SupersonicDodge: Сверхзвуковое уклонение
+HallowedPendantEffect: Лучи при уроне
 SupersonicPanic: Паника при уроне
-TrawlerHeader: "{$Mods.FargowiltasSouls.Items.TrawlerSoul.DisplayName}"
-TrawlerSporeSac: Споровый мешок
-TrawlerJump: Прыжок
-TrawlerGel: Нестабильный желатин
-EternityHeader: "{$Mods.FargowiltasSouls.Items.EternitySoul.DisplayName}"
-EternityTin: Накладывающиеся криты Вечности
-PetHeader: Pets
-// the pets are no longer existing in game
-PetDinoConfig: Dino Pet
-PetEaterConfig: Eater Pet
-PetFaceMonsterConfig: Face Monster Pet
-PetGrinchConfig: Grinch Pet
-PetHornetConfig: Hornet Pet
-PetImpConfig: Imp Pet
-PetPenguinConfig: Penguin Pet
-PetPandaConfig: Pet Red Panda
-PetDGConfig: Dungeon Guardian Pet
-PetSnowmanConfig: Snowman Pet
-PetShroomConfig: Truffle Pet
-PetWerewolfConfig: Pet Werewolf
-PetBernieConfig: Pet Bernie
-PetBlackCatConfig: Black Cat Pet
-PetChesterConfig: Chester Pet
-PetCompanionCubeConfig: Companion Cube Pet
-PetCursedSaplingConfig: Cursed Sapling Pet
-PetKittenConfig: Kitten Pet
-PetEsteeConfig: Estee Pet
-PetEyeSpringConfig: Eye Spring Pet
-PetFoxConfig: Fennec Fox Pet
-PetButterflyConfig: Butterfly Pet
-PetGlommerConfig: Glommer Pet
-PetDragonConfig: Dragon Pet
-PetHarpyConfig: Harpy Pet
-PetLizardConfig: Lizard Pet
-PetMinitaurConfig: Mini Minotaur Pet
-PetParrotConfig: Parrot Pet
-PetPigmanConfig: Pigman Pet
-PetPlanteroConfig: Plantero Pet
-PetGatoConfig: Gato Pet
-PetPupConfig: Puppy Pet
-PetSeedConfig: Seedling Pet
-PetSpiderConfig: Spider Pet
-PetMimicConfig: Mimic Pet
-PetSharkConfig: Shark Pet
-PetSquashConfig: Squashling Pet
-PetGliderConfig: Sugar Glider Pet
-PetTikiConfig: Tiki Pet
-PetTurtleConfig: Turtle Pet
-PetVoltConfig: Volt Bunny Pet
-PetZephyrConfig: Zephyr Fish Pet
-PetHeartConfig: Crimson Heart Pet
-PetNaviConfig: Fairy Pet
-PetFlickerConfig: Flickerwick Pet
-PetLanternConfig: Magic Lantern Pet
-PetOrbConfig: Shadow Orb Pet
-PetSuspEyeConfig: Suspicious Eye Pet
-PetWispConfig: Wisp Pet
-PetKSConfig: King Slime Pet
-PetEoCConfig: Eye of Cthulhu Pet
-PetEoWConfig: Eater of World Pet
-PetBoCConfig: Brain of Cthulhu Pet
-PetDeerConfig: Deerclops Pet
-PetQBConfig: Queen Bee Pet
-PetSkeleConfig: Skeletron Pet
-PetQSConfig: Queen Slime Pet
-PetDestroyerConfig: Destroyer Pet
-PetTwinsConfig: Twins Pet
-PetSkelePrimeConfig: Skeletron Prime Pet
-PetOgreConfig: Ogre Pet
-PetPlanteraConfig: Plantera Pet
-PetPumpkingConfig: Pumpking Pet
-PetEverscreamConfig: Everscream Pet
-PetIceQueenConfig: Ice Queen Pet
-PetDukeConfig: Duke Fishron Pet
-PetGolemConfig: Golem Pet
-PetEoLConfig: Empress of Light Pet
-PetBetsyConfig: Besty Pet
-PetMartianConfig: Martian Pet
-PetLCConfig: Phantasmal Dragon Pet
-PetMLConfig: Moonling Pet
+// TrawlerHeader: "{$Mods.FargowiltasSouls.Items.TrawlerSoul.DisplayName}"
+TrawlerFogEffect: Туман
+// EternityHeader: "{$Mods.FargowiltasSouls.Items.EternitySoul.DisplayName}"
+EternityTin: Накладывающиеся криты
+SpinDashVisual: Кружащий рывок

@@ -1,8 +1,8 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Content.Buffs.Masomode;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
-using FargowiltasSouls.Content.Items.Armor;
-using FargowiltasSouls.Content.Items.Placables.Relics;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
+using FargowiltasSouls.Content.Items.Vanity.Masks;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.Systems;
@@ -28,22 +28,17 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Champion of Timber");
-            //DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "木英灵");
             Main.npcFrameCount[NPC.type] = 8;
             NPCID.Sets.TrailCacheLength[NPC.type] = 6;
             NPCID.Sets.TrailingMode[NPC.type] = 1;
             NPCID.Sets.MPAllowedEnemies[Type] = true;
             NPCID.Sets.BossBestiaryPriority.Add(NPC.type);
+            NPCID.Sets.DoesntDespawnToInactivityAndCountsNPCSlots[Type] = true;
 
             NPC.AddDebuffImmunities(
             [
                 BuffID.Confused,
-                BuffID.Chilled,
-                BuffID.OnFire,
-                BuffID.Suffocation,
-                ModContent.BuffType<LethargicBuff>(),
-                ModContent.BuffType<ClippedWingsBuff>()
+                BuffID.OnFire
             ]);
 
             NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, new NPCID.Sets.NPCBestiaryDrawModifiers()
@@ -68,7 +63,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
             NPC.height = 234;
             NPC.damage = 110;
             NPC.defense = 50;
-            NPC.lifeMax = 240000;
+            NPC.lifeMax = 100000;
             NPC.HitSound = SoundID.NPCHit7;
             NPC.DeathSound = SoundID.NPCDeath1;
             NPC.noGravity = false;
@@ -77,11 +72,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
             NPC.lavaImmune = true;
             NPC.aiStyle = -1;
             NPC.value = Item.buyPrice(4);
-            NPC.boss = true;
-
-            Music = ModLoader.TryGetMod("FargowiltasMusic", out Mod musicMod)
-                ? MusicLoader.GetMusicSlot(musicMod, "Assets/Music/Champions") : MusicID.OtherworldlyBoss1;
-            SceneEffectPriority = SceneEffectPriority.BossLow;
+            NPC.npcSlots = 6;
         }
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
@@ -94,11 +85,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
         {
             if (SpawnNoContactTimer > 0)
                 return false;
-            CooldownSlot = 1;
+            CooldownSlot = ImmunityCooldownID.Bosses;
             return true;
         }
 
-        static int JumpTreshold => WorldSavingSystem.MasochistModeReal ? 30 : 60;
+        static int JumpTreshold => ModeHandler.MasochistMode ? 30 : 60;
 
         bool drawTrail;
 
@@ -118,7 +109,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 
             Player player = Main.player[NPC.target];
             NPC.direction = NPC.spriteDirection = NPC.position.X < player.position.X ? 1 : -1;
-
+            if (NPC.Distance(player.Center) > 6000 && NPC.timeLeft <= 30)
+            {
+                NPC.active = false;
+                return;
+            }
             switch ((int)NPC.ai[0])
             {
                 case -2: //collision
@@ -134,14 +129,14 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                         NPC.noTileCollide = false;
                         NPC.noGravity = false;
 
-                        float time = WorldSavingSystem.EternityMode ? 60 : 90;
-                        float gravity = WorldSavingSystem.EternityMode ? 0.8f : 0.4f;
+                        float time = ModeHandler.EternityMode ? 60 : 90;
+                        float gravity = ModeHandler.EternityMode ? 0.8f : 0.4f;
 
                         if (++NPC.ai[1] == JumpTreshold)
                         {
                             NPC.TargetClosest();
 
-                            if (WorldSavingSystem.MasochistModeReal)
+                            /*if (ModeHandler.MasochistMode)
                             {
                                 if (NPC.localAI[1] == 0 && NPC.life < NPC.lifeMax * .66f) //spawn palm tree supports
                                 {
@@ -156,10 +151,10 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                                     if (FargoSoulsUtil.HostCheck)
                                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<TimberPalmTree>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.whoAmI);
                                 }
-                            }
+                            }*/
 
                             Vector2 distance = player.Top - NPC.Bottom;
-                            distance.X += WorldSavingSystem.MasochistModeReal ? player.velocity.X * time : 420 * Math.Sign(distance.X);
+                            distance.X += ModeHandler.MasochistMode ? player.velocity.X * time : 420 * Math.Sign(distance.X);
 
                             distance.X /= time;
                             distance.Y = distance.Y / time - 0.5f * gravity * time;
@@ -171,7 +166,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 
                             if (FargoSoulsUtil.HostCheck) //ogre smash jump
                             {
-                                int dam = WorldSavingSystem.MasochistModeReal ? FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage) : 0;
+                                int dam = ModeHandler.MasochistMode ? FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage) : 0;
                                 Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ProjectileID.DD2OgreSmash, dam, 0, Main.myPlayer);
                             }
 
@@ -184,34 +179,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                                 int width = NPC.width / 5;
                                 dustPos.X += width * k + Main.rand.NextFloat(-width, width);
                                 dustPos.Y += Main.rand.NextFloat(NPC.height / 2);
-
-                                for (int i = 0; i < 30; i++)
-                                {
-                                    int dust = Dust.NewDust(dustPos, 32, 32, DustID.Smoke, 0f, 0f, 100, default, 3f);
-                                    Main.dust[dust].velocity *= 1.4f;
-                                }
-
-                                for (int i = 0; i < 20; i++)
-                                {
-                                    int dust = Dust.NewDust(dustPos, 32, 32, DustID.Torch, 0f, 0f, 100, default, 3.5f);
-                                    Main.dust[dust].noGravity = true;
-                                    Main.dust[dust].velocity *= 7f;
-                                    dust = Dust.NewDust(dustPos, 32, 32, DustID.Torch, 0f, 0f, 100, default, 1.5f);
-                                    Main.dust[dust].velocity *= 3f;
-                                }
-
-                                float scaleFactor9 = 0.5f;
-                                for (int j = 0; j < 4; j++)
-                                {
-                                    int gore = Gore.NewGore(NPC.GetSource_FromThis(), dustPos, default, Main.rand.Next(61, 64));
-                                    Main.gore[gore].velocity *= scaleFactor9;
-                                    Main.gore[gore].velocity.X += 1f;
-                                    Main.gore[gore].velocity.Y += 1f;
-                                }
+                                ExplodeDust(dustPos);
                             }
 
                             //chain blast jump
-                            if (WorldSavingSystem.EternityMode)
+                            if (ModeHandler.EternityMode)
                             {
                                 if (FargoSoulsUtil.HostCheck)
                                     Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Bottom - 65 * Vector2.UnitY, Vector2.Zero, ModContent.ProjectileType<TimberJumpMark>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.whoAmI, NPC.width);
@@ -271,7 +243,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                     break;
 
                 case 1: //acorn sprays
-                    if (++NPC.ai[2] > 35)
+                    if (++NPC.ai[2] > 35 && (ModeHandler.MasochistMode || NPC.ai[1] <= 120))
                     {
                         NPC.ai[2] = 0;
                         NPC.ai[3]++;
@@ -290,7 +262,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 
                     NPC.localAI[0] = 0;
 
-                    if (WorldSavingSystem.EternityMode && NPC.ai[3] == 2)
+                    if (ModeHandler.EternityMode && NPC.ai[3] == 2)
                     {
                         if (NPC.ai[2] == 0) //shotgun
                             SoundEngine.PlaySound(SoundID.Item36, NPC.Center);
@@ -299,7 +271,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 
                         NPC.localAI[0] = 1;
 
-                        if (!WorldSavingSystem.MasochistModeReal)
+                        if (!ModeHandler.MasochistMode)
                         {
                             NPC.ai[1] -= 0.4f;
                             NPC.ai[2] -= 0.4f;
@@ -327,7 +299,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                         }
                     }
 
-                    if (++NPC.ai[1] > 120)
+                    if (++NPC.ai[1] > 180)
                     {
                         NPC.ai[0]++;
                         NPC.ai[1] = 0;
@@ -365,9 +337,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                         }
                     }
 
-                    if (WorldSavingSystem.EternityMode)
+                    if (ModeHandler.EternityMode)
                     {
-                        if (++NPC.ai[2] > 60) //spread shot of snowballs
+                        if (++NPC.ai[2] > 60 && NPC.ai[1] <= 150) //spread shot of snowballs
                         {
                             NPC.ai[2] = 40;
 
@@ -399,7 +371,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                         }
                     }
 
-                    if (++NPC.ai[1] > 150)
+                    if (++NPC.ai[1] > (ModeHandler.MasochistMode ? 150 : 210))
                     {
                         NPC.ai[0]++;
                         NPC.ai[1] = 0;
@@ -413,15 +385,18 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                 case 4:
                     goto case 0;
 
-                case 5: //spray squirrels
-                    if (++NPC.ai[2] > 20)
+                case 5: //spray squirrels (REMOVED)
+
+                    NPC.ai[0] += 3;
+                    goto case -1;
+                    /*if (++NPC.ai[2] > 20 && NPC.ai[1] <= 180)
                     {
                         NPC.ai[2] = 0;
                         FargoSoulsUtil.NewNPCEasy(NPC.GetSource_FromAI(), NPC.Center, ModContent.NPCType<LesserSquirrel>(),
                             velocity: new Vector2(Main.rand.NextFloat(-10, 10), Main.rand.NextFloat(-20, -10)));
                     }
 
-                    if (++NPC.ai[1] > 180)
+                    if (++NPC.ai[1] > (ModeHandler.MasochistMode ? 180 : 240))
                     {
                         NPC.ai[0]++;
                         NPC.ai[1] = 0;
@@ -429,7 +404,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                         NPC.netUpdate = true;
                         NPC.TargetClosest();
                     }
-                    goto case -1;
+                    goto case -1;*/
 
                 case 6:
                     goto case 2;
@@ -574,7 +549,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
             else
             {
                 float maxwalkSpeed = BaseWalkSpeed;
-                if (WorldSavingSystem.MasochistModeReal)
+                if (ModeHandler.MasochistMode)
                     maxwalkSpeed *= 2;
 
                 int walkModifier = 30;
@@ -662,12 +637,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
             }
         }
 
-        public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
-        {
-            if (WorldSavingSystem.EternityMode)
-                target.AddBuff(ModContent.BuffType<GuiltyBuff>(), 600);
-        }
-
         static bool spawnPhase2 => Main.expertMode;
 
         public override void HitEffect(NPC.HitInfo hit)
@@ -692,38 +661,31 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
         {
             SoundEngine.PlaySound(SoundID.Item14, center);
 
-            const int width = 32;
-            const int height = 32;
+            Vector2 pos = center - new Vector2(32, 32) / 2f;
 
-            Vector2 pos = center - new Vector2(width, height) / 2f;
+            for (int i = 0; i < 30; i++)
+            {
+                int dust = Dust.NewDust(pos, 32, 32, DustID.Smoke, Alpha: 100);
+                Main.dust[dust].velocity = new(Main.rand.NextFloat(-3, 3), Main.rand.NextFloat(-8, -1));
+            }
 
             for (int i = 0; i < 20; i++)
             {
-                int dust = Dust.NewDust(pos, width, height, DustID.Smoke, 0f, 0f, 100, default, 3f);
-                Main.dust[dust].velocity *= 1.4f;
-            }
-
-            for (int i = 0; i < 15; i++)
-            {
-                int dust = Dust.NewDust(pos, width, height, DustID.Torch, 0f, 0f, 100, default, 3.5f);
+                int dust = Dust.NewDust(pos, 32, 32, DustID.Torch, Alpha: 100, Scale: 2f);
                 Main.dust[dust].noGravity = true;
                 Main.dust[dust].velocity *= 7f;
-
-                dust = Dust.NewDust(pos, width, height, DustID.Torch, 0f, 0f, 100, default, 1.5f);
+                dust = Dust.NewDust(pos, 32, 32, DustID.Torch, Alpha: 100);
                 Main.dust[dust].velocity *= 3f;
             }
 
-            float scaleFactor9 = 0.5f;
-            for (int j = 0; j < 3; j++)
+            for (int j = 0; j < 4; j++)
             {
-                int gore = Gore.NewGore(NPC.GetSource_FromThis(), center, default, Main.rand.Next(61, 64));
-                Main.gore[gore].velocity *= scaleFactor9;
-                Main.gore[gore].velocity.X += 1f;
-                Main.gore[gore].velocity.Y += 1f;
+                int gore = Gore.NewGore(NPC.GetSource_FromThis(), pos, default, Main.rand.Next(61, 64), Main.rand.NextFloat(0.8f, 1.2f));
+                Main.gore[gore].velocity = new(Main.rand.NextFloat(-3, 3), Main.rand.NextFloat(-8, -1));
             }
         }
 
-        public override void BossLoot(ref string name, ref int potionType)
+        public override void BossLoot(ref int potionType)
         {
             potionType = ItemID.SuperHealingPotion;
         }

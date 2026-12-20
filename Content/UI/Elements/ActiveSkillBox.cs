@@ -1,20 +1,15 @@
-﻿using FargowiltasSouls.Assets.UI;
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.Items.Accessories.Essences;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
-using FargowiltasSouls.Content.Projectiles.Souls;
+﻿/*
+using FargowiltasSouls.Assets.Textures;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Graphics;
-using Terraria.GameContent;
-using Terraria.ID;
-using Terraria.ModLoader;
-using Terraria.UI;
 using Terraria;
-using Terraria.GameContent.UI.Elements;
 using Terraria.Audio;
+using Terraria.GameContent.UI.Elements;
+using Terraria.ID;
 using Terraria.Localization;
+using Terraria.ModLoader.UI;
 
 namespace FargowiltasSouls.Content.UI.Elements
 {
@@ -77,14 +72,14 @@ namespace FargowiltasSouls.Content.UI.Elements
                 scale = 1.2f;
             if (item > -1)
             {
-                
+
                 Vector2 scaleOffset = -Vector2.One * 10 * (scale - 1);
                 Color color = Color.White;
                 Utils.DrawBorderString(spriteBatch, $"[i:{item}]", itemPos + scaleOffset, color, scale);
                 if (!Main.LocalPlayer.AccessoryEffects().Equipped(effect))
                 {
-                    Texture2D cross = FargoUIManager.Cross.Value;
-                    Main.spriteBatch.Draw(cross, itemPos + new Vector2(-3, -12), null, Color.Red * 0.8f, 0f, Vector2.Zero, 2f, SpriteEffects.None, 0f);
+                    Texture2D cross = FargoTexture.UI.BigCross.Asset.Value;
+                    Main.spriteBatch.Draw(cross, itemPos + new Vector2(-10, -10), null, Color.White * 0.8f, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
                 }
             }
             if (hovering)
@@ -96,8 +91,8 @@ namespace FargowiltasSouls.Content.UI.Elements
                 else if (ActiveSkillMenu.MouseHeldElement == null && effect != null)
                 {
                     string locPath = $"Mods.{effect.Mod.Name}.ActiveSkills";
-                    string name = Language.GetTextValue($"{locPath}.{effect.Name}.DisplayName");
-                    string tooltip = Language.GetTextValue($"{locPath}.{effect.Name}.Tooltip");
+                    string name = effect.ActiveSkillDisplayName;
+                    string tooltip = effect.ActiveSkillTooltip;
                     string unequipped = Language.GetTextValue($"{locPath}.Unequipped");
                     ModifyTooltip(ref tooltip);
 
@@ -105,9 +100,12 @@ namespace FargowiltasSouls.Content.UI.Elements
 
                     if (!Main.LocalPlayer.AccessoryEffects().Equipped(effect))
                         text = "[c/BC5252:" + unequipped + "]" + "\n" + text;
-                    
+
+
                     if (!text.Contains($"Mods.{effect.Mod.Name}"))
                     {
+                        UICommon.TooltipMouseText(text);
+                        /*
                         Item hoverItem = new(2);
                         hoverItem.createTile = -1;
                         hoverItem.material = false;
@@ -117,18 +115,19 @@ namespace FargowiltasSouls.Content.UI.Elements
                         Main.instance.MouseText("", 0, 0);
                         Main.hoverItemName = text;
                         Main.mouseText = true;
+                        
                         //Main.instance.MouseText(text, 0, 0);
-                        /*
+                       
                         Utils.DrawBorderString(
                             spriteBatch,
                             text,
                             textPosition,
                             Color.White);
-                        */
+                        
                     }
                 }
             }
-            
+
 
         }
     }
@@ -172,7 +171,7 @@ namespace FargowiltasSouls.Content.UI.Elements
     {
         public int Slot;
 
-        public EquippedSkillBox(int slot,  float width)
+        public EquippedSkillBox(int slot, float width)
         {
             Slot = slot;
 
@@ -181,7 +180,7 @@ namespace FargowiltasSouls.Content.UI.Elements
         }
         public override void CheckSlotElegible(Player player)
         {
-            /*
+            
             var skill = player.FargoSouls().ActiveSkills[Slot];
             AccessoryEffectPlayer aPlayer = player.AccessoryEffects();
             if (skill != null && !aPlayer.Active(skill))
@@ -190,7 +189,7 @@ namespace FargowiltasSouls.Content.UI.Elements
             }
             else
                 Opacity = 1f;
-            */
+            
         }
         public override AccessoryEffect GetEffect() => Main.LocalPlayer.FargoSouls().ActiveSkills[Slot];
         public override void OnClicked()
@@ -227,7 +226,7 @@ namespace FargowiltasSouls.Content.UI.Elements
             foreach (var key in keys)
                 keyText += $"{key} ";
             keyText = keyText.Replace("Mouse", "M");
-            Utils.DrawBorderString(spriteBatch, keyText, position + new Vector2(-3 /*32*/, 32), Color.White);
+            Utils.DrawBorderString(spriteBatch, keyText, position + new Vector2(-3, 32), Color.White);
         }
         public override void ModifyTooltip(ref string tooltip)
         {
@@ -239,3 +238,4 @@ namespace FargowiltasSouls.Content.UI.Elements
         }
     }
 }
+*/

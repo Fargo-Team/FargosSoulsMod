@@ -1,11 +1,12 @@
-﻿using FargowiltasSouls.Content.Buffs.Souls;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
-using FargowiltasSouls.Content.Projectiles.Souls;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Content.Buffs.Souls;
+using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
 using System;
 using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
@@ -31,10 +32,28 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             Item.value = 40000;
         }
 
+        private void ResetFossil(Player player)
+        {
+            player.FargoSouls().FossilQuickswap = true;
+            player.AddBuff(ModContent.BuffType<FossilReviveCDBuff>(), 10 * 60);
+        }
+
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
+
             player.AddEffect<FossilEffect>(Item);
             player.AddEffect<FossilBones>(Item);
+            if (!player.FargoSouls().FossilQuickswap)
+            {
+                if (player.HasBuff<FossilReviveCDBuff>() && (player.buffTime[player.FindBuffIndex(ModContent.BuffType<FossilReviveCDBuff>())] < 10 * 60)) 
+                { 
+                    ResetFossil(player);
+                } 
+                else
+                {
+                    ResetFossil(player);
+                }
+            }
         }
 
         public override void AddRecipes()
@@ -43,11 +62,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ItemID.FossilHelm)
                 .AddIngredient(ItemID.FossilShirt)
                 .AddIngredient(ItemID.FossilPants)
-                .AddIngredient(ItemID.BoneDagger, 120)
                 .AddIngredient(ItemID.AmberStaff)
+                .AddIngredient(ItemID.BoneDagger, 90)
                 .AddIngredient(ItemID.AntlionClaw)
 
-                .AddTile(TileID.DemonAltar)
+                .AddTile<EnchantedTreeSheet>()
                 .Register();
         }
     }
@@ -55,14 +74,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
     {
 
         public override Header ToggleHeader => null;
-        
-        public override void OnHurt(Player player, Player.HurtInfo info)
-        {
-            player.immune = true;
-            player.immuneTime = Math.Max(player.immuneTime, 60);
-        }
         public static void FossilRevive(Player player)
         {
+            if (!Main.dedServ)
+                SoundEngine.PlaySound(FargosSoundRegistry.FossilRevive, player.Center);
             if (player.HasEffect<SpectreEffect>())
                 return;
 
@@ -115,27 +130,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 Main.NewText(text, Color.SandyBrown);
 
                 player.AddBuff(ModContent.BuffType<FossilReviveCDBuff>(), reviveCooldown);
-            };
+            }
+            ;
 
-            if (modPlayer.Eternity)
-            {
-                Revive(player.statLifeMax2 / 2 > 300 ? player.statLifeMax2 / 2 : 300, 10800);
-                //if (player.HasEffect<FossilBones>())
-                    XWay(30, player.GetSource_Misc("FossilEnchant"), player.Center, ModContent.ProjectileType<FossilBone>(), 15, 0, 0, player.whoAmI);
-            }
-            else if (modPlayer.TerrariaSoul)
-            {
-                Revive(300, 14400);
-                //if (player.HasEffect<FossilBones>())
-                    XWay(25, player.GetSource_Misc("FossilEnchant"), player.Center, ModContent.ProjectileType<FossilBone>(), 15, 0, 0, player.whoAmI);
-            }
-            else
-            {
-                bool forceEffect = modPlayer.ForceEffect<FossilEnchant>();
-                Revive(forceEffect ? 200 : 50, 18000);
-                if (player.HasEffect<FossilBones>())
-                    XWay(forceEffect ? 20 : 10, player.GetSource_EffectItem<FossilEffect>(), player.Center, ModContent.ProjectileType<FossilBone>(), 15, 0, 0, player.whoAmI);
-            }
+            bool forceEffect = modPlayer.ForceEffect<FossilEnchant>();
+            Revive(forceEffect ? 200 : 40, 18000);
+            if (player.HasEffect<FossilBones>())
+                XWay(forceEffect ? 12 : 6, player.GetSource_EffectItem<FossilEffect>(), player.Center, ModContent.ProjectileType<FossilBone>(), 15, 0, 0, player.whoAmI);
         }
     }
     public class FossilBones : AccessoryEffect
@@ -143,21 +144,28 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
         public override Header ToggleHeader => Header.GetHeader<SpiritHeader>();
         public override int ToggleItemType => ModContent.ItemType<FossilEnchant>();
+        public int damageCopy;
         public override void OnHurt(Player player, Player.HurtInfo info)
         {
             if (player.HasEffect<SpectreEffect>())
                 return;
             //spawn bones
-            int damageCopy = info.Damage;
-            for (int i = 0; i < 5; i++)
+            damageCopy += info.Damage;
+            for (int i = 0; i < 2; i++)
             {
                 if (damageCopy < 40)
                     break;
-                damageCopy -= 40;
-
+                damageCopy -= 40 + (10 * i);
                 float velX = Main.rand.Next(-5, 6) * 3f;
                 float velY = Main.rand.Next(-5, 6) * 3f;
                 Projectile.NewProjectile(GetSource_EffectItem(player), player.position.X + velX, player.position.Y + velY, velX, velY, ModContent.ProjectileType<FossilBone>(), 0, 0f, player.whoAmI);
+            }
+        }
+        public override void PostUpdateEquips(Player player)
+        {
+            if (damageCopy > 40 && !player.immune)
+            {
+                damageCopy -= damageCopy;
             }
         }
     }

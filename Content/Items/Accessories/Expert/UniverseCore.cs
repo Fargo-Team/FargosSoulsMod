@@ -1,18 +1,20 @@
-﻿using Terraria;
+﻿ 
+using FargowiltasSouls.Content.Buffs.Eternity;
+using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Expert
 {
     public class UniverseCore : SoulsItem
     {
-        public override int NumFrames => 5;
+        public override string Texture => FargoTexture.Content.Items.Accessories.Expert.UniverseCore.KEY;
 
         public override void SetStaticDefaults()
         {
-            Main.RegisterItemAnimation(Type, new DrawAnimationVertical(10, NumFrames));
+            Main.RegisterItemAnimation(Type, new DrawAnimationVertical(10, 5));
             ItemID.Sets.AnimatesAsSoul[Type] = true;
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
         }
 
         public override void SetDefaults()
@@ -27,6 +29,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             player.FargoSouls().UniverseCore = true;
+            player.buffImmune[ModContent.BuffType<FlamesoftheUniverseBuff>()] = true;
         }
     }
 }

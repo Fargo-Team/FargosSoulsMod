@@ -1,15 +1,13 @@
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Content.Projectiles.Souls;
+using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.Systems;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
@@ -32,16 +30,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            // magilumi lighting
-            DelegateMethods.v3_1 = new Vector3(0.9f, 0.8f, 0.5f);
-            Utils.PlotTileLine(player.Center, player.Center + player.velocity * 6f, 20f, DelegateMethods.CastLightOpen);
-            Utils.PlotTileLine(player.Left, player.Right, 20f, DelegateMethods.CastLightOpen);
             AddEffects(player, Item);
         }
         public static void AddEffects(Player player, Item item)
         {
             player.AddEffect<MeteorMomentumEffect>(item);
-            //player.AddEffect<MeteorTrailEffect>(item);
             player.AddEffect<MeteorEffect>(item);
         }
 
@@ -49,15 +42,23 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             CreateRecipe()
 
-            .AddIngredient(ItemID.MeteorHelmet)
-            .AddIngredient(ItemID.MeteorSuit)
-            .AddIngredient(ItemID.MeteorLeggings)
-            .AddIngredient(ItemID.StarCannon)
-            .AddIngredient(ItemID.Magiluminescence)
-            .AddIngredient(ItemID.PlaceAbovetheClouds)
-            .AddCondition(Condition.DownedEowOrBoc)
-            .AddTile(TileID.DemonAltar)
-            .Register();
+                .AddIngredient(ItemID.MeteorHelmet)
+                .AddIngredient(ItemID.MeteorSuit)
+                .AddIngredient(ItemID.MeteorLeggings)
+                .AddIngredient(ItemID.StarCannon)
+                .AddIngredient(ItemID.Magiluminescence)
+                .AddIngredient(ItemID.Starfury)
+                .AddCondition(Condition.DownedEowOrBoc)
+
+                .AddTile<EnchantedTreeSheet>()
+                .Register();
+        }
+        public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
+        {
+            damageClass = DamageClass.Magic;
+            tooltipColor = null;
+            scaling = null;
+            return MeteorEffect.BaseDamage(Main.LocalPlayer);
         }
     }
     public class MeteorMomentumEffect : AccessoryEffect
@@ -68,42 +69,15 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             if (player.whoAmI == Main.myPlayer)
             {
-                if (!player.FargoSouls().NoMomentum && !player.mount.Active) //overriden by nomomentum
-                {
-                    player.runAcceleration *= 1.3f;
-                    player.runSlowdown *= 1.3f;
-
-                }
                 player.hasMagiluminescence = true;
-                /*
-                if (player.HasEffect<MeteorTrailEffect>())
-                {
-                    const int SparkDelay = 2;
-                    int Timer = (int)(Main.GlobalTimeWrappedHourly * 60) % 60;
-                    if (player.velocity != Vector2.Zero && Timer % SparkDelay == 0)
-                    {
-                        for (int i = -1; i < 2; i += 2)
-                        {
-                            Vector2 vel = (-player.velocity).RotatedBy(i * MathHelper.Pi / 7).RotatedByRandom(MathHelper.Pi / 12);
-                            int damage = 22;
-                            Vector2 pos = player.Center;
-                            Vector2 offset = Vector2.Normalize(player.velocity).RotatedBy(MathHelper.PiOver2 * -i) * (player.width / 2);
-                            Projectile.NewProjectile(GetSource_EffectItem(player), pos + offset, vel, ModContent.ProjectileType<MeteorFlame>(), FargoSoulsUtil.HighestDamageTypeScaling(player, damage), 0.5f, player.whoAmI);
-                        }
-                    }
-                }
-                */
+                // magilumi lighting
+                DelegateMethods.v3_1 = new Vector3(1.2f, 0.6f, 0.4f);
+                Utils.PlotTileLine(player.Center, player.Center + player.velocity * 6f, 20f, DelegateMethods.CastLightOpen);
+                Utils.PlotTileLine(player.Left, player.Right, 20f, DelegateMethods.CastLightOpen);
             }
         }
     }
-    /*
-    public class MeteorTrailEffect : AccessoryEffect
-    {
-        public override Header ToggleHeader => Header.GetHeader<CosmoHeader>();
-        public override int ToggleItemType => ModContent.ItemType<MeteorEnchant>();
-        public override bool ExtraAttackEffect => true;
-    }
-    */
+
     public class MeteorEffect : AccessoryEffect
     {
         public override Header ToggleHeader => Header.GetHeader<CosmoHeader>();
@@ -115,33 +89,28 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             if (player.whoAmI == Main.myPlayer)
             {
-                if (modPlayer.WeaponUseTimer > 0)
-                {
-                    modPlayer.MeteorCD--;
-                }
-                float denominator = 20f;
+                float denominator = 10f;
                 if (modPlayer.ForceEffect<MeteorEnchant>())
-                    denominator = 12f;
-                modPlayer.MeteorCD -= player.velocity.Length() / denominator;
+                    denominator = 6f;
+                player.IncrementCooldown<MeteorEffect>(-player.velocity.Length() / denominator);
             }
         }
+        public static int BaseDamage(Player player) => (int)player.GetTotalDamage(DamageClass.Magic).ApplyTo((player.FargoSouls().ForceEffect<MeteorEnchant>() ? 160 : 45));
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
             if (player.whoAmI != Main.myPlayer)
                 return;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
-            if (modPlayer.MeteorCD > 0)
+            if (player.whoAmI == Main.myPlayer)
+                CooldownBarManager.Activate("MeteorEnchantCooldown", FargoTexture.Content.Items.Accessories.Enchantments.MeteorEnchant.Asset.Value, Color.Lerp(MeteorEnchant.NameColor, Color.OrangeRed, 0.75f),
+                    () => 1f - player.GetCooldown<MeteorEffect>() / (float)Cooldown, activeFunction: () => player.HasEffect<MeteorEffect>());
+
+            if (player.GetCooldown<MeteorEffect>() > 0)
                 return;
 
             bool forceEffect = modPlayer.ForceEffect<MeteorEnchant>();
-            int damage = forceEffect ? 400 : 70;
-            modPlayer.MeteorCD = Cooldown;
-
-            if (player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("MeteorEnchantCooldown", ModContent.Request<Texture2D>("FargowiltasSouls/Content/Items/Accessories/Enchantments/MeteorEnchant").Value, Color.Lerp(MeteorEnchant.NameColor, Color.OrangeRed, 0.75f), 
-                
-                    () => 1f - Main.LocalPlayer.FargoSouls().MeteorCD / (float)Cooldown, activeFunction: () => player.HasEffect<MeteorEffect>()); 
+            player.SetCooldown<MeteorEffect>(Cooldown);
 
             Vector2 pos = new(player.Center.X + Main.rand.NextFloat(-1000, 1000), player.Center.Y - 1000);
             Vector2 vel = new(Main.rand.NextFloat(-2, 2), Main.rand.NextFloat(8, 12));
@@ -159,7 +128,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             SoundEngine.PlaySound(FargosSoundRegistry.ThrowShort, pos);
 
             int force = forceEffect ? 1 : 0;
-            int i = Projectile.NewProjectile(GetSource_EffectItem(player), pos, vel, ModContent.ProjectileType<MeteorEnchantMeatball>(), (int)(damage * player.ActualClassDamage(DamageClass.Magic)), 0.5f, player.whoAmI, force);
+            int i = Projectile.NewProjectile(GetSource_EffectItem(player), pos, vel, ModContent.ProjectileType<MeteorEnchantMeatball>(), BaseDamage(player), 0.5f, player.whoAmI, force);
         }
     }
 }

@@ -1,12 +1,14 @@
-﻿//using FargowiltasSouls.EternityMode.Content.Boss.HM;
+﻿ 
 using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using FargowiltasSouls.Content.Bosses.Lifelight;
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoon;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -15,9 +17,9 @@ namespace FargowiltasSouls.Content.Projectiles
 {
     public class BloomLine : ModProjectile
     {
+        public override string Texture => FargoTexture.Content.Projectiles.BloomLine.KEY;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Bloom Line");
             ProjectileID.Sets.DrawScreenCheckFluff[Projectile.type] = 2400;
         }
 
@@ -63,6 +65,7 @@ namespace FargowiltasSouls.Content.Projectiles
         }
 
         private int counter;
+        public Vector2 offset;
         private readonly int drawLayers = 1;
         public override void AI()
         {
@@ -79,7 +82,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         alphaModifier = 1;
                         Projectile.scale = 0.6f;
                         maxTime = 60;
-                        NPC lifelight = FargoSoulsUtil.NPCExists(Projectile.ai[1], ModContent.NPCType<LifeChallenger>());
+                        NPC lifelight = FargoSoulsUtil.NPCExists(Projectile.ai[1], ModContent.NPCType<Lifelight>());
                         Player target = Main.player[lifelight.target];
                         if (lifelight != null && lifelight.active && target != null && target.active)
                         {
@@ -94,10 +97,10 @@ namespace FargowiltasSouls.Content.Projectiles
                         alphaModifier = 1;
                         Projectile.scale = 0.6f;
                         maxTime = 80;
-                        NPC lifelight = FargoSoulsUtil.NPCExists(Projectile.ai[1], ModContent.NPCType<LifeChallenger>());
+                        NPC lifelight = FargoSoulsUtil.NPCExists(Projectile.ai[1], ModContent.NPCType<Lifelight>());
                         if (lifelight != null && lifelight.active)
                         {
-                            Projectile.rotation = lifelight.As<LifeChallenger>().GunRotation;
+                            Projectile.rotation = (lifelight?.ModNPC as Lifelight).GunRotation;
                             Projectile.Center = lifelight.Center;
                         }
                     }
@@ -202,6 +205,65 @@ namespace FargowiltasSouls.Content.Projectiles
 
                         break;
                     }
+                case 8: //dreadnautlius shotgun
+                    {
+                        NPC naut = FargoSoulsUtil.NPCExists(Projectile.ai[1], NPCID.BloodNautilus);
+                        if (naut.Alive())
+                        {
+                            Dreadnautilus.BloodNautilus_GetMouthPositionAndRotation(naut, out var mPos, out var mDir);
+                            Projectile.Center = mPos - mDir.ToRotationVector2() * 5f;
+                        }
+                        Projectile.rotation = Projectile.ai[2];
+                        color = Color.Crimson;
+                        alphaModifier = 0.6f;
+                        Projectile.scale = 0.5f;
+                        maxTime = 30;
+                        break;
+                    }
+                case 9: //death champ dash
+                    {
+                        Projectile.rotation = Projectile.ai[1];
+                        color = Color.Lerp(Color.Black, Color.DarkViolet, 0.5f);
+                        maxTime = 30;
+                        break;
+                    }
+                case 10: //dungeon guardian teles
+                    {
+                        Projectile.scale = 01f;
+                        alphaModifier = 1;
+                        color = FargoSoulsUtil.EModeRespritesActive ? Color.Lerp(Color.DarkViolet, Color.White, 0.2f) : Color.LightBlue;
+                        if (Projectile.localAI[2]++ == 0f)
+                        {
+                            SoundEngine.PlaySound(SoundID.Zombie36 with { Pitch = 0.5f, SoundLimitBehavior = SoundLimitBehavior.ReplaceOldest}, Projectile.Center);
+                            SoundEngine.PlaySound(SoundID.Item130 with { SoundLimitBehavior = SoundLimitBehavior.ReplaceOldest }, Projectile.Center);
+
+                            Projectile.rotation = Projectile.velocity.ToRotation();
+                            Projectile.velocity = Vector2.Zero;
+                        }
+                        NPC npc = FargoSoulsUtil.NPCExists(Projectile.ai[1], NPCID.DungeonGuardian);
+                        if (npc != null)
+                        {
+                            if (Projectile.localAI[2] == 1f)
+                                offset = Projectile.Center - Main.npc[(int)Projectile.ai[1]].Center;
+
+                            Projectile.Center = Main.npc[(int)Projectile.ai[1]].Center + offset;
+                        }
+                        else if (Projectile.ai[0] > -1)
+                        {
+                            if (Projectile.localAI[2] == 1f)
+                                offset = Projectile.Center - Main.player[(int)Projectile.ai[2]].Center;
+
+                            Projectile.Center = Main.player[(int)Projectile.ai[2]].Center + offset;
+                        }
+                        else
+                        {
+                            Projectile.Kill();
+                            return;
+                        }
+
+                        maxTime = 30;
+                        break;
+                    }
                 default:
                     Main.NewText("bloom line: you shouldnt be seeing this text, show terry or javyz");
                     break;
@@ -252,7 +314,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
             const int length = 3000;
             Vector2 offset = Projectile.rotation.ToRotationVector2() * length / 2f;
-            Vector2 position = Projectile.Center - Main.screenLastPosition + new Vector2(0f, Projectile.gfxOffY) + offset;
+            Vector2 position = Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY) + offset;
             //const float resolutionCompensation = 128f / 24f; //i made the image higher res, this compensates to keep original display size
             Rectangle destination = new((int)position.X, (int)position.Y, length, (int)(rectangle.Height * Projectile.scale));
 

@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Content.Buffs.Masomode;
+﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Terraria;
@@ -19,9 +19,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
         {
             base.SetDefaults(npc);
 
-            npc.scale = 2f;
+            //npc.scale = 2f;
             npc.lifeMax *= 2;
-            npc.defense *= 2;
+            //npc.defense *= 2;
             npc.knockBackResist = 0f;
         }
 
@@ -30,8 +30,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
             base.AI(npc);
 
             npc.position += npc.velocity / 2f;
-            EModeGlobalNPC.Aura(npc, 400, BuffID.WitheredArmor, true, 119);
-            EModeGlobalNPC.Aura(npc, 400, BuffID.WitheredWeapon, true, 14);
+            //EModeGlobalNPC.Aura(npc, 400, BuffID.WitheredArmor, true, 119);
+            //EModeGlobalNPC.Aura(npc, 400, BuffID.WitheredWeapon, true, 14);
             if (npc.ai[0] == 2f) //spinning up
                 npc.ai[1] += 6f * (1f - (float)npc.life / npc.lifeMax); //FINISH SPINNING FASTER
         }
@@ -41,11 +41,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
             base.OnHitPlayer(npc, target, hurtInfo);
 
             if (npc.type == NPCID.EnchantedSword)
-                target.AddBuff(ModContent.BuffType<PurifiedBuff>(), 300);
+                target.AddBuff(ModContent.BuffType<SmiteBuff>(), 300);
             else if (npc.type == NPCID.CursedHammer)
                 target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
             else if (npc.type == NPCID.CrimsonAxe)
-                target.AddBuff(ModContent.BuffType<InfestedBuff>(), 300);
+                target.AddBuff(ModContent.BuffType<BloodthirstyBuff>(), 180);
         }
     }
 }

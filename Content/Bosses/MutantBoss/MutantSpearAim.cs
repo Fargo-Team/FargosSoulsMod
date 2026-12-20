@@ -1,8 +1,10 @@
-﻿using FargowiltasSouls.Content.Buffs.Boss;
-using FargowiltasSouls.Content.Buffs.Masomode;
-using FargowiltasSouls.Core.Systems;
+﻿
+using FargowiltasSouls.Content.Buffs.Boss;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using System;
 using Terraria;
 using Terraria.ID;
@@ -12,15 +14,16 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantSpearAim : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.AprilFools ?
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantSpear_April" :
-            "FargowiltasSouls/Content/Projectiles/BossWeapons/Penetrator";
-
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.FinalUpgrades.Penetrator.KEY;
+        private static Asset<Texture2D> MutantSpearAim_Glow;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("The Penetrator");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+            if (!Main.dedServ)
+            {
+                MutantSpearAim_Glow = FargoTexture.Content.Bosses.MutantBoss.MutantSpearAimGlow.Asset;
+            }
         }
 
         public override void SetDefaults()
@@ -34,7 +37,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             Projectile.ignoreWater = true;
             Projectile.alpha = 0;
             Projectile.timeLeft = 60;
-            CooldownSlot = 1;
+            CooldownSlot = ImmunityCooldownID.Bosses;
             Projectile.FargoSouls().TimeFreezeImmune = true;
             Projectile.FargoSouls().DeletionImmuneRank = 2;
         }
@@ -59,13 +62,15 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         /* -1: direct, green, 3sec for rapid p2 toss
          * 0: direct, green, 1sec (?)
          * 1: direct, green, 0.5sec for rapid p2 toss
-         * 2: predictice, blue, 1sec for p2 destroyer throw
+         * 2: predictice, blue, 1.5sec for p2 destroyer throw, 1sec maso
          * 3: predictive, blue, 1.5sec for p1
          * 4: predictive, blue, 1.5sec with no more tracking after a bit for p2 slow dash finisher (maybe red?)
          * 5: predictive, NONE, 1sec for p2 slow dash
          */
         public ref float VisualRotation => ref Projectile.ai[2];
         public ref float MaxTime => ref Projectile.localAI[2];
+        float spinTimer;
+        float spinFlip;
         public override void AI()
         {
             //basically: ai1 > 1 means predictive and blue glow, otherwise direct aim and green glow
@@ -73,6 +78,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             NPC mutant = Main.npc[(int)Projectile.ai[0]];
             if (mutant.active && mutant.type == ModContent.NPCType<MutantBoss>())
             {
+                if (spinFlip == 0)
+                    spinFlip = Main.rand.NextBool() ? -1 : 1;
+
                 Projectile.Center = mutant.Center;
 
                 if (Projectile.localAI[0] == 0) //ensure it faces the right way on tick 1
@@ -98,7 +106,12 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             {
                 Projectile.localAI[0] = 1;
 
-                if (Projectile.ai[1] == -1) //extra long startup on p2 direct throw
+                if (Projectile.ai[1] == -2) //dive tell
+                {
+                    Projectile.timeLeft += 75;
+                    Projectile.localAI[1] = -75;
+                }
+                else if (Projectile.ai[1] == -1) //extra long startup on p2 direct throw
                 {
                     Projectile.timeLeft += 120;
                     Projectile.localAI[1] = -120;
@@ -107,6 +120,13 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 {
                     Projectile.timeLeft -= 30;
                     Projectile.localAI[1] = 30;
+                }
+                else if (Projectile.ai[2] == 2) // p2 destroyer predictive throw
+                {
+                    if (!ModeHandler.MasochistMode)
+                    {
+                        Projectile.timeLeft += 15;
+                    }
                 }
                 else if (Projectile.ai[1] == 3) //p1 predictive throw
                 {
@@ -125,13 +145,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), target.Center + Main.rand.NextVector2Circular(100, 100), Vector2.Zero, ModContent.ProjectileType<MutantBombSmall>(), 0, 0f, Projectile.owner);
-            if (WorldSavingSystem.EternityMode)
-            {
-                target.FargoSouls().MaxLifeReduction += 100;
-                target.AddBuff(ModContent.BuffType<OceanicMaulBuff>(), 5400);
+            target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
-            }
-            target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 600);
         }
 
         public override Color? GetAlpha(Color lightColor) => Color.White * Projectile.Opacity;
@@ -159,7 +175,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             float windupFraction = 0.5f;
             float extensionFraction;
             //dont do it for predictive aim
-            if (!WorldSavingSystem.MasochistModeReal && Projectile.ai[1] <= 1)
+            if (!ModeHandler.MasochistMode && Projectile.ai[1] <= 1)
             {
                 if (timeFraction > windupFraction) // rear back
                 {
@@ -183,7 +199,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             }
 
-            
+
 
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
             {
@@ -198,17 +214,68 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
             if (Projectile.ai[1] != 5)
             {
-                Texture2D glow = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/MutantBoss/MutantSpearAimGlow", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+                Texture2D glow = MutantSpearAim_Glow.Value;
                 float modifier = Projectile.timeLeft / (60f - Projectile.localAI[1]);
-                Color glowColor = FargoSoulsUtil.AprilFools ? new Color(255, 191, 51, 210) : new(51, 255, 191, 210);
+                Color glowColor = new (51, 255, 191, 210);
                 if (Projectile.ai[1] > 1)
-                    glowColor = FargoSoulsUtil.AprilFools ? new Color(255, 0, 0, 210) : new Color(0, 0, 255, 210);
-                //if (Projectile.ai[1] == 4) glowColor = new Color(255, 0, 0, 210);
+                    glowColor = new Color(0, 0, 255, 210);
+
+                float repeats = 1f - Projectile.timeLeft / MaxTime;
+                if (Projectile.ai[1] == -1) //extremely long startup, give it custom anim to stay fast and not look weird
+                    repeats = 1f - Projectile.timeLeft % 60 / 60f;
+                FancyFireballs(repeats, glowColor);
+
                 glowColor *= 1f - modifier;
                 float glowScale = Projectile.scale * 8f * modifier;
                 Main.EntitySpriteDraw(glow, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(glow.Bounds), glowColor, 0, glow.Bounds.Size() / 2, glowScale, SpriteEffects.None, 0);
             }
             return false;
+        }
+
+        void FancyFireballs(float repeats, Color glowColor)
+        {
+
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
+
+            Texture2D glow = Core.AssetReferences.Common.Graphics.Particles.ParticleTextures.Bloom.Asset.Value;
+            int rect1 = glow.Height;
+            int rect2 = rect1 * Projectile.frame;
+            Rectangle? glowrectangle = new(0, rect2, glow.Width, rect1);
+            Vector2 gloworigin2 = glowrectangle.Value.Size() / 2f;
+
+            const int max = 6;
+            const int trail = 12;
+            for (int i = 0; i < max; i++)
+            {
+                for (int j = 0; j < trail; j++)
+                {
+                    float modifier = repeats - j * 0.01f;
+
+                    float distance = 360 * (1f - modifier);
+                    float rotation = MathHelper.TwoPi * modifier * spinFlip;
+                    float lerp = MathF.Pow((float)j / trail, 0.5f);
+
+                    float frac = MathHelper.SmoothStep(1f, 0.7f, repeats);
+                    Color baseColor = Color.Lerp(Color.White, glowColor, frac + (1 - frac) * lerp);
+                    Color finalColor = baseColor * (float)Math.Sqrt(modifier);
+
+                    finalColor *= 1f - (float)j / trail;
+
+                    Vector2 offset = distance * Vector2.UnitX.RotatedBy(rotation + MathHelper.TwoPi / max * i);
+                    Vector2 drawPos = Projectile.Center + offset;
+                    float scale = 1f * (1f - 0.9f * modifier);
+                    float drawRotation = offset.ToRotation();
+                    if (spinFlip > 0)
+                        drawRotation += MathHelper.Pi;
+                    float endRotation = drawRotation + MathHelper.PiOver2 * spinFlip;
+                    drawRotation = MathHelper.Lerp(drawRotation, endRotation, modifier);
+
+                    Main.EntitySpriteDraw(glow, drawPos - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), glowrectangle, finalColor with { A = 255 }, drawRotation, Vector2.Zero, scale, SpriteEffects.None);
+                }
+            }
+
+            Main.spriteBatch.ResetToDefault();
         }
     }
 }

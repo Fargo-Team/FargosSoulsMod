@@ -1,8 +1,5 @@
-using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -14,19 +11,18 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Acorn");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
 
         public override void SetDefaults()
         {
-            Projectile.width = 20;
-            Projectile.height = 20;
+            Projectile.width = 16;
+            Projectile.height = 16;
             Projectile.aiStyle = -1;
             Projectile.hostile = true;
             Projectile.timeLeft = 600;
-            CooldownSlot = 1;
+            CooldownSlot = ImmunityCooldownID.Bosses;
             Projectile.tileCollide = false;
         }
 
@@ -39,20 +35,21 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
             }
             Projectile.velocity.Y += 0.2f;
 
-            Projectile.rotation = Projectile.velocity.ToRotation() + (float)Math.PI * 1.25f;
-        }
-
-        public override void OnHitPlayer(Player target, Player.HurtInfo info)
-        {
-            if (WorldSavingSystem.EternityMode)
-                target.AddBuff(ModContent.BuffType<Buffs.Masomode.GuiltyBuff>(), 600);
+            Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
         }
 
         public override void OnKill(int timeLeft)
         {
             SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
-            for (int index = 0; index < 10; ++index)
-                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.WoodFurniture);
+            for (int i = 0; i < 4; i++)
+            {
+                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.WoodFurniture, Alpha: 50, Scale: Main.rand.NextFloat(0.75f, 1.25f));
+                if (!Main.rand.NextBool(3))
+                    d.noGravity = true;
+                else d.scale *= 0.7f;
+            }
+            Dust l = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.BrownMoss, Alpha: 50, Scale: Main.rand.NextFloat(0.9f, 1.1f));
+            l.velocity = -Projectile.oldVelocity.RotatedByRandom(MathHelper.Pi / 20) / 5;
         }
 
         public override bool PreDraw(ref Color lightColor)
@@ -66,7 +63,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
             Color color26 = lightColor;
             color26 = Projectile.GetAlpha(color26);
 
-            SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+            SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.FlipVertically : SpriteEffects.FlipHorizontally | SpriteEffects.FlipVertically;
 
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
             {

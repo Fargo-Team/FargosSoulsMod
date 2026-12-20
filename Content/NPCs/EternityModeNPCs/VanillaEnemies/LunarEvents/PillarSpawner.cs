@@ -1,7 +1,4 @@
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEvents.Solar;
-using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -26,7 +23,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
             Projectile.tileCollide = true;
             Projectile.timeLeft = 60 * 30;
             Projectile.scale = 1;
-            AIType = 0;
+            AIType = ProjectileID.None;
             Projectile.aiStyle = 0;
         }
 
@@ -54,23 +51,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
         }
         public override void OnKill(int timeLeft)
         {
-            switch (Projectile.ai[0])
-            {
-                case 1: //solar pillar flamepillar
-                    {
-                        SoundEngine.PlaySound(SoundID.Item34, Projectile.Center);
-                        if (FargoSoulsUtil.HostCheck)
-                        {
-                            Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<SolarFlamePillar>(), Projectile.damage, Projectile.knockBack, Main.myPlayer);
-                        }
-                        break;
-                    }
-                default:
-                    {
-                        Main.NewText("you shouldn't be seeing this, show javyz");
-                        break;
-                    }
-            }
+
 
         }
     }

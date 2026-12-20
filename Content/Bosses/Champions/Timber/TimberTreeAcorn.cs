@@ -1,4 +1,3 @@
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -8,15 +7,10 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
     {
         public override string Texture => "FargowiltasSouls/Content/Bosses/Champions/Timber/TimberAcorn";
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Acorn");
-        }
-
         public override void SetDefaults()
         {
-            Projectile.width = 20;
-            Projectile.height = 20;
+            Projectile.width = 16;
+            Projectile.height = 16;
             Projectile.aiStyle = -1;
             Projectile.hostile = true;
             Projectile.timeLeft = 90;

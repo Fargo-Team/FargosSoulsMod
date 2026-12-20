@@ -1,6 +1,7 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
+﻿using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -47,8 +48,8 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             base.ReceiveExtraAI(reader);
         }
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
-        {
-            return LumUtils.CircularHitboxCollision(Projectile.Center, projHitbox.Width / 2, targetHitbox);
+        {   
+            return FargoSoulsUtil.CircularHitboxCollision(Projectile.Center, projHitbox.Width / 2, targetHitbox);
         }
         public override void AI()
         {
@@ -76,7 +77,7 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
             {
                 Projectile.Opacity = 0;
                 SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
-                SoundEngine.PlaySound(LifeChallenger.RuneSound1 with { PitchRange = (-0.6f, -0.4f) }, Projectile.Center);
+                SoundEngine.PlaySound(Lifelight.RuneSound1 with { PitchRange = (-0.6f, -0.4f) }, Projectile.Center);
 
                 int damage = Projectile.damage;
                 if (FargoSoulsUtil.HostCheck)
@@ -86,23 +87,15 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
                 for (int j = 0; j < 32; j++)
                 {
                     Vector2 offset = Main.rand.NextVector2Circular(Projectile.width / 2, Projectile.height / 2);
-                    Particle p = new SmallSparkle(
-                        worldPosition: Projectile.Center + offset,
-                        velocity: Vector2.Zero,
-                        drawColor: Color.Cyan,
-                        scale: 1f,
-                        lifetime: Main.rand.Next(20, 80),
-                        rotation: 0,
-                        rotationSpeed: Main.rand.NextFloat(-MathHelper.Pi / 8, MathHelper.Pi / 8)
-                        );
-                    p.Spawn();
+                    ParticleSpawnSettings settings = new() { SpawnPosition = Projectile.Center + offset, Velocity = Vector2.Zero, DrawColor = Color.Cyan, Scale = Vector2.One, Lifetime = Main.rand.Next(20, 80), Rotation = 0 };
+                    SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: Main.rand.NextFloat(-MathHelper.Pi / 8, MathHelper.Pi / 8));
                 }
             }
-            
+
 
             NPC parent = FargoSoulsUtil.NPCExists(ParentIndex);
             // Stick to a position set by lifelight.
-            if (parent != null && parent.ModNPC is LifeChallenger lifelight)
+            if (parent != null && parent.ModNPC is Lifelight lifelight)
             {
                 Projectile.Center = parent.Center + lifelight.LockVector1 + lifelight.LockVector2 * (LifeRunespearHitbox.Length + 30);
                 if (parent.HasPlayerTarget)
@@ -118,12 +111,12 @@ namespace FargowiltasSouls.Content.Bosses.Lifelight
         public override bool CanHitPlayer(Player target) => Timer > -5f;
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
-                target.AddBuff(ModContent.BuffType<Buffs.Masomode.SmiteBuff>(), 60 * 6);
+            if (ModeHandler.EternityMode)
+                target.AddBuff(ModContent.BuffType<SmiteBuff>(), 60 * 4);
         }
         public override void OnKill(int timeLeft)
         {
-            
+
         }
         public override Color? GetAlpha(Color lightColor)
         {

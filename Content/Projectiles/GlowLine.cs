@@ -1,5 +1,14 @@
 //using FargowiltasSouls.EternityMode.Content.Boss.HM;
-using FargowiltasSouls.Content.Projectiles.Masomode;
+
+using FargowiltasSouls.Content.Bosses.AbomBoss;
+using FargowiltasSouls.Content.Bosses.DeviBoss;
+using FargowiltasSouls.Content.Bosses.MutantBoss;
+using FargowiltasSouls.Content.Bosses.VanillaEternity;
+using FargowiltasSouls.Content.Projectiles.Eternity;
+using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist;
+using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses;
+using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -9,20 +18,14 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
-using FargowiltasSouls.Core.Systems;
-using FargowiltasSouls.Content.Bosses.VanillaEternity;
-using FargowiltasSouls.Content.Bosses.AbomBoss;
-using FargowiltasSouls.Content.Bosses.DeviBoss;
-using FargowiltasSouls.Content.Bosses.MutantBoss;
-using FargowiltasSouls.Core;
 
 namespace FargowiltasSouls.Content.Projectiles
 {
     public class GlowLine : ModProjectile
     {
+        public override string Texture => FargoTexture.Content.Projectiles.GlowLine.KEY;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Glow Line");
             ProjectileID.Sets.DrawScreenCheckFluff[Projectile.type] = 5000;
         }
 
@@ -143,7 +146,7 @@ namespace FargowiltasSouls.Content.Projectiles
                                 targetRot -= 2f * (float)Math.PI;
                             Projectile.rotation = Projectile.rotation.AngleLerp(targetRot, 0.05f);
 
-                            if (WorldSavingSystem.MasochistModeReal)
+                            if (ModeHandler.MasochistMode)
                                 Projectile.Center -= Projectile.rotation.ToRotationVector2() * 1500;
                         }
                     }
@@ -169,7 +172,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
                         Projectile.position -= Projectile.velocity;
                         Projectile.rotation = Projectile.velocity.ToRotation();
-                        if (WorldSavingSystem.MasochistModeReal)
+                        if (ModeHandler.MasochistMode)
                             Projectile.Center -= Projectile.rotation.ToRotationVector2() * 1500;
                     }
                     break;
@@ -237,7 +240,8 @@ namespace FargowiltasSouls.Content.Projectiles
                         {
                             if (FargoSoulsUtil.HostCheck)
                             {
-                                for (int j = 0; j < 4; j++)
+                                int max = ModeHandler.MasochistMode ? 8 : 6;
+                                for (int j = 0; j < max; j++)
                                 {
                                     Vector2 speed = (8f * (j + 1) + 4f) * Projectile.velocity;
                                     Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, speed, ModContent.ProjectileType<CelestialFragment>(), Projectile.damage, 0f, Main.myPlayer, Projectile.ai[1]);
@@ -338,15 +342,15 @@ namespace FargowiltasSouls.Content.Projectiles
                             Projectile.localAI[0] = Main.rand.NextFloat(0.9f, 1.1f);
                             Projectile.netUpdate = true;
                         }
-                            
+
 
                         color = npc.ai[2] == 0 ? Color.Cyan : Color.Blue;
-                        if (!(WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors))
+                        if (!(ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors))
                             color = npc.ai[2] == 0 ? Color.DarkRed : Color.OrangeRed;
                         Projectile.Center = npc.Center;
 
                         float rotationModifier = (1f - Projectile.localAI[0]) * 10f;
-                        float maxDegreeVariance = WorldSavingSystem.MasochistModeReal ? 60 : 30;
+                        float maxDegreeVariance = ModeHandler.MasochistMode ? 60 : 30;
                         Projectile.localAI[1] += MathHelper.ToRadians(maxDegreeVariance) * rotationModifier / maxTime;
                         Projectile.rotation = Projectile.localAI[1];
 
@@ -415,7 +419,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
                 case 13: //mutant final spark tell
                     {
-                        color = FargoSoulsUtil.AprilFools ? Color.Yellow : new Color(51, 255, 191);
+                        color = new Color(51, 255, 191);
                         maxTime = 90;
                         alphaModifier = counter > maxTime / 2 ? 6 : 3;
                         Projectile.scale = 4f;
@@ -475,7 +479,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 case 16: //destroyer blue laser line up true telegraph
                     {
                         color = Color.SkyBlue;
-                        if (!(WorldSavingSystem.EternityMode && SoulConfig.Instance.BossRecolors))
+                        if (!(ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors))
                             color = Color.DarkRed;
                         maxTime = 30;
                         alphaModifier = -1;
@@ -524,7 +528,7 @@ namespace FargowiltasSouls.Content.Projectiles
                             }
                             Projectile.rotation = -MathHelper.PiOver2;
 
-                            if (npc.GetGlobalNPC<MoonLordCore>().VulnerabilityState <= 2)
+                            if (npc.GetGlobalNPC<MoonLordCore>().VulnerabilityState <= MoonLord.ClassState.Magic)
                             {
                                 if (counter > maxTime / 2)
                                     counter = maxTime / 2;
@@ -593,7 +597,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         alphaModifier = 1;
                         Projectile.scale = 2f;
 
-                        maxTime = WorldSavingSystem.MasochistModeReal ? 40 : 70;
+                        maxTime = ModeHandler.MasochistMode ? 40 : 70;
                         if (counter < maxTime / 2) //effectively start at max brightness then fade
                             counter = maxTime / 2;
 

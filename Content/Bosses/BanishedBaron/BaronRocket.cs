@@ -1,6 +1,7 @@
 ﻿using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -8,21 +9,20 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Color = Microsoft.Xna.Framework.Color;
-using Rectangle = Microsoft.Xna.Framework.Rectangle;
 
 namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 {
-    //ai0: 1 = p2 homing missile, 2 = p2 straight missile, 3 = p1 homing torpedo
+    //ai0: 1 = p2 homing missile, 2 = p2 straight missile, 3 = p1 homing torpedo, 4 = p1 straight torpedo
+    // 6 = funky winglade missile
     public class BaronRocket : ModProjectile
     {
         public bool home = true;
         public bool BeenOutside = false;
         public bool Rocket => Projectile.ai[0] != 3 && Projectile.ai[0] != 4;
+        public bool VPattern => Projectile.ai[0] == 6;
         public int MaxFrames => Rocket ? 2 : 4;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Banished Baron's Rocket");
             Main.projFrames[Type] = 4;
         }
         public override void SetDefaults()
@@ -35,28 +35,36 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.scale = 1f;
-            Projectile.light = 1;
+
+            Projectile.Opacity = 1f;
         }
 
         Vector2 HomePos = Vector2.Zero;
         public override void AI()
         {
-            Vector2 backPos = Projectile.Center - Vector2.Normalize(Projectile.velocity) * 54f * Projectile.scale / 2 + Main.rand.NextVector2Circular(10, 10);
-            if (Main.rand.NextBool(6) && Projectile.velocity.LengthSquared() > 9)
+            if (Rocket && !Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height))
             {
-                if (Rocket)
+                Lighting.AddLight(Projectile.Center, Color.DeepPink.ToVector3());
+            }
+            Vector2 backPos = Projectile.Center - Vector2.Normalize(Projectile.velocity) * 54f * Projectile.scale / 2 + Main.rand.NextVector2Circular(10, 10);
+            if (Projectile.velocity.LengthSquared() > 9)
+            {
+                if (Rocket && !Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height))
                 {
-                    Dust.NewDust(backPos, 2, 2, DustID.Torch, -Projectile.velocity.X, -Projectile.velocity.Y, 0, default, 1f);
+                    Dust.NewDustPerfect(backPos + Main.rand.NextVector2Circular(4, 4), DustID.Torch).noGravity = true;
                 }
                 else
                 {
-                    if (Main.netMode != NetmodeID.Server)
+                    if (Main.netMode != NetmodeID.Server && Main.rand.NextBool(6))
                     {
-                        Particle p = new Bubble(backPos, -Projectile.velocity.RotatedByRandom(MathF.PI * 0.12f) * Main.rand.NextFloat(0.6f, 1f) / 2f, 1, 30, rotation: Main.rand.NextFloat(MathF.Tau));
-                        p.Spawn();
+                        Bubble.Spawn(backPos, -Projectile.velocity.RotatedByRandom(MathF.PI * 0.12f) * Main.rand.NextFloat(0.6f, 1f) / 2f, 1, 30, rotation: Main.rand.NextFloat(MathF.Tau));
                     }
-                    Dust.NewDust(backPos, 2, 2, DustID.Water, -Projectile.velocity.X, -Projectile.velocity.Y, 0, default, 1f);
+                    Dust.NewDustPerfect(backPos + Main.rand.NextVector2Circular(4, 4), DustID.Water);
                 }
+            }
+            if (Rocket)
+            {
+                SmokeCloudParticle.EasySpawn(backPos, -Projectile.velocity / 2, Color.WhiteSmoke, 25, 0.175f, 1f);
             }
 
 
@@ -68,18 +76,9 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 Projectile.Kill();
             }
             //a bit after spawning, become tangible when it finds an open space
-            if (!Projectile.tileCollide && Projectile.localAI[0] > 60 * Projectile.MaxUpdates)
+            if (!Projectile.tileCollide && Projectile.localAI[0] > 40 * Projectile.MaxUpdates)
             {
-                Tile tile = Framing.GetTileSafely(Projectile.Center);
-                if (!(tile.HasUnactuatedTile && Main.tileSolid[tile.TileType] && !Main.tileSolidTop[tile.TileType]))
-                {
-                    Projectile.localAI[1]++;
-                    if (Projectile.localAI[1] > 15)
-                    {
-
-                        Projectile.tileCollide = true;
-                    }
-                }
+                Projectile.tileCollide = true;
             }
             if (++Projectile.frameCounter > 8)
             {
@@ -87,7 +86,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     Projectile.frame = 0;
                 Projectile.frameCounter = 0;
             }
-            if (HomePos == Vector2.Zero) //get homing pos
+            if (!VPattern && HomePos == Vector2.Zero) //get homing pos
             {
                 Player player = Main.player[(int)Projectile.ai[1]];
                 if (player != null && player.active && !player.ghost)
@@ -97,11 +96,27 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             }
             if (Projectile.ai[0] == 2) //accelerating rocket
             {
-                Projectile.velocity *= 1.05f;
+                if (Projectile.velocity.Length() < 24)
+                    Projectile.velocity *= 1.05f;
+                Projectile.velocity = Projectile.velocity.SafeNormalize(Vector2.UnitY) * MathHelper.Clamp(Projectile.velocity.Length(), 0, 24);
+            }
+            if (VPattern) // funky accelerating rocket
+            {
+                Vector2 dir = Projectile.ai[2].ToRotationVector2();
+                float speedMod = Projectile.ai[1];
+                if (Projectile.velocity.Length() < 30)
+                    Projectile.velocity += dir * speedMod;
+                if (Projectile.localAI[0] < 20)
+                {
+                    Projectile.velocity *= 0.9f;
+                }
+                Projectile.velocity = Projectile.velocity.SafeNormalize(Vector2.UnitY) * MathHelper.Clamp(Projectile.velocity.Length(), 0, 30);
             }
             if (Projectile.ai[0] == 4) //accelerating torpedo p1
             {
-                Projectile.velocity *= 1.05f;
+                if (Projectile.velocity.Length() < 30)
+                    Projectile.velocity *= 1.05f;
+                Projectile.velocity = Projectile.velocity.SafeNormalize(Vector2.UnitY) * MathHelper.Clamp(Projectile.velocity.Length(), 0, 30);
             }
             if (Projectile.ai[0] == 3 || Projectile.ai[0] == 1 || Projectile.ai[0] == 5) //homing rocket or torpedo
             {
@@ -118,7 +133,7 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     Vector2 vectorToIdlePosition = LerpWithoutClamp(HomePos, player.Center, Projectile.ai[2]) - Projectile.Center;
                     float speed = Projectile.ai[0] != 3 ? 36f : 24f;
                     float inertia = Projectile.ai[0] != 3 ? 40f : 26f;
-                    float deadzone = WorldSavingSystem.MasochistModeReal ? 150f : 180f;
+                    float deadzone = ModeHandler.MasochistMode ? 150f : 180f;
                     float num = vectorToIdlePosition.Length();
                     if (num > deadzone && home)
                     {
@@ -142,7 +157,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                     }
                 }
             }
-            //}
         }
         Vector2 LerpWithoutClamp(Vector2 A, Vector2 B, float t)
         {
@@ -150,39 +164,31 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         }
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            target.AddBuff(BuffID.OnFire, 600);
-            if (!WorldSavingSystem.EternityMode)
-            {
-                return;
-            }
-            target.AddBuff(BuffID.OnFire3, 600);
+            if (ModeHandler.EternityMode)
+                target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 240);
         }
         public override void OnKill(int timeLeft)
         {
             for (int i = 0; i < 20; i++)
             {
                 int dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Smoke, 0f, 0f, 100, default, 3f);
+                    Projectile.height, DustID.Smoke, 0f, 0f, 100, default, 1f);
                 Main.dust[dust].velocity *= 1.4f;
             }
 
             for (int i = 0; i < 15; i++)
             {
                 int dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Torch, 0f, 0f, 100, default, 3.5f);
+                    Projectile.height, DustID.Torch, 0f, 0f, 100, default, 1.75f);
                 Main.dust[dust].noGravity = true;
                 Main.dust[dust].velocity *= 7f;
                 dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Torch, 0f, 0f, 100, default, 1.5f);
+                    Projectile.height, DustID.Torch, 0f, 0f, 100, default, 1f);
                 Main.dust[dust].velocity *= 3f;
             }
             SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
         }
-        /*public override Color? GetAlpha(Color lightColor)
-        {
-            return Color.Pink * Projectile.Opacity * (Main.mouseTextColor / 255f) * 0.9f;
-        }*/
-        //(public override Color? GetAlpha(Color lightColor) => new Color(255, 255, 255, 610 - Main.mouseTextColor * 2) * Projectile.Opacity * 0.9f;
+
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture2D13 = Rocket ? Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value : ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/BanishedBaron/BaronRocketTorp", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
@@ -197,6 +203,9 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
+            Vector2 center = Projectile.Center + drawOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY);
+            float rotation = Projectile.rotation;
+
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
             {
                 Color color27 = color26 * 0.75f;
@@ -206,8 +215,13 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 Main.EntitySpriteDraw(texture2D13, value4 + drawOffset + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
             }
 
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center + drawOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(texture2D13, center, new Rectangle?(rectangle), Projectile.GetAlpha(lightColor), rotation, origin2, Projectile.scale, effects, 0);
 
+            if (Rocket)
+            {
+                Texture2D glow = ModContent.Request<Texture2D>(Texture + "_glow").Value;
+                Main.EntitySpriteDraw(glow, center, new Rectangle?(rectangle), Color.White, rotation, origin2, Projectile.scale, effects, 0);
+            }
 
             return false;
         }

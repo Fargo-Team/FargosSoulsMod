@@ -46,7 +46,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
             Projectile.netImportant = true;
 
-            CooldownSlot = 0;
+            CooldownSlot = ImmunityCooldownID.General;
 
             Projectile.FargoSouls().GrazeCheck =
                 projectile =>
@@ -69,7 +69,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
         public override bool CanHitPlayer(Player target)
         {
-            return targetPlayer == target.whoAmI && target.hurtCooldowns[CooldownSlot] == 0;
+            return targetPlayer == target.whoAmI;
         }
 
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
@@ -114,11 +114,15 @@ namespace FargowiltasSouls.Content.Projectiles
                         movement *= difference < speed ? difference : speed;
                         player.position += movement;
 
-                        for (int i = 0; i < 20; i++)
+
+                        if (dustType > 0)
                         {
-                            int d = Dust.NewDust(player.position, player.width, player.height, dustType, 0f, 0f, 0, default, 2.5f);
-                            Main.dust[d].noGravity = true;
-                            Main.dust[d].velocity *= 5f;
+                            for (int i = 0; i < 10; i++)
+                            {
+                                Dust d = Dust.NewDustDirect(player.position, player.width, player.height, dustType, 0f, 0f, 0, default, 1.5f);
+                                d.noGravity = true;
+                                d.velocity += movement.RotatedByRandom(MathHelper.PiOver2);
+                            }
                         }
                         if (speed <= 60f)
                         {
@@ -174,13 +178,17 @@ namespace FargowiltasSouls.Content.Projectiles
             float modifier = (255f - Projectile.alpha) / 255f;
             float offset = threshold * modifier;
             int max = (int)(300 * modifier);
-            for (int i = 0; i < max; i++)
+            if (dustType > 0)
             {
-                int d = Dust.NewDust(Projectile.Center, 0, 0, dustType, Scale: 4f);
-                Main.dust[d].velocity *= 6f;
-                Main.dust[d].noGravity = true;
-                Main.dust[d].position = Projectile.Center + offset * Vector2.UnitX.RotatedByRandom(2 * Math.PI);
+                for (int i = 0; i < max; i++)
+                {
+                    int d = Dust.NewDust(Projectile.Center, 0, 0, dustType, Scale: 4f);
+                    Main.dust[d].velocity *= 6f;
+                    Main.dust[d].noGravity = true;
+                    Main.dust[d].position = Projectile.Center + offset * Vector2.UnitX.RotatedByRandom(2 * Math.PI);
+                }
             }
+            
         }
 
         public override Color? GetAlpha(Color lightColor)

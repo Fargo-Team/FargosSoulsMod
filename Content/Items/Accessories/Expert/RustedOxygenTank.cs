@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Content.Items.Accessories.Masomode;
+﻿ 
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -8,11 +8,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
 {
     public class RustedOxygenTank : SoulsItem
     {
-        public override void SetStaticDefaults()
-        {
+        public override string Texture => FargoTexture.Content.Items.Accessories.Expert.RustedOxygenTank.KEY;
 
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
 
         public override void SetDefaults()
         {
@@ -20,7 +17,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
             Item.height = 20;
             Item.rare = ItemRarityID.Expert;
             Item.value = Item.sellPrice(0, 4);
-            
+
             Item.expert = true;
         }
 
@@ -66,19 +63,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
                 player.wet = true;
                 player.wetCount = 10;
             }
-            //player.wingTime = player.wingTimeMax;
-
-            /*
-            if (player.controlJump && player.GetJumpState(ExtraJump.Flipper).Available) //simulate flipper jump
-            {
-                player.swimTime = 30;
-                player.velocity.Y = (0f - Player.jumpSpeed) * player.gravDir;
-                player.jump = Player.jumpHeight;
-            }
-            */
-            //player.position -= player.velocity * 0.5f; //water speed is half of normal speed
-
-
         }
 
         public override bool AltFunctionUse(Player player)
@@ -100,10 +84,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
     }
     public class RustedOxygenTankInactive : SoulsItem
     {
+        public override string Texture => FargoTexture.Content.Items.Accessories.Expert.RustedOxygenTankInactive.KEY;
         public override void SetStaticDefaults()
         {
 
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 0;
+            Item.ResearchUnlockCount = 0;
         }
 
         public override void SetDefaults()
@@ -112,7 +97,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Expert
             Item.height = 20;
             Item.rare = ItemRarityID.Expert;
             Item.value = Item.sellPrice(0, 4);
-            
+
             Item.expert = true;
         }
 

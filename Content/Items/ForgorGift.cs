@@ -1,5 +1,5 @@
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell;
 using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 
@@ -9,21 +9,11 @@ namespace FargowiltasSouls.Content.Items
     {
         public override string Texture => "FargowiltasSouls/Content/Items/Placeholder";
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Forgor Gift");
-            /* Tooltip.SetDefault(@"[c/ff0000:Debug item]
-Resets vanilla and Souls mod invasion/boss flags, INCLUDING hardmode (Wall of Flesh downed flag)
-Right click allows getting a new gift from Deviantt, resets credit/discount card, resets your emode slot, rabies vaccine, sinew dash, etc.
-Right click on the item in inventory to reset Mutant phase 1 skip
-i forgor"); */
-        }
-
         public override void SetDefaults()
         {
             Item.width = 20;
             Item.height = 20;
-            Item.maxStack = 1;
+            Item.maxStack = Item.CommonMaxStack;
             Item.rare = ItemRarityID.Blue;
             Item.useAnimation = 30;
             Item.useTime = 30;
@@ -48,7 +38,7 @@ i forgor"); */
 
         public override bool? UseItem(Player player)
         {
-            if (player.altFunctionUse == 2)
+            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
             {
                 FargoSoulsPlayer modPlayer = player.FargoSouls();
                 modPlayer.MutantsPactSlot = false;
@@ -57,7 +47,8 @@ i forgor"); */
                 modPlayer.ReceivedMasoGift = false;
                 modPlayer.RabiesVaccine = false;
                 modPlayer.DeerSinew = false;
-                modPlayer.HasClickedWrench = false;
+                modPlayer.ConcentratedRainbowMatter = false;
+                modPlayer.OrdinaryCarrot = false;
             }
             else
             {
@@ -102,6 +93,12 @@ i forgor"); */
                 WorldSavingSystem.DownedMutant = false;
                 for (int i = 0; i < WorldSavingSystem.DownedBoss.Length; i++)
                     WorldSavingSystem.DownedBoss[i] = false;
+                WorldSavingSystem.DownedEater = false;
+                WorldSavingSystem.DownedBrain = false;
+
+                WorldSavingSystem.downedTyrantlion = false;
+                WorldSavingSystem.downedEscarghost = false;
+                LockedShadowChestSystem.downedShadowMimic = false;
             }
 
             FargoSoulsUtil.PrintLocalization("Mods.FargowiltasSouls.Items.ForgorGift.Message", Color.White);

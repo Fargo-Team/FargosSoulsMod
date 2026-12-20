@@ -1,5 +1,5 @@
-using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
+using FargowiltasSouls.Content.Buffs.Boss;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
@@ -15,7 +15,6 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Abominationn Scythe");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -29,7 +28,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             Projectile.timeLeft = 420;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
-            CooldownSlot = 1;
+            CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
         public override void AI()
@@ -83,7 +82,7 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
                 int p = Player.FindClosest(Projectile.Center, 0, 0);
                 if (p != -1)
                 {
-                    Vector2 speed = /*15f * */ Projectile.SafeDirectionTo(Main.player[p].Center);
+                    Vector2 speed = Projectile.SafeDirectionTo(Main.player[p].Center);
                     Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, speed, ModContent.ProjectileType<AbomSickle>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
                 }
             }
@@ -91,13 +90,9 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
-            {
-                target.AddBuff(ModContent.BuffType<Buffs.Boss.AbomFangBuff>(), 300);
-                //target.AddBuff(ModContent.BuffType<Unstable>(), 240);
-                //target.AddBuff(ModContent.BuffType<Buffs.Masomode.BerserkedBuff>(), 120);
-            }
-            target.AddBuff(BuffID.Bleeding, 600);
+            target.AddBuff(BuffID.Bleeding, 240);
+            if (ModeHandler.EternityMode)
+                target.AddBuff(ModContent.BuffType<AbomFangBuff>(), 240);
         }
 
         public override bool PreDraw(ref Color lightColor)

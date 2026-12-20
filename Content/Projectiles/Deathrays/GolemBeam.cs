@@ -1,6 +1,7 @@
-﻿using FargowiltasSouls.Content.Bosses.VanillaEternity;
-using FargowiltasSouls.Content.Buffs.Masomode;
-using Luminance.Core.Graphics;
+﻿
+using FargowiltasSouls.Common.Graphics.Camera;
+using FargowiltasSouls.Content.Bosses.VanillaEternity;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -14,16 +15,19 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
 {
     public class GolemBeam : BaseDeathray
     {
-        public override string Texture => "FargowiltasSouls/Content/Projectiles/Deathrays/GolemBeam";
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.GolemBeam.KEY;
         public GolemBeam() : base(300) { }
 
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-
-            // DisplayName.SetDefault("Blazing Deathray");
         }
 
+        public override void SetDefaults()
+        {
+            base.SetDefaults();
+            CooldownSlot = ImmunityCooldownID.General;
+        }
         public override void AI()
         {
             Projectile.alpha = 0;
@@ -61,7 +65,6 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             }
             Projectile.scale = num801;
             float num804 = Projectile.velocity.ToRotation();
-            //num804 += Projectile.ai[0];
             Projectile.rotation = num804 - 1.57079637f;
             Projectile.velocity = num804.ToRotationVector2();
             float num805 = 3f;
@@ -98,7 +101,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
 
                 if (Projectile.localAI[0] == descendTime && !Main.dedServ && Main.LocalPlayer.active)
                 {
-                    ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
+                    CameraSystem.StartScreenshake(npc.Center, 10, 3);
                     for (int i = -1; i <= 1; i += 2)
                     {
                         for (int j = 0; j < 50; j++)
@@ -117,15 +120,6 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
                     }
                 }
             }
-            /* ew ew ew ew ew
-            for (int k = 0; k < 5; k++)
-            {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.IceTorch, 0, 0f, 50, default, 4f);
-                Main.dust[d].noGravity = true;
-                Main.dust[d].velocity += Projectile.velocity * 2f;
-                Main.dust[d].velocity *= Main.rand.NextFloat(2f);
-            }
-            */
             if (Collision.SolidTiles(tip + Projectile.velocity * 16f, 0, 0))
             {
                 for (int i = 0; i < 2; i++)
@@ -151,9 +145,7 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
         {
             target.AddBuff(ModContent.BuffType<StunnedBuff>(), 120);
 
-            target.AddBuff(BuffID.BrokenArmor, 600);
-            target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 600);
-            target.AddBuff(BuffID.WitheredArmor, 600);
+            target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 60 * 10);
         }
 
         Rectangle Frame(Texture2D tex)

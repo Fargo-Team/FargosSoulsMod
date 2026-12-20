@@ -1,14 +1,17 @@
-﻿using FargowiltasSouls.Core.Systems;
+﻿using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using FargowiltasSouls.Common.Utilities;
+using FargowiltasSouls.Content.Sky;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Color = Microsoft.Xna.Framework.Color;
-using Rectangle = Microsoft.Xna.Framework.Rectangle;
-using Vector2 = Microsoft.Xna.Framework.Vector2;
 
 namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 {
@@ -18,7 +21,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
         public override string Texture => "FargowiltasSouls/Content/Bosses/BanishedBaron/BaronWhirlpool";
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Banished Baron's Mine");
             Main.projFrames[Type] = 16;
             ProjectileID.Sets.DrawScreenCheckFluff[Projectile.type] = 99999999;
         }
@@ -35,9 +37,11 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             Projectile.alpha = 255;
             Projectile.timeLeft = 60 * 60 * 60;
             Projectile.FargoSouls().DeletionImmuneRank = 2;
+
+            Projectile.hide = true;
         }
-        private static int BaseMaxDistance = 1000;
-        private int WaterwallDistance = 0;
+        private static int BaseMaxDistance = 880;
+        public int WaterwallDistance = 0;
         public override void AI()
         {
             //ref float ParentID = ref Projectile.ai[0];
@@ -62,11 +66,20 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
             float p2MaxLife = baron.lifeMax / 2;
             float modifier = 1f - ((float)baron.life / p2MaxLife);
-            float distanceDecrease = 400 * modifier;
+            float distanceDecrease = 280 * modifier;
             float MaxDistance = (float)BaseMaxDistance - distanceDecrease;
-            if (WorldSavingSystem.masochistModeReal)
+            if (ModeHandler.MasochistMode)
             {
-                MaxDistance -= 300;
+                MaxDistance -= 150;
+            }
+
+            var baronAI = baron.ModNPC as BanishedBaron;
+            if (baronAI.State == (int)BanishedBaron.StateEnum.P2TornadoPush)
+            {
+                float smallDistance = 400;
+                float lerp = (baronAI.Timer - 40f) / 100f;
+                lerp = MathHelper.Clamp(lerp, 0, 1);
+                MaxDistance = MathHelper.SmoothStep(MaxDistance, smallDistance, lerp);
             }
 
             Player player = baron.target.IsWithinBounds(Main.maxPlayers) ? Main.player[baron.target] : null;
@@ -75,21 +88,22 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 if (Timer == 0) //done this way to work with world borders
                 {
-
+       
                     const int WorldEdgeExtraWidth = 200; //extra width for projectile attack to be visible
                     int worldSide = Math.Sign(Main.maxTilesX * 8 - Projectile.Center.X); //half world width minus pos of this
-                    Projectile.Center = Main.screenPosition + new Vector2(WorldEdgeExtraWidth * worldSide + Main.screenWidth / 2, Main.screenHeight / 2); //not player center to work with map borders
+                    Projectile.Center = player.Center + new Vector2(WorldEdgeExtraWidth * worldSide, 0); //not player center to work with map borders
+                    Projectile.Center = Vector2.Clamp(Projectile.Center, Projectile.Center with { X = WorldEdgeExtraWidth * 8 }, Projectile.Center with { X = (Main.maxTilesX * 16) - (WorldEdgeExtraWidth * 8) });
 
                 }
                 Projectile.Center = Projectile.Center.X * Vector2.UnitX + player.Center.Y * Vector2.UnitY;
 
-                int wallAttackTime = WorldSavingSystem.MasochistModeReal ? 55 : WorldSavingSystem.EternityMode ? 70 : 80;
+                int wallAttackTime = ModeHandler.MasochistMode ? 55 : ModeHandler.EternityMode ? 70 : 80;
                 if (State == 1 && Timer % wallAttackTime == 0)
                 {
                     if (FargoSoulsUtil.HostCheck)
                     {
-                        int side = LumUtils.NonZeroSign(player.Center.X - Projectile.Center.X);
-                        if (WorldSavingSystem.MasochistModeReal) //sides alternate in maso
+                        int side = FargoSoulsUtil.NonZeroSign(player.Center.X - Projectile.Center.X);
+                        if (ModeHandler.MasochistMode) //sides alternate in maso
                         {
                             side = Timer % (wallAttackTime * 2) == 0 ? 1 : -1;
                         }
@@ -118,52 +132,76 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
             {
                 WaterwallDistance += 10;
             }
-            if (WaterwallDistance > MaxDistance + 5)
+            else if (WaterwallDistance > MaxDistance + 6)
             {
-                WaterwallDistance -= 5;
+                WaterwallDistance -= 6;
             }
+            else
+                WaterwallDistance = (int)MaxDistance;
             //WaterwallDistance += Math.Min(5, Math.Abs((int)MaxDistance - WaterwallDistance)) * Math.Sign((int)MaxDistance - WaterwallDistance);
 
             WaterWalls(Projectile.Center, WaterwallDistance);
             Timer++;
-        }
 
+            if (WaterwallDistance == (int)MaxDistance)
+                SparkParticles(Projectile.Center, WaterwallDistance);
+
+            SparkParticles(Projectile.Center, WaterwallDistance);
+        }
+        public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
+        {
+            if (Projectile.hide)
+                behindNPCsAndTiles.Add(index);
+        }
+        private static Core.WrapperShaderData<Core.AssetReferences.Assets.Effects.Shaders.BaronTornadoShader.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            Rectangle textureSize = new(0, 0, texture.Width, num156);
+            var spriteBatch = Main.spriteBatch;
+            Vector2 basePos = Projectile.Center with { Y = Main.screenPosition.Y };
+            Vector2 position = basePos - Main.screenPosition;
+            int tornadoWidth = 600;
 
+            var pixel = TextureAssets.MagicPixel.Value;
+            Rectangle frame = new((int)position.X - tornadoWidth / 2, (int)position.Y, tornadoWidth, Main.screenHeight);
+            Color color = Color.White;
 
-            SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-            Color color = Projectile.GetAlpha(lightColor);
-            for (int Side = -1; Side < 2; Side += 2)
+            Shader ??= Core.AssetReferences.Assets.Effects.Shaders.BaronTornadoShader.CreateAutoloadPass();
+
+            spriteBatch.GraphicsDevice.Textures[1] = FargoTexture.Noise.TurbulentNoise.Asset.Value;
+            spriteBatch.GraphicsDevice.Textures[2] = FargoTexture.Noise.WavyNoise.Asset.Value;
+            spriteBatch.GraphicsDevice.SamplerStates[2] = SamplerState.LinearWrap;
+
+            Color mainColor = Color.Lerp(Color.White, BaronSky.SkyColor, 0.5f);
+
+            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+            Shader.Parameters.opacity = Projectile.Opacity;
+            Shader.Parameters.mainColor = mainColor.ToVector4();
+            Shader.Parameters.widthMul = 0.5f;
+            Shader.Parameters.topMul = 1.1f;
+
+            spriteBatch.End();
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Shader.Shader, Main.GameViewMatrix.TransformationMatrix);
+
+            Shader.Apply();
+
+            for (int side = -1; side < 2; side ++)
             {
-                for (int i = -50; i <= 20; i++)
-                {
-                    Vector2 pos = Projectile.Center.X * Vector2.UnitX + Main.LocalPlayer.Center.Y * Vector2.UnitY; //draw locally so you always see the wall on your screen
-                    Vector2 center = pos + Vector2.UnitX * Side * (WaterwallDistance + (textureSize.Width / 2)) + Vector2.UnitY * i * Projectile.height;
-                    center.Y = (float)Math.Floor(center.Y / textureSize.Height) * textureSize.Height; //makes them not smoothly move up and down, but jump one chunk at a time
+                frame.X += WaterwallDistance * (side < 0 ? side : 1);
 
-                    int num = (int)(center.Y / textureSize.Height);
-                    int frame = (Projectile.frame + num) % Main.projFrames[Projectile.type];
-                    int y3 = num156 * frame; //ypos of upper left corner of sprite to draw
-                    Rectangle rectangle = new(0, y3, texture.Width, num156);
-                    Vector2 origin2 = rectangle.Size() / 2f;
+                if (side == 0) // used to calculate right tornadoe
+                    continue;
 
-
-                    if (Collision.SolidCollision(center - rectangle.Size() / 2, rectangle.Width, rectangle.Height))
-                    {
-                        continue;
-                    }
-
-                    Main.EntitySpriteDraw(texture, center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), color, Projectile.rotation, origin2, Projectile.scale, effects, 0);
-                }
+                Main.spriteBatch.Draw(pixel, frame, color);
             }
+
+            spriteBatch.End();
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+
             return false;
         }
         //private int nearestMultiple(int value, int factor) { return (int)Math.Round((value / (double)factor), MidpointRounding.AwayFromZero) * factor; }
 
+        public static int[] ValidProjs => [ModContent.ProjectileType<BaronShrapnel>(), ModContent.ProjectileType<BaronRocket>()];
         private void WaterWalls(Vector2 location, int threshold)
         {
             //Aura
@@ -189,7 +227,6 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                         movement.Normalize();
                         movement *= difference < 17f ? difference : 17f;
                         player.position += movement;
-                        player.AddBuff(BuffID.Bleeding, 120);
 
                         //remove outwards velocity
                         int playerDir = Math.Sign(player.Center.X - location.X);
@@ -200,11 +237,23 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
 
                         for (int i = 0; i < 10; i++)
                         {
-                            int DustType = DustID.WaterCandle;
-                            int d = Dust.NewDust(player.position, player.width, player.height, DustType, 0f, 0f, 0, default(Color), 1.25f);
-                            Main.dust[d].noGravity = true;
-                            Main.dust[d].velocity *= 5f;
+                            Dust d = Dust.NewDustDirect(player.position, player.width, player.height, DustID.SnowSpray, Scale: 1.25f);
+                            d.noGravity = true;
+                            d.velocity = player.DirectionTo(Projectile.Center).RotatedByRandom(MathHelper.PiOver2) * Main.rand.Next(6, 12);
+                            d.velocity.Y += player.velocity.Y;
                         }
+                    }
+                }
+            }
+
+            foreach (Projectile p in Main.ActiveProjectiles)
+            {
+                if (ValidProjs.AsReadOnly().Contains(p.type))
+                {
+                    int dir = p.velocity.X.NonZeroSign();
+                    if ((dir < 0 && p.Center.X < location.X - threshold) || (dir > 0 && p.Center.X > location.X + threshold))
+                    {
+                        p.localAI[2] = 1;
                     }
                 }
             }
@@ -226,6 +275,34 @@ namespace FargowiltasSouls.Content.Bosses.BanishedBaron
                 Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), pos, vel, ModContent.ProjectileType<BaronWhirlpoolBolt>(), Projectile.damage, Projectile.knockBack, Main.myPlayer, 2, -side);
             }
             SoundEngine.PlaySound(SoundID.Item21, Projectile.Center + (Vector2.UnitX * side * (Projectile.width * 0.8f + WaterwallDistance)));
+        }
+
+        private void SparkParticles(Vector2 location, int threshold)
+        {
+            if (Main.GameUpdateCount % 50 != 0)
+                return;
+
+            void SpawnParticles(int side, int count)
+            {
+                for (int i = 0; i < count; i++)
+                {
+                    const int centerOffset = 0;
+                    float posOffsetY = Main.rand.NextFloat(-Main.screenHeight * 0.5f, Main.screenHeight * 0.5f);
+
+                    Vector2 pos = location + new Vector2((threshold + centerOffset) * side, posOffsetY);
+
+                    ParticleSpawnSettings p = new() { SpawnPosition = pos, Velocity = Vector2.Zero, DrawColor = Color.Lerp(Color.Purple, Color.Violet, 0.65f) * 0.7f, Lifetime = 25, Scale = new Vector2(1.5f, 0.25f) * 2f, Rotation = Main.rand.NextFloat(MathHelper.PiOver2) + i};
+                    ElectricParticleEmitter.SpawnFadingLightningBolt(p, pixelated: false, fadeInRatio: 0.5f, fadeOutRatio: 0.5f, easingFunction: Easing.InOutSine, bloomOpacity:1, bloomScale:new Vector2(1.5f,2), bloomColor: p.DrawColor * 0.65f);
+                }
+            }
+
+            for (int i = -1; i < 2; i++)
+            {
+                if (i == 0)
+                    continue;
+
+                SpawnParticles(i, Main.rand.Next(5));
+            }
         }
     }
 }

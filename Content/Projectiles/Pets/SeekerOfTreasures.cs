@@ -1,5 +1,4 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
+﻿using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.ID;
@@ -9,9 +8,9 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
 {
     public class SeekerOfTreasures : ModProjectile
     {
+        public override string Texture => FargoTexture.Content.Projectiles.Pets.SeekerOfTreasures.KEY;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Seeker of Treasures");
             Main.projFrames[Projectile.type] = 3;
             Main.projPet[Projectile.type] = true;
             ProjectileID.Sets.LightPet[Projectile.type] = true;

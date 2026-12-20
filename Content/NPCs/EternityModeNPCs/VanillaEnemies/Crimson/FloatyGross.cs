@@ -13,7 +13,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Crimson
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            target.AddBuff(BuffID.OgreSpit, 240);
+            //target.AddBuff(BuffID.OgreSpit, 240);
         }
     }
 }

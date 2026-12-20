@@ -1,10 +1,13 @@
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Sounds;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System;
+using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -12,8 +15,18 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 {
     public class TrojanSquirrelArms : TrojanSquirrelLimb
     {
-        public LoopedSoundInstance? Loop;
+        public override string Texture => FargoTexture.Content.Bosses.TrojanSquirrel.TrojanSquirrelArms.KEY;
         int looptimer;
+        public bool hasPlayedLoop;
+        public int ArmsAnimationType;
+        public int ArmsAnimationAngle = 1;
+        public int AltArmAnimationType = -1;
+
+        public override void SetStaticDefaults()
+        {
+            Main.npcFrameCount[Type] = 6;
+            base.SetStaticDefaults();
+        }
         public override void SetDefaults()
         {
             base.SetDefaults();
@@ -24,29 +37,64 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             NPC.height = baseHeight = 64;
         }
 
+        public override void SendExtraAI(BinaryWriter writer)
+        {
+            base.SendExtraAI(writer);
+            writer.Write(ArmsAnimationType);
+            writer.Write(ArmsAnimationAngle);
+            writer.Write(AltArmAnimationType);
+            writer.Write(looptimer);
+            writer.Write(hasPlayedLoop);
+        }
+
+        public override void ReceiveExtraAI(BinaryReader reader)
+        {
+            base.ReceiveExtraAI(reader);
+            ArmsAnimationType = reader.ReadInt32();
+            ArmsAnimationAngle = reader.ReadInt32();
+            AltArmAnimationType = reader.ReadInt32();
+            looptimer = reader.ReadInt32();
+            hasPlayedLoop = reader.ReadBoolean();
+        }
+
+        public ref float State => ref NPC.ai[0];
+
+        public enum StateEnum
+        {
+            Idle,
+            Hookshots,
+            Snowballs
+        }
+
         public override void AI()
         {
+            //return;
             base.AI();
 
             if (body == null)
                 return;
 
+            if (!hasPlayedLoop && looptimer > 0 && State != (int)StateEnum.Hookshots)
+                looptimer = 0;
+
             NPC.velocity = Vector2.Zero;
             NPC.target = body.target;
             NPC.direction = NPC.spriteDirection = body.direction;
             NPC.Center = body.Bottom + new Vector2(18f * NPC.direction, -105f) * body.scale;
-            if (NPC.ai[0] != 1 && Loop?.HasLoopSoundBeenStarted == true)
-            {
-                looptimer = 0;
-                Loop?.Stop();
-            }
 
-            switch ((int)NPC.ai[0])
+            AltArmAnimationType = -1;
+
+            ArmsAnimationAngle = (int)MathHelper.Clamp(ArmsAnimationAngle, -2, 2);
+
+            switch ((int)State)
             {
-                case 0:
+                case (int)StateEnum.Idle:
                     if (body.ai[0] == 0 && body.localAI[0] <= 0)
                     {
-                        NPC.ai[1] += WorldSavingSystem.EternityMode ? 1.5f : 1f;
+                        ArmsAnimationType = 0;
+                        ArmsAnimationAngle = 1;
+
+                        NPC.ai[1] += ModeHandler.EternityMode ? 1.5f : 1f;
 
                         if (body.dontTakeDamage)
                             NPC.ai[1] += 1f;
@@ -57,7 +105,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         int stallPoint = threshold - 30;
                         if (NPC.ai[1] > stallPoint)
                         {
-                            TrojanSquirrel squirrel = body.As<TrojanSquirrel>();
+                            TrojanSquirrel? squirrel = body.ModNPC as TrojanSquirrel;
                             if (squirrel.head != null && squirrel.head.ai[0] != 0f) //wait if other part is attacking
                                 NPC.ai[1] = stallPoint;
                         }
@@ -72,7 +120,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             }
                             else
                             {
-                                NPC.ai[0] = 1 + NPC.ai[2];
+                                State = 1 + NPC.ai[2];
                                 NPC.ai[1] = 0;
                                 if (Main.expertMode)
                                     NPC.ai[2] = NPC.ai[2] == 0 ? 1 : 0;
@@ -85,60 +133,105 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                     }
                     break;
 
-                case 1: //chains
+                case (int)StateEnum.Hookshots: //chains
                     {
-                        if (++looptimer >= 90)
+                        ++looptimer;
+                        if (looptimer >= 90 && !hasPlayedLoop)
                         {
-                            Loop ??= LoopedSoundManager.CreateNew(FargosSoundRegistry.TrojanHookLoop with { Volume = 0.5f }, () =>
+                            hasPlayedLoop = true;
+                            SoundEngine.PlaySound(FargosSoundRegistry.TrojanHookLoop with { Volume = 0.6f, IsLooped = true, PauseBehavior = PauseBehavior.PauseWithGame }, NPC.Center, delegate (ActiveSound s)
                             {
-                                return NPC == null || !NPC.active || NPC.ai[0] != 1;
+                                s.Position = NPC.Center;
+                                s.Volume = 0.6f;
+                                if (Main.gameMenu || !NPC.active || State != (int)StateEnum.Hookshots)
+                                {
+                                    hasPlayedLoop = false;
+                                    return false;
+                                }
+
+                                return true;
                             });
 
-                            Loop?.Update(NPC.Center);
-
-                            if (Loop?.HasBeenStopped == true && Loop?.HasLoopSoundBeenStarted == true)
-                            {
-                                Loop?.Restart();
-                            }
                         }
 
                         int start = 90;
-                        if (WorldSavingSystem.EternityMode)
+                        if (ModeHandler.EternityMode)
                             start -= 30;
-                        if (WorldSavingSystem.MasochistModeReal)
+                        if (ModeHandler.MasochistMode || body.dontTakeDamage)
                             start -= 30;
-                        int end = 310;
+                        int end = 270;
 
-                        int teabagInterval = start / (WorldSavingSystem.MasochistModeReal ? 3 : 2);
+                        int teabagInterval = start / (ModeHandler.MasochistMode ? 3 : 2);
 
                         if (NPC.ai[1] < start) //better for animation
                         {
                             body.velocity.X *= 0.9f;
                             if (NPC.ai[1] <= 1)
-                                SoundEngine.PlaySound(FargosSoundRegistry.TrojanHookTelegraph, NPC.Center);
+                            {
+                                SoundEngine.PlaySound(FargosSoundRegistry.TrojanHookTelegraph with { PauseBehavior = PauseBehavior.PauseWithGame}, NPC.Center);
+
+                                // start shot prep animation
+                            }
+
                         }
 
                         NPC.ai[1]++;
 
+                        var direction = new Vector2(NPC.direction * 1.3f, -1).SafeNormalize(Vector2.Zero);
+                        float offset = FargoSoulsUtil.RotationDifference(Math.Abs(direction.X) * Vector2.UnitX + direction.Y * Vector2.UnitY, Vector2.UnitX);
+                        int aimAngle = (int)(-offset / (MathHelper.PiOver4 * 0.25f));
+                        if (NPC.ai[1] <= start) // prep animation
+                        {
+                            float startAnimTime = start / 2;
+                            if (NPC.ai[1] < startAnimTime) // starting animation
+                            {
+                                ArmsAnimationType = 1;
+                                ArmsAnimationAngle = 0;
+                            }
+                            else // aim
+                            {
+                                ArmsAnimationType = 2;
+                                float lerper = (NPC.ai[1] - startAnimTime) / (start - startAnimTime);
+                                lerper = Math.Clamp(lerper + 0.2f, 0, 1);
+                                ArmsAnimationAngle = (int)MathHelper.Lerp(0, -2.9f, lerper);
+                            }
+                        }
+                        else
+                        {
+                            ArmsAnimationType = 2;
+                            if (NPC.ai[1] > end - 15 || Main.projectile.Any(p => p.TypeAlive<TrojanHook>() && p.ai[2] == -1))
+                                ArmsAnimationType = 0;
+                            AltArmAnimationType = 2;
+                            if (NPC.ai[1] > end - 15 || Main.projectile.Any(p => p.TypeAlive<TrojanHook>() && p.ai[2] == 1))
+                                AltArmAnimationType = 0;
+
+                            //ArmsAnimationAngle = aimAngle;
+                        }
+
                         //to help animate body
                         NPC.ai[3] = NPC.ai[1] < start && NPC.ai[1] % teabagInterval < teabagInterval / 2 ? 1 : 0;
 
-                        if (NPC.ai[1] > start && NPC.ai[1] < end && NPC.ai[1] % (body.dontTakeDamage || WorldSavingSystem.MasochistModeReal ? 40 : 70) == 0)
+                        int freq = 40;
+                        if (NPC.ai[1] > start && NPC.ai[1] < start + freq * 2 && NPC.ai[1] % freq == 0)
                         {
                             Vector2 pos = GetShootPos();
 
-                            float baseAngle = NPC.direction > 0 ? 0f : MathHelper.Pi;
-                            float angle = NPC.SafeDirectionTo(Main.player[NPC.target].Center).ToRotation();
-                            if (Math.Abs(MathHelper.WrapAngle(angle - baseAngle)) > MathHelper.PiOver2)
-                                angle = MathHelper.PiOver2 * Math.Sign(angle);
-
                             if (FargoSoulsUtil.HostCheck)
-                                Projectile.NewProjectile(NPC.GetSource_FromThis(), pos, 8f * angle.ToRotationVector2(), ModContent.ProjectileType<TrojanHook>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
+                                Projectile.NewProjectile(NPC.GetSource_FromThis(), pos, direction * 8f, ModContent.ProjectileType<TrojanHook>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, ai2: NPC.localAI[0] == 1 ? 1 : -1);
                         }
 
-                        if (NPC.ai[1] > 300 && FargoSoulsUtil.HostCheck && Main.LocalPlayer.ownedProjectileCounts[ModContent.ProjectileType<TrojanHook>()] <= 0)
+                        if (NPC.ai[1] > (start + 60) && (NPC.ai[1] < end - 48))
+                            (body?.ModNPC as TrojanSquirrel).Grappling = true;
+                        else
+                            (body?.ModNPC as TrojanSquirrel).Grappling = false;
+
+                        body.velocity.Y += 0.025f;
+
+                        if (NPC.ai[1] > end && FargoSoulsUtil.HostCheck && Main.LocalPlayer.ownedProjectileCounts[ModContent.ProjectileType<TrojanHook>()] <= 0)
                         {
-                            NPC.ai[0] = 0;
+                            ArmsAnimationType = 0;
+                            ArmsAnimationAngle = 1;
+                            State = (int)StateEnum.Idle;
                             NPC.ai[1] = 0;
                             NPC.netUpdate = true;
 
@@ -148,18 +241,18 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                     }
                     break;
 
-                case 2: //snowballs
+                case (int)StateEnum.Snowballs: //snowballs
                     {
                         NPC.ai[1]++;
 
-                        int start = 70;
-                        int end = 340;
-                        if (WorldSavingSystem.EternityMode)
+                        int start = 100;
+                        int end = 370;
+                        if (ModeHandler.EternityMode)
                         {
                             start -= 30;
                             end -= 30;
                         }
-                        if (WorldSavingSystem.MasochistModeReal)
+                        if (ModeHandler.MasochistMode)
                             end -= 60;
 
                         body.velocity.X *= 0.98f;
@@ -170,45 +263,65 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                             {
                                 Vector2 pos = GetShootPos();
                                 SoundEngine.PlaySound(FargosSoundRegistry.TrojanGunStartup, pos);
-                                for (int j = 0; j < 20; j++)
-                                {
-                                    int d = Dust.NewDust(pos, 0, 0, DustID.SnowBlock, Scale: 3f);
-                                    Main.dust[d].noGravity = true;
-                                    Main.dust[d].velocity *= 4f;
-                                    Main.dust[d].velocity.X += NPC.direction * Main.rand.NextFloat(6f, 24f);
-                                }
                             }
+                        }
+
+                        void SnowDust()
+                        {
+                            for (int i = 0; i < 3; i++)
+                            {
+                                int radius = 12;
+                                Vector2 vel = Vector2.UnitX.RotatedBy(ArmsAnimationAngle * MathHelper.PiOver4 * 0.7f);
+                                vel.X *= NPC.direction;
+                                vel = vel.RotatedByRandom(MathHelper.PiOver4 * 0.15f);
+                                int d = Dust.NewDust(GetNextShootPos(Main.rand.NextBool() ? 1 : -1) - Vector2.One * radius, radius * 2, radius * 2, DustID.Snow, Scale: 1f);
+                                Main.dust[d].noGravity = true;
+                                Main.dust[d].velocity = vel * Main.rand.NextFloat(3f, 8f);
+                            }
+                        }
+
+                        // animation
+                        ArmsAnimationType = 0;
+                        if (NPC.ai[1] <= start)
+                        {
+                            ArmsAnimationAngle = 1;
+                            SnowDust();
+
                         }
 
                         if (NPC.ai[1] > start && NPC.ai[1] % 4 == 0)
                         {
                             SoundEngine.PlaySound(FargosSoundRegistry.Minigun, GetShootPos());
-                            if (NPC.ai[1] % 8 == 0)
+                            int freq = ModeHandler.MasochistMode ? 12 : 16;
+                            if (NPC.ai[1] % freq == 0)
                             {
                                 Vector2 pos = GetShootPos();
 
-                                SoundEngine.PlaySound(FargosSoundRegistry.TrojanSnowball, pos);
+                                SoundEngine.PlaySound(FargosSoundRegistry.TrojanSnowball with { Volume = 0.5f }, pos);
 
                                 float ratio = (NPC.ai[1] - start) / (end - start);
 
-                                Vector2 target = NPC.Center;
-                                target.X += Math.Sign(NPC.direction) * (WorldSavingSystem.EternityMode ? 1800f : 1200f) * ratio; //gradually targets further and further
-                                                                                                                                 //target.Y -= 8 * 16;
-                                target += Main.rand.NextVector2Circular(16, 16);
-                                const float gravity = 0.5f;
-                                float time = 45f;
-                                Vector2 distance = target - pos;
-                                distance.X /= time;
-                                distance.Y = distance.Y / time - 0.5f * gravity * time;
+                                Vector2 distance = Vector2.UnitX * NPC.direction;
+                                distance.Y -= 0.4f + (ModeHandler.EternityMode ? ratio : 0);
+                                distance *= 1f + ratio * 3f;
+
+                                distance *= 5;
+
+                                float offset = FargoSoulsUtil.RotationDifference(Math.Abs(distance.X) * Vector2.UnitX + distance.Y * Vector2.UnitY, Vector2.UnitX);
+                                ArmsAnimationAngle = (int)(-offset / (MathHelper.PiOver4 * 0.7f));
+                                const float gravity = 0.4f;
                                 if (FargoSoulsUtil.HostCheck)
                                     Projectile.NewProjectile(NPC.GetSource_FromThis(), pos, distance, ModContent.ProjectileType<TrojanSnowball>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, gravity);
+
+                                SnowDust();
                             }
-                            NPC.ai[1] += NPC.ai[1] > end / 3 ? NPC.ai[1] > end * (2 / 3) ? 3 : 1 : 0;
+                            NPC.ai[1] += NPC.ai[1] > end / 3 ? NPC.ai[1] > end * (2 / 3) ? 2 : 1 : 0;
                         }
 
                         if (NPC.ai[1] > end)
                         {
-                            NPC.ai[0] = 0;
+                            ArmsAnimationAngle = 1;
+                            State = (int)StateEnum.Idle;
                             NPC.ai[1] = 0;
                             NPC.netUpdate = true;
 
@@ -220,15 +333,118 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             }
         }
 
-        private Vector2 GetShootPos()
+        public override void FindFrame(int frameHeight)
         {
+            NPC.frame = GetFrame(ArmsAnimationType, frameHeight);
+        }
+
+        public Rectangle GetFrame(int animationType, int frameHeight)
+        {
+            var rectangle = NPC.frame;
+            //74 is the width of each X Frame.
+            switch (animationType)
+            {
+                case 1: // harpoon shot
+                    rectangle.X = 74;
+                    rectangle.Y = frameHeight * ArmsAnimationAngle;
+                    break;
+                case 2: // harpoon out
+                    rectangle.X = 74 * 2;
+                    rectangle.Y = frameHeight * AngleToFrame(ArmsAnimationAngle);
+                    break;
+                default: // normal
+                    rectangle.X = 0;
+                    rectangle.Y = frameHeight * AngleToFrame(ArmsAnimationAngle);
+                    break;
+            }
+
+
+            if (rectangle.Y >= frameHeight * Main.npcFrameCount[Type])
+                rectangle.Y = 0;
+            return rectangle;
+        }
+        public int AngleToFrame(int angle)
+        {
+            return angle switch
+            {
+
+                1 => 0, // 1 down, default
+                2 => 4, // 2 down
+                0 => 1, // forward
+                -1 => 2, // 1 up
+                -2 => 3, // 2 up
+                _ => 0, // default is 1 down
+            };
+        }
+        public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        {
+            Texture2D texture2D13 = TextureAssets.Npc[NPC.type].Value;
+            Rectangle rectangle = new(NPC.frame.X, NPC.frame.Y, NPC.frame.Width / 3, NPC.frame.Height);
+            Vector2 origin2 = rectangle.Size() / 2f;
+
+            Color color26 = drawColor;
+            color26 = NPC.GetAlpha(color26);
+
+            SpriteEffects effects = NPC.direction < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+            if (body != null)
+            {
+                TrojanSquirrel? trojan = body.ModNPC as TrojanSquirrel;
+
+                Main.EntitySpriteDraw(texture2D13, body.Center - screenPos + new Vector2(NPC.direction < 0 ? 20f : -2f, NPC.gfxOffY - 24 * NPC.scale) + trojan.bodyOffset, new Microsoft.Xna.Framework.Rectangle?(rectangle), color26, NPC.rotation, origin2, NPC.scale, effects, 0);
+            }
+
+            return false;
+        }
+
+        public Vector2 GetShootPos()
+        {
+            Vector2 pos = GetNextShootPos();
             NPC.localAI[0] = NPC.localAI[0] == 0 ? 1 : 0;
 
-            Vector2 pos = NPC.Bottom;
-            pos.X += NPC.width / 2f * NPC.direction;
-            pos.Y -= 16 * NPC.scale;
+            return pos;
+        }
 
-            pos.X -= (NPC.localAI[0] == 0 ? 10 : 48) * NPC.direction * NPC.scale;
+        public Vector2 GetNextShootPos(int arm = 0)
+        {
+            bool altArm = arm == 1 || (arm == 0 && NPC.localAI[0] != 0);
+            Vector2 pos = NPC.Bottom;
+            int angle = ArmsAnimationAngle;
+            if (ArmsAnimationType == 1)
+                angle = 0;
+            switch (ArmsAnimationAngle)
+            {
+                case -2: // frame 4
+                    pos.X += NPC.width / 2f * NPC.direction;
+                    pos.Y -= 44 * NPC.scale;
+
+                    pos.X -= (NPC.direction == -1 ? (altArm ? 36 : 86) : (altArm ? 20 : 64)) * NPC.direction * NPC.scale;
+                    break;
+                case -1: // frame 3
+                    pos.X += NPC.width / 2f * NPC.direction;
+                    pos.Y -= 36 * NPC.scale;
+
+                    pos.X -= (NPC.direction == -1 ? (altArm ? 34 : 82) : (altArm ? 12 : 58)) * NPC.direction * NPC.scale;
+                    break;
+                case 0: // frame 2
+                    pos.X += NPC.width / 2f * NPC.direction;
+                    pos.Y -= 24 * NPC.scale;
+
+                    pos.X -= (NPC.direction == -1 ? (altArm ? 34 : 82) : (altArm ? 12 : 58)) * NPC.direction * NPC.scale;
+                    break;
+                case 1: // default; frame 1
+                    pos.X += NPC.width / 2f * NPC.direction;
+                    pos.Y -= 16 * NPC.scale;
+
+                    pos.X -= (NPC.direction == -1 ? (altArm ? 34 : 82) : (altArm ? 12 : 66)) * NPC.direction * NPC.scale;
+                    break;
+                case 2: // frame 5
+                    pos.X += NPC.width / 2f * NPC.direction;
+                    pos.Y -= 2 * NPC.scale;
+
+                    pos.X -= (NPC.direction == -1 ? (altArm ? 34 : 82) : (altArm ? 16 : 58)) * NPC.direction * NPC.scale;
+                    break;
+            }
+
 
             return pos;
         }
@@ -237,8 +453,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
         {
             if (NPC.life <= 0)
             {
-                Loop?.Stop();
-                for (int i = 8; i <= 10; i++)
+                for (int i = 8; i <= 9; i++)
                 {
                     Vector2 pos = Main.rand.NextVector2FromRectangle(NPC.Hitbox);
                     if (!Main.dedServ)

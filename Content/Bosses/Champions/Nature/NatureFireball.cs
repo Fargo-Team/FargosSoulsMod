@@ -1,7 +1,9 @@
 using FargowiltasSouls.Content.Bosses.Champions.Will;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using Terraria;
 using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 {
@@ -12,7 +14,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
         public override void SetDefaults()
         {
             base.SetDefaults();
-            CooldownSlot = 1;
             Projectile.tileCollide = false;
         }
 
@@ -28,8 +29,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
-                target.AddBuff(BuffID.Burning, 300);
+            if (ModeHandler.EternityMode)
+                target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);
             target.AddBuff(BuffID.OnFire, 300);
         }
     }

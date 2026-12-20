@@ -14,10 +14,10 @@ namespace FargowiltasSouls.Content.Sky
 
         public override void Update(GameTime gameTime)
         {
-            int vulState = -1;
+            MoonLord.ClassState vulState = default;
             int vulTimer = 0;
             bool bossAlive = false;
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.moonBoss, NPCID.MoonLordCore))
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.moonBoss, NPCID.MoonLordCore))
             {
                 vulState = Main.npc[EModeGlobalNPC.moonBoss].GetGlobalNPC<MoonLordCore>().VulnerabilityState;
                 vulTimer = (int)Main.npc[EModeGlobalNPC.moonBoss].GetGlobalNPC<MoonLordCore>().VulnerabilityTimer;
@@ -26,19 +26,20 @@ namespace FargowiltasSouls.Content.Sky
 
             if (!Main.dedServ && vulTimer % 30 == 0)
             {
-                bool HandleScene(string name, int neededState)
+                bool HandleScene(string name, MoonLord.ClassState neededState)
                 {
                     if (Filters.Scene[$"FargowiltasSouls:{name}"].IsActive())
                     {
                         if (vulState != neededState)
                             Filters.Scene.Deactivate($"FargowiltasSouls:{name}");
+                        else if (!bossAlive) Filters.Scene.Deactivate($"FargowiltasSouls:{name}");
                         return false;
                     }
                     return true;
                 }
 
-                if (HandleScene("Solar", 0) & HandleScene("Vortex", 1)
-                    & HandleScene("Nebula", 2) & HandleScene("Stardust", 3) & !bossAlive)
+                if (HandleScene("Solar", MoonLord.ClassState.Melee) & HandleScene("Vortex", MoonLord.ClassState.Ranged)
+                    & HandleScene("Nebula", MoonLord.ClassState.Magic) & HandleScene("Stardust", MoonLord.ClassState.Summon) & !bossAlive)
                 {
                     Deactivate();
                 }

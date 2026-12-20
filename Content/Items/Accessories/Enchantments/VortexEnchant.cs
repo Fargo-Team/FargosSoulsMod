@@ -1,9 +1,9 @@
-﻿using FargowiltasSouls.Content.Bosses.Champions.Cosmos;
+﻿using Fargowiltas.Content.Items.Tiles;
+
+using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System.Linq;
 using Terraria;
 using Terraria.ID;
@@ -43,29 +43,30 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             .AddIngredient(ItemID.VortexHelmet)
             .AddIngredient(ItemID.VortexBreastplate)
             .AddIngredient(ItemID.VortexLeggings)
-            //vortex wings
             .AddIngredient(ItemID.VortexBeater)
             .AddIngredient(ItemID.Phantasm)
-            //chain gun
-            //electrosphere launcher
             .AddIngredient(ItemID.SDMG)
-
-            .AddTile(TileID.LunarCraftingStation)
+            .AddTile<EnchantedTreeSheet>()
             .Register();
+        }
+        public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
+        {
+            damageClass = DamageClass.Ranged;
+            tooltipColor = null;
+            scaling = null;
+            return VortexEffect.BaseDamage(Main.LocalPlayer);
         }
     }
     public class VortexProjGravity : AccessoryEffect
     {
         public override Header ToggleHeader => null;
-        
+
         public override void PostUpdateEquips(Player player)
         {
             foreach (Projectile toProj in Main.projectile.Where(p => p != null && p.active && p.friendly && p.owner == player.whoAmI))
             {
                 foreach (Projectile fromProj in Main.projectile.Where(p => p != null && p.active && p.friendly && p.whoAmI != toProj.whoAmI && p.owner == player.whoAmI && !TungstenEffect.TungstenAlwaysAffectProj(p) && p.FargoSouls().CanSplit && FargoSoulsUtil.CanDeleteProjectile(p, 0)))
                 {
-                    // if (fromProj.aiStyle != 1)
-                    //    continue;
                     Vector2 dif = toProj.Center - fromProj.Center;
                     int distSq = (int)dif.LengthSquared();
                     if (distSq < 1 || float.IsNaN(distSq))
@@ -74,7 +75,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     rSquared += 100;
                     Vector2 force = Utils.SafeNormalize(dif, Vector2.UnitY);
                     const float gravityConstant = 9000f; // tweak
-                    force *= gravityConstant /* (toProj.Size.Length() * fromProj.Size.Length())*/ / rSquared;
+                    force *= gravityConstant / rSquared;
                     fromProj.velocity += force;
                 }
             }
@@ -85,25 +86,25 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override Header ToggleHeader => Header.GetHeader<CosmoHeader>();
         public override int ToggleItemType => ModContent.ItemType<VortexEnchant>();
         public override bool ExtraAttackEffect => true;
+        public static int BaseDamage(Player player) => (int)((player.ForceEffect<VortexEffect>() ? 6000 : 3000) * player.ActualClassDamage(DamageClass.Ranged));
+        public override void PostUpdateEquips(Player player)
+        {
+            player.IncrementCooldownTowards<VortexEffect>(-1, 0);
+        }
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.VortexCD <= 0 && player.Distance(target.Hitbox.ClosestPointInRect(player.Center)) > 450)
+            if (player.GetCooldown<VortexEffect>() <= 0 && player.Distance(target.Hitbox.ClosestPointInRect(player.Center)) > 450)
             {
                 bool force = modPlayer.ForceEffect<VortexEnchant>();
-                int dmg = 9750;
-                if (force)
-                    dmg = 18000;
-                dmg /= 2;
                 Vector2 velocity = player.DirectionTo(target.Center);
-                int damage = (int)(dmg * player.ActualClassDamage(DamageClass.Ranged));
-                FargoSoulsUtil.NewProjectileDirectSafe(GetSource_EffectItem(player), player.Center, velocity, ModContent.ProjectileType<VortexLaser>(), damage, 0f, modPlayer.Player.whoAmI, 1f);
-                float cd = 10;
-                modPlayer.VortexCD = LumUtils.SecondsToFrames(cd);
+                FargoSoulsUtil.NewProjectileDirectSafe(GetSource_EffectItem(player), player.Center, velocity, ModContent.ProjectileType<VortexLaser>(), BaseDamage(player), 0f, modPlayer.Player.whoAmI, 1f);
+                float cd = 10 * 60;
+                player.SetCooldown<VortexEffect>(cd);
 
                 if (player.whoAmI == Main.myPlayer)
-                    CooldownBarManager.Activate("VortexEnchantCooldown", ModContent.Request<Texture2D>("FargowiltasSouls/Content/Items/Accessories/Enchantments/VortexEnchant").Value, new(0, 242, 170), 
-                        () => 1f - Main.LocalPlayer.FargoSouls().VortexCD / (float)LumUtils.SecondsToFrames(cd), activeFunction: player.HasEffect<VortexEffect>);
+                    CooldownBarManager.Activate("VortexEnchantCooldown", FargoTexture.Content.Items.Accessories.Enchantments.VortexEnchant.Asset.Value, new(0, 242, 170),
+                        () => 1f - Main.LocalPlayer.GetCooldown<VortexEffect>() / cd, activeFunction: player.HasEffect<VortexEffect>);
             }
         }
     }

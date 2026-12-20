@@ -1,8 +1,7 @@
-﻿
-
-using FargowiltasSouls.Content.Bosses.BanishedBaron;
+﻿using FargowiltasSouls.Content.Bosses.BanishedBaron;
 using System.Collections.Generic;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -12,15 +11,12 @@ namespace FargowiltasSouls.Content.Items.Summons
 {
     public class MechLure : SoulsItem
     {
+        public override string Texture => FargoTexture.Content.Items.Summons.MechLure.KEY;
         public override void SetStaticDefaults()
         {
-            //DisplayName.SetDefault("Baron Summon");
-            //Tooltip.SetDefault("While underwater at the Ocean, summon the Banished Baron");
-
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 5;
+            Item.ResearchUnlockCount = 5;
+            ItemID.Sets.SortingPriorityBossSpawns[Type] = 12;
         }
-
-        //public override bool IsLoadingEnabled(Mod mod) => false; //prevent appearing
 
         public override void SetDefaults()
         {
@@ -31,7 +27,7 @@ namespace FargowiltasSouls.Content.Items.Summons
             Item.useStyle = ItemUseStyleID.Rapier;
             Item.rare = ItemRarityID.Orange;
             Item.consumable = true;
-            Item.maxStack = 20;
+            Item.maxStack = Item.CommonMaxStack;
             Item.noUseGraphic = true;
             Item.shoot = ProjectileType<MechLureProjectile>();
             Item.shootSpeed = 10f;
@@ -60,33 +56,14 @@ namespace FargowiltasSouls.Content.Items.Summons
 
         public override bool? UseItem(Player player)
         {
-            /*
-            if (player.whoAmI == Main.myPlayer)
-            {
-                // If the player using the item is the client
-                // (explicitely excluded serverside here)
-                SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/BaronSummon"), player.Center);
-
-                if (FargoSoulsUtil.HostCheck)
-                {
-                    // If the player is not in multiplayer, spawn directly
-                    NPC.SpawnOnPlayer(player.whoAmI, ModContent.NPCType<BanishedBaron>());
-                }
-                else
-                {
-                    // If the player is in multiplayer, request a spawn
-                    // This will only work if NPCID.Sets.MPAllowedEnemies[type] is true, set in NPC code
-                    NetMessage.SendData(MessageID.SpawnBossUseLicenseStartEvent, number: player.whoAmI, number2: ModContent.NPCType<BanishedBaron>());
-                }
-            }
-            */
             return true;
         }
         public override void SafeModifyTooltips(List<TooltipLine> tooltips)
         {
             string text = Language.GetTextValue("Mods.FargowiltasSouls.Items.MechLure.TooltipTravelingMerchant");
+            int id = TownNPCProfiles.GetHeadIndexSafe(ContentSamples.NpcsByNetId[NPCID.TravellingMerchant]);
             tooltips.Add(new TooltipLine(Mod, "TooltipTravelingMerchant",
-                $"[i:Fargowiltas/TravellingMerchant] [c/AAAAAA:{text}]"));
+                $"[h:{id}] [c/AAAAAA:{text}]"));
         }
     }
 }

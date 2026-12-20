@@ -12,7 +12,20 @@ SpecialDashEffect: {
 
 BetsyDashEffect: {
 	DisplayName: Fireball Dash
-	Tooltip: Perform a short invincible fireball dash towards your cursor
+	Tooltip:
+		'''
+		Perform a short invincible fireball dash towards your cursor
+		Hitting enemies with Fireball Dash inflicts 20 seconds of Betsy's Curse and decreases your dash cooldown
+		'''
+}
+
+SupremeDashEffect: {
+	DisplayName: Berserk Dash
+	Tooltip:
+		'''
+		[i:FargowiltasSouls/QueenStinger][i:FargowiltasSouls/NecromanticBrew][i:FargowiltasSouls/SlimyShield] Perform a short skeletal punch dash towards your cursor, dealing high knockback
+		[i:FargowiltasSouls/AgitatingLens] Punching an enemy berserks you, temporarily increasing attack speed but making movement uncontrollable
+		'''
 }
 
 DiveEffect: {
@@ -20,7 +33,7 @@ DiveEffect: {
 	Tooltip:
 		'''
 		Activate in the air to fastfall
-		Defaults to Double Tap DOWN if no key is bound to skill slot
+		Fastfalling onto ground creates a massive flaming eruption
 		'''
 }
 
@@ -36,11 +49,43 @@ GoldKeyEffect: {
 
 ParryEffect: {
 	DisplayName: Guard Parry
+	CombinedDisplayName: Guard-Counter Parry
 	Tooltip:
 		'''
+		Hold to guard, increasing defense by 20
+		Guard shortly before being hit to parry, nullifying damage taken
+		Cooldown is increased the more damage is negated
+		'''
+	PumpkingCape:
+		'''
+		Hold to guard, increasing defense by 20 and massively increasing life generation
+		Guard shortly before being hit to parry, nullifying damage taken
+		Steals life based on the blocked damage
+		Cooldown is increased the more damage is negated
+		'''
+	SilverDread:
+		'''
 		Hold to guard
-		Guard shortly before being hit to parry
-		Defaults to Right Click if no key is bound to skill slot
+		Guard shortly before being hit to parry, nullifying damage taken and causing a massive counterattack
+		Cooldown is increased the more damage is negated
+		'''
+	// silver + pumpking is just pumpking
+	DreadPumpking:
+		'''
+		Hold to guard, massively increasing life generation
+		Guard shortly before being hit to parry, nullifying damage taken and causing a massive counterattack
+		Steals life based on the blocked damage
+		Cooldown is increased the more damage is negated
+		'''
+}
+
+DreadShellEffect: {
+	DisplayName: Counter Parry
+	Tooltip:
+		'''
+		Hold to prepare the shield, decreasing defense by 20
+		Prepare before being hit to cause a massive counterattack, nullifying damage taken
+		Cooldown is increased the more damage is negated
 		'''
 }
 
@@ -48,22 +93,80 @@ StardustEffect: {
 	DisplayName: Stardust Stasis
 	Tooltip:
 		'''
-		Freezes time for a few seconds
-		While time is frozen, your minions will continue to attack
+		Freezes time for 6 seconds
+		While time is frozen, you and your minions are able to attack
+		90 second cooldown
 		'''
 }
 
-DebuffInstallKeyEffect: {
-	DisplayName: Debuff Install
-	Tooltip: Install yourself with debuffs, granting different effects depending on accessory
-}
-
-FrigidGemstoneKeyEffect: {
-	DisplayName: Frigid Spell
+CosmosMoonEffect: {
+	DisplayName: Stardust Stasis
 	Tooltip:
 		'''
-		Summons an ice block to your cursor
-		Inflicts Frostburn in Hardmode
+		[i:FargowiltasSouls/StardustEnchant] Freezes time for 6 seconds
+		While time is frozen, your minions will continue to attack
+		75 second cooldown
+		'''
+}
+
+AgitatingLensInstall: {
+	DisplayName: Go Berserk
+	Tooltip:
+		'''
+		Berserks yourself, increasing attack speed by 35% and increasing movement speed
+		While berserked, greatly reduced defenses and you cannot stop moving
+		Berserk state lasts for 5 seconds, 10 second cooldown
+		'''
+}
+
+FusedLensInstall: {
+	DisplayName: Infuse
+	Tooltip:
+		'''
+		You lose 5 defense and slowly take damage over time
+		Use again to cleanse effect
+		'''
+}
+
+RemoteLightningEffect: {
+	DisplayName: Lightning Strike
+	Tooltip:
+		'''
+		Rain lightning on the cursor, dealing massive damage to enemies and players
+		Taking damage from your lightning supercharges you for 20 seconds
+		While charged, increased movement and attack speed and you summon 3 probes to fight for you
+		12 second cooldown
+		'''
+}
+
+InstallLightningEffect: {
+	DisplayName: Lightning Infuse
+	Tooltip:
+		'''
+		Rain lightning on the cursor, dealing massive damage to enemies
+		Getting hit by your lightning deals 1 damage and infuses you for 10 seconds
+		While infused, lose 5 defense and slowly take damage over time, but increased movement and attack speed
+		6 second cooldown
+		'''
+}
+
+FreezingLungsKeyEffect: {
+	DisplayName: Frigid Breath
+	Tooltip:
+		'''
+		Expels a row of temporary ice blocks in the direction of your cursor
+		20 second cooldown
+		'''
+}
+
+IceShieldEffect: {
+	DisplayName: Ice Shield
+	Tooltip:
+		'''
+		Hold to spawn an ice shield aimed towards your cursor
+		After the shield gets hit, it shatters, dealing massive damage in a cone
+		Release the skill button before the shield breaks to shatter it manually, dealing increased damage
+		10 second cooldown
 		'''
 }
 
@@ -80,40 +183,53 @@ BulbKeyEffect: {
 	DisplayName: Magical Cleanse
 	Tooltip:
 		'''
-		Cure yourself of most debuffs on a long cooldown
-		Curses enemies, causing them to take 100% more damage from debuffs
-		Cooldown depletes faster while not attacking
+		Instantly cure yourself of all debuffs
+		Curses enemies, causing them to take 500% more damage from debuffs for 5 seconds
+		40 second cooldown, depletes faster while not attacking
 		'''
 }
 
 AmmoCycleEffect: {
 	DisplayName: Cycle Ammo
-	Tooltip: Cycle your ammos (works from inventory and vanity)
+	Tooltip: Cycle between ammo slots
 }
 
 GladiatorBanner: {
 	DisplayName: Gladiator Banner
 	Tooltip:
 		'''
-		Place an empowering banner
-		Being close to the banner grants knockback immunity, +8% damage reduction and +8% damage
-		Banner can only be resummoned after it runs out
+		Place an empowering banner on the ground
+		Being close to the banner grants knockback immunity and +8% damage reduction
+		Banner can only be resummoned once every 15 seconds
 		'''
 }
 
 PalmwoodEffect: {
 	DisplayName: Palm Tree Sentry
-	Tooltip: Place a palm tree sentry that throws nuts at enemies
+	Tooltip: Place a palm tree sentry that throws fruit at enemies
+}
+
+SpookyEffect: {
+	DisplayName: Deathhunt Scythe
+	Tooltip:
+		'''
+		Spin a large lifestealing scythe around yourself
+		Hitting an enemy inflicts Marked for Death for 6 seconds, causing them to take 1.15x damage
+		Hitting your summons causes them to fire a scythe at the closest enemy
+		12 second cooldown
+		'''
 }
 
 ForbiddenEffect: {
 	DisplayName: Forbidden Storm
 	Tooltip:
 		'''
-		Call an ancient storm to the cursor location, which deals magic and summon damage
-		Any projectiles shot through your storm deal 1.2x damage
-		Touch it yourself to add back missing wing time
-		Storm can be resummoned after touching the ground
+		Call an ancient storm to the cursor location
+		Projectiles shot through the storm empower it
+		When at full power, the storm is unleashed on the nearest enemy
+		Recast this skill to unleash the storm early
+		Touch the storm yourself to refresh your flight time
+		18 second cooldown
 		'''
 }
 
@@ -121,8 +237,41 @@ SpiritTornadoEffect: {
 	DisplayName: Spirit Tornado
 	Tooltip:
 		'''
-		Call an ancient tornado which deals magic and summon damage
-		Any projectiles shot through the tornado deal 1.4x damage
-		The tornado tracks your mouse slightly
+		[i:FargowiltasSouls/ForbiddenEnchant] Call an ancient tornado to the cursor location
+		[i:FargowiltasSouls/AncientHallowEnchant] The tornado tracks your mouse slightly
+		Any projectiles shot through your tornado empower it
+		When at full power, the tornado is unleashed on the nearest enemy
+		Recast this skill to unleash the tornado early
+		10 second cooldown
+		'''
+}
+
+SoulLanternEffect: {
+	DisplayName: Soul Prison
+	Tooltip: Use on an enemy to capture a part of their soul in the lantern
+}
+
+TimsInspectEffect: {
+	DisplayName: Potion Sense
+	Tooltip: Grants an aura that reveals potions dropped by nearby enemies
+}
+
+DCUEffect: {
+	DisplayName: Drill Containment Unit
+	Tooltip: "[i:2768] Summons an improved Drill mount"
+}
+
+RunicCandleEffect: {
+	DisplayName: Runic Ritual
+	Tooltip: Gather mana from yourself and nearby enemies to empower your next weapon hit
+}
+
+AncientShadowBolt: {
+	DisplayName: Shadow Blast
+	Tooltip:
+		'''
+		Fire a pair of shadow blasts that arc towards your cursor
+		Blasted enemies take 40% more damage from damaging debuffs for 8 seconds
+		12 second cooldown
 		'''
 }

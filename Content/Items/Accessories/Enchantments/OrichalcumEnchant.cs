@@ -1,7 +1,7 @@
-using FargowiltasSouls.Content.Items.Accessories.Forces;
+using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -35,15 +35,15 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddRecipeGroup("FargowiltasSouls:AnyOriHead")
-            .AddIngredient(ItemID.OrichalcumBreastplate)
-            .AddIngredient(ItemID.OrichalcumLeggings)
-            .AddIngredient(ItemID.FlowerofFire)
-            .AddIngredient(ItemID.FlowerofFrost)
-            .AddIngredient(ItemID.CursedFlames)
+                .AddRecipeGroup("FargowiltasSouls:AnyOriHead")
+                .AddIngredient(ItemID.OrichalcumBreastplate)
+                .AddIngredient(ItemID.OrichalcumLeggings)
+                .AddIngredient(ItemID.CursedFlames)
+                .AddIngredient(ItemID.ShadowFlameKnife)
+                .AddIngredient(ItemID.Toxikarp)
 
-            .AddTile(TileID.CrystalBall)
-            .Register();
+                .AddTile<EnchantedTreeSheet>()
+                .Register();
         }
     }
 
@@ -56,11 +56,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
         public static float OriDotModifier(NPC npc, FargoSoulsPlayer modPlayer)
         {
-            float multiplier = 2.5f;
+            float multiplier = 1.75f;
 
             if (modPlayer.Player.ForceEffect<OrichalcumEffect>())
             {
-                multiplier = 3.5f;
+                multiplier = 2.5f;
             }
             return multiplier;
         }
@@ -69,16 +69,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             if (!HasEffectEnchant(player))
                 return;
-            player.onHitPetal = true;
+            //player.onHitPetal = true;
         }
 
-        public override void OnHitNPCWithProj(Player player, Projectile proj, NPC target, NPC.HitInfo hit, int damageDone)
+        public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
-            if (proj.type == ProjectileID.FlowerPetal)
-            {
-                target.AddBuff(ModContent.BuffType<Content.Buffs.Souls.OriPoisonBuff>(), 300);
-                target.immune[proj.owner] = 2;
-            }
+            if (player.HasEffectEnchant<OrichalcumEffect>())
+                target.AddBuff(ModContent.BuffType<OriPoisonBuff>(), 60);
         }
     }
 }

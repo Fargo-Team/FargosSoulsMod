@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.Projectiles.BossWeapons;
+﻿
+using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -7,17 +8,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 {
     public class Dicer : SoulsItem
     {
+        public override string Texture => FargoTexture.Content.Items.Weapons.BossDrops.Dicer.KEY;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("The Dicer");
-            // Tooltip.SetDefault("'A defeated foe's attack now on a string'");
-
-            //DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "切肉器");
-            //Tooltip.AddTranslation((int)GameCulture.CultureName.Chinese, "'一个被击败的敌人的攻击,用线拴着'");
-
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-
-            ItemID.Sets.Yoyo[Item.type] = true;
+            ItemID.Sets.Yoyo[Type] = true;
         }
 
         public override void SetDefaults()
@@ -35,11 +29,16 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             Item.useTime = 25;
             Item.shootSpeed = 16f;
             Item.knockBack = 2.5f;
-            Item.damage = 66;
+            Item.damage = 60;
             Item.value = Item.sellPrice(0, 10);
             Item.rare = ItemRarityID.Yellow;
         }
 
-        public override void HoldItem(Player player) => player.stringColor = 5;
+        public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
+        {
+            damage = Item.damage; //continuous scaling requires this
+        }
+
+        public override void HoldItem(Player player) => player.stringColor = 11;
     }
 }

@@ -9,8 +9,8 @@ AccursedSarcophagusBuff: {
 }
 
 BabyAbomBuff: {
-	DisplayName: Baby Abom
-	Description: Kickflipping on a scythe
+	DisplayName: Abomini
+	Description: Flying menacingly with a scythe
 }
 
 BabySilhouetteBuff: {
@@ -25,12 +25,12 @@ BiteSizeBaronBuff: {
 
 ChibiDeviBuff: {
 	DisplayName: Chibi Devi
-	Description: She's interested in 'you'
+	Description: Blabbering at every chance she gets
 }
 
 MutantSpawnBuff: {
 	DisplayName: Mutant Spawn
-	Description: Mutant Spawn
+	Description: Yes, you still need to pay child support
 }
 
 SeekerOfTreasuresBuff: {
@@ -41,11 +41,6 @@ SeekerOfTreasuresBuff: {
 NibbleBuff: {
 	DisplayName: Nibble
 	Description: Just one tiny bite (please)
-}
-
-MonkBuff: {
-	DisplayName: Meditation
-	Description: Your Monk Dash is ready
 }
 
 ObsidianLavaWetBuff: {
@@ -120,7 +115,7 @@ AbomFangBuff: {
 
 AbomPresenceBuff: {
 	DisplayName: Abominable Presence
-	Description: Defense, damage reduction, and life regen reduced; Moon Leech effect
+	Description: Unable to steal life
 }
 
 BaronsBurdenBuff: {
@@ -150,12 +145,12 @@ MutantFangBuff: {
 
 MutantPresenceBuff: {
 	DisplayName: Mutant Presence
-	Description: Defense, damage reduction, and healing reduced; reduced graze radius; some accessory effects disabled
+	Description: Reduces healing received and graze radius, disables dodges
 }
 
-HellFireBuff: {
-	DisplayName: Hell Fire
-	Description: Mods.FargowiltasSouls.BuffDescription.HellFireBuff
+SoulBurnBuff: {
+	DisplayName: Soul Burn
+	Description: Mods.FargowiltasSouls.BuffDescription.SoulBurnBuff
 }
 
 MagicalCleanseCDBuff: {
@@ -164,48 +159,33 @@ MagicalCleanseCDBuff: {
 }
 
 AbomCooldownBuff: {
-	DisplayName: Abominable Cooldown
+	DisplayName: Styxian Cooldown
 	Description: Cannot endure another attack yet
 }
 
 AbomRebirthBuff: {
-	DisplayName: Abominable Rebirth
+	DisplayName: Anastasis
 	Description: You cannot die unless struck
 }
 
 AnticoagulationBuff: {
 	DisplayName: Anticoagulation
-	Description: Losing life, shed blood when hurt, enemies will drink it and grow stronger
-}
-
-AntisocialBuff: {
-	DisplayName: Antisocial
-	Description: You have less friends and whip damage
-}
-
-AtrophiedBuff: {
-	DisplayName: Atrophied
-	Description: Your muscles are deteriorating
+	Description: You shed blood when hurt that empowers enemies
 }
 
 BerserkedBuff: {
 	DisplayName: Berserked
-	Description: Increased offense, decreased defense, and you cannot control yourself
+	Description: Increased attack speed, decreased defense, and you cannot control yourself
 }
 
 BloodDrinkerBuff: {
 	DisplayName: Blood Drinker
-	Description: 30% increased damage
+	Description: 25% increased damage
 }
 
 BloodthirstyBuff: {
 	DisplayName: Bloodthirsty
-	Description: Hugely increased enemy spawn rate
-}
-
-BrainOfConfusionBuff: {
-	DisplayName: Cerebral Mindbreak
-	Description: 30% decreased damage dealt
+	Description: Increased enemy spawn rate
 }
 
 ClippedWingsBuff: {
@@ -213,29 +193,20 @@ ClippedWingsBuff: {
 	Description: You cannot fly or use rocket boots
 }
 
-CrippledBuff: {
-	DisplayName: Crippled
-	Description: You cannot run
-}
-
 CurseoftheMoonBuff: {
 	DisplayName: Curse of the Moon
-	Description: The moon's wrath consumes you
+	Description: The moon's wrath consumes you, defense, damage reduction, damage and critical strike chance reduced
 }
 
 DefenselessBuff: {
 	DisplayName: Defenseless
-	Description: Your guard is completely broken
+	Description: Taking damage weakens your armor
+	DefenseLoss: -{0}
 }
 
 FlamesoftheUniverseBuff: {
-	DisplayName: Flames of the Cosmos
+	DisplayName: Flames of the Universe
 	Description: The heavens themselves have judged you
-}
-
-FlippedBuff: {
-	DisplayName: Flipped
-	Description: Your gravity is reversed
 }
 
 HallowIlluminatedBuff: {
@@ -252,54 +223,23 @@ FusedBuff: {
 	Description:
 		'''
 		You're going out with a bang
-		Stand still for a second to defuse yourself
+		Run into an enemy to pass it on!
 		'''
-}
-
-GodEaterBuff: {
-	DisplayName: God Eater
-	Description: Your soul is cursed by divine wrath
-}
-
-GuiltyBuff: {
-	DisplayName: Guilty
-	Description: Weapons dulled by the guilt of slaying innocent critters
 }
 
 HexedBuff: {
 	DisplayName: Hexed
-	Description: Your attacks heal enemies
-}
-
-HolyPriceBuff: {
-	DisplayName: Holy Price
-	Description: 30% decreased attack speed
-}
-
-HypothermiaBuff: {
-	DisplayName: Hypothermia
-	Description: Friendly projectiles are slowed down and you take increased damage from cold attacks
-}
-
-InfestedBuff: {
-	DisplayName: Infested
-	Description: This can only get worse
+	Description: Your attacks heal your hexer
 }
 
 IvyVenomBuff: {
 	DisplayName: Ivy Venom
-	Description: Losing life, will become Neurotoxin at 20 seconds
-	Transform: Your Ivy Venom has become Neurotoxin!!
+	Description: Losing life
 }
 
-JammedBuff: {
-	DisplayName: Jammed
-	Description: Your ranged weapons are faulty
-}
-
-LethargicBuff: {
-	DisplayName: Lethargic
-	Description: Your weapons feel sluggish
+BoneFractureBuff: {
+	DisplayName: Bone Fracture
+	Description: Item speed reduced
 }
 
 LightningRodBuff: {
@@ -313,29 +253,9 @@ LihzahrdBlessingBuff: {
 	Message: The altar's light shines on you!
 }
 
-LihzahrdCurseBuff: {
-	DisplayName: Lihzahrd Curse
-	Description: Wires disabled in Jungle Temple
-}
-
-LivingWastelandBuff: {
-	DisplayName: Living Wasteland
-	Description: Everyone around you turns to rot
-}
-
-LoosePocketsBuff: {
-	DisplayName: Loose Pockets
-	Description: An item might be taken from you
-}
-
-LovestruckBuff: {
-	DisplayName: Lovestruck
-	Description: You are in love!
-}
-
 LowGroundBuff: {
 	DisplayName: Low Ground
-	Description: No hooks, cannot stand on platforms or liquids
+	Description: Cannot use hooks or flying mounts, cannot stand on platforms or liquids
 }
 
 LowGroundEridanusBuff: {
@@ -345,7 +265,7 @@ LowGroundEridanusBuff: {
 
 MarkedforDeathBuff: {
 	DisplayName: Marked for Death
-	Description: Just don't get hit
+	Description: Increased damage taken
 }
 
 MidasBuff: {
@@ -353,29 +273,29 @@ MidasBuff: {
 	Description: Drop money on hit
 }
 
-MutantNibbleBuff: {
-	DisplayName: Mutant Nibble
-	Description: You cannot heal at all
-}
-
-NanoInjectionBuff: {
-	DisplayName: Nano Injection
-	Description: Life regeneration and stats reduced
-}
-
 NeurotoxinBuff: {
 	DisplayName: Neurotoxin
 	Description: Your body is shutting down
 }
 
-NullificationCurseBuff: {
-	DisplayName: Nullification Curse
-	Description: Moon Lord has cycling damage type resistances!
+PoweroftheCosmosBuff: {
+	DisplayName: Cosmic Resonance
+	Description:
+		'''
+		Weapons matching Moon Lord's lunar phase deal 1.75x damage!
+		Summons deal 0.5x damage while not holding a summon weapon
+		'''
+	CombatText: 1.75x {0} damage!
+	Melee: melee
+	Ranged: ranged
+	Magic: magic
+	Summon: summon
+	All: all
 }
 
 OceanicMaulBuff: {
 	DisplayName: Oceanic Maul
-	Description: Defensive stats and max life are savaged
+	Description: Savaged defense, bleed
 	LifeUp: +5 max life
 	LifeDown: -5 max life
 }
@@ -395,24 +315,9 @@ PungentGazeBuff: {
 	Description: Mods.FargowiltasSouls.BuffDescription.PungentGazeBuff
 }
 
-PurgedBuff: {
-	DisplayName: Purged
-	Description: Dodge effects don't work
-}
-
-PurifiedBuff: {
-	DisplayName: Purified
-	Description: You are cleansed
-}
-
 RefreshedBuff: {
 	DisplayName: Refreshed
 	Description: Increased mobility and flight time
-}
-
-ReverseManaFlowBuff: {
-	DisplayName: Reverse Mana Flow
-	Description: Your magic weapons lock your mana for a duration
 }
 
 RottingBuff: {
@@ -438,12 +343,12 @@ ShadowflameBuff: {
 
 SmiteBuff: {
 	DisplayName: Smite
-	Description: Life regen reduced and 20% more damage taken
+	Description: Increased damage taken, cannot use dodge effects
 }
 
 SqueakyToyBuff: {
 	DisplayName: Squeaky Toy
-	Description: Your attacks are squeaky toys!
+	Description: Your attacks are harmless!
 }
 
 StunnedBuff: {
@@ -454,11 +359,6 @@ StunnedBuff: {
 SwarmingBuff: {
 	DisplayName: Swarming
 	Description: Hornets are attacking from every direction!
-}
-
-ThiefCDBuff: {
-	DisplayName: Thief Cooldown
-	Description: Your items cannot be stolen again yet
 }
 
 UnluckyBuff: {
@@ -506,19 +406,9 @@ PlanterasChildBuff: {
 	Description: The child of Plantera will protect you
 }
 
-ProbesBuff: {
-	DisplayName: Probes
-	Description: The probes will protect you
-}
-
-PungentEyeballBuff: {
-	DisplayName: Pungent Eyeball
-	Description: The pungent eyeball will protect you
-}
-
-RainbowSlimeBuff: {
-	DisplayName: Rainbow Slime
-	Description: The Rainbow Slime will protect you
+LithosphericLanternBuff: {
+	DisplayName: Glooming Lantern
+	Description: The Glooming Lantern will protect you
 }
 
 SaucerMinionBuff: {
@@ -541,8 +431,8 @@ TrueEyesBuff: {
 	Description: The eyes of Cthulhu will protect you
 }
 
-TwinsEXBuff: {
-	DisplayName: Twins EX
+OmniscienceBuff: {
+	DisplayName: Omniscience
 	Description: The real Twins will fight for you
 }
 
@@ -556,14 +446,9 @@ BabyLifelightBuff: {
 	Description: Behold, the light of an angel
 }
 
-BrokenShellBuff: {
-	DisplayName: Broken Shell
-	Description: You cannot enter your shell yet
-}
-
-CrimsonRegenBuff: {
-	DisplayName: Crimson Healing
-	Description: Your lifeforce is building up
+ShellSmashBuff: {
+	DisplayName: Shell Smash
+	Description: Sharply raised movement and attack speed
 }
 
 FirstStrikeBuff: {
@@ -591,24 +476,14 @@ GoldenStasisCDBuff: {
 	Description: You cannot turn gold yet
 }
 
-HallowCooldownBuff: {
-	DisplayName: Hallowed Sword Cooldown
-	Description: Your sword cannot reflect projectiles yet
-}
-
-HuntressBleedBuff: {
-	DisplayName: Huntress Bleed
-	Description: Mods.FargowiltasSouls.BuffDescription.HuntressBleedBuff
-}
-
-HuntressCDBuff: {
-	DisplayName: Arrow Rain Cooldown
-	Description: You cannot trigger another rain of arrows yet
-}
-
 LeadPoisonBuff: {
 	DisplayName: Lead Poison
 	Description: Mods.FargowiltasSouls.BuffDescription.LeadPoisonBuff
+}
+
+LeadPoisonSpreadBuff: {
+	DisplayName: Lead Poison
+	Description: Mods.FargowiltasSouls.Buffs.LeadPoisonSpreadBuff.Description
 }
 
 MoltenAmplifyBuff: {
@@ -621,29 +496,9 @@ OriPoisonBuff: {
 	Description: Mods.FargowiltasSouls.BuffDescription.OriPoisonBuff
 }
 
-ShellHideBuff: {
-	DisplayName: Shell Hide
-	Description: Projectiles are being blocked
-}
-
-SnowstormCDBuff: {
-	DisplayName: Snowstorm Cooldown
-	Description: You cannot chill yet
-}
-
 SolarFlareBuff: {
 	DisplayName: Solar Flare
 	Description: Mods.FargowiltasSouls.BuffDescription.SolarFlareBuff
-}
-
-SuperBleedBuff: {
-	DisplayName: Blood Geyser
-	Description: Mods.FargowiltasSouls.BuffDescription.SuperBleedBuff
-}
-
-CorruptingBuff: {
-	DisplayName: Withering
-	Description: You are withering
 }
 
 TimeFrozenBuff: {
@@ -661,11 +516,6 @@ TitaniumCDBuff: {
 	Description: You are charging up Titanium Shield
 }
 
-VortexCDBuff: {
-	DisplayName: Vortex Cooldown
-	Description: You cannot spawn another vortex yet
-}
-
 SuperchargedBuff: {
 	DisplayName: Supercharged
 	Description: 20% increased move speed, 10% increased attack speed, your attacks electrify
@@ -676,29 +526,9 @@ MoonBowBuff: {
 	Description: Your bow is empowered by lunar magic
 }
 
-TribalCharmClickBuff: {
-	DisplayName: Tribal Charm
-	Description: Gain an instant of increased damage when you click to attack
-}
-
 TwinsInstallBuff: {
 	DisplayName: Twins Install
 	Description: Effects of Cursed Inferno and Ichor
-}
-
-WretchedHexBuff: {
-	DisplayName: Wretched Hex
-	Description: Shadowflame tentacles and vastly increased damage, but vastly decreased speed and defenses
-}
-
-CorruptedBuff: {
-	DisplayName: Withered
-	Description: You have withered
-}
-
-CorruptedBuffForce: {
-	DisplayName: Withered (Force)
-	Description: You have withered
 }
 
 JungleMimicSummonBuff: {
@@ -708,12 +538,12 @@ JungleMimicSummonBuff: {
 
 GladiatorBuff: {
 	DisplayName: Gladiator Strength
-	Description: Increased damage and damage reduction, knockback immunity, improved spear rain
+	Description: Increased damage reduction, knockback immunity, improved spear rain
 }
 
 GladiatorSpiritBuff: {
 	DisplayName: Gladiator Strength
-	Description: +15% damage reduction, +30% damage, knockback immunity, improved successive hit damage
+	Description: +10% damage reduction, knockback immunity, improved successive hit damage
 }
 
 ROBBuff: {
@@ -734,7 +564,7 @@ SublimationBuff: {
 }
 
 CoffinTossBuff: {
-	DisplayName: Coffin Toss Buff
+	DisplayName: Coffin Toss
 	Description: ""
 }
 
@@ -748,34 +578,14 @@ MagicalCurseBuff: {
 	Description: Mods.FargowiltasSouls.Buffs.MagicalCurseBuff.Description
 }
 
-MoonFangBuff: {
-	DisplayName: Moon Fang
-	Description: Cannot regenerate life
-}
-
 WitheredForceBuff: {
 	DisplayName: Withered Force Buff
 	Description: Mods.FargowiltasSouls.Buffs.WitheredForceBuff.Description
 }
 
-TimberBleedBuff: {
-	DisplayName: Timber Bleed Buff
-	Description: Mods.FargowiltasSouls.Buffs.TimberBleedBuff.Description
-}
-
 EarthPoison: {
 	DisplayName: Earth Poison
 	Description: Mods.FargowiltasSouls.Buffs.EarthPoison.Description
-}
-
-WitheredBuff: {
-	DisplayName: Withered Buff
-	Description: Mods.FargowiltasSouls.Buffs.WitheredBuff.Description
-}
-
-WitheredWizardBuff: {
-	DisplayName: Withered Wizard Buff
-	Description: Mods.FargowiltasSouls.Buffs.WitheredWizardBuff.Description
 }
 
 MushroomPowerBuff: {
@@ -784,28 +594,28 @@ MushroomPowerBuff: {
 }
 
 SolarBuff: {
-	DisplayName: Solar Buff
-	Description: Increased damage reduction
+	DisplayName: Solar Empowerment
+	Description: 5% reduced damage
 }
 
 VortexBuff: {
-	DisplayName: Vortex Buff
-	Description: Increased critical strike chance
+	DisplayName: Vortex Empowerment
+	Description: 15% increased critical strike chance
 }
 
 NebulaBuff: {
-	DisplayName: Nebula Buff
+	DisplayName: Nebula Empowerment
 	Description: Increased life regeneration
 }
 
 StardustBuff: {
-	DisplayName: Stardust Buff
-	Description: Increased damage
+	DisplayName: Stardust Empowerment
+	Description: 15% increased damage
 }
 
 AmbrosiaBuff: {
-	DisplayName: Ambrosia Buff
-	Description: +30% damage, +30% melee speed, +20% damage reduction, +5 life regeneration, summon damage can crit
+	DisplayName: Ambrosia
+	Description: +20% damage, +8% damage reduction, increased life regeneration
 }
 
 MutantDesperationBuff: {
@@ -818,7 +628,214 @@ TouhouHoardBuff: {
 	Description: The mythical beings will fight for you
 }
 
+BleedingOutBuff: {
+	DisplayName: Bleeding Out
+	Description: You're bleeding quickly!
+}
+
+SilverBuff: {
+	DisplayName: Parry Boost
+	Description: 100% increased damage
+}
+
 GrabbedHarmlessBuff: {
 	DisplayName: Grabbed
 	Description: Mash movement keys to escape!
+}
+
+DaybrokenBuff: {
+	DisplayName: Daybroken
+	Description: Incinerated by solar rays
+}
+
+VortexStealthCDBuff: {
+	DisplayName: Vortex Stealth Cooldown
+	Description: Cannot be stealthy again yet
+}
+
+ExpixiveBuff: {
+	DisplayName: Expixive
+	Description: The lesser fairies will fight to the end for you
+}
+
+QuicksandBuff: {
+	DisplayName: Quicksand
+	Description: You are sinking
+}
+
+DragonSupportBuff: {
+	DisplayName: The Dragon!
+	Description: I'm not calling you a "good dragon," that buff was [i:5395]
+}
+
+TigerFoodBuff: {
+	DisplayName: Rambo and Dingo
+	Description: Friends forever
+}
+
+EridinisBuff: {
+	DisplayName: Eridinis
+	Description: Eridinis follows you
+}
+
+BabyNatureBuff: {
+	DisplayName: Hydraling
+	Description: A Hydraling follows you
+}
+
+MiniCoffinBuff: {
+	DisplayName: Pocket Coffin
+	Description: A Pocket Coffin stalks you
+}
+
+MiniTrojanSquirrelBuff: {
+	DisplayName: Trojan Squirrel
+	Description: A miniature squirrel mech treads behind you
+}
+
+BabyEarthBuff: {
+	DisplayName: Dirt
+	Description: Dirt follows you
+}
+
+DynamiteSquirrelBuff: {
+	DisplayName: Dynamite Squirrel
+	Description: The dynamite squirrel will fight for you
+}
+
+GelatinMinionBuff: {
+	DisplayName: Gelatin Subject
+	Description: The Gelatin Subject will fight for you
+}
+
+BabyBaronBuff: {
+	DisplayName: Baronet, The Banished One
+	Description: Baronet follows you
+}
+
+DeerSinewBuff: {
+	DisplayName: Deer Sinew
+	Description:
+		'''
+		Allows the ability to dash without a dash accessory
+		Double tap a direction
+		Taking damage briefly Slows you
+		Your damage is reduced to 0.9x
+		All effects negated if toggled off or another dash is already in use
+		'''
+}
+
+AdeptBuffAllies: {
+	DisplayName: Adeptity
+	Description: Increased defense and critical strike chance
+}
+
+FlonxMountBuff: {
+	DisplayName: Flonx Mount Buff
+	Description: Mods.FargowiltasSouls.Buffs.FlonxMountBuff.Description
+}
+
+DestroyerWhipDebuff: {
+	DisplayName: Destroyer Whip Debuff
+	Description: Mods.FargowiltasSouls.Buffs.DestroyerWhipDebuff.Description
+}
+
+SoulMinionBuff: {
+	DisplayName: Drifted Spirit
+	Description: The drifted spirits will fight for you
+}
+
+GuttedHeartCDBuff: {
+	DisplayName: Gutted Heart Cooldown
+	Description: Your creeper shield is reforming
+}
+
+BeeDamageBuff: {
+	DisplayName: Bzzzzzzzz
+	Description: Bzzzzzzzzzzzzzzzzz!!!!!!!!!!!!!!
+}
+
+ShadowAmplifyBuff: {
+	DisplayName: Shadow Amplify Buff
+	Description: Mods.FargowiltasSouls.Buffs.ShadowAmplifyBuff.Description
+}
+
+HiveDamageBuff: {
+	DisplayName: Bzzzzzzzz
+	Description: Bzzzzzzzzzzzzzzzzz!!!!!!!!!!!!!!
+}
+
+AdeptBuffUser: {
+	DisplayName: Adeptity
+	Description: Increased summon critical strike chance
+}
+
+SkewerBleed: {
+	DisplayName: Skewer Bleed
+	Description: Bleeding Out
+}
+
+NaturePoison: {
+	DisplayName: Nature Poison
+	Description: Mods.FargowiltasSouls.Buffs.NaturePoison.Description
+}
+
+ChlorophyteSpored: {
+	DisplayName: Chlorophyte Spored
+	Description: Mods.FargowiltasSouls.Buffs.ChlorophyteSpored.Description
+}
+
+TrueEyeBuff: {
+	DisplayName: Eternal Eye
+	Description: The Eternal Eye will protect you
+}
+
+TailWhipDebuff: {
+	DisplayName: Tail Whip Debuff
+	Description: Mods.FargowiltasSouls.Buffs.TailWhipDebuff.Description
+}
+
+ApprenticeEarthBuff: {
+	DisplayName: Apprentice Earth Buff
+	Description: The earth curses you
+}
+
+ApprenticeBuff: {
+	DisplayName: Apprentice's Blessing
+	Description: Your body feels stronger
+}
+
+ApprenticeWillBuff: {
+	DisplayName: Apprentice Will Buff
+	Description: Mods.FargowiltasSouls.Buffs.ApprenticeWillBuff.Description
+}
+
+OrganPileBuff: {
+	DisplayName: Organ Pile
+	Description: The ethereal organs will fight for you
+}
+
+OrganBileBuff: {
+	DisplayName: Corrosion
+	Description: Reduced defense
+}
+
+NebulaResonance: {
+	DisplayName: Nebula Resonance
+	Description: 1.3x magic damage
+}
+
+SolarResonance: {
+	DisplayName: Solar Resonance
+	Description: 1.3x melee damage
+}
+
+StardustResonance: {
+	DisplayName: Stardust Resonance
+	Description: 1.3x summon damage
+}
+
+VortexResonance: {
+	DisplayName: Vortex Resonance
+	Description: 1.3x ranged damage
 }

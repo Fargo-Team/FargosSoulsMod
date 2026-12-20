@@ -1,26 +1,32 @@
-using Microsoft.Xna.Framework;
+using Fargowiltas.Common.Systems.Collections;
+
+using FargowiltasSouls.Content.Rarities;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Materials
 {
     public class AbomEnergy : SoulsItem
     {
+        public override string Texture => FargoTexture.Content.Items.Materials.AbomEnergy.KEY;
         public override void SetStaticDefaults()
         {
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(4, 5));
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 6));
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
             ItemID.Sets.ItemNoGravity[Item.type] = true;
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 30;
+            Item.ResearchUnlockCount = 30;
+
+            FargoItemSets.DuplicatableItems[Type] = DupeType.NotDupableFromDupable;
         }
 
         public override void SetDefaults()
         {
             Item.width = 20;
             Item.height = 20;
-            Item.maxStack = 99;
-            Item.rare = ItemRarityID.Purple;
+            Item.maxStack = Item.CommonMaxStack;
+            Item.rare = ModContent.RarityType<AbominableRarity>();
             Item.value = Item.sellPrice(0, 4, 0, 0);
         }
 

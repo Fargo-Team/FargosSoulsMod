@@ -1,48 +1,37 @@
-﻿using Microsoft.Xna.Framework;
-using System.Collections.Generic;
+﻿using Fargowiltas.Common.Systems.Collections;
+
+using FargowiltasSouls.Content.Rarities;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Materials
 {
-    public class EternalEnergy : SoulsItem
+    public class EternalEnergy : SoulsItem, IFloatingLootItem
     {
+        public override string Texture => FargoTexture.Content.Items.Materials.EternalEnergy.KEY;
         public override void SetStaticDefaults()
         {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 30;
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(6, 6));
+            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
+            ItemID.Sets.ItemNoGravity[Item.type] = true;
+            Item.ResearchUnlockCount = 30;
+
+            FargoItemSets.DuplicatableItems[Type] = DupeType.NotDupableFromDupable;
         }
 
         public override void SetDefaults()
         {
             Item.width = 20;
             Item.height = 20;
-            Item.maxStack = 30;
+            Item.maxStack = Item.CommonMaxStack;
             Item.rare = ItemRarityID.Purple;
-            Item.useStyle = ItemUseStyleID.EatFood;
-            Item.useAnimation = 17;
-            Item.useTime = 17;
-            Item.consumable = true;
-            Item.buffType = ModContent.BuffType<Buffs.Masomode.SadismBuff>();
-            Item.buffTime = 25200;
-            Item.UseSound = SoundID.Item3;
             Item.value = Item.sellPrice(0, 5);
+            Item.rare = ModContent.RarityType<EternitySoulRarity>();
+
         }
 
-        public override void SafeModifyTooltips(List<TooltipLine> list)
-        {
-            foreach (TooltipLine line2 in list)
-            {
-                if (line2.Mod == "Terraria" && line2.Name == "ItemName")
-                {
-                    line2.OverrideColor = Main.DiscoColor;//new Color(Main.DiscoR, 51, 255 - (int)(Main.DiscoR * 0.4));
-                }
-            }
-        }
-
-        public override Color? GetAlpha(Color lightColor)
-        {
-            return new Color(Main.DiscoR, Main.DiscoG, Main.DiscoB);
-        }
+        public override Color? GetAlpha(Color lightColor) => Color.White;
     }
 }

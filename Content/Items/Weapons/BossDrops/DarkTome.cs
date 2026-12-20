@@ -1,5 +1,5 @@
-﻿using FargowiltasSouls.Content.Projectiles.BossWeapons;
-using Microsoft.Xna.Framework;
+﻿
+using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -9,6 +9,11 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 {
     public class DarkTome : SoulsItem
     {
+        public override string Texture => FargoTexture.Content.Items.Weapons.BossDrops.DarkTome.KEY;
+        public override void SetStaticDefaults()
+        {
+            ItemID.Sets.GamepadWholeScreenUseRange[Type] = true;
+        }
         public int timer;
         public bool lastItemUse;
         public override void SetDefaults()
@@ -29,7 +34,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             Item.autoReuse = true;
             Item.channel = true;
 
-            Item.value = Item.sellPrice(0, 2, 50, 0);
+            Item.value = Item.sellPrice(0, 2);
         }
 
         public override void HoldItem(Player player)
@@ -55,6 +60,15 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
         public override bool CanShoot(Player player)
         {
             return player.ownedProjectileCounts[Item.shoot] < 3 && base.CanShoot(player);
+        }
+
+        public override void ModifyManaCost(Player player, ref float reduce, ref float mult)
+        {
+            if (!CanShoot(player))
+            {
+                mult *= 0;
+                player.manaRegenDelay = player.maxRegenDelay;
+            }
         }
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)

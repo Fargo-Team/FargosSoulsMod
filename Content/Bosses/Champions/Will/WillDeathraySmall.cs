@@ -1,12 +1,9 @@
-﻿
-
-using FargowiltasSouls.Content.Buffs.Masomode;
+﻿using System;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
-using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -15,17 +12,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
 {
     public class WillDeathraySmall : BaseDeathray
     {
-        public override string Texture => "FargowiltasSouls/Content/Projectiles/Deathrays/AbomDeathray";
-
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.AbomDeathray.KEY;
         public WillDeathraySmall() : base(60, drawDistance: 3600) { }
-
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-
-            // DisplayName.SetDefault("Will Deathray");
-        }
-
         public override bool? CanDamage()
         {
             return false;
@@ -48,10 +36,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             {
                 Projectile.velocity = -Vector2.UnitY;
             }
-            /*if (Projectile.localAI[0] == 0f)
-            {
-                
-            }*/
             float num801 = 0.2f;
             Projectile.localAI[0] += 1f;
             if (Projectile.localAI[0] >= maxTime)
@@ -64,11 +48,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             {
                 Projectile.scale = num801;
             }
-            //float num804 = Projectile.velocity.ToRotation();
-            //num804 += Projectile.ai[0];
-            //Projectile.rotation = num804 - 1.57079637f;
-            float num804 = Projectile.velocity.ToRotation() - 1.57079637f; //npc.ai[3] - 1.57079637f + Projectile.ai[0];
-                                                                           //if (Projectile.ai[0] != 0f) num804 -= (float)Math.PI;
+            float num804 = Projectile.velocity.ToRotation() - 1.57079637f;
             Projectile.rotation = num804;
             num804 += 1.57079637f;
             Projectile.velocity = num804.ToRotationVector2();
@@ -94,29 +74,31 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             float amount = 0.5f;
             Projectile.localAI[1] = MathHelper.Lerp(Projectile.localAI[1], num807, amount);
             Vector2 vector79 = Projectile.Center + Projectile.velocity * (Projectile.localAI[1] - 14f);
-            for (int num809 = 0; num809 < 2; num809 = num3 + 1)
+            if (Projectile.localAI[0] < maxTime / 2)
             {
-                float num810 = Projectile.velocity.ToRotation() + (Main.rand.NextBool(2) ? -1f : 1f) * 1.57079637f;
-                float num811 = (float)Main.rand.NextDouble() * 2f + 2f;
-                Vector2 vector80 = new((float)Math.Cos((double)num810) * num811, (float)Math.Sin((double)num810) * num811);
-                int num812 = Dust.NewDust(vector79, 0, 0, DustID.CopperCoin, vector80.X, vector80.Y, 0, default, 1f);
-                Main.dust[num812].noGravity = true;
-                Main.dust[num812].scale = 1.7f;
-                num3 = num809;
+                const int increment = 100;
+                for (int i = 0; i < array3[0]; i += increment)
+                {
+                    if (Main.rand.NextBool(3))
+                    {
+                        float offset = i + Main.rand.NextFloat(-increment, increment);
+                        Vector2 spawnPos = Projectile.position + Projectile.velocity * offset;
+                        if (Math.Abs(spawnPos.Y - Main.LocalPlayer.Center.Y) > Main.screenHeight * 0.75f)
+                            continue;
+                        float spawnRange = Projectile.scale * 1f;
+                        Vector2 pos = Projectile.position + Projectile.velocity * offset + Projectile.velocity.RotatedBy(MathHelper.PiOver2) * Main.rand.NextFloat(-spawnRange, spawnRange);
+                        ParticleSpawnSettings p = new() { SpawnPosition = pos, Velocity = new(Main.rand.NextFloat(-1f, 1f), 5f), Scale = new(0.5f, 0.8f), Lifetime = Main.rand.Next(20, 41), AdjustToLightColor = false, DrawColor = Color.Lerp(Color.White, Color.Goldenrod, Main.rand.NextFloat(0.5f, 1f)) * 0.5f };
+                        SparkParticleEmitter.SpawnSpark(p, easingFunction: Easing.InOutSine);
+                    }
+                    /*int d = Dust.NewDust(Projectile.position + Projectile.velocity * offset + Projectile.velocity.RotatedBy(MathHelper.PiOver2) * Main.rand.NextFloat(-spawnRange, spawnRange),
+                        Projectile.width, Projectile.height, DustID.Firework_Yellow, Scale: 0.6f);
+                    Main.dust[d].velocity.X += (Main.dust[d].position.X - Projectile.Center.X) * 0.05f;
+                    Main.dust[d].velocity.Y -= 5f;*/
+                }
             }
-            if (Main.rand.NextBool(5))
-            {
-                Vector2 value29 = Projectile.velocity.RotatedBy(1.5707963705062866, default) * ((float)Main.rand.NextDouble() - 0.5f) * Projectile.width;
-                int num813 = Dust.NewDust(vector79 + value29 - Vector2.One * 4f, 8, 8, DustID.CopperCoin, 0f, 0f, 100, default, 1.5f);
-                Dust dust = Main.dust[num813];
-                dust.velocity *= 0.5f;
-                Main.dust[num813].velocity.Y = -Math.Abs(Main.dust[num813].velocity.Y);
-            }
-            //DelegateMethods.v3_1 = new Vector3(0.3f, 0.65f, 0.7f);
-            //Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.velocity * Projectile.localAI[1], (float)Projectile.width * Projectile.scale, new Utils.PerLinePoint(DelegateMethods.CastLight));
 
             Projectile.position.X = Projectile.ai[0];
-            Projectile.position.X += Main.rand.NextFloat(-1f, 1f) * Main.rand.NextFloat(10 * 16) * (1f - Projectile.localAI[0] / maxTime);
+            Projectile.position.X += Main.rand.NextFloat(-0.3f, 0.3f) * Main.rand.NextFloat(10 * 16) * (1f - Projectile.localAI[0] / maxTime);
             Projectile.position -= Projectile.velocity;
         }
 
@@ -129,59 +111,15 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             }
             else
             {
-                Terraria.Audio.SoundEngine.PlaySound(SoundID.Zombie125 with { 
-                    MaxInstances = 0, 
+                Terraria.Audio.SoundEngine.PlaySound(SoundID.Zombie125 with
+                {
+                    MaxInstances = 0,
                     SoundLimitBehavior = Terraria.Audio.SoundLimitBehavior.ReplaceOldest,
                     Volume = 1.5f
                 }, Projectile.Center + Vector2.UnitY * 2000);
             }
         }
 
-        public override void OnHitPlayer(Player target, Player.HurtInfo info)
-        {
-            if (WorldSavingSystem.EternityMode)
-            {
-                target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
-                target.AddBuff(ModContent.BuffType<MidasBuff>(), 300);
-            }
-            target.AddBuff(BuffID.Bleeding, 300);
-        }
-
-        public float WidthFunction(float _) => Projectile.width * Projectile.scale;
-
-        public static Color ColorFunction(float _) => new(253, 254, 32, 100);
-
-        public override bool PreDraw(ref Color lightColor)
-        {
-            // This should never happen, but just in case.
-            if (Projectile.velocity == Vector2.Zero)
-                return false;
-
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.WillDeathray");
-
-            // Get the laser end position.
-            Vector2 laserEnd = Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.UnitY) * drawDistance;
-
-            // Create 8 points that span across the draw distance from the projectile center.
-
-            // This allows the drawing to be pushed back, which is needed due to the shader fading in at the start to avoid
-            // sharp lines.
-            Vector2 initialDrawPoint = Projectile.Center - Projectile.velocity * 150f;
-            Vector2[] baseDrawPoints = new Vector2[8];
-            for (int i = 0; i < baseDrawPoints.Length; i++)
-                baseDrawPoints[i] = Vector2.Lerp(initialDrawPoint, laserEnd, i / (float)(baseDrawPoints.Length - 1f));
-
-            // Set shader parameters. This one takes a fademap and a color.
-
-            // The laser should fade to this in the middle.
-            Color brightColor = new(252, 252, 192, 100);
-            shader.TrySetParameter("mainColor", brightColor);
-            // GameShaders.Misc["FargoswiltasSouls:MutantDeathray"].UseImage1(); cannot be used due to only accepting vanilla paths.
-            Texture2D fademap = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/ExtraTextures/Trails/WillStreak").Value;
-            FargoSoulsUtil.SetTexture1(fademap);
-
-            PrimitiveRenderer.RenderTrail(baseDrawPoints, new(WidthFunction, ColorFunction, Shader: shader), 30);
-            return false;
-        }
+        public override bool PreDraw(ref Color lightColor) => false;
     }
 }

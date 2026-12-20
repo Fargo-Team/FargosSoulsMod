@@ -1,9 +1,8 @@
-using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -14,6 +13,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
+            SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
         }
 
         public override Color nameColor => new(152, 142, 131);
@@ -37,22 +37,23 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public static void AddEffects(Player player, Item item)
         {
             PassiveEffects(player, item);
-            player.AddEffect<IronPickupEffect>(item);
             player.AddEffect<IronEquippedEffect>(item);
+            if (item.type == ModContent.ItemType<IronEnchant>())
+                player.AddEffect<IronPickupEffect>(item);
         }
 
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(ItemID.IronHelmet)
-            .AddIngredient(ItemID.IronChainmail)
-            .AddIngredient(ItemID.IronGreaves)
-            .AddIngredient(ItemID.IronHammer)
-            .AddIngredient(ItemID.IronAnvil)
-            .AddIngredient(ItemID.Apricot) //(high in iron pog)
+                .AddIngredient(ItemID.IronHelmet)
+                .AddIngredient(ItemID.IronChainmail)
+                .AddIngredient(ItemID.IronGreaves)
+                .AddIngredient(ItemID.IronHammer)
+                .AddIngredient(ItemID.IronAnvil)
+                .AddIngredient(ItemID.EmptyBucket)
 
-            .AddTile(TileID.DemonAltar)
-            .Register();
+                .AddTile<EnchantedTreeSheet>()
+                .Register();
         }
     }
     public class IronPassiveEffect : AccessoryEffect
@@ -65,13 +66,21 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
     {
         public override Header ToggleHeader => null;
         public override int ToggleItemType => ModContent.ItemType<IronEnchant>();
-
+        public static int GrabRangeBonus(Player player)
+        {
+            int rangeBonus = 160;
+            if (player.ForceEffect<IronEquippedEffect>())
+                rangeBonus = 320;
+            if (player.FargoSouls().TerrariaSoul)
+                rangeBonus = 640;
+            return rangeBonus;
+        }
     }
     public class IronEffect : AccessoryEffect
     {
         public override Header ToggleHeader => Header.GetHeader<TerraHeader>();
         public override int ToggleItemType => ModContent.ItemType<IronEnchant>();
-        
+
     }
     public class IronPickupEffect : AccessoryEffect
     {
@@ -81,10 +90,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override void PostUpdateEquips(Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.IronReductionDuration > 0)
+            if (player.IncrementCooldownTowards<IronPickupEffect>(-1, 0))
             {
-                player.endurance += player.HasEffectEnchant<IronPickupEffect>() && player.ForceEffect<IronPickupEffect>() ? 0.35f : 0.2f;
-                modPlayer.IronReductionDuration--;
+                player.endurance += !player.HasEffectEnchant<IronPickupEffect>() ? 0.1f : player.ForceEffect<IronPickupEffect>() ? 0.28f : 0.14f;
             }
         }
         public static void OnPickup(Player player)
@@ -92,7 +100,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (!player.HasEffect<IronPickupEffect>())
                 return;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            modPlayer.IronReductionDuration = 60 * 5;
+            player.SetCooldown<IronPickupEffect>(60 * 5);
         }
 
     }

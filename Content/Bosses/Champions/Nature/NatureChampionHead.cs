@@ -1,6 +1,6 @@
-﻿using FargowiltasSouls.Content.Buffs.Masomode;
-using FargowiltasSouls.Content.Projectiles.Masomode;
-using FargowiltasSouls.Core.Systems;
+﻿using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.WallOfFlesh;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -17,21 +17,15 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Champion of Nature");
-            //DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "自然英灵");
             Main.npcFrameCount[NPC.type] = 4;
             NPCID.Sets.CantTakeLunchMoney[Type] = true;
 
-            this.ExcludeFromBestiary();
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
 
             NPC.AddDebuffImmunities(
             [
                 BuffID.Confused,
-                BuffID.Chilled,
                 BuffID.OnFire,
-                BuffID.Suffocation,
-                ModContent.BuffType<LethargicBuff>(),
-                ModContent.BuffType<ClippedWingsBuff>(),
                 ModContent.BuffType<LightningRodBuff>()
             ]);
 
@@ -43,8 +37,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             NPC.height = 80;
             NPC.damage = 110;
             NPC.defense = 100;
-            NPC.lifeMax = 900000;
-            NPC.HitSound = SoundID.NPCHit6;
+            NPC.lifeMax = 400000;
+            NPC.HitSound = SoundID.NPCHit56;
             NPC.DeathSound = SoundID.NPCDeath1;
             NPC.noGravity = true;
             NPC.noTileCollide = true;
@@ -73,17 +67,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
         public override bool CanHitPlayer(Player target, ref int CooldownSlot)
         {
-            if (NPC.ai[0] == 0) //no contact damage when idle
-                return false;
-
-            if (NPC.ai[0] == -3) //crimson head does no contact damage
-                return false;
-
-            if (NPC.ai[0] == 4 && NPC.ai[2] < 90) // no contact while winding up deathrays
-                return false;
-
-            CooldownSlot = 1;
-            return true;
+            return false;
         }
 
         public override void AI()
@@ -116,7 +100,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                     targetPos = player.Center - Vector2.UnitY * 250f;
                     Movement(targetPos, 0.2f, 24f);
 
-                    float freq = WorldSavingSystem.MasochistModeReal ? 10 : 17;
+                    float freq = ModeHandler.MasochistMode ? 10 : 17;
                     if (++NPC.ai[2] % freq == 0) //ichor periodically
                     {
                         if (NPC.localAI[0] > 60 && FargoSoulsUtil.HostCheck)
@@ -137,62 +121,29 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                     break;
 
                 case -2: //molten
-                    /*if (++NPC.ai[2] > 60)
-                    {
-                        NPC.ai[2] = 0;
-
-                        SoundEngine.PlaySound(SoundID.Item14, NPC.Center);
-
-                        if (FargoSoulsUtil.HostCheck)
-                        {
-                            const int max = 12;
-                            for (int i = 0; i < max; i++)
-                            {
-                                Vector2 speed = 20f * NPC.SafeDirectionTo(player.Center).RotatedBy(2 * Math.PI / max * i);
-                                Projectile.NewProjectile(npc.GetSource_FromThis(), NPC.Center, speed, ModContent.ProjectileType<NatureFireball>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
-                            }
-                        }
-                    }*/
                     if (NPC.localAI[0] == 0)
                     {
                         if (FargoSoulsUtil.HostCheck)
                         {
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<NatureExplosionTelegraph>(), 0, 0f, Main.myPlayer, NPC.whoAmI, 400, 240);
-                            
+
                         }
                     }
                     if (++NPC.localAI[0] < 240) //stay near
                     {
                         targetPos = player.Center;
                         Movement(targetPos, 0.10f, 24f);
-
-                        /*
-                        for (int i = 0; i < 20; i++) //warning ring
-                        {
-                            Vector2 offset = new();
-                            double angle = Main.rand.NextDouble() * 2d * Math.PI;
-                            offset.X += (float)(Math.Sin(angle) * 400);
-                            offset.Y += (float)(Math.Cos(angle) * 400);
-                            Dust dust = Main.dust[Dust.NewDust(NPC.Center + offset - new Vector2(4, 4), 0, 0, DustID.Torch, 0, 0, 100, Color.White, 2f)];
-                            dust.velocity = NPC.velocity;
-                            if (Main.rand.NextBool(3))
-                                dust.velocity += Vector2.Normalize(offset) * -5f;
-                            dust.noGravity = true;
-                        }
-                        */
                     }
                     else if (NPC.localAI[0] == 240) //explode into attacks
                     {
                         NPC.velocity = Vector2.Zero;
                         NPC.netUpdate = true;
 
-                        SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
-
                         if (FargoSoulsUtil.HostCheck)
                         {
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<NatureExplosion>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
 
-                            int max = WorldSavingSystem.MasochistModeReal ? 16 : 12;
+                            int max = ModeHandler.MasochistMode ? 16 : 12;
                             for (int i = 0; i < max; i++)
                             {
                                 Vector2 speed = 1f * NPC.SafeDirectionTo(player.Center).RotatedBy(2 * Math.PI / max * i);
@@ -221,12 +172,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
                         if (FargoSoulsUtil.HostCheck)
                         {
-                            /*Vector2 dir = Main.player[NPC.target].Center - NPC.Center;
-                            float ai1New = Main.rand.Next(100);
-                            Vector2 vel = Vector2.Normalize(dir.RotatedByRandom(Math.PI / 4)) * 6f;
-                            Projectile.NewProjectile(npc.GetSource_FromThis(), NPC.Center, vel, ProjectileID.CultistBossLightningOrbArc,
-                                FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0, Main.myPlayer, dir.ToRotation(), ai1New);*/
-
                             Vector2 speed = player.Center - NPC.Center;
                             speed.Y -= 300;
                             speed /= 40;
@@ -267,7 +212,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                         if (++NPC.ai[2] > 6)
                         {
                             NPC.ai[2] = 0;
-                            //NPC.localAI[1] = NPC.localAI[1] == 1 ? -1 : 1;
                             if (FargoSoulsUtil.HostCheck)
                             {
                                 const int max = 6;
@@ -293,7 +237,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
                 case 2: //chlorophyte
                     targetPos = player.Center;
-                    float accel = WorldSavingSystem.MasochistModeReal ? 0.14f : 0.12f;
+                    float accel = ModeHandler.MasochistMode ? 0.14f : 0.12f;
                     Movement(targetPos, accel, 24f);
 
                     if (NPC.ai[2] == 0)
@@ -350,7 +294,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                                 }
                             }
                         }
-                        int endTime = WorldSavingSystem.MasochistModeReal ? 48 : 60;
+                        int endTime = ModeHandler.MasochistMode ? 48 : 60;
                         if (NPC.ai[2] > endTime)
                             NPC.ai[2] = 0;
 
@@ -373,7 +317,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
                         NPC.direction = NPC.spriteDirection = NPC.Center.X < body.Center.X ? 1 : -1;
 
-                        if (WorldSavingSystem.MasochistModeReal && NPC.ai[2] < 15)
+                        if (ModeHandler.MasochistMode && NPC.ai[2] < 15)
                             NPC.ai[2] = 15;
 
                         if (++NPC.ai[2] == 90)
@@ -396,7 +340,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                                     ModContent.ProjectileType<NatureDeathray>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f / 3), 0f, Main.myPlayer, ai0, NPC.whoAmI);
                             }
                         }
-                        int endTime = WorldSavingSystem.MasochistModeReal ? 250 : 330;
+                        int endTime = ModeHandler.MasochistMode ? 250 : 330;
                         if (++NPC.localAI[0] > endTime)
                         {
                             NPC.ai[0] = 0;
@@ -421,7 +365,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
         public override void ModifyIncomingHit(ref NPC.HitModifiers modifiers)
         {
-            modifiers.FinalDamage /= 3;
+            modifiers.FinalDamage /= 5;
         }
 
         private void Movement(Vector2 targetPos, float speedModifier, float cap = 12f)
@@ -454,15 +398,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                 NPC.velocity.X = cap * Math.Sign(NPC.velocity.X);
             if (Math.Abs(NPC.velocity.Y) > cap)
                 NPC.velocity.Y = cap * Math.Sign(NPC.velocity.Y);
-        }
-
-        public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
-        {
-            if (WorldSavingSystem.EternityMode)
-            {
-                target.AddBuff(BuffID.Frostburn, 300);
-                target.AddBuff(BuffID.OnFire, 300);
-            }
         }
 
         public override void HitEffect(NPC.HitInfo hit)
@@ -513,11 +448,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
         }
         public override void FindFrame(int frameHeight)
         {
-            /*int frameModifier = (int)NPC.ai[3];
-            if (frameModifier > 0)
-                frameModifier--;
-            frameModifier += 3;*/
-
             NPC.frame.Y = 0;
             if (!NPC.HasValidTarget)
                 NPC.frame.Y = frameHeight * 3;
@@ -607,10 +537,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
                 {
                     if (j == 0)
                         continue;
+                    const int sag = 50;
                     Vector2 distBetween = new(X(j, neckOrigin.X, (neckOrigin.X + connector.X) / 2, connector.X) -
                     X(j - chainsPerUse, neckOrigin.X, (neckOrigin.X + connector.X) / 2, connector.X),
-                    Y(j, neckOrigin.Y, neckOrigin.Y + 50, connector.Y) -
-                    Y(j - chainsPerUse, neckOrigin.Y, neckOrigin.Y + 50, connector.Y));
+                    Y(j, neckOrigin.Y, neckOrigin.Y + sag, connector.Y) -
+                    Y(j - chainsPerUse, neckOrigin.Y, neckOrigin.Y + sag, connector.Y));
                     if (distBetween.Length() > 36 && chainsPerUse > 0.01f)
                     {
                         chainsPerUse -= 0.01f;

@@ -1,10 +1,11 @@
 using FargowiltasSouls.Content.Bosses.Champions.Shadow;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
-using FargowiltasSouls.Content.Buffs.Masomode;
-using FargowiltasSouls.Content.Projectiles.Masomode;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Projectiles;
+using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Champions;
+using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Skeletron;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using System;
 using System.IO;
@@ -29,23 +30,23 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.SendExtraAI(npc, bitWriter, binaryWriter);
 
-            binaryWriter.Write7BitEncodedInt(AITimer);
-            binaryWriter.Write7BitEncodedInt(AttackTimer);
+            binaryWriter.Write(AITimer);
+            binaryWriter.Write(AttackTimer);
         }
 
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
         {
             base.ReceiveExtraAI(npc, bitReader, binaryReader);
 
-            AITimer = binaryReader.Read7BitEncodedInt();
-            AttackTimer = binaryReader.Read7BitEncodedInt();
+            AITimer = binaryReader.ReadInt32();
+            AttackTimer = binaryReader.ReadInt32();
         }
 
         public override void SetDefaults(NPC npc)
         {
             base.SetDefaults(npc);
 
-            npc.lifeMax /= 8;
+            npc.lifeMax = 1000;
         }
 
         public override void LoadSprites(NPC npc, bool recolor)
@@ -57,7 +58,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public override bool SafePreAI(NPC npc)
         {
-            npc.boss = true;
             return base.SafePreAI(npc);
         }
 
@@ -68,6 +68,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             EModeGlobalNPC.guardBoss = npc.whoAmI;
             npc.damage = npc.defDamage;
             npc.defense = npc.defDefense;
+            npc.lifeMax = 1000;
+            if (npc.life > npc.lifeMax)
+                npc.life = npc.lifeMax;
 
             while (npc.buffType[0] != 0)
             {
@@ -75,43 +78,17 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 npc.DelBuff(0);
             }
 
-            /*if (npc.velocity.Length() < 5f) //old spam bones and skulls code
-            {
-                npc.velocity.Normalize();
-                npc.velocity *= 5f;
-            }
-            if (--Counter < 0)
-            {
-                Counter = 60;
-                if (npc.HasPlayerTarget && FargoSoulsUtil.HostCheck)
-                {
-                    Vector2 speed = Main.player[npc.target].Center - npc.Center;
-                    speed.X += Main.rand.Next(-20, 21);
-                    speed.Y += Main.rand.Next(-20, 21);
-                    speed.Normalize();
-                    speed *= 3f;
-                    speed += npc.velocity * 2f;
-                    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, speed, ProjectileID.Skull, FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0, Main.myPlayer, -1f, 0);
-                }
-            }
-            if (++Counter2 > 6)
-            {
-                Counter2 = 0;
-                Vector2 speed = new Vector2(Main.rand.Next(-100, 101), Main.rand.Next(-100, 101));
-                speed.Normalize();
-                speed *= 6f;
-                speed += npc.velocity * 1.25f;
-                speed.Y -= Math.Abs(speed.X) * 0.2f;
-                if (FargoSoulsUtil.HostCheck)
-                    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, speed, ModContent.ProjectileType<SkeletronBone>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
-            }*/
-
             if (Main.LocalPlayer.active && !Main.LocalPlayer.dead && !Main.LocalPlayer.ghost && npc.Hitbox.Intersects(Main.LocalPlayer.Hitbox))
             {
                 Main.LocalPlayer.immune = false;
                 Main.LocalPlayer.immuneTime = 0;
                 Main.LocalPlayer.hurtCooldowns[0] = 0;
                 Main.LocalPlayer.hurtCooldowns[1] = 0;
+            }
+
+            if (npc.GetLifePercent() > 0.95f) //dont do anything at first so it doesnt do some bullshit when you accidentally spawn it and arent tryna fight it
+            {
+                return;
             }
 
             if (npc.HasValidTarget && npc.ai[1] == 2f) //while actually attacking
@@ -164,9 +141,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     if (FargoSoulsUtil.HostCheck)
                     {
                         Projectile.NewProjectile(npc.GetSource_FromThis(), Main.player[npc.target].Center, Vector2.UnitY,
-                                ModContent.ProjectileType<GuardianDeathraySmall>(), 0, 0f, Main.myPlayer, npc.target, -1f);
+                                ModContent.ProjectileType<BloomLine>(), 0, 0f, Main.myPlayer, 10, -1f, npc.target);
                         Projectile.NewProjectile(npc.GetSource_FromThis(), Main.player[npc.target].Center, -Vector2.UnitY,
-                                ModContent.ProjectileType<GuardianDeathraySmall>(), 0, 0f, Main.myPlayer, npc.target, -1f);
+                                ModContent.ProjectileType<BloomLine>(), 0, 0f, Main.myPlayer, 10, -1f, npc.target);
                     }
 
                     npc.netUpdate = true;
@@ -198,7 +175,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         if (FargoSoulsUtil.HostCheck)
                         {
                             Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, npc.SafeDirectionTo(Main.player[npc.target].Center).RotatedBy(Math.PI / 3 * i),
-                                ModContent.ProjectileType<GuardianDeathraySmall>(), 0, 0f, Main.myPlayer, -1f, npc.whoAmI);
+                                ModContent.ProjectileType<BloomLine>(), 0, 0f, Main.myPlayer, 10, npc.whoAmI);
                         }
                     }
 
@@ -240,11 +217,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         if (FargoSoulsUtil.HostCheck)
                         {
                             Projectile.NewProjectile(npc.GetSource_FromThis(), Main.player[npc.target].Center, Vector2.UnitX.RotatedBy(Math.PI / 2 * i),
-                                ModContent.ProjectileType<GuardianDeathraySmall>(), 0, 0f, Main.myPlayer, npc.target, -1f);
+                                ModContent.ProjectileType<BloomLine>(), 0, 0f, Main.myPlayer, 10, -1, npc.target);
                             Projectile.NewProjectile(npc.GetSource_FromThis(), Main.player[npc.target].Center + 160 * Vector2.UnitY.RotatedBy(Math.PI / 2 * i), Vector2.UnitX.RotatedBy(Math.PI / 2 * i),
-                                ModContent.ProjectileType<GuardianDeathraySmall>(), 0, 0f, Main.myPlayer, npc.target, -1f);
+                                ModContent.ProjectileType<BloomLine>(), 0, 0f, Main.myPlayer, 10, -1, npc.target);
                             Projectile.NewProjectile(npc.GetSource_FromThis(), Main.player[npc.target].Center + -160 * Vector2.UnitY.RotatedBy(Math.PI / 2 * i), Vector2.UnitX.RotatedBy(Math.PI / 2 * i),
-                                ModContent.ProjectileType<GuardianDeathraySmall>(), 0, 0f, Main.myPlayer, npc.target, -1f);
+                                ModContent.ProjectileType<BloomLine>(), 0, 0f, Main.myPlayer, 10, -1, npc.target);
                         }
                     }
 
@@ -286,7 +263,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                         if (FargoSoulsUtil.HostCheck)
                         {
                             Projectile.NewProjectile(npc.GetSource_FromThis(), Main.player[npc.target].Center, Vector2.UnitX.RotatedBy(Math.PI / 8 * i),
-                                ModContent.ProjectileType<GuardianDeathraySmall>(), 0, 0f, Main.myPlayer, npc.target, -1f);
+                                ModContent.ProjectileType<BloomLine>(), 0, 0f, Main.myPlayer, 10, -1, npc.target);
                         }
                     }
 
@@ -313,7 +290,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             else if (AITimer < 700) //mindless bone spray
             {
-                if (AITimer == 541)
+                //REMOVED
+                AITimer++;
+                /*if (AITimer == 541)
                 {
                     if (FargoSoulsUtil.HostCheck)
                     {
@@ -348,7 +327,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     speed.Y -= Math.Abs(speed.X) * 0.2f;
                     if (FargoSoulsUtil.HostCheck)
                         Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, speed, ModContent.ProjectileType<SkeletronBone>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 4f / 20), 0f, Main.myPlayer);
-                }
+                }*/
             }
             else if (AITimer < 820) //fuck everywhere except where you're standing
             {
@@ -371,7 +350,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 if (FargoSoulsUtil.HostCheck)
                                 {
                                     Projectile.NewProjectile(npc.GetSource_FromThis(), spawnPos, baseVel.RotatedBy(MathHelper.ToRadians(10) * j * k),
-                                        ModContent.ProjectileType<GuardianDeathraySmall>(), 0, 0f, Main.myPlayer, npc.target, -1f);
+                                        ModContent.ProjectileType<BloomLine>(), 0, 0f, Main.myPlayer, 10, -1, npc.target);
                                 }
                             }
                         }
@@ -422,12 +401,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            target.AddBuff(ModContent.BuffType<GodEaterBuff>(), 420);
-            target.AddBuff(ModContent.BuffType<FlamesoftheUniverseBuff>(), 420);
             target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 420);
-
-            //target.immune = false; //handled by special checks in ai
-            //target.immuneTime = 0;
         }
 
         public override void ModifyIncomingHit(NPC npc, ref NPC.HitModifiers modifiers)

@@ -1,5 +1,4 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
+﻿using Microsoft.Xna.Framework.Graphics;
 using System.Linq;
 using Terraria;
 using Terraria.ID;
@@ -9,12 +8,8 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
 {
     public class PlasmaProj : ModProjectile
     {
-
         public override void SetStaticDefaults()
         {
-
-            // DisplayName.SetDefault("Plasma Bolt");
-            //DisplayName.AddTranslation(GameCulture.Chinese, "等离子束");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 10;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
             ProjectileID.Sets.MinionShot[Projectile.type] = true;
@@ -28,7 +23,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
         {
             Projectile.width = 5;
             Projectile.height = 5;
-            Projectile.aiStyle = 1;
+            Projectile.aiStyle = ProjAIStyleID.Arrow;
             AIType = ProjectileID.SaucerLaser;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Summon;
@@ -55,8 +50,8 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            target.AddBuff(BuffID.WitheredArmor, 600);
             target.AddBuff(BuffID.Electrified, 600);
+            target.AddBuff(BuffID.RainbowWhipNPCDebuff, 60);
         }
 
         public override bool PreDraw(ref Color lightColor)

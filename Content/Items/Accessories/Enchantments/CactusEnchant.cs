@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.Projectiles.Souls;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Microsoft.Xna.Framework;
@@ -27,16 +28,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.FargoSouls().CactusImmune = true;
             player.AddEffect<CactusEffect>(Item);
-        }
-        public override void UpdateInventory(Player player)
-        {
-            player.FargoSouls().CactusImmune = true;
-        }
-        public override void UpdateVanity(Player player)
-        {
-            player.FargoSouls().CactusImmune = true;
         }
 
         public override void AddRecipes()
@@ -45,11 +37,18 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ItemID.CactusHelmet)
                 .AddIngredient(ItemID.CactusBreastplate)
                 .AddIngredient(ItemID.CactusLeggings)
+                .AddIngredient(ItemID.CactusSword)
+                .AddIngredient(ItemID.PinkPricklyPear)
                 .AddIngredient(ItemID.Waterleaf)
-                .AddIngredient(ItemID.Flounder)
-                .AddIngredient(ItemID.SecretoftheSands)
-                .AddTile(TileID.DemonAltar)
+                .AddTile<EnchantedTreeSheet>()
                 .Register();
+        }
+        public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
+        {
+            damageClass = DamageClass.Generic;
+            tooltipColor = null;
+            scaling = null;
+            return CactusEffect.BaseDamage(Main.LocalPlayer);
         }
     }
 
@@ -62,58 +61,48 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
         public override void PostUpdateEquips(Player player)
         {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-
-            if (modPlayer.CactusProcCD > 0)
-            {
-                modPlayer.CactusProcCD--;
-            }
+            player.IncrementCooldownTowards<CactusEffect>(-1, 0);
         }
 
         public override void TryAdditionalAttacks(Player player, int damage, DamageClass damageType)
         {
-            if (player.whoAmI != Main.myPlayer)
+            if (player.whoAmI != Main.myPlayer || !HasEffectEnchant(player))
                 return;
 
             FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.CactusProcCD == 0)
+            if (player.GetCooldown<CactusEffect>() == 0)
             {
                 CactusSpray(player, player.Center);
-                modPlayer.CactusProcCD = 15;
+                player.SetCooldown<CactusEffect>(20);
             }
         }
         public static void CactusProc(NPC npc, Player player)
         {
             CactusSpray(player, npc.Center);
         }
-
+        public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, player.FargoSouls().ForceEffect<CactusEnchant>() ? 40 : 10);
         private static void CactusSpray(Player player, Vector2 position)
         {
-            int dmg = 20;
-            int numNeedles = 8;
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.ForceEffect<CactusEnchant>())
-            {
-                dmg = 75;
-                numNeedles = 16;
-            }
-
+            int numNeedles = player.FargoSouls().ForceEffect<CactusEnchant>() ? Main.rand.Next(10, 17) : Main.rand.Next(5, 9);
+            int range = player.FargoSouls().ForceEffect<CactusEnchant>() ? 8 : 4;
+            float rngrot = Main.rand.NextFloat(0, MathHelper.TwoPi);
+            float arc = MathHelper.TwoPi / numNeedles;
+            int enID = FargoSoulsUtil.FindClosestHostileNPC(position, 150, true, false, false);
+            NPC? closestEnemy = enID.IsWithinBounds(Main.maxNPCs) ? Main.npc[enID] : null;
             for (int i = 0; i < numNeedles; i++)
             {
-                int p = Projectile.NewProjectile(player.GetSource_EffectItem<CactusEffect>(), position, Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi) * 4, ModContent.ProjectileType<CactusNeedle>(), FargoSoulsUtil.HighestDamageTypeScaling(player, dmg), 5f);
-                if (p != Main.maxProjectiles)
+                Vector2 vel = Vector2.UnitX.RotatedBy((arc * i) + Main.rand.NextFloat(-0.1f, 0.1f)).RotatedBy(rngrot) * (range + Main.rand.NextFloat(-0.5f, 0.5f));
+                if (closestEnemy != null)
                 {
-                    Projectile proj = Main.projectile[p];
-                    if (proj != null && proj.active)
+                    Vector2 toEnemy = position.DirectionTo(closestEnemy.Center);
+                    if (FargoSoulsUtil.RotationDifferenceAbs(vel, toEnemy) < arc / 2)
                     {
-                        proj.FargoSouls().CanSplit = false;
-
-                        proj.ai[0] = 1; //these needles can inflict enemies with needled
+                        vel = toEnemy * vel.Length();
+                        closestEnemy = null; // only aim one spike
                     }
-
                 }
+                Projectile.NewProjectile(player.GetSource_EffectItem<CactusEffect>(), position, vel, ModContent.ProjectileType<CactusNeedle>(), BaseDamage(player), 5f, ai0: 1);
             }
         }
     }
-
 }

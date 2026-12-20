@@ -1,4 +1,3 @@
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -13,7 +12,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Nature Cloud");
             Main.projFrames[Projectile.type] = 4;
         }
 
@@ -25,8 +23,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             Projectile.hostile = true;
             Projectile.timeLeft = 40;
             Projectile.tileCollide = false;
-
-            CooldownSlot = 1;
+            Projectile.alpha = 255;
+            CooldownSlot = ImmunityCooldownID.Bosses;
 
             Projectile.scale = 1.5f;
         }
@@ -38,15 +36,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
 
         public override void AI()
         {
-            Lighting.AddLight(Projectile.Center, 0.5f, 0.75f, 1f);
-
             Projectile.rotation = Projectile.rotation + Projectile.velocity.X * 0.02f;
-            if (++Projectile.frameCounter > 4)
-            {
-                Projectile.frameCounter = 0;
-                if (++Projectile.frame > 3)
-                    Projectile.frame = 0;
-            }
+            Projectile.Animate(4);
+
+            if (Projectile.Opacity < 1f)
+                Projectile.Opacity += 0.1f;
         }
 
         public override void OnKill(int timeLeft)
@@ -57,13 +51,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             }
         }
 
-        public override void OnHitPlayer(Player target, Player.HurtInfo info)
-        {
-            target.AddBuff(BuffID.Wet, 300);
-            if (WorldSavingSystem.EternityMode)
-                target.AddBuff(BuffID.Frostburn, 300);
-        }
-
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture = Projectile.GetTexture();
@@ -72,16 +59,17 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
             SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
 
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             for (int j = 0; j < 12; j++)
             {
                 Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 2f * Projectile.scale;
                 Color glowColor = Color.Gray;
 
-                Main.EntitySpriteDraw(texture, drawPos + afterimageOffset, frame, Projectile.GetAlpha(glowColor), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
+                Main.EntitySpriteDraw(texture, drawPos + afterimageOffset, frame, Projectile.GetAlpha(glowColor * Projectile.Opacity), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
             }
             Main.spriteBatch.ResetToDefault();
-            Main.EntitySpriteDraw(texture, drawPos, frame, Projectile.GetAlpha(Color.White), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
+            Main.EntitySpriteDraw(texture, drawPos, frame, Projectile.GetAlpha(Color.White * Projectile.Opacity), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
             return false;
         }
     }

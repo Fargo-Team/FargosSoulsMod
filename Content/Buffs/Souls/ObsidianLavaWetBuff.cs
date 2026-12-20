@@ -1,14 +1,14 @@
-﻿using Terraria;
+﻿ 
+using Terraria;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Buffs.Souls
 {
     public class ObsidianLavaWetBuff : ModBuff
     {
+        public override string Texture => FargoTexture.Content.Buffs.Souls.ObsidianLavaWetBuff.KEY;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Lava Wet");
-            // Description.SetDefault("You are dripping lava");
             Main.buffNoSave[Type] = true;
         }
 

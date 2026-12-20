@@ -1,9 +1,9 @@
 ﻿using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
-using FargowiltasSouls.Content.Buffs.Masomode;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
-using FargowiltasSouls.Content.Items.Armor;
-using FargowiltasSouls.Content.Items.Placables.Relics;
+using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
+using FargowiltasSouls.Content.Items.Vanity.Masks;
 using FargowiltasSouls.Content.Projectiles;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules;
 using FargowiltasSouls.Core.Systems;
@@ -24,31 +24,25 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
     {
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Champion of Timber");
-            //DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "木英灵");
             Main.npcFrameCount[NPC.type] = 3;
             NPCID.Sets.TrailCacheLength[NPC.type] = 8;
             NPCID.Sets.TrailingMode[NPC.type] = 1;
             NPC.AddDebuffImmunities(
             [
                 BuffID.Confused,
-                    BuffID.Chilled,
-                    BuffID.OnFire,
-                    BuffID.Suffocation,
-                    ModContent.BuffType<LethargicBuff>(),
-                    ModContent.BuffType<ClippedWingsBuff>()
+                    BuffID.OnFire
             ]);
 
-            this.ExcludeFromBestiary();
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
         }
 
         public override void SetDefaults()
         {
             NPC.width = 100;
             NPC.height = 100;
-            NPC.damage = 140;
+            NPC.damage = 130;
             NPC.defense = 50;
-            NPC.lifeMax = 160000;
+            NPC.lifeMax = 100000;
             NPC.HitSound = SoundID.NPCHit7;
             NPC.DeathSound = SoundID.NPCDeath1;
             NPC.noGravity = true;
@@ -57,11 +51,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
             NPC.lavaImmune = true;
             NPC.aiStyle = -1;
             NPC.value = Item.buyPrice(1);
-            NPC.boss = true;
-
-            Music = ModLoader.TryGetMod("FargowiltasMusic", out Mod musicMod)
-                ? MusicLoader.GetMusicSlot(musicMod, "Assets/Music/Champions") : MusicID.OtherworldlyBoss1;
-            SceneEffectPriority = SceneEffectPriority.BossLow;
         }
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
@@ -72,7 +61,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 
         public override bool CanHitPlayer(Player target, ref int CooldownSlot)
         {
-            CooldownSlot = 1;
+            CooldownSlot = ImmunityCooldownID.Bosses;
 
             if (noHurt)
                 return false;
@@ -160,8 +149,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                         NPC.velocity *= 0.9f;
                     }
 
-                    int startRain = WorldSavingSystem.MasochistModeReal ? 120 : 150;
-                    int endRain = WorldSavingSystem.MasochistModeReal ? 270 : 300;
+                    int startRain = ModeHandler.MasochistMode ? 120 : 150;
+                    int endRain = ModeHandler.MasochistMode ? 270 : 300;
 
                     if (++NPC.ai[1] < startRain)
                     {
@@ -242,7 +231,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 
                         const int snowballThreshold = 2;
 
-                        if (NPC.ai[3] > snowballThreshold && WorldSavingSystem.EternityMode) //snowball shotgun
+                        if (NPC.ai[3] > snowballThreshold && ModeHandler.EternityMode) //snowball shotgun
                         {
                             bool feedbackFX = NPC.ai[2] == 1;
 
@@ -286,9 +275,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                                 NPC.ai[2] = 0;
                                 NPC.ai[3]++;
                                 const float gravity = 0.2f;
-                                float time = WorldSavingSystem.MasochistModeReal ? 40f : 30f;
+                                float time = ModeHandler.MasochistMode ? 40f : 30f;
                                 Vector2 distance = player.Center - NPC.Center;
-                                if (WorldSavingSystem.MasochistModeReal)
+                                if (ModeHandler.MasochistMode)
                                     distance.X += player.velocity.X * time;
                                 distance.X /= time;
                                 distance.Y = distance.Y / time - 0.5f * gravity * time;
@@ -322,73 +311,21 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                     NPC.ai[1] = 0;
                     NPC.ai[2] = 0;
                     NPC.ai[3] = 0;
-                    /*
-                    targetPos = player.Center + NPC.DirectionFrom(player.Center) * 300;
-                    if (targetPos.Y > player.position.Y - 100)
-                        targetPos.Y = player.position.Y - 100;
-                    if (NPC.Distance(targetPos) > 50)
-                        Movement(targetPos, 0.1f, 12f);
-
-                    if (--NPC.ai[2] < 0)
-                    {
-                        NPC.ai[2] = 70;
-
-                        if (NPC.ai[1] < 300)
-                        {
-                            for (int i = 0; i < 5; i++) //spawn trees
-                            {
-                                Vector2 spawnPos = player.Center;
-                                spawnPos.X += Main.rand.NextFloat(-1500, 1500) + player.velocity.X * 75;
-                                spawnPos.Y -= Main.rand.NextFloat(300);
-                                for (int j = 0; j < 100; j++) //go down until solid tile found
-                                {
-                                    Tile tile = Main.tile[(int)spawnPos.X / 16, (int)spawnPos.Y / 16];
-                                    if (tile == null)
-                                        tile = new Tile();
-                                    if (tile.HasUnactuatedTile && (Main.tileSolid[tile.TileType] || Main.tileSolidTop[tile.TileType]))
-                                        break;
-                                    spawnPos.Y += 16;
-                                }
-                                for (int j = 0; j < 50; j++) //go up until non-solid tile found
-                                {
-                                    Tile tile = Main.tile[(int)spawnPos.X / 16, (int)spawnPos.Y / 16];
-                                    if (tile == null)
-                                        tile = new Tile();
-                                    if (!(tile.HasUnactuatedTile && (Main.tileSolid[tile.TileType] || Main.tileSolidTop[tile.TileType])))
-                                        break;
-                                    spawnPos.Y -= 16;
-                                }
-
-                                const float gravity = 0.2f;
-                                float time = 90f;
-                                Vector2 distance = spawnPos - NPC.Center;
-                                distance.X /= time;
-                                distance.Y = distance.Y / time - 0.5f * gravity * time;
-                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, distance, ModContent.ProjectileType<TimberTreeAcorn>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.target);
-                            }
-                        }
-                    }
-
-                    if (++NPC.ai[1] > 390)
-                    {
-                        NPC.TargetClosest();
-                        NPC.ai[0]++;
-                        NPC.ai[1] = 0;
-                        NPC.ai[2] = 0;
-                        NPC.ai[3] = 0;
-                        NPC.netUpdate = true;
-                    }
-                    */
                     break;
 
                 case 6:
-                    if (!WorldSavingSystem.MasochistModeReal)
+                    if (!ModeHandler.MasochistMode)
                         NPC.ai[1] -= 0.5f; //more time to kill lesser squrrls
                     goto case 0;
 
                 case 7: //chains
                     {
-                        noHurt = true;
+                        // removed attack
+                        NPC.ai[0] += 2;
+                        NPC.ai[1] = 0;
+                        NPC.ai[2] = 0;
+                        NPC.ai[3] = 0;
+                        /*noHurt = true;
 
                         int noMoreChainsTime = 240;
                         int endlag = 60;
@@ -396,7 +333,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                         if (NPC.ai[1] < noMoreChainsTime)
                         {
                             NPC.position += (player.position - player.oldPosition) / 2;
-                            if (WorldSavingSystem.EternityMode)
+                            if (ModeHandler.EternityMode)
                             {
                                 targetPos = player.Center + 150 * NPC.DirectionFrom(player.Center).RotatedBy(MathHelper.ToRadians(10));
                                 NPC.velocity = NPC.SafeDirectionTo(targetPos) * NPC.velocity.Length();
@@ -438,7 +375,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                             NPC.ai[2] = 0;
                             NPC.ai[3] = 0;
                             NPC.netUpdate = true;
-                        }
+                        }*/
                     }
                     break;
 
@@ -475,7 +412,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                 case 13:
                     goto case 0;
 
-                case 14: //noah snowballs or SQURRL MASSACRE
+                case 14: //SQURRL MASSACRE
                     {
                         if (++NPC.ai[3] < 180) //ensure correct positioning
                         {
@@ -492,29 +429,49 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 
                         int attackInterval = 6;
 
-                        if (WorldSavingSystem.MasochistModeReal)
+                        //kamikaze squrrl streams
+                        targetPos = player.Center;
+                        targetPos.X += NPC.Center.X < player.Center.X ? -200 : 200;
+                        targetPos.Y -= 200;
+                        Movement(targetPos, 0.25f, 32f);
+
+                        NPC.velocity *= 0.9f;
+
+                        NPC.ai[1]++;
+
+                        int end = ModeHandler.MasochistMode ? 180 : 240;
+
+                        if (NPC.ai[1] % attackInterval == 0)
                         {
-                            targetPos = player.Center;
-                            targetPos.X += player.velocity.X * 45f;
-                            targetPos.Y -= 200;
-                            Movement(targetPos, 0.5f, 32f);
+                            Vector2 basePos = new(NPC.Center.X, Main.player[NPC.target].Center.Y);
 
-                            if (++NPC.ai[2] > 5 && NPC.ai[1] < 420)
+                            const int max = 3;
+                            for (int i = -max; i <= max; i++)
                             {
-                                NPC.ai[2] = 0;
+                                int timeFactor = Math.Abs(i) + 1; //delayed appearance, outers start faster
+                                if (NPC.ai[1] * timeFactor < 60)
+                                    continue;
 
-                                if (FargoSoulsUtil.HostCheck)
+                                Vector2 target = basePos;
+
+                                if (i != 0)
                                 {
-                                    int damage = NPC.ai[1] > 120 ? FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage, 4f / 4) : 0;
-                                    for (int i = -2; i <= 2; i++)
-                                    {
-                                        Vector2 speed = new(5f * i, -20f);
-                                        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, speed, ModContent.ProjectileType<TimberSnowball2>(), damage, 0f, Main.myPlayer, NPC.target, NPC.whoAmI);
-                                    }
-                                }
-                            }
+                                    target.X += 16 * 15 * i; //final spacing at end of attack
 
-                            if (++NPC.ai[1] > 510)
+                                    float ratio = 1f - NPC.ai[1] / end;
+                                    target.X += 1200f * i / 2 * ratio;
+                                }
+
+                                ShootSquirrelAt(target); //streams start aiming far out, then move inwards
+                            }
+                        }
+
+                        if (NPC.ai[1] > end)
+                        {
+                            if (NPC.ai[1] > end + attackInterval)
+                                NPC.ai[1] -= attackInterval;
+
+                            if (++NPC.ai[2] > 60)
                             {
                                 NPC.TargetClosest();
                                 NPC.ai[0]++;
@@ -522,60 +479,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                                 NPC.ai[2] = 0;
                                 NPC.ai[3] = 0;
                                 NPC.netUpdate = true;
-                            }
-                        }
-                        else //kamikaze squrrl streams
-                        {
-                            targetPos = player.Center;
-                            targetPos.X += NPC.Center.X < player.Center.X ? -200 : 200;
-                            targetPos.Y -= 200;
-                            Movement(targetPos, 0.25f, 32f);
-
-                            NPC.velocity *= 0.9f;
-
-                            NPC.ai[1]++;
-
-                            int end = WorldSavingSystem.MasochistModeReal ? 180 : 240;
-
-                            if (NPC.ai[1] % attackInterval == 0)
-                            {
-                                Vector2 basePos = new(NPC.Center.X, Main.player[NPC.target].Center.Y);
-
-                                const int max = 3;
-                                for (int i = -max; i <= max; i++)
-                                {
-                                    int timeFactor = Math.Abs(i) + 1; //delayed appearance, outers start faster
-                                    if (NPC.ai[1] * timeFactor < 60)
-                                        continue;
-
-                                    Vector2 target = basePos;
-
-                                    if (i != 0)
-                                    {
-                                        target.X += 16 * 15 * i; //final spacing at end of attack
-
-                                        float ratio = 1f - NPC.ai[1] / end;
-                                        target.X += 1200f * i / 2 * ratio;
-                                    }
-
-                                    ShootSquirrelAt(target); //streams start aiming far out, then move inwards
-                                }
-                            }
-
-                            if (NPC.ai[1] > end)
-                            {
-                                if (NPC.ai[1] > end + attackInterval)
-                                    NPC.ai[1] -= attackInterval;
-
-                                if (++NPC.ai[2] > 60)
-                                {
-                                    NPC.TargetClosest();
-                                    NPC.ai[0]++;
-                                    NPC.ai[1] = 0;
-                                    NPC.ai[2] = 0;
-                                    NPC.ai[3] = 0;
-                                    NPC.netUpdate = true;
-                                }
                             }
                         }
                     }
@@ -624,7 +527,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
             float gravity = 0.6f;
             const float origTime = 75;
             float time = 60;
-            if (WorldSavingSystem.MasochistModeReal)
+            if (ModeHandler.MasochistMode)
                 time /= 2;
 
             gravity *= origTime / time;
@@ -655,12 +558,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
             }
         }
 
-        public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
-        {
-            if (WorldSavingSystem.EternityMode)
-                target.AddBuff(ModContent.BuffType<GuiltyBuff>(), 600);
-        }
-
         public override void HitEffect(NPC.HitInfo hit)
         {
             if (NPC.life <= 0)
@@ -682,7 +579,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
             }
         }
 
-        public override void BossLoot(ref string name, ref int potionType)
+        public override void BossLoot(ref int potionType)
         {
             potionType = ItemID.SuperHealingPotion;
         }
@@ -710,9 +607,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
         {
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value;
             Texture2D texture2D15 = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/Champions/Timber/TimberChampionHead_Glow", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
-            //int num156 = Terraria.GameContent.TextureAssets.Npc[NPC.type].Value.Height / Main.npcFrameCount[NPC.type]; //ypos of lower right corner of sprite to draw
-            //int y3 = num156 * NPC.frame.Y; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = NPC.frame;//new Rectangle(0, y3, texture2D13.Width, num156);
+            Rectangle rectangle = NPC.frame;
             Vector2 origin2 = rectangle.Size() / 2f;
 
             SpriteEffects effects = NPC.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
@@ -725,17 +620,17 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                 Color color27 = color26 * 0.4f;
                 float fade = (float)(NPCID.Sets.TrailCacheLength[NPC.type] - i) / NPCID.Sets.TrailCacheLength[NPC.type];
                 color27 *= fade * fade;
-                int max0 = (int)i - 1;//Math.Max((int)i - 1, 0);
+                int max0 = (int)i - 1;
                 if (max0 < 0)
                     continue;
                 float num165 = NPC.rotation;
                 Vector2 center = Vector2.Lerp(NPC.oldPos[(int)i], NPC.oldPos[max0], 1 - i % 1);
                 center += NPC.Size / 2;
-                Main.EntitySpriteDraw(texture2D13, center - screenPos + new Vector2(0, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, NPC.scale, effects, 0);
+                Main.EntitySpriteDraw(texture2D13, center - screenPos + new Vector2(0, NPC.gfxOffY), new Rectangle?(rectangle), color27, num165, origin2, NPC.scale, effects, 0);
             }
 
-            Main.EntitySpriteDraw(texture2D13, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), NPC.GetAlpha(drawColor), NPC.rotation, origin2, NPC.scale, effects, 0);
-            Main.EntitySpriteDraw(texture2D15, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Color.White, NPC.rotation, origin2, NPC.scale, effects, 0);
+            Main.EntitySpriteDraw(texture2D13, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Rectangle?(rectangle), NPC.GetAlpha(drawColor), NPC.rotation, origin2, NPC.scale, effects, 0);
+            Main.EntitySpriteDraw(texture2D15, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Rectangle?(rectangle), Color.White, NPC.rotation, origin2, NPC.scale, effects, 0);
             return false;
         }
     }

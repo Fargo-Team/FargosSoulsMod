@@ -1,24 +1,19 @@
-﻿using FargowiltasSouls.Content.Buffs.Boss;
-using FargowiltasSouls.Content.Buffs.Masomode;
-using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
+﻿
+using FargowiltasSouls.Content.Buffs.Boss;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using System;
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantFishronRitual : ModProjectile
     {
-        public override string Texture => "FargowiltasSouls/Content/Projectiles/Masomode/FishronRitual";
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.DukeFishron.FishronRitual.KEY;
 
         private const int safeRange = 150;
-
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Fish Nuke");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 320;
@@ -29,7 +24,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             Projectile.timeLeft = 600;
             Projectile.alpha = 255;
             Projectile.penetrate = -1;
-            CooldownSlot = -1;
+            CooldownSlot = ImmunityCooldownID.Bosses;
 
             Projectile.FargoSouls().GrazeCheck =
                 projectile =>
@@ -91,22 +86,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             Projectile.scale = 1f - Projectile.alpha / 255f;
             Projectile.rotation += (float)Math.PI / 70f;
 
-            /*int num1 = (300 - Projectile.timeLeft) / 60;
-            float num2 = Projectile.scale * 0.4f;
-            float num3 = Main.rand.Next(1, 3);
-            Vector2 vector2 = new Vector2(Main.rand.Next(-10, 11), Main.rand.Next(-10, 11));
-            vector2.Normalize();
-            int index2 = Dust.NewDust(Projectile.Center, 0, 0, 135, 0f, 0f, 100, new Color(), 2f);
-            Main.dust[index2].noGravity = true;
-            Main.dust[index2].noLight = true;
-            Main.dust[index2].velocity = vector2 * num3;
-            if (Main.rand.NextBool())
-            {
-                Main.dust[index2].velocity *= 2f;
-                Main.dust[index2].scale += 0.5f;
-            }
-            Main.dust[index2].fadeIn = 2f;*/
-
             Lighting.AddLight(Projectile.Center, 0.4f, 0.9f, 1.1f);
 
             if (Projectile.FargoSouls().GrazeCD > 10)
@@ -115,14 +94,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
-            {
-                target.FargoSouls().MaxLifeReduction += 100;
-                target.AddBuff(ModContent.BuffType<OceanicMaulBuff>(), 5400);
+            target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
-            }
-            target.AddBuff(ModContent.BuffType<MutantNibbleBuff>(), 900);
-            target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 900);
         }
 
         public override Color? GetAlpha(Color lightColor)

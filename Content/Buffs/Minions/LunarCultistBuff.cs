@@ -1,6 +1,5 @@
-﻿using FargowiltasSouls.Content.Projectiles.Minions;
-
-using Microsoft.Xna.Framework;
+﻿
+using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -8,14 +7,11 @@ namespace FargowiltasSouls.Content.Buffs.Minions
 {
     public class LunarCultistBuff : ModBuff
     {
+        public override string Texture => FargoTexture.Content.Buffs.Minions.LunarCultistBuff.KEY;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Lunar Cultist");
-            // Description.SetDefault("The Lunar Cultist will protect you");
             Main.buffNoTimeDisplay[Type] = true;
             Main.buffNoSave[Type] = true;
-            //DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "拜月教徒");
-            //Description.AddTranslation((int)GameCulture.CultureName.Chinese, "拜月教徒将会保护你");
         }
 
         public override void Update(Player player, ref int buffIndex)

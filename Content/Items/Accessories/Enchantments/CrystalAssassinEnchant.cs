@@ -1,14 +1,9 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Buffs.Souls;
-using FargowiltasSouls.Content.Projectiles.Souls;
-using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.ModPlayers;
 using FargowiltasSouls.Core.Systems;
 using FargowiltasSouls.Core.Toggler.Content;
-using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.ID;
@@ -43,12 +38,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             modPlayer.CrystalEnchantActive = true;
 
-            //cooldown
-            if (modPlayer.SmokeBombCD != 0)
-            {
-                modPlayer.SmokeBombCD--;
-            }
-
             player.AddEffect<CrystalAssassinDash>(item);
             player.AddEffect<CrystalDiagonalDash>(item);
         }
@@ -60,10 +49,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ItemID.CrystalNinjaChestplate)
                 .AddIngredient(ItemID.CrystalNinjaLeggings)
                 .AddIngredient(ItemID.FlyingKnife)
-                .AddIngredient(ItemID.UnicornonaStick)
+                .AddIngredient(ItemID.BlessedApple)
                 .AddIngredient(ItemID.SmokeBomb, 50)
 
-                .AddTile(TileID.CrystalBall)
+                .AddTile<EnchantedTreeSheet>()
                 .Register();
         }
     }
@@ -71,14 +60,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
     {
         public override Header ToggleHeader => Header.GetHeader<ShadowHeader>();
         public override int ToggleItemType => ModContent.ItemType<CrystalAssassinEnchant>();
-        public override bool MutantsPresenceAffects => true;
         public static void AddDash(Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
             modPlayer.FargoDash = DashManager.DashType.Crystal;
             if (player.HasEffect<CrystalDiagonalDash>())
                 modPlayer.CrystalAssassinDiagonal = true;
-            modPlayer.HasDash = true;
         }
         public static void CrystalDash(Player player, int direction)
         {
@@ -129,36 +116,37 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         }
         public static void WhileDashing(Player player)
         {
-            Particle bub = new SparkParticle(player.position + new Vector2(Main.rand.Next(0, player.width), Main.rand.Next(0, player.height)), -(player.velocity * 0.1f), Color.DeepPink, 0.5f, 10, true, Color.Pink);
-            bub.Spawn();
+            SparkParticleEmitter.SpawnSparkWithBloom(new()
+            {
+                SpawnPosition = player.position + new Vector2(Main.rand.Next(0, player.width), Main.rand.Next(0, player.height)),
+                Velocity = -(player.velocity * 0.1f),
+                DrawColor = Color.DeepPink,
+                Scale = new(0.5f),
+                Lifetime = 10
+            }, Color.Pink);
 
             player.velocity *= 0.95f;
             if (player.FargoSouls().CrystalAssassinDiagonal)
             {
                 if (player.velocity.Y == 0)
-                    player.FargoSouls().CoyoteTime = 30;
-                if (player.FargoSouls().CoyoteTime > 0 && player.controlJump)
+                    player.SetCooldown<CrystalAssassinDash>(30);
+                if (player.GetCooldown<CrystalAssassinDash>() > 0 && player.controlJump)
                 {
-                    player.FargoSouls().CoyoteTime = 0;
+                    player.SetCooldown<CrystalAssassinDash>(0);
                     if (player.velocity.X > 0 || player.velocity.X < 0)
                     {
                         player.velocity.X = Math.Sign(player.velocity.X) * 30;
                         player.velocity.Y = -10;
-                        if (player.FargoSouls().CrystalDashFirstStrikeCD <= 0 && player.HasEffect<CrystalAssassinDash>())
-                        {
+                        if (player.HasEffect<CrystalAssassinDash>())
                             player.AddBuff(ModContent.BuffType<FirstStrikeBuff>(), 60);
-                            int cd = player.ForceEffect<CrystalDiagonalDash>() ? 5 : 10;
-                            player.FargoSouls().CrystalDashFirstStrikeCD = 60 * cd;
-                        }
                     }
                 }
-            } 
+            }
         }
     }
     public class CrystalDiagonalDash : AccessoryEffect
     {
         public override Header ToggleHeader => Header.GetHeader<ShadowHeader>();
         public override int ToggleItemType => ModContent.ItemType<CrystalAssassinEnchant>();
-        public override bool MutantsPresenceAffects => true;
     }
 }

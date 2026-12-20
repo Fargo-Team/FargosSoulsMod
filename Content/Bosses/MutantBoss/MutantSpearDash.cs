@@ -1,9 +1,11 @@
 ﻿using FargowiltasSouls.Assets.Sounds;
+
 using FargowiltasSouls.Content.Buffs.Boss;
-using FargowiltasSouls.Content.Buffs.Masomode;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using System;
 using System.IO;
 using Terraria;
@@ -26,9 +28,10 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         protected void TryLifeSteal(Vector2 pos, int playerWhoAmI)
         {
-            if (WorldSavingSystem.MasochistModeReal && npc is NPC)
+            if (ModeHandler.MasochistMode && npc is NPC)
             {
-                int totalHealPerHit = npc.lifeMax / 100 * 5;
+                float healPercent = npc.localAI[3] <= 1 ? 2.5f : 5f;
+                int totalHealPerHit = (int)(npc.lifeMax * healPercent / 100);
 
                 const int max = 20;
                 for (int i = 0; i < max; i++)
@@ -52,15 +55,17 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
     public class MutantSpearDash : MutantSpearAttack
     {
-        public override string Texture => FargoSoulsUtil.AprilFools ?
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantSpear_April" :
-            "FargowiltasSouls/Content/Projectiles/BossWeapons/Penetrator";
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.FinalUpgrades.Penetrator.KEY;
+        private static Asset<Texture2D> MutantSpear_Glow;
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("The Penetrator");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+            if (!Main.dedServ)
+            {
+                MutantSpear_Glow = FargoTexture.Content.Bosses.MutantBoss.MutantSpearThrow_Glow.Asset;
+            }
         }
 
         public override void SetDefaults()
@@ -73,7 +78,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.alpha = 0;
-            CooldownSlot = 1;
+            CooldownSlot = ImmunityCooldownID.Bosses;
             Projectile.FargoSouls().TimeFreezeImmune = true;
             Projectile.FargoSouls().DeletionImmuneRank = 2;
         }
@@ -103,22 +108,28 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void SendExtraAI(BinaryWriter writer)
         {
-            writer.Write7BitEncodedInt(npc is NPC ? npc.whoAmI : -1);
+            writer.Write(npc is NPC ? npc.whoAmI : -1);
         }
 
         public override void ReceiveExtraAI(BinaryReader reader)
         {
-            npc = FargoSoulsUtil.NPCExists(reader.Read7BitEncodedInt());
+            npc = FargoSoulsUtil.NPCExists(reader.ReadInt32());
         }
 
         float scaletimer;
+        public ref float Variant => ref Projectile.ai[2];
         public override void AI()
         {
+            if (Variant != 0)
+            {
+                if (Projectile.timeLeft > Variant)
+                    Projectile.timeLeft = (int)Variant;
+            }
             if (Projectile.localAI[1] == 0f)
             {
                 Projectile.localAI[1] = 1f;
-                if (!WorldSavingSystem.masochistModeReal)
-                {   
+                if (!ModeHandler.MasochistMode || Variant > 0)
+                {
                     //bullshit to make it play the maso sound on the final throw of predictives
                     if (Projectile.ai[1] != -2)
                     {
@@ -130,59 +141,68 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     }
 
                 }
-                else 
+                else
                 {
                     SoundEngine.PlaySound(FargosSoundRegistry.PenetratorExplosion, Projectile.Center);
                 }
             }
 
             NPC mutant = Main.npc[(int)Projectile.ai[0]];
-            if (mutant.active && mutant.type == ModContent.NPCType<MutantBoss>() && (mutant.ai[0] == 6 || mutant.ai[0] == 15 || mutant.ai[0] == 23))
+            if (mutant.active && mutant.type == ModContent.NPCType<MutantBoss>() && (Variant != 0 || mutant.ai[0] == 6 || mutant.ai[0] == 15 || mutant.ai[0] == 23))
             {
                 Projectile.velocity = Vector2.Normalize(mutant.velocity);
                 Projectile.position -= Projectile.velocity;
                 Projectile.rotation = mutant.velocity.ToRotation() + MathHelper.ToRadians(135f);
                 Projectile.Center = mutant.Center + mutant.velocity;
-                if ((Projectile.ai[1] <= 0f || WorldSavingSystem.MasochistModeReal) && --Projectile.localAI[0] < 0)
+                if (Variant != 0)
                 {
-                    if (Projectile.ai[1] == -2)
+                    //if (Projectile.timeLeft > 15 && mutant.HasPlayerTarget)
+                    //    Projectile.rotation = mutant.DirectionTo(Main.player[mutant.target].Center).ToRotation() + MathHelper.ToRadians(135f);
+                }
+                else
+                {
+                    if ((Projectile.ai[1] <= 0f || ModeHandler.MasochistMode) && --Projectile.localAI[0] < 0)
                     {
-                        Projectile.localAI[0] = 1;
-
-                        for (int i = -1; i <= 1; i += 2)
+                        if (Projectile.ai[1] == -2)
                         {
-                            if (FargoSoulsUtil.HostCheck)
+                            Projectile.localAI[0] = 1;
+
+                            for (int i = -1; i <= 1; i += 2)
                             {
-                                int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, 16f * Vector2.Normalize(mutant.velocity).RotatedBy(MathHelper.PiOver2 * i),
-                                ModContent.ProjectileType<MutantSphereSmall>(), Projectile.damage, 0f, Projectile.owner, -1);
-                                if (p != Main.maxProjectiles)
-                                    Main.projectile[p].timeLeft = 15;
+                                if (FargoSoulsUtil.HostCheck)
+                                {
+                                    int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, 16f * Vector2.Normalize(mutant.velocity).RotatedBy(MathHelper.PiOver2 * i),
+                                    ModContent.ProjectileType<MutantSphereSmall>(), Projectile.damage, 0f, Projectile.owner, -1);
+                                    if (p != Main.maxProjectiles)
+                                        Main.projectile[p].timeLeft = 15;
+                                }
                             }
                         }
-                    }
-                    else if (WorldSavingSystem.MasochistModeReal)
-                    {
-                        Projectile.localAI[0] = 2;
-
-                        for (int i = -1; i <= 1; i += 2)
+                        else if (ModeHandler.MasochistMode)
                         {
-                            if (FargoSoulsUtil.HostCheck)
+                            Projectile.localAI[0] = 2;
+
+                            for (int i = -1; i <= 1; i += 2)
                             {
-                                int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, 16f / 2f * Vector2.Normalize(mutant.velocity).RotatedBy(MathHelper.PiOver2 * i),
-                                ModContent.ProjectileType<MutantSphereSmall>(), Projectile.damage, 0f, Projectile.owner, -1);
-                                if (p != Main.maxProjectiles)
-                                    Main.projectile[p].timeLeft = 15;
+                                if (FargoSoulsUtil.HostCheck)
+                                {
+                                    int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, 16f / 2f * Vector2.Normalize(mutant.velocity).RotatedBy(MathHelper.PiOver2 * i),
+                                    ModContent.ProjectileType<MutantSphereSmall>(), Projectile.damage, 0f, Projectile.owner, -1);
+                                    if (p != Main.maxProjectiles)
+                                        Main.projectile[p].timeLeft = 15;
+                                }
                             }
                         }
-                    }
-                    else
-                    {
-                        Projectile.localAI[0] = 2;
+                        else
+                        {
+                            Projectile.localAI[0] = 2;
 
-                        if (FargoSoulsUtil.HostCheck)
-                            Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<MutantSphereSmall>(), Projectile.damage, 0f, Projectile.owner, mutant.target);
+                            if (FargoSoulsUtil.HostCheck)
+                                Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<MutantSphereSmall>(), Projectile.damage, 0f, Projectile.owner, mutant.target);
+                        }
                     }
                 }
+
             }
             else
             {
@@ -195,13 +215,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
             Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), target.Center + Main.rand.NextVector2Circular(100, 100), Vector2.Zero, ModContent.ProjectileType<MutantBombSmall>(), 0, 0f, Projectile.owner);
-            if (WorldSavingSystem.EternityMode)
-            {
-                target.FargoSouls().MaxLifeReduction += 100;
-                target.AddBuff(ModContent.BuffType<OceanicMaulBuff>(), 5400);
+            target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
-            }
-            target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 600);
 
             TryLifeSteal(target.Center, target.whoAmI);
         }
@@ -219,37 +235,32 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D glow = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/MutantBoss/MutantEye_Glow", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+            Texture2D glow = MutantSpear_Glow.Value;
             int rect1 = glow.Height / Main.projFrames[Projectile.type];
             int rect2 = rect1 * Projectile.frame;
             Rectangle glowrectangle = new(0, rect2, glow.Width, rect1);
             Vector2 gloworigin2 = glowrectangle.Size() / 2f;
-            Color glowcolor = Color.Lerp(FargoSoulsUtil.AprilFools ? new Color(255, 191, 51, 0) : new Color(51, 255, 191, 0), Color.Transparent, 0.82f);
-            Color glowcolor2 = Color.Lerp(FargoSoulsUtil.AprilFools ? new Color(255, 242, 194, 0) : new Color(194, 255, 242, 0), Color.Transparent, 0.6f);
+            Color glowcolor = Color.Lerp(new Color(51, 255, 191, 0), Color.Transparent, 0.82f);
+            Color glowcolor2 = Color.Lerp(new Color(194, 255, 242, 0), Color.Transparent, 0.6f);
             glowcolor = Color.Lerp(glowcolor, glowcolor2, 0.5f + (float)Math.Sin(scaletimer / 7) / 2); //make it shift between the 2 colors
             Vector2 drawCenter = Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.UnitX) * 28;
 
-            float rotationModifier = -MathHelper.ToRadians(135f) + MathHelper.PiOver2;
-
-            for (int i = 0; i < 3; i++) //create multiple transparent trail textures ahead of the projectile
-            {
-                Vector2 drawCenter2 = drawCenter + (Projectile.velocity.SafeNormalize(Vector2.UnitX) * 20).RotatedBy(MathHelper.Pi / 5 - i * MathHelper.Pi / 5); //use a normalized version of the projectile's velocity to offset it at different angles
-                drawCenter2 -= Projectile.velocity.SafeNormalize(Vector2.UnitX) * 20; //then move it backwards
-                float scale = Projectile.scale;
-                scale += (float)Math.Sin(scaletimer / 7) / 7; //pulsate slightly so it looks less static
-                Main.EntitySpriteDraw(glow, drawCenter2 - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(glowrectangle),
-                    glowcolor, Projectile.rotation + rotationModifier, gloworigin2, scale * 1.25f, SpriteEffects.None, 0);
-            }
+            Vector2 drawCenter2 = drawCenter; //use a normalized version of the Projectile's velocity to offset it at different angles
+            drawCenter2 -= Projectile.velocity.SafeNormalize(Vector2.UnitX) * 50; //then move it backwards
+            float scale = Projectile.scale;
+            scale += (float)Math.Sin(scaletimer / 7) / 7; //pulsate slightly so it looks less static
+            Main.EntitySpriteDraw(glow, drawCenter2 - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(glowrectangle),
+                glowcolor, Projectile.velocity.ToRotation() + MathHelper.PiOver2, gloworigin2, scale, SpriteEffects.None, 0);
 
             for (int i = ProjectileID.Sets.TrailCacheLength[Projectile.type] - 1; i > 0; i--) //scaling trail
             {
                 Color color27 = glowcolor;
                 color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
-                float scale = Projectile.scale * (ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
-                scale += (float)Math.Sin(scaletimer / 7) / 7; //pulsate slightly so it looks less static
-                Vector2 value4 = Projectile.oldPos[i] - Projectile.velocity.SafeNormalize(Vector2.UnitX) * 14;
-                Main.EntitySpriteDraw(glow, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(glowrectangle), color27,
-                    Projectile.oldRot[i] + rotationModifier, gloworigin2, scale * 1.25f, SpriteEffects.None, 0);
+                float scale2 = Projectile.scale * (ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
+                scale2 += (float)Math.Sin(scaletimer / 7) / 7; //pulsate slightly so it looks less static
+                Vector2 value4 = Projectile.oldPos[i] - Projectile.velocity.SafeNormalize(Vector2.UnitX) * -20;
+                Main.EntitySpriteDraw(glow, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Rectangle?(glowrectangle), color27,
+                    Projectile.velocity.ToRotation() + MathHelper.PiOver2, gloworigin2, scale2 * 0.9f, SpriteEffects.None, 0);
             }
 
             return false;

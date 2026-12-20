@@ -1,5 +1,5 @@
-using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -15,11 +15,10 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
 {
     public class TrojanHook : ModProjectile
     {
-        public override string Texture => "Terraria/Images/Projectile_13";
 
+        public override string Texture => FargoTexture.Content.Bosses.TrojanSquirrel.TrojanHook.KEY;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Squirrel Hook");
             ProjectileID.Sets.DrawScreenCheckFluff[Projectile.type] = 8000;
         }
 
@@ -43,7 +42,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             if (source is EntitySource_Parent parent && parent.Entity is NPC sourceNPC)
             {
                 npc = sourceNPC;
-                offset = Projectile.Center - npc.Center;
+                offset = Projectile.Center - npc.Center - Projectile.velocity;
                 dir = sourceNPC.direction;
             }
         }
@@ -88,7 +87,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Challengers/Trojan/TrojanHookShot") with { Variants = [1, 2] }, Projectile.Center);
             }
 
-            Projectile.extraUpdates = WorldSavingSystem.EternityMode ? 1 : 0;
+            Projectile.extraUpdates = 3;
 
             if (Projectile.ai[0] == 0)
             {
@@ -100,19 +99,46 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 Projectile.tileCollide = false;
                 Projectile.velocity = Vector2.Zero;
 
-                //if (++Projectile.localAI[1] > 60 || !WorldSavingSystem.EternityMode)
+                //if (++Projectile.localAI[1] > 60 || !ModeHandler.EternityMode)
                 //{
                 Projectile.ai[0] = 2f;
                 Projectile.netUpdate = true;
                 //}
             }
 
-            if (Projectile.ai[0] == 2f)
+            if (Projectile.ai[0] >= 2f)
             {
                 Projectile.extraUpdates++;
 
                 Projectile.tileCollide = false;
 
+                Projectile.velocity = Vector2.Zero;
+                Projectile.ai[0]++;
+
+                if (Main.rand.NextBool(6))
+                {
+                    SmokeCloudParticle.EasySpawn(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Main.rand.NextVector2Circular(1, 1), Color.WhiteSmoke, 50, 0.25f, 1f);
+                }
+
+
+                if (npc.TypeAlive<TrojanSquirrelArms>())
+                {
+                    var vel = npc.DirectionTo(Projectile.Center) * 0.1f / Projectile.MaxUpdates;
+                    vel.Y *= 0.4f;
+                    if (ModeHandler.MasochistMode && !(npc?.ModNPC as TrojanSquirrelArms).body.HasPlayerTarget && Main.player[(npc?.ModNPC as TrojanSquirrelArms).body.target].Bottom.Y < npc.Center.Y)
+                        vel.Y *= 0.72f;
+                    vel.X *= 1.1f;
+                    (npc?.ModNPC as TrojanSquirrelArms).body.velocity += vel;
+                }
+                   
+
+                if (Projectile.ai[0] > 100 * Projectile.MaxUpdates)
+                {
+                    Projectile.ai[0] = -1;
+                }
+            }
+            else if (Projectile.ai[0] < 0)
+            {
                 const float speed = 12;
                 Projectile.velocity = speed * Projectile.SafeDirectionTo(ChainOrigin);
 
@@ -121,7 +147,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 if (Projectile.Distance(ChainOrigin) < speed)
                     Projectile.Kill();
             }
-            else if (Projectile.Distance(ChainOrigin) > 1600f)
+            else if (Projectile.Distance(ChainOrigin) > 900f)
             {
                 Projectile.ai[0] = 2f;
                 Projectile.netUpdate = true;
@@ -137,21 +163,21 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             return false;
         }
 
-        Vector2 ChainOrigin => npc == null ? Projectile.Center : npc.Center + offset;
+        Vector2 ChainOrigin => npc == null || !npc.TypeAlive<TrojanSquirrelArms>() ? Projectile.Center : (npc?.ModNPC as TrojanSquirrelArms).GetNextShootPos((int)Projectile.ai[2]);
 
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
         {
-            if (npc == null || !WorldSavingSystem.EternityMode)
+            if (npc == null || !ModeHandler.EternityMode)
                 return base.Colliding(projHitbox, targetHitbox);
 
             return Collision.CheckAABBvLineCollision(targetHitbox.TopLeft(), targetHitbox.Size(), ChainOrigin, Projectile.Center);
         }
 
-        protected virtual bool flashingZapEffect => false; //WorldSavingSystem.EternityMode && Projectile.timeLeft % 10 < 5;
+        protected virtual bool flashingZapEffect => false; //ModeHandler.EternityMode && Projectile.timeLeft % 10 < 5;
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D lightningTexture = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/TrojanSquirrel/TrojanHookLightning").Value;
+            Texture2D lightningTexture = FargoTexture.Content.Bosses.TrojanSquirrel.TrojanHookLightning.Asset.Value;
             int lightningFrames = 5;
 
             Rectangle GetRandomLightningFrame()
@@ -168,9 +194,10 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                 Vector2 lightningOrigin = lightningRect.Size() / 2f;
                 Main.EntitySpriteDraw(lightningTexture, position - Main.screenPosition, lightningRect, Color.White, rotation, lightningOrigin, 1f, SpriteEffects.None, 0);
             }
-            if (npc != null && TextureAssets.Chain.IsLoaded)
+            if (npc != null)
             {
-                Texture2D texture = TextureAssets.Chain.Value;
+                Texture2D texture = FargoTexture.Content.Bosses.TrojanSquirrel.TrojanChain.Asset.Value;
+                Texture2D glowtexture = FargoTexture.Content.Bosses.TrojanSquirrel.TrojanChain_glow.Asset.Value;
                 Vector2 position = Projectile.Center;
                 Vector2 mountedCenter = ChainOrigin;
                 Rectangle? sourceRectangle = new Rectangle?();
@@ -197,6 +224,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         Color color2 = Lighting.GetColor((int)position.X / 16, (int)(position.Y / 16.0));
                         color2 = flashingZapEffect ? Color.White * Projectile.Opacity : Projectile.GetAlpha(color2);
                         Main.EntitySpriteDraw(texture, position - Main.screenPosition, sourceRectangle, color2, rotation, origin, 1f, SpriteEffects.None, 0);
+                        Main.EntitySpriteDraw(glowtexture, position - Main.screenPosition, sourceRectangle, Color.White, rotation, origin, 1f, SpriteEffects.None, 0);
 
                         bool lightningBehind2 = Main.rand.NextBool();
                         if (lightningBehind2)
@@ -207,19 +235,18 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
                         {
                             color2.A = 0;
                             Main.EntitySpriteDraw(texture, position - Main.screenPosition, sourceRectangle, color2, rotation, origin, 1f, SpriteEffects.None, 0);
+                            Main.EntitySpriteDraw(glowtexture, position - Main.screenPosition, sourceRectangle, Color.White, rotation, origin, 1f, SpriteEffects.None, 0);
                         }
                         if (!lightningBehind2)
                         {
                             DrawLightning(position, lightColor, rotation);
                         }
-
                     }
             }
 
-            Texture2D texture2D13 = TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
+            Texture2D hookHead = TextureAssets.Projectile[Projectile.type].Value;
+            Texture2D hookGlow = FargoTexture.Content.Bosses.TrojanSquirrel.TrojanHook_glow.Asset.Value;
+            Rectangle rectangle = hookHead.Frame();
             Vector2 origin2 = rectangle.Size() / 2f;
             SpriteEffects effects = SpriteEffects.None;
             Color color = flashingZapEffect ? Color.White * Projectile.Opacity : Projectile.GetAlpha(lightColor);
@@ -229,11 +256,13 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
             {
                 DrawLightning(Projectile.Center, lightColor, Projectile.rotation);
             }
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(hookHead, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(hookGlow, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Color.White, Projectile.rotation, origin2, Projectile.scale, effects, 0);
             if (flashingZapEffect)
             {
                 color.A = 0;
-                Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+                Main.EntitySpriteDraw(hookHead, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+                Main.EntitySpriteDraw(hookGlow, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Color.White, Projectile.rotation, origin2, Projectile.scale, effects, 0);
             }
             if (!lightningBehind)
             {

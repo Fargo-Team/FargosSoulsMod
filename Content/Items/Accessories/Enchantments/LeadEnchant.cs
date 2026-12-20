@@ -1,7 +1,7 @@
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -38,12 +38,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ItemID.LeadHelmet)
                 .AddIngredient(ItemID.LeadChainmail)
                 .AddIngredient(ItemID.LeadGreaves)
-                .AddIngredient(ItemID.LeadShortsword)
-                .AddIngredient(ItemID.GrayPaint, 100)
-                .AddIngredient(ItemID.Peach)
+                .AddIngredient(ItemID.LeadHammer)
+                .AddIngredient(ItemID.PoisonedKnife, 50)
+                .AddIngredient(ItemID.DartTrap)
 
-            .AddTile(TileID.DemonAltar)
-            .Register();
+                .AddTile<EnchantedTreeSheet>()
+                .Register();
         }
     }
     public class LeadEffect : AccessoryEffect
@@ -53,18 +53,11 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
         public static void ProcessLeadEffectLifeRegen(Player player)
         {
+            float debuffresistance = 0.6f;
+            if (player.FargoSouls().ForceEffect<LeadEnchant>())
+                debuffresistance = 0.4f;
             if (player.HasEffect<LeadEffect>())
-            {
-                if (player.FargoSouls().ForceEffect<LeadEnchant>())
-                {
-                    player.lifeRegen = (int)(player.lifeRegen * 0.4f);
-                }
-                else
-                {
-                    player.lifeRegen = (int)(player.lifeRegen * 0.6f);
-                }
-            }
-
+                player.lifeRegen = (int)(player.lifeRegen * debuffresistance);
         }
     }
     public class LeadPoisonEffect : AccessoryEffect
@@ -73,7 +66,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override int ToggleItemType => ModContent.ItemType<LeadEnchant>();
         public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
         {
-            target.AddBuff(ModContent.BuffType<LeadPoisonBuff>(), 30);
+            target.AddBuff(ModContent.BuffType<LeadPoisonBuff>(), 90);
         }
     }
 }

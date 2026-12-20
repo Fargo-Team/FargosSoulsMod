@@ -1,26 +1,24 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.Projectiles;
 using FargowiltasSouls.Content.UI.Elements;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.ModPlayers;
-using FargowiltasSouls.Core.Toggler.Content;
-using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Forces
 {
     public class EarthForce : BaseForce
     {
+        public override float DrawScaleMultiplier => 1.5f;
         public override void SetStaticDefaults()
         {
+            base.SetStaticDefaults();
             Enchants[Type] =
             [
                 ModContent.ItemType<CobaltEnchant>(),
@@ -30,6 +28,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 ModContent.ItemType<AdamantiteEnchant>(),
                 ModContent.ItemType<TitaniumEnchant>()
             ];
+
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(6, 10, 5));
+            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
 
         public override void UpdateAccessory(Player player, bool hideVisual)
@@ -60,7 +61,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             Recipe recipe = CreateRecipe();
             foreach (int ench in Enchants[Type])
                 recipe.AddIngredient(ench);
-            recipe.AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"));
+            recipe.AddTile<LuminiteOmniforgeTile>();
             recipe.Register();
         }
     }
@@ -82,9 +83,9 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
         public override void PostUpdateEquips(Player player)
         {
             FargoSoulsPlayer farg = player.FargoSouls();
-            bool attacking =  farg.WeaponUseTimer > 0;
+            bool attacking = farg.WeaponUseTimer > 0;
             int adamTime = 300;
-            float adamSpeed = 0.6f;
+            float adamSpeed = 0.3f;
 
             if (!attacking && farg.EarthTimer < EarthMaxCharge)
             {
@@ -100,23 +101,25 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 if (farg.EarthAdamantiteCharge < adamTime)
                     farg.EarthAdamantiteCharge++;
             }
+            if (farg.EarthTimer < EarthMaxCharge / 2)
+                farg.MythrilDelay = 0;
             if (!attacking || farg.EarthTimer == 0)
                 farg.EarthAdamantiteCharge = 0;
-            if (player.whoAmI == Main.myPlayer && player.HasEffect<MythrilEffect>())
-                CooldownBarManager.Activate("EarthForceCharge", ModContent.Request<Texture2D>("FargowiltasSouls/Content/Items/Accessories/Forces/EarthForce").Value, MythrilEnchant.NameColor, 
-                    () => (float)Main.LocalPlayer.FargoSouls().EarthTimer / EarthMaxCharge, true, activeFunction: () => player.HasEffect<MythrilEffect>());
+            if (player.whoAmI == Main.myPlayer)
+                CooldownBarManager.Activate("EarthForceCharge", FargoTexture.Content.Items.Accessories.Forces.EarthForce.Asset.Value, MythrilEnchant.NameColor,
+                    () => (float)Main.LocalPlayer.FargoSouls().EarthTimer / EarthMaxCharge, new(0, 0), true, activeFunction: () => player.HasEffect<EarthForceEffect>(), itemType: ModContent.ItemType<EarthForce>());
 
             float lerper = GetEarthForceLerpValue(player);
             //player.GetDamage(DamageClass.Generic) *= MathHelper.Lerp(1, 0.3f, lerper);
-            
+
             if (player.HasEffect<MythrilEffect>())
-                farg.AttackSpeed *= MathHelper.Lerp(1, 2f, lerper);
+                farg.AttackSpeed *= MathHelper.Lerp(1, 2.25f, lerper);
 
             if (player.HasEffect<PalladiumHealing>())
-                player.lifeRegen += (int)MathHelper.Lerp(5, 25, lerper);
+                player.lifeRegen += (int)MathHelper.Lerp(2, 8, lerper);
 
             if (player.HasEffect<TitaniumEffect>())
-                player.endurance += MathHelper.Lerp(0.1f, 0.25f, lerper);
+                player.endurance += MathHelper.Lerp(0.05f, 0.2f, lerper);
 
             if (player.HasEffect<AdamantiteEffect>())
                 farg.AttackSpeed += adamSpeed * (float)farg.EarthAdamantiteCharge / adamTime;
@@ -124,26 +127,45 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             //Main.NewText(player.GetAttackSpeed(DamageClass.Generic));
 
             //one below or two below because it increments by 2 so it could skip this if it was just one number
-            if (farg.EarthTimer >= EarthMaxCharge -2 && farg.EarthTimer < EarthMaxCharge && !player.controlUseItem && Main.myPlayer == player.whoAmI && player.HasEffect<MythrilEffect>())
+            if (farg.EarthTimer >= EarthMaxCharge - 2 && farg.EarthTimer < EarthMaxCharge && !player.controlUseItem && Main.myPlayer == player.whoAmI)
             {
                 if (farg.MythrilSoundCooldown <= 0)
                 {
-                    float pitch = -0.2f;
+                    float pitch = 0;
+                    if (player.HasEffect<MythrilEffect>()) pitch = -0.2f;
                     farg.MythrilSoundCooldown = 90;
-                    SoundEngine.PlaySound(new SoundStyle($"{nameof(FargowiltasSouls)}/Assets/Sounds/Accessories/MythrilCharged") with { Volume = 0.6f, Pitch = pitch }, player.Center);
+                    SoundEngine.PlaySound(new SoundStyle($"{nameof(FargowiltasSouls)}/Assets/Sounds/Accessories/MythrilCharged") with { Volume = 0.5f, Pitch = pitch }, player.Center);
                 }
 
                 for (int i = 0; i < 5; i++)
                 {
                     Vector2 position = player.Center + new Vector2(0, Main.rand.NextFloat(20, 40)).RotatedByRandom(MathHelper.TwoPi);
-                    Particle green = new SparkParticle(position, (player.Center - position).SafeNormalize(Vector2.Zero) * 0.5f, Color.LightSeaGreen, 0.5f, 20);
-                    green.Spawn();
+                    SparkParticleEmitter.SpawnSpark(new()
+                    {
+                        SpawnPosition = position,
+                        Velocity = (player.Center - position).SafeNormalize(Vector2.Zero) * 0.5f,
+                        DrawColor = Color.LightSeaGreen,
+                        Scale = new(0.5f),
+                        Lifetime = 20
+                    });
                     position = player.Center + new Vector2(0, Main.rand.NextFloat(20, 40)).RotatedByRandom(MathHelper.TwoPi);
-                    Particle red = new SparkParticle(position, (player.Center - position).SafeNormalize(Vector2.Zero) * 0.5f, Color.Red, 0.5f, 20);
-                    red.Spawn();
+                    SparkParticleEmitter.SpawnSpark(new()
+                    {
+                        SpawnPosition = position,
+                        Velocity = (player.Center - position).SafeNormalize(Vector2.Zero) * 0.5f,
+                        DrawColor = Color.Red,
+                        Scale = new(0.5f),
+                        Lifetime = 20
+                    });
                     position = player.Center + new Vector2(0, Main.rand.NextFloat(20, 40)).RotatedByRandom(MathHelper.TwoPi);
-                    Particle white = new SparkParticle(position, (player.Center - position).SafeNormalize(Vector2.Zero) * 0.5f, Color.White, 0.5f, 20);
-                    white.Spawn();
+                    SparkParticleEmitter.SpawnSpark(new()
+                    {
+                        SpawnPosition = position,
+                        Velocity = (player.Center - position).SafeNormalize(Vector2.Zero) * 0.5f,
+                        DrawColor = Color.White,
+                        Scale = new(0.5f),
+                        Lifetime = 20
+                    });
                 }
             }
         }
@@ -154,11 +176,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
                 return;
             float lerper = GetEarthForceLerpValue(player);
             int debuffDamage = (int)(baseDamage * MathHelper.Lerp(1, 0.75f, lerper));
+            debuffDamage = (int)(debuffDamage * 0.5f);
             //divide by 2.3 because want to deal that damage over the course of ~6.6 seconds, deal a bit more than the actual missing damage to compensate for constant re-application of debuff without increasing the duration
             // Change damage to average of old and new damage to make it less affected by random extreme variation in damage
             target.FargoSouls().EarthDoTValue = (int)MathHelper.Lerp(target.FargoSouls().EarthDoTValue, debuffDamage / 2.3f, 0.5f);
             target.AddBuff(ModContent.BuffType<EarthPoison>(), 400);
         }
-       
+
     }
 }

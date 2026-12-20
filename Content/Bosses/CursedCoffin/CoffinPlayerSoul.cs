@@ -1,7 +1,8 @@
-﻿using Microsoft.Xna.Framework;
+﻿ 
+using FargowiltasSouls.Core.Systems;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -10,11 +11,10 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 {
     public class CoffinPlayerSoul : ModProjectile
     {
-        public override string Texture => "FargowiltasSouls/Content/Bosses/CursedCoffin/CoffinDarkSouls";
+        public override string Texture => FargoTexture.Content.Bosses.CursedCoffin.CoffinDarkSouls.KEY;
         const int TrailLength = 10;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Banished Baron Scrap");
             ProjectileID.Sets.TrailCacheLength[Type] = TrailLength;
             ProjectileID.Sets.TrailingMode[Type] = 2;
             Main.projFrames[Type] = 4;
@@ -63,17 +63,19 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 Projectile.scale -= 1 / 20f;
             }
 
-            NPC coffin = Main.npc.FirstOrDefault(n => n.TypeAlive<CursedCoffin>());
-            if (coffin.Alive())
+            if (Main.IsNPCActiveAndOneOfTypes(WorldUpdatingSystem.ActiveCursedCoffin, ModContent.NPCType<CursedCoffin>()))
             {
-                if (Projectile.Distance(coffin.Center) > coffin.width / 2)
+                if (Main.npc[WorldUpdatingSystem.ActiveCursedCoffin] is NPC coffin)
                 {
-                    Movement(coffin.Center, 0.038f, 8f, 2f, 0.01f, 30);
-                }
-                else
-                {
-                    Projectile.velocity = (coffin.Center - Projectile.Center) * 0.12f;
-                    Projectile.Opacity *= 0.8f;
+                    if (Projectile.DistanceSQ(coffin.Center) > coffin.width * coffin.width / 4)
+                    {
+                        Movement(coffin.Center, 0.038f, 8f, 2f, 0.01f, 30);
+                    }
+                    else
+                    {
+                        Projectile.velocity = (coffin.Center - Projectile.Center) * 0.12f;
+                        Projectile.Opacity *= 0.8f;
+                    }
                 }
             }
             else
@@ -110,7 +112,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Vector2 drawOffset = Projectile.rotation.ToRotationVector2() * (texture2D13.Width - Projectile.width) / 2;
 
             SpriteEffects effects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-            Main.spriteBatch.UseBlendState(BlendState.Additive);
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
             {
                 Color color27 = GlowColor with { A = 255 };

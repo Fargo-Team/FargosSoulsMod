@@ -1,28 +1,34 @@
-﻿using FargowiltasSouls.Content.Items.Accessories.Essences;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Accessories.Souls
 {
-    //[AutoloadEquip(EquipType.Waist)]
+    [AutoloadEquip(EquipType.HandsOn, EquipType.HandsOff)]
     public class BerserkerSoul : BaseSoul
     {
+        public override float DrawScaleMultiplier => 1.1f;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
+            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 15));
+            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
         }
 
-        public override void SetDefaults()
+        public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
         {
-            base.SetDefaults();
-            Item.defense = 4;
+            Texture2D glow = ModContent.Request<Texture2D>(equipTexture.Texture + "Glow", AssetRequestMode.ImmediateLoad).Value;
+            drawInfo.DrawDataCache.Add(drawData);
+            drawInfo.DrawDataCache.Add(drawData with { texture = glow, color = drawInfo.drawPlayer.GetImmuneAlpha(Color.White, drawInfo.shadow) });
+            return false;
         }
-        public static readonly Color ItemColor = new(255, 111, 6);
-        protected override Color? nameColor => ItemColor;
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
@@ -42,41 +48,50 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             player.yoyoGlove = true;
             player.yoyoString = true;
 
-            //celestial shell
-            player.wolfAcc = true;
-            player.accMerman = true;
-
-            if (hideVisual)
-            {
-                player.hideMerman = true;
-                player.hideWolf = true;
-            }
-
-            player.lifeRegen += 2;
         }
 
         public override void AddRecipes()
         {
             CreateRecipe()
 
-            .AddIngredient<BarbariansEssence>()
-            .AddIngredient(ItemID.StingerNecklace)
-            .AddIngredient(ItemID.YoyoBag)
+            //.AddIngredient(ItemID.WarriorEmblem)
             .AddIngredient(ItemID.FireGauntlet)
-            .AddIngredient(ItemID.BerserkerGlove)
-            .AddIngredient(ItemID.CelestialShell)
-
-            .AddIngredient(ItemID.KOCannon)
-            .AddIngredient(ItemID.IceSickle)
-            .AddIngredient(ItemID.DripplerFlail)
-            .AddIngredient(ItemID.ScourgeoftheCorruptor)
-            .AddIngredient(ItemID.Kraken)
+            .AddIngredient(ItemID.YoyoBag)
+            //prehm weps
+            .AddRecipeGroup("FargowiltasSouls:BallOHurtOrTheRottedFork")
+            .AddIngredient(ItemID.Trimarang)
+            //.AddRecipeGroup("FargowiltasSouls:AnyPhaseblade")
+            .AddIngredient(ItemID.HiveFive)
+            .AddIngredient(ItemID.DarkLance)
+            //hm weps
+            //.AddIngredient(ItemID.DripplerFlail)
+            .AddIngredient(ItemID.LightDisc)
+            //.AddIngredient(ItemID.Keybrand)
+            .AddIngredient(ItemID.TheEyeOfCthulhu)
+            .AddRecipeGroup("FargowiltasSouls:ScourgeoftheCorruptorOrVampireKnives")
             .AddIngredient(ItemID.Flairon)
-            .AddIngredient(ItemID.MonkStaffT3)
-            .AddIngredient(ItemID.NorthPole)
-            .AddIngredient(ItemID.Zenith)
 
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            //old recipe
+            //.AddIngredient(ItemID.KOCannon)
+            //.AddIngredient(ItemID.IceSickle)
+            //.AddIngredient(ItemID.DripplerFlail)
+            //.AddIngredient(ItemID.ScourgeoftheCorruptor)
+            //.AddIngredient(ItemID.Kraken)
+            //.AddIngredient(ItemID.Flairon)
+            //.AddIngredient(ItemID.MonkStaffT3)
+            //.AddIngredient(ItemID.NorthPole)
+            //.AddIngredient(ItemID.Zenith)
+
+            .AddTile<LuminiteOmniforgeTile>()
+            .Register();
+
+            //alt recipe with abom energy instead of weapons
+            CreateRecipe()
+            .AddIngredient(ItemID.FireGauntlet)
+            .AddIngredient(ItemID.YoyoBag)
+            .AddRecipeGroup("FargowiltasSouls:ScourgeoftheCorruptorOrVampireKnives")
+            .AddIngredient<AbomEnergy>(10)
+            .AddTile<LuminiteOmniforgeTile>()
             .Register();
         }
     }

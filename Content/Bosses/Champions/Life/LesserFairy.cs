@@ -1,6 +1,7 @@
-﻿using FargowiltasSouls.Core.Systems;
-using Luminance.Common.Utilities;
-using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Common.Utilities;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Bestiary;
@@ -11,17 +12,18 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 {
     public class LesserFairy : ModNPC
     {
-        public override string Texture => "Terraria/Images/NPC_75";
+        public override string Texture => FargoTexture.Content.Bosses.Lifelight.HomingPixie.KEY;
 
         public int counter;
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Lesser Fairy");
-            //DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "小精灵");
-            Main.npcFrameCount[NPC.type] = Main.npcFrameCount[NPCID.Pixie];
+            Main.npcFrameCount[NPC.type] = 4;
+            NPCID.Sets.TrailingMode[Type] = 2;
             NPCID.Sets.BossBestiaryPriority.Add(NPC.type);
             NPCID.Sets.CantTakeLunchMoney[Type] = true;
+
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -58,7 +60,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 
         public override bool CanHitPlayer(Player target, ref int CooldownSlot)
         {
-            CooldownSlot = 1;
+            CooldownSlot = ImmunityCooldownID.Bosses;
             return true;
         }
 
@@ -66,9 +68,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
         {
             if (Main.rand.NextBool(6))
             {
-                int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.GemTopaz);
+                int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.Pixie);
                 Main.dust[d].noGravity = true;
-                Main.dust[d].velocity *= 0.5f;
+                Main.dust[d].velocity *= 0.3f;
             }
 
             if (Main.rand.NextBool(40))
@@ -97,8 +99,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 
         public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
         {
-            if (WorldSavingSystem.EternityMode)
-                target.AddBuff(ModContent.BuffType<Buffs.Masomode.PurifiedBuff>(), 300);
+            if (ModeHandler.EternityMode)
+                target.AddBuff(ModContent.BuffType<SmiteBuff>(), 600);
         }
 
         public override Color? GetAlpha(Color drawColor)
@@ -108,7 +110,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
 
         public override void FindFrame(int frameHeight)
         {
-            if (++NPC.frameCounter >= 4)
+            if (NPC.frameCounter >= 4)
             {
                 NPC.frame.Y += frameHeight;
                 NPC.frameCounter = 0;
@@ -126,11 +128,21 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Life
             {
                 for (int i = 0; i < 20; i++)
                 {
-                    int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.GemTopaz, 0f, 0f, 0, default, 1.5f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 4f;
+                    Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.Pixie, Alpha: 200);
+                    //Main.dust[d].noGravity = true;
+                    //Main.dust[d].velocity *= 4f;
                 }
             }
+        }
+
+        public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        {
+            Texture2D texture = Terraria.GameContent.TextureAssets.Npc[Type].Value;
+            Color color26 = drawColor;
+            color26 = NPC.GetAlpha(color26);
+            SpriteEffects effects = NPC.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+            Main.EntitySpriteDraw(texture, NPC.Center - Main.screenPosition + new Vector2(0f, NPC.gfxOffY), NPC.frame, color26, NPC.rotation, NPC.frame.Size() / 2, NPC.scale, effects, 0);
+            return false;
         }
     }
 }

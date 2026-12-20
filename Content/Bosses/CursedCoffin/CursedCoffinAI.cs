@@ -1,22 +1,21 @@
-﻿using System;
+﻿using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Common.Collections;
+using FargowiltasSouls.Common.Graphics.Camera;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
+using FargowiltasSouls.Content.Bosses.CursedCoffin.StateMachine;
+using FargowiltasSouls.Content.Bosses.Tyrantlion;
+using FargowiltasSouls.Content.WorldGeneration;
+using FargowiltasSouls.Core;
+using FargowiltasSouls.Core.Systems;
+using Microsoft.Xna.Framework;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using Terraria.Audio;
-using Terraria.ID;
 using Terraria;
-using Terraria.ModLoader;
-using Microsoft.Xna.Framework;
+using Terraria.Audio;
 using Terraria.DataStructures;
-using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Core.Systems;
-using FargowiltasSouls.Content.Items.Summons;
-using FargowiltasSouls.Content.WorldGeneration;
-using Luminance.Core.Graphics;
-using FargowiltasSouls.Content.Buffs.Masomode;
-using Luminance.Common.StateMachines;
-using FargowiltasSouls.Assets.Sounds;
-using Terraria.Chat;
-using Terraria.Localization;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 {
@@ -61,11 +60,12 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
         ];
 
         public Player Player => Main.player[NPC.target];
-
+        private bool droppedSummon = false;
         #endregion
         #region AI
         public override void OnSpawn(IEntitySource source)
         {
+            WorldUpdatingSystem.ActiveCursedCoffin = NPC.whoAmI;
             Targeting();
             Player player = Main.player[NPC.target];
             if (!player.Alive() || player.Distance(CoffinArena.FightCenter) > 1000)
@@ -74,34 +74,14 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 NPC.netUpdate = true;
                 return;
             }
-            /*
-			Player player = Main.player[NPC.target];
-			if (player.Alive())
-			{
-				NPC.position = player.Center + new Vector2(0, -700) - NPC.Size / 2;
-				LockVector1 = player.Top - Vector2.UnitY * 50;
-				NPC.velocity = new Vector2(0, 0.25f);
-			}
-            */
         }
         public override bool? CanFallThroughPlatforms() => NPC.noTileCollide || (Player.Top.Y > NPC.Bottom.Y + 30) ? true : null;
         public override void AI()
         {
-            /*
-            var stack = StateMachine.StateStack.ToArray();
-            string states = "";
-            foreach (var state in stack)
-                states += " " + state.Identifier;
-            if (Main.netMode == NetmodeID.Server)
-                ChatHelper.BroadcastChatMessage(NetworkText.FromLiteral(states), Color.White);
-            else
-                Main.NewText(states);
-            */
-            
+            WorldUpdatingSystem.ActiveCursedCoffin = NPC.whoAmI;
             //Defaults
-            NPC.defense = NPC.defDefense;
-            if (Main.npc.Any(p => p.TypeAlive<CursedSpirit>()))
-                NPC.defense += 15;
+            Closing = false;
+
             if (StateMachine != null && StateMachine.CurrentState != null && StateMachine.CurrentState.Identifier != BehaviorStates.RandomStuff)
                 NPC.rotation = 0;
 
@@ -116,22 +96,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                 {
                     localPlayer.velocity.X /= 2;
                     localPlayer.position.X -= Math.Sign(localPlayer.Center.X - NPC.Center.X) * 8;
-                    /*
-                    Main.LocalPlayer.position -= Main.LocalPlayer.velocity;
-                    Main.LocalPlayer.velocity = Vector2.Zero;
-					*/
                 }
                 localPlayer.velocity -= localPlayer.DirectionTo(NPC.Center);
-                /*
-				Vector2 dir = Main.LocalPlayer.DirectionTo(NPC.Center);
-				Vector2 vel = Main.LocalPlayer.velocity;
-				if (dir.Length() > 0 && vel.Length() > 0)
-				{
-                    Vector2 projection = (Vector2.Dot(vel, dir) / vel.LengthSquared()) * dir;
-                    Main.LocalPlayer.velocity -= projection;
-					Main.LocalPlayer.velocity -= dir * 0.5f;
-                }
-				*/
             }
 
             // Anti-hook technology
@@ -150,7 +116,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                             if (WorldGen.SolidTile(tile) && !WorldGen.SolidTile(tileUnder))
                             {
                                 Projectile.NewProjectile(NPC.GetSource_FromThis(), projPos, Vector2.Zero,
-                                    ModContent.ProjectileType<FallingSandstone>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage), 0f, Main.myPlayer, Main.rand.Next(40, 60));
+                                    ModContent.ProjectileType<FallingSandstone>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage), 0f, Main.myPlayer, Main.rand.Next(40, 60), NPC.whoAmI, Main.rand.Next(0, 8));
                                 break;
                             }
                         }
@@ -161,12 +127,11 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             Vector2 arenaCenter = CoffinArena.FightCenter;
             float distanceX = Math.Abs(localPlayer.Center.X - arenaCenter.X);
             float threshold = CoffinArena.VectorWidth / 2f;
-            int DustType = DustID.Sand;
+            threshold -= 16;
             if (localPlayer.active && !localPlayer.dead && !localPlayer.ghost) //pull into arena
             {
                 if (distanceX > threshold && distanceX < threshold * 4f)
                 {
-
                     Vector2 movement = Vector2.UnitX * (arenaCenter.X - localPlayer.Center.X);
                     float difference = movement.Length() - threshold;
                     movement.Normalize();
@@ -175,9 +140,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
                     for (int i = 0; i < 10; i++)
                     {
-                        int d = Dust.NewDust(localPlayer.position, localPlayer.width, localPlayer.height, DustType, 0f, 0f, 0, default, 1.25f);
-                        Main.dust[d].noGravity = true;
-                        Main.dust[d].velocity *= 5f;
+                        SmokeCloudParticle.EasySpawn(Main.rand.NextVector2FromRectangle(localPlayer.Hitbox), (Vector2.UnitX * localPlayer.DirectionTo(CoffinArena.FightCenter).X.NonZeroSign()).RotatedByRandom(MathHelper.PiOver2) * Main.rand.NextFloat(5f), TyrantlionSpike.DustColor, 30, 0.2f, 0.98f);
                     }
                 }
             }
@@ -185,123 +148,128 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             for (int i = -1; i <= 1; i += 2) // Sand walls
             {
                 float posX = arenaCenter.X + i * threshold;
+                if (i < 0)
+                    posX -= 16;
                 for (int y = 0; y <= CoffinArena.Height * 2; y++)
                 {
                     float posY = arenaCenter.Y + (CoffinArena.VectorHeight / 2f) - (8f * y);
                     if (Main.rand.NextBool(3) && !Main.tile[(int)posX / 16, (int)posY / 16].HasUnactuatedTile)
                     {
-                        int d = Dust.NewDust((posX - 4f) * Vector2.UnitX + (posY - 8f) * Vector2.UnitY, 8, 16, DustType, 0f, 0f, 0, default, 1.25f);
-                        Main.dust[d].noGravity = true;
+                        SmokeCloudParticle.EasySpawn(new Vector2(posX - 0f, posY - 8f) + Main.rand.NextVector2Square(8, 8), Vector2.UnitY, TyrantlionSpike.DustColor, 30, 0.2f, 0.98f);
                     }
                 }
             }
 
+            int severity = StateMachine?.CurrentState?.Identifier == BehaviorStates.RandomStuff ? 2 : 1;
+            if (Frame >= Main.npcFrameCount[Type] - severity)
+            {
+                for (int i = 0; i < severity; i++)
+                {
+                    // random in the correct rectangle
+                    // rectangle is: current hitbox, rotated by rotation
+                    Vector2 pos = NPC.Center;
+                    Vector2 dir = NPC.rotation.ToRotationVector2();
+                    float spriteDir = NPC.direction == 1 ? 1 : -1;
+                    dir *= spriteDir;
+                    pos += Main.rand.NextFloat(-1, 1) * 0.44f * NPC.width * dir + Main.rand.NextFloat(-1, 1) * NPC.height * 0.44f * dir.RotatedBy(MathHelper.PiOver2);
+
+                    Vector2 velDir = dir * spriteDir;
+                    velDir = velDir.RotatedByRandom(MathHelper.PiOver2) * 0.4f;
+                    velDir *= Main.rand.NextFloat(3f, 7f);
+                    SmokeCloudParticle.EasySpawn(pos, velDir, Color.DarkMagenta, 60, 0.5f, 1f);
+                }
+
+            }
+
             if (!Targeting())
-				return;
-			NPC.timeLeft = 60;
+                return;
+            NPC.timeLeft = 60;
             NPC.Opacity = 1;
 
             // Update the state machine.
             StateMachine.PerformBehaviors();
             StateMachine.PerformStateTransitionCheck();
 
-			// Ensure that there is a valid state timer to get.
-			if (StateMachine.StateStack.Count > 0)
-            {
+            // Ensure that there is a valid state timer to get.
+            if (StateMachine.StateStack.Count > 0)
                 Timer++;
-            }
-				
-		}
-		#endregion
+        }
+        #endregion
 
-		#region States
-		// These might have 0 references, but it is automatically called due to having the attribute, do not remove!
-		[AutoloadAsBehavior<EntityAIState<BehaviorStates>, BehaviorStates>(BehaviorStates.Opening)]
-		public void Opening()
-		{
+        #region States
+        // These might have 0 references, but it is automatically called due to having the attribute, do not remove!
+        [AutoloadAsBehavior<EntityAIState<BehaviorStates>, BehaviorStates>(BehaviorStates.Opening)]
+        public void Opening()
+        {
+            NPC.Opacity = 1;
             if (Timer == 2)
             {
-                if (WorldSavingSystem.EternityMode && !WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CursedCoffin] && FargoSoulsUtil.HostCheck)
-                    Item.NewItem(NPC.GetSource_Loot(), Main.player[NPC.target].Hitbox, ModContent.ItemType<CoffinSummon>());
+
             }
-			if (Timer >= 0)
-			{
-				ExtraTrail = true;
+            if (Timer >= 0)
+            {
+                ExtraTrail = true;
                 if (Math.Abs(NPC.velocity.Y) < 22)
                     NPC.velocity.Y += 0.2f;
-				if ((Timer > 5 && NPC.Bottom.Y >= LockVector1.Y && NPC.velocity.Y > 0) || Timer > 60 * 2)
-				{
-					NPC.noTileCollide = false;
-					if (NPC.velocity.Y <= 1) //when you hit tile
-					{
-						SoundEngine.PlaySound(SoundID.Item14, NPC.Center);
-						SoundEngine.PlaySound(SlamSFX, NPC.Center);
-						//dust explosion
-						ExtraTrail = false;
-						Timer = -60;
-						//shockwaves
-						if (FargoSoulsUtil.HostCheck)
-						{
-							for (int i = -1; i <= 1; i += 2)
-							{
-								Vector2 vel = Vector2.UnitX * i * 3;
-								Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Bottom - Vector2.UnitY * 30, vel, ModContent.ProjectileType<CoffinSlamShockwave>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage, 1f), 1f, Main.myPlayer);
-							}
-						}
-
-                        if (ModLoader.TryGetMod("FargowiltasMusic", out Mod musicMod) && musicMod.Version >= Version.Parse("0.1.6"))
+                if ((Timer > 5 && NPC.Bottom.Y >= LockVector1.Y && NPC.velocity.Y > 0) || Timer > 60 * 2)
+                {
+                    NPC.noTileCollide = false;
+                    if (NPC.velocity.Y <= 1) //when you hit tile
+                    {
+                        SoundEngine.PlaySound(SoundID.Item14, NPC.Center);
+                        SoundEngine.PlaySound(SlamSFX, NPC.Center);
+                        //dust explosion
+                        ExtraTrail = false;
+                        Timer = -60;
+                        Phase = 1;
+                        //shockwaves
+                        if (FargoSoulsUtil.HostCheck)
                         {
-                            Music = MusicLoader.GetMusicSlot(musicMod, "Assets/Music/ShiftingSands");
-                            if (Main.musicFade[Music] < 0.5f)
-                                Main.musicFade[Music] = 0.5f;
+                            for (int i = -1; i <= 1; i += 2)
+                            {
+                                Vector2 vel = Vector2.UnitX * i * 3;
+                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Bottom - Vector2.UnitY * 30, vel, ModContent.ProjectileType<CoffinSlamShockwave>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage, 1.25f), 1f, Main.myPlayer);
+                            }
                         }
-                        else
-                            Music = MusicID.OtherworldlyBoss1;
+
                     }
-				}
-				if (NPC.Center.Y >= LockVector1.Y + 800) //only go so far
-				{
-					NPC.velocity = Vector2.Zero;
-				}
-			}
-		}
+                }
+                if (NPC.Center.Y >= LockVector1.Y + 800) //only go so far
+                {
+                    NPC.velocity = Vector2.Zero;
+                }
+            }
+        }
 
-		[AutoloadAsBehavior<EntityAIState<BehaviorStates>, BehaviorStates>(BehaviorStates.PhaseTransition)]
-		public void PhaseTransition()
-		{
-			HoverSound();
+        [AutoloadAsBehavior<EntityAIState<BehaviorStates>, BehaviorStates>(BehaviorStates.PhaseTransition)]
+        public void PhaseTransition()
+        {
+            HoverSound();
 
-			const int TransTime = 90;
-			//NPC.velocity = -Vector2.UnitY * 5 * (1 - (Timer / (TransTime * 1.5f)));
-			NPC.velocity = (CoffinArena.FightCenter  - NPC.Center) * 0.05f;
+            const int TransTime = 90;
+            //NPC.velocity = -Vector2.UnitY * 5 * (1 - (Timer / (TransTime * 1.5f)));
+            NPC.velocity = (CoffinArena.FightCenter - NPC.Center) * 0.05f;
             NPC.rotation = Main.rand.NextFloat(MathF.Tau * 0.06f * (Timer / TransTime));
-			SoundEngine.PlaySound(SpiritDroneSFX, NPC.Center);
-            NPC.HitSound = SoundID.NPCHit4;
+            SoundEngine.PlaySound(SpiritDroneSFX, NPC.Center);
             NPC.netUpdate = true;
             if (Phase < 2)
                 Phase = 2;
-            /*
-            if (ModLoader.TryGetMod("FargowiltasMusic", out Mod musicMod) && musicMod.Version >= Version.Parse("0.1.6"))
-            {
-                Music = MusicLoader.GetMusicSlot(musicMod, "Assets/Music/ShiftingSandsP2");
-            }
-            */
         }
 
-		[AutoloadAsBehavior<EntityAIState<BehaviorStates>, BehaviorStates>(BehaviorStates.StunPunish)]
-		public void StunPunish()
-		{
+        [AutoloadAsBehavior<EntityAIState<BehaviorStates>, BehaviorStates>(BehaviorStates.StunPunish)]
+        public void StunPunish()
+        {
             if (Phase >= 3)
                 Phase = 2;
-			NPC.velocity *= 0.95f;
-			if (Timer < 20)
-			{
-				if (++NPC.frameCounter % 4 == 3)
-					if (Frame < Main.npcFrameCount[Type] - 1)
-						Frame++;
-			}
-			else if (Timer == 20)
-			{
+            NPC.velocity *= 0.95f;
+            if (Timer < 20)
+            {
+                if (++NPC.frameCounter % 4 == 3)
+                    if (Frame < Main.npcFrameCount[Type] - 1)
+                        Frame++;
+            }
+            else if (Timer == 20)
+            {
                 IEnumerable<Player> stunned = Main.player.Where(p => p.Alive() && p.HasBuff(BuffID.Dazed));
                 if (stunned.Any())
                 {
@@ -316,13 +284,14 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     }
                 }
                 SoundEngine.PlaySound(ShotSFX, NPC.Center);
-			}
-			else
-			{
-				if (++NPC.frameCounter % 60 == 59)
-					Frame--;
-			}
-		}
+            }
+            else
+            {
+                Closing = true;
+                if (++NPC.frameCounter % 60 == 59)
+                    Frame--;
+            }
+        }
         [AutoloadAsBehavior<EntityAIState<BehaviorStates>, BehaviorStates>(BehaviorStates.YouCantEscape)]
         public void YouCantEscape()
         {
@@ -337,14 +306,14 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             }
             else if (Timer == 20)
             {
-				IEnumerable<Player> outsideArena = Main.player.Where(p => p.Alive() && !CoffinArena.Rectangle.Contains(p.Center.ToTileCoordinates()));
-				if (outsideArena.Any())
-				{
+                IEnumerable<Player> outsideArena = Main.player.Where(p => p.Alive() && !CoffinArena.Rectangle.Contains(p.Center.ToTileCoordinates()));
+                if (outsideArena.Any())
+                {
                     SoundEngine.PlaySound(ShotSFX, NPC.Center);
                     if (FargoSoulsUtil.HostCheck)
                     {
-						foreach (Player player in outsideArena)
-						{
+                        foreach (Player player in outsideArena)
+                        {
                             Vector2 dir = NPC.rotation.ToRotationVector2();
                             Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, dir * 4, ModContent.ProjectileType<CoffinHand>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage, 0.5f), 1f, Main.myPlayer, NPC.whoAmI, 44, player.whoAmI);
                         }
@@ -353,6 +322,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             }
             else
             {
+                Closing = true;
                 if (++NPC.frameCounter % 30 == 29)
                     Frame--;
             }
@@ -367,6 +337,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             HoverSound();
             const int PrepTime = 70;
 
+            Closing = true;
             if (++NPC.frameCounter % 10 == 9 && Frame > 0)
                 Frame--;
 
@@ -385,226 +356,229 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             }
         }
         [AutoloadAsBehavior<EntityAIState<BehaviorStates>, BehaviorStates>(BehaviorStates.HoveringForSlam)]
-		public void HoveringForSlam()
-		{
-			const float WaveAmpX = 200;
-			const float WaveAmpY = 30;
-			const float XHalfPeriod = 60 * 1.5f;
-			const float YHalfPeriod = 60 * 0.75f;
-			ref float XThetaOffset = ref AI2;
-			ref float RandomTimer = ref AI3;
+        public void HoveringForSlam()
+        {
+            const float WaveAmpX = 200;
+            const float WaveAmpY = 30;
+            const float XHalfPeriod = 60 * 1.5f;
+            const float YHalfPeriod = 60 * 0.75f;
+            ref float XThetaOffset = ref AI2;
+            ref float RandomTimer = ref AI3;
 
-			HoverSound();
+            HoverSound();
 
             if (Enraged && Phase < 3)
                 Phase = 3;
 
-			if (Timer == 1)
-			{
-				float xOffset = Utils.Clamp(NPC.Center.X - Player.Center.X, -WaveAmpX, WaveAmpX);
-				XThetaOffset = MathF.Asin(xOffset / WaveAmpX);
-				RandomTimer = Main.rand.Next(160, 220);
-				if (!Main.npc.Any(p => p.TypeAlive<CursedSpirit>()))
-					RandomTimer -= 105;
-			}
+            if (Timer == 1)
+            {
+                float xOffset = Utils.Clamp(NPC.Center.X - Player.Center.X, -WaveAmpX, WaveAmpX);
+                XThetaOffset = MathF.Asin(xOffset / WaveAmpX);
+                RandomTimer = Main.rand.Next(160, 220);
+                if (!Main.npc.Any(p => p.TypeAlive<CursedSpirit>()))
+                    RandomTimer -= 105;
+            }
 
-			if (Timer < RandomTimer && Timer >= 0)
-			{
-				NPC.noTileCollide = true;
-				float desiredX = WaveAmpX * MathF.Sin(XThetaOffset + MathF.PI * (Timer / XHalfPeriod));
-				float desiredY = -350;
-				Vector2 desiredPos = Player.Center + desiredX * Vector2.UnitX + desiredY * Vector2.UnitY;
+            if (Timer < RandomTimer && Timer >= 0)
+            {
+                NPC.noTileCollide = true;
+                float desiredX = WaveAmpX * MathF.Sin(XThetaOffset + MathF.PI * (Timer / XHalfPeriod));
+                float desiredY = -350;
+                Vector2 desiredPos = Player.Center + desiredX * Vector2.UnitX + desiredY * Vector2.UnitY;
                 desiredPos = CoffinArena.ClampWithinArena(desiredPos, NPC);
-				desiredPos.Y += 50;
-				desiredPos.Y += WaveAmpY * MathF.Sin(MathF.PI * (Timer / YHalfPeriod));
+                desiredPos.Y += 50;
+                desiredPos.Y += WaveAmpY * MathF.Sin(MathF.PI * (Timer / YHalfPeriod));
                 Movement(desiredPos, 0.1f, 10, 5, 0.08f, 20);
-			}
-		}
+            }
+        }
 
-		[AutoloadAsBehavior<EntityAIState<BehaviorStates>, BehaviorStates>(BehaviorStates.SlamWShockwave)]
-		public void SlamWShockwave()
-		{
-			ref float Counter = ref AI2;
+        [AutoloadAsBehavior<EntityAIState<BehaviorStates>, BehaviorStates>(BehaviorStates.SlamWShockwave)]
+        public void SlamWShockwave()
+        {
+            ref float Counter = ref AI2;
 
-			NPC.noTileCollide = (NPC.Bottom.Y + NPC.velocity.Y < Player.Bottom.Y - 16);
+            NPC.noTileCollide = (NPC.Bottom.Y + NPC.velocity.Y < Player.Bottom.Y - 16);
             if (Timer >= 0)
-			{
-				NPC.velocity.X *= 0.97f;
+            {
+                NPC.velocity.X *= 0.97f;
                 float speedUp = Counter == 2 ? 0.3f : 0.17f;
-                if (WorldSavingSystem.EternityMode)
-					NPC.velocity.X += Math.Sign(Player.Center.X - NPC.Center.X) * speedUp;
-				if (NPC.velocity.Y >= 0 && Counter == 0)
-				{
-					Counter = 1;
-				}
-				if (NPC.velocity.Y == 0 && Counter > 0 && !NPC.noTileCollide && Timer > 5) //when you hit tile
-				{
-					SoundEngine.PlaySound(SoundID.Item14, NPC.Center);
-					SoundEngine.PlaySound(SlamSFX, NPC.Center);
-					ExtraTrail = false;
+                if (ModeHandler.EternityMode)
+                    NPC.velocity.X += Math.Sign(Player.Center.X - NPC.Center.X) * speedUp;
+                if (NPC.velocity.Y >= 0 && Counter == 0)
+                {
+                    Counter = 1;
+                }
+                if (NPC.velocity.Y == 0 && Counter > 0 && !NPC.noTileCollide && Timer > 5) //when you hit tile
+                {
+                    SoundEngine.PlaySound(SoundID.Item14, NPC.Center);
+                    SoundEngine.PlaySound(SlamSFX, NPC.Center);
+                    ExtraTrail = false;
 
-					//shockwaves
-					if (FargoSoulsUtil.HostCheck)
-					{
-						for (int i = -1; i <= 1; i += 2)
-						{
-							Vector2 vel = Vector2.UnitX * i * 3;
-							Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Bottom - Vector2.UnitY * 30, vel, ModContent.ProjectileType<CoffinSlamShockwave>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage, 1f), 1f, Main.myPlayer);
-						}
-					}
-					if (WorldSavingSystem.EternityMode && (Counter < 2 || Enraged))
-					{
-						Counter = 2;
-						Timer = 0;
-						NPC.velocity.Y = -10;
-					}
-					else
-					{
-						int endlag = WorldSavingSystem.MasochistModeReal ? 80 : WorldSavingSystem.EternityMode ? 100 : 120;
-						Timer = -endlag;
-						NPC.velocity.X = 0;
-					}
-					return;
-				}
-				NPC.velocity.Y += 0.175f;
-				if (NPC.velocity.Y > 0)
-					NPC.velocity.Y += 0.32f;
+                    //shockwaves
+                    if (FargoSoulsUtil.HostCheck)
+                    {
+                        for (int i = -1; i <= 1; i += 2)
+                        {
+                            Vector2 vel = Vector2.UnitX * i * 3;
+                            Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Bottom - Vector2.UnitY * 30, vel, ModContent.ProjectileType<CoffinSlamShockwave>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage, 1.25f), 1f, Main.myPlayer);
+                        }
+                    }
+                    if (ModeHandler.EternityMode && (Counter < 2 || Enraged))
+                    {
+                        Counter = 2;
+                        Timer = 0;
+                        NPC.velocity.Y = -10;
+                    }
+                    else
+                    {
+                        int endlag = ModeHandler.MasochistMode ? 80 : ModeHandler.EternityMode ? 100 : 120;
+                        Timer = -endlag;
+                        NPC.velocity.X = 0;
+                    }
+                    return;
+                }
+                NPC.velocity.Y += 0.175f;
+                if (NPC.velocity.Y > 0)
+                    NPC.velocity.Y += 0.32f;
                 if (NPC.velocity.Y > 15)
                     NPC.velocity.Y = 15;
                 ExtraTrail = true;
 
-				//NPC.noTileCollide = false;
-
-				if (NPC.Center.Y >= LockVector1.Y + 1000) //only go so far
-				{
-					NPC.velocity = Vector2.Zero;
-				}
-			}
+                if (NPC.Center.Y >= LockVector1.Y + 1000) //only go so far
+                {
+                    NPC.velocity = Vector2.Zero;
+                }
+            }
             if (Math.Abs(NPC.Center.X - CoffinArena.FightCenter.X) > (CoffinArena.Width * 8) - NPC.width / 2)
-                if (NPC.velocity.X.NonZeroSign() != NPC.HorizontalDirectionTo(CoffinArena.FightCenter))
+                if (NPC.velocity.X.NonZeroSign() != NPC.DirectionTo(CoffinArena.FightCenter).X.NonZeroSign())
                     NPC.velocity.X = 0;
         }
 
-		[AutoloadAsBehavior<EntityAIState<BehaviorStates>, BehaviorStates>(BehaviorStates.WavyShotCircle)]
-		public void WavyShotCircle()
-		{
-			int TelegraphTime = WorldSavingSystem.MasochistModeReal ? 60 : 70;
-			float progress = 1 - (Timer / TelegraphTime);
-			Vector2 maskCenter = MaskCenter();
+        [AutoloadAsBehavior<EntityAIState<BehaviorStates>, BehaviorStates>(BehaviorStates.WavyShotCircle)]
+        public void WavyShotCircle()
+        {
+            int TelegraphTime = ModeHandler.MasochistMode ? 60 : 70;
+            float progress = 1 - (Timer / TelegraphTime);
+            Vector2 maskCenter = MaskCenter();
 
             Vector2 desiredPos = CoffinArena.FightCenter;
             Movement(desiredPos, 0.5f, 14, 5, 0.08f, 20);
-			float dist = NPC.Distance(desiredPos);
-			if (dist > 50)
-				Timer = -1;
-			/*
-			else if (dist > 0)
-				NPC.velocity = NPC.DirectionTo(desiredPos) * Math.Clamp(dist, 0, 14);
-			else
-				NPC.velocity = Vector2.Zero;
-			*/
+            float dist = NPC.Distance(desiredPos);
+            if (dist > 50)
+                Timer = -1;
 
             if (Timer < TelegraphTime && Timer > 0)
-			{
-				Vector2 sparkDir = Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi);
-				float sparkDistance = (120 * progress) * Main.rand.NextFloat(0.6f, 1.3f);
-				Vector2 sparkCenter = maskCenter + sparkDir * sparkDistance * 2;
-				float sparkTime = 15;
-				Vector2 sparkVel = (maskCenter - sparkCenter) / sparkTime;
-				float sparkScale = 2f - progress * 1.2f;
-				Particle spark = new SparkParticle(sparkCenter, sparkVel, GlowColor, sparkScale, (int)sparkTime);
-				spark.Spawn();
-			}
-			else if (Timer == TelegraphTime)
-			{
-				SoundEngine.PlaySound(BigShotSFX, maskCenter);
-				int shots = Main.expertMode ? WorldSavingSystem.EternityMode ? WorldSavingSystem.MasochistModeReal ? 11 : 9 : 7 : 5;
-				if (FargoSoulsUtil.HostCheck)
-				{
-					float baseRot = Main.rand.NextFloat(MathF.Tau);
-					for (int i = 0; i < shots; i++)
-					{
-						float rot = baseRot + MathF.Tau * ((float)i / shots);
-						Vector2 vel = rot.ToRotationVector2() * 4;
-						Projectile.NewProjectile(NPC.GetSource_FromThis(), maskCenter, vel, ModContent.ProjectileType<CoffinWaveShot>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage), 1f, Main.myPlayer);
-					}
-				}
-			}
-			else if (Timer > TelegraphTime + 15) // + endlag
-			{
-				if (AI3 < 1 && WorldSavingSystem.MasochistModeReal)
-				{
-					AI3 = 1;
-					Timer = 0;
-					return;
-				}
-			}
-		}
+            {
+                for (int i = 0; i < 3; i++)
+                {
+                    Vector2 sparkDir = Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi);
+                    float sparkDistance = (120 * progress) * Main.rand.NextFloat(0.6f, 1.3f);
+                    Vector2 sparkCenter = maskCenter + sparkDir * sparkDistance * 2;
+                    float sparkTime = 15;
+                    Vector2 sparkVel = (maskCenter - sparkCenter) / sparkTime;
+                    SmokeCloudParticle.EasySpawn(sparkCenter, sparkVel, Color.DarkMagenta, 45, 0.5f, 0.99f);
+                }
+                
+            }
+            else if (Timer == TelegraphTime)
+            {
+                SoundEngine.PlaySound(SoundID.Item151, maskCenter);
+                int shots = Main.expertMode ? ModeHandler.EternityMode ? ModeHandler.MasochistMode ? 11 : 9 : 7 : 5;
+                if (FargoSoulsUtil.HostCheck)
+                {
+                    float baseRot = Main.rand.NextFloat(MathF.Tau);
+                    for (int i = 0; i < shots; i++)
+                    {
+                        float rot = baseRot + MathF.Tau * ((float)i / shots);
+                        Vector2 vel = rot.ToRotationVector2() * 4;
+                        Projectile.NewProjectile(NPC.GetSource_FromThis(), maskCenter, vel, ModContent.ProjectileType<CoffinWaveShot>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage), 1f, Main.myPlayer);
+                    }
+                }
 
-		[AutoloadAsBehavior<EntityAIState<BehaviorStates>, BehaviorStates>(BehaviorStates.WavyShotSlam)]
-		public void WavyShotSlam()
-		{
-			NPC.noTileCollide = false;
+                for (int i = 0; i < 30; i++)
+                {
+                    Vector2 sparkDir = Vector2.UnitX.RotatedByRandom(MathHelper.TwoPi);
+                    float sparkDistance = 120;
+                    Vector2 sparkCenter = maskCenter + sparkDir * sparkDistance * 2;
+                    float sparkTime = 15;
+                    Vector2 sparkVel = (maskCenter - sparkCenter) / sparkTime;
+                    SmokeCloudParticle.EasySpawn(maskCenter, sparkVel, Color.DarkMagenta, 45, 0.5f, 0.99f);
+                }
+            }
+            else if (Timer > TelegraphTime + 15) // + endlag
+            {
+                if (AI3 < 1 && ModeHandler.MasochistMode)
+                {
+                    AI3 = 1;
+                    Timer = 0;
+                    return;
+                }
+            }
+        }
+
+        [AutoloadAsBehavior<EntityAIState<BehaviorStates>, BehaviorStates>(BehaviorStates.WavyShotSlam)]
+        public void WavyShotSlam()
+        {
+            NPC.noTileCollide = false;
             if (Timer == 20)
                 NPC.velocity.Y += 13f;
-			if (Timer >= 0)
-			{
+            if (Timer >= 0)
+            {
                 if (NPC.velocity.Y == 0) // hit ground
-				{
+                {
                     NPC.velocity.X = 0;
                     SoundEngine.PlaySound(SoundID.Item14 with { Pitch = -0.5f }, NPC.Center);
                     SoundEngine.PlaySound(SlamSFX, NPC.Center);
                     Timer = -180;
-					int dir = Math.Sign(Player.Center.X - CoffinArena.FightCenter.X);
-                    int leniencyTime = WorldSavingSystem.MasochistModeReal ? -20 : WorldSavingSystem.EternityMode ? 10 : Main.expertMode ? 20 : 30;
+                    int dir = Math.Sign(Player.Center.X - CoffinArena.FightCenter.X);
+                    int leniencyTime = ModeHandler.MasochistMode ? -10 : ModeHandler.EternityMode ? 30 : Main.expertMode ? 40 : 50;
                     Vector2 center = CoffinArena.FightCenter;
                     const int ProjCount = 20;
 
-                    if (!Main.dedServ)
-                        ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 20);
+                    CameraSystem.StartScreenshake(NPC.Center, 10, 2);
 
                     if (FargoSoulsUtil.HostCheck)
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ProjectileID.DD2OgreSmash, 0, 0, Main.myPlayer);
 
                     for (int i = -1; i < ProjCount; i++)
                     {
-						Vector2 projPos = center + dir * Vector2.UnitX * (CoffinArena.Width * 8) * ((float)i / ProjCount);
-						Point tile = projPos.ToTileCoordinates();
-						for (int safety = 0; safety < 100; safety++)
-						{
-							if (Main.tile[tile.X, tile.Y].HasUnactuatedTile && WorldGen.SolidTile(tile))
-								break;
-							tile.Y -= 1;
+                        Vector2 projPos = center + dir * Vector2.UnitX * (CoffinArena.Width * 8) * ((float)i / ProjCount);
+                        Point tile = projPos.ToTileCoordinates();
+                        for (int safety = 0; safety < 100; safety++)
+                        {
+                            if (Main.tile[tile.X, tile.Y].HasUnactuatedTile && SoulsTileSets.AllowedTilesForCoffinBrickfall[Main.tile[tile.X, tile.Y].TileType])
+                                break;
+                            tile.Y -= 1;
                         }
-						projPos = tile.ToWorldCoordinates();
-						projPos.X += Main.rand.NextFloat(-10, 10);
-						projPos.Y += Main.rand.NextFloat(-3, 4);
+                        projPos = tile.ToWorldCoordinates();
+                        projPos.X += Main.rand.NextFloat(-10, 10);
+                        projPos.Y += Main.rand.NextFloat(-3, 4);
 
                         int fromWall = ProjCount - i;
 
                         if (i == -1) // anti-cheese rock
                         {
-                            projPos.X = CoffinArena.FightCenter.X + dir * (CoffinArena.Width * 8f - 24f);
+                            projPos.X = CoffinArena.Center.X + dir * (CoffinArena.Width * 8f - 24f);
                             fromWall = 0;
                         }
 
-						
+
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), projPos, Vector2.Zero,
-                                ModContent.ProjectileType<FallingSandstone>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage), 0f, Main.myPlayer, leniencyTime + (int)(fromWall * 1.5f) + Main.rand.Next(60, 80));
+                                ModContent.ProjectileType<FallingSandstone>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage, 1.25f), 0f, Main.myPlayer, leniencyTime + (int)(fromWall * 4f) + Main.rand.Next(60, 80), NPC.whoAmI, Main.rand.Next(0, 8));
 
                     }
 
-                    if (FargoSoulsUtil.HostCheck && WorldSavingSystem.MasochistModeReal)
+                    if (FargoSoulsUtil.HostCheck && ModeHandler.MasochistMode)
                     {
                         for (int i = -1; i <= 1; i += 2)
                         {
                             Vector2 vel = Vector2.UnitX * i * 3;
-                            Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Bottom - Vector2.UnitY * 30, vel, ModContent.ProjectileType<CoffinSlamShockwave>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage, 1f), 1f, Main.myPlayer);
+                            Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Bottom - Vector2.UnitY * 30, vel, ModContent.ProjectileType<CoffinSlamShockwave>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage, 1.25f), 1f, Main.myPlayer);
                         }
                     }
 
                     return;
-				}
+                }
                 NPC.velocity.Y += 0.2f;
                 if (NPC.velocity.Y > 0)
                     NPC.velocity.Y += 0.32f;
@@ -614,89 +588,82 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             }
         }
 
-		[AutoloadAsBehavior<EntityAIState<BehaviorStates>, BehaviorStates>(BehaviorStates.GrabbyHands)]
-		public void GrabbyHands()
-		{
-			NPC.noTileCollide = true;
-			HoverSound();
+        [AutoloadAsBehavior<EntityAIState<BehaviorStates>, BehaviorStates>(BehaviorStates.GrabbyHands)]
+        public void GrabbyHands()
+        {
+            NPC.noTileCollide = true;
+            HoverSound();
 
             Vector2 offset = -Vector2.UnitY * 300 + Vector2.UnitX * Math.Sign(NPC.Center.X - Player.Center.X) * 200;
             Vector2 desiredPos = Player.Center + offset;
             desiredPos = CoffinArena.ClampWithinArena(desiredPos, NPC);
             Movement(desiredPos, 0.1f, 10, 5, 0.08f, 20);
-            /*
-			if (Timer < 40)
-			{
-				
-			}
-			else
-				NPC.velocity *= 0.97f;
-			*/
 
             if (Timer == 2)
-			{
-				AI3 = Main.rand.Next(90, 103); // time for hands to grab
-				NPC.netUpdate = true;
-			}
-			if (Timer > 2 && Timer == AI3)
-			{
+            {
+                AI3 = Main.rand.Next(90, 103); // time for hands to grab
+                NPC.netUpdate = true;
+            }
+            if (Timer > 2 && Timer == AI3)
+            {
 
-				foreach (Projectile hand in Main.projectile.Where(p => p.TypeAlive<CoffinHand>() && p.ai[0] == NPC.whoAmI && p.ai[1] == 1))
-				{
-					SoundEngine.PlaySound(HandChargeSFX, hand.Center);
-					hand.ai[1] = 10;
-					hand.netUpdate = true;
-				}
-			}
-			if (Timer < 40)
-			{
-				if (++NPC.frameCounter % 4 == 3)
-					if (Frame < Main.npcFrameCount[Type] - 1)
-						Frame++;
-			}
-			else if (Timer == 40)
-			{
-				SoundEngine.PlaySound(ShotSFX, NPC.Center);
-				if (FargoSoulsUtil.HostCheck)
-				{
-					Vector2 dir = NPC.rotation.ToRotationVector2();
-					int p = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, dir * 4, ModContent.ProjectileType<CoffinHand>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage, 0.5f), 1f, Main.myPlayer, NPC.whoAmI, 0.98f);
-                    p = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, dir * 4, ModContent.ProjectileType<CoffinHand>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage, 0.5f), 1f, Main.myPlayer, NPC.whoAmI, -0.98f);
-                    if (WorldSavingSystem.EternityMode)
-						p = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, (NPC.rotation + MathHelper.PiOver2).ToRotationVector2() * 4, ModContent.ProjectileType<CoffinHand>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage, 0.5f), 1f, Main.myPlayer, NPC.whoAmI, Main.rand.NextBool() ? 1.5f : -1.5f);
+                foreach (Projectile hand in Main.projectile.Where(p => p.TypeAlive<CoffinHand>() && p.ai[0] == NPC.whoAmI && p.ai[1] == 1))
+                {
+                    SoundEngine.PlaySound(HandChargeSFX, hand.Center);
+                    hand.ai[1] = 10;
+                    hand.netUpdate = true;
                 }
-			}
-			else
-			{
+            }
+            if (Timer < 40)
+            {
+                if (++NPC.frameCounter % 4 == 3)
+                    if (Frame < Main.npcFrameCount[Type] - 1)
+                        Frame++;
+            }
+            else if (Timer == 40)
+            {
+                SoundEngine.PlaySound(ShotSFX, NPC.Center);
+                if (FargoSoulsUtil.HostCheck)
+                {
+                    Vector2 dir = NPC.rotation.ToRotationVector2();
+                    int p = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, dir * 4, ModContent.ProjectileType<CoffinHand>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage, 0.5f), 1f, Main.myPlayer, NPC.whoAmI, 0.98f);
+                    p = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, dir * 4, ModContent.ProjectileType<CoffinHand>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage, 0.5f), 1f, Main.myPlayer, NPC.whoAmI, -0.98f);
+                    if (ModeHandler.EternityMode)
+                        p = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, (NPC.rotation + MathHelper.PiOver2).ToRotationVector2() * 4, ModContent.ProjectileType<CoffinHand>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.damage, 0.5f), 1f, Main.myPlayer, NPC.whoAmI, Main.rand.NextBool() ? 1.5f : -1.5f);
+                }
+            }
+            else
+            {
                 int delay = 45;
-                if (WorldSavingSystem.MasochistModeReal)
+                if (ModeHandler.MasochistMode)
                     delay -= 5;
-				if (++NPC.frameCounter % delay == delay - 1 && Frame > 0)
-					Frame--;
-			}
-		}
+                Closing = true;
+                if (++NPC.frameCounter % delay == delay - 1 && Frame > 0)
+                    Frame--;
+            }
+        }
 
-		[AutoloadAsBehavior<EntityAIState<BehaviorStates>, BehaviorStates>(BehaviorStates.RandomStuff)]
-		public void RandomStuff()
-		{
-			ref float RandomProj = ref AI3;
-			NPC.noTileCollide = true;
+        [AutoloadAsBehavior<EntityAIState<BehaviorStates>, BehaviorStates>(BehaviorStates.RandomStuff)]
+        public void RandomStuff()
+        {
+            ref float RandomProj = ref AI3;
+            NPC.noTileCollide = true;
 
-			Vector2 CalculateAngle()
-			{
-				ref float RandomProj = ref AI3;
-				float gravity = CoffinRandomStuff.Gravity(AI3);
+            Vector2 CalculateAngle()
+            {
+                ref float RandomProj = ref AI3;
+                float gravity = CoffinRandomStuff.Gravity(AI3);
 
-				float xDif = Player.Center.X - NPC.Center.X;
-				float yDif = Player.Center.Y - NPC.Center.Y;
+                float xDif = Player.Center.X - NPC.Center.X;
+                float yDif = Player.Center.Y - NPC.Center.Y;
 
 
-				float velY = -10; // initial y vel
+                float velY = -10; // initial y vel
                 float arcTop = yDif - 290;
 
-				do
-				{
-					arcTop -= 10;
+                do
+                {
+                    arcTop -= 10;
                     if (yDif < 0) // if player is above
                     {
 
@@ -709,16 +676,16 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                         }
                     }
                 }
-				while (MathF.Pow(velY / gravity, 2) + (2 * yDif / gravity) < 0);
+                while (MathF.Pow(velY / gravity, 2) + (2 * yDif / gravity) < 0);
 
                 float sqrtNum = MathF.Pow(velY / gravity, 2) + (2 * yDif / gravity);
 
-				if (sqrtNum < 0) // imaginary sqrt is BAD
-					sqrtNum = 0;
+                if (sqrtNum < 0) // imaginary sqrt is BAD
+                    sqrtNum = 0;
                 float t = -velY / gravity + MathF.Sqrt(sqrtNum);
-				float velX = xDif / t;
-				return velX * Vector2.UnitX + velY * Vector2.UnitY;
-			}
+                float velX = xDif / t;
+                return velX * Vector2.UnitX + velY * Vector2.UnitY;
+            }
 
             HoverSound();
 
@@ -726,8 +693,9 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
 
             void Position()
             {
-                
+
                 NPC.rotation = Vector2.Lerp(NPC.rotation.ToRotationVector2(), dir, 0.25f).ToRotation();
+                NPC.direction = NPC.spriteDirection = 1;
                 float angle = NPC.rotation % MathF.Tau;
                 float incline = MathF.Abs(MathF.Sin(angle));
                 float angledHeight = (int)(MathHelper.Lerp(NPC.height, NPC.width, incline) * NPC.scale);
@@ -740,51 +708,51 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
             }
 
 
-			int frameTime = (int)MathF.Floor(RandomStuffOpenTime / Main.npcFrameCount[Type]);
-			if (Timer < RandomStuffOpenTime)
-			{
+            int frameTime = (int)MathF.Floor(RandomStuffOpenTime / Main.npcFrameCount[Type]);
+            if (Timer < RandomStuffOpenTime)
+            {
                 Position();
-				if (++NPC.frameCounter % frameTime == frameTime - 1)
-					if (Frame < Main.npcFrameCount[Type] - 1)
-						Frame++;
+                if (++NPC.frameCounter % frameTime == frameTime - 1)
+                    if (Frame < Main.npcFrameCount[Type] - 1)
+                        Frame++;
 
-                
+
             }
-			else if (Timer < RandomStuffOpenTime + 310 && Timer >= RandomStuffOpenTime)
-			{
+            else if (Timer < RandomStuffOpenTime + 310 && Timer >= RandomStuffOpenTime)
+            {
                 Position();
                 NPC.rotation = Vector2.Lerp(NPC.rotation.ToRotationVector2(), dir, Timer / 35).ToRotation();
 
                 NPC.velocity.X *= 0.7f; // moves slower horizontally 
-				int shotTime = WorldSavingSystem.MasochistModeReal ? 20 : 24;
-                
+                int shotTime = ModeHandler.MasochistMode ? 20 : 24;
+
                 if (Phase < 2) // shoot more in phase 1
                     shotTime -= 10;
                 else
                     shotTime += 5;
-				if (Timer % shotTime == 0)
-				{
-					RandomProj = Main.rand.Next(3) switch
-					{
-						1 => 5,
-						2 => 6,
-						_ => Main.rand.Next(5)
-					};
-					NPC.netUpdate = true;
-				}
-				if (Timer % shotTime == shotTime - 1)
-				{
-					SoundStyle sound = RandomProj switch
-					{
-						5 => SoundID.Item106,
-						6 => SoundID.NPCHit2,
-						_ => SoundID.Item101
-					};
-					SoundEngine.PlaySound(sound, NPC.Center);
-					if (FargoSoulsUtil.HostCheck)
-					{
+                if (Timer % shotTime == 0)
+                {
+                    RandomProj = Main.rand.Next(3) switch
+                    {
+                        1 => Main.rand.Next(5, 8),
+                        2 => Main.rand.Next(8, 11),
+                        _ => Main.rand.Next(5)
+                    };
+                    NPC.netUpdate = true;
+                }
+                if (Timer % shotTime == shotTime - 1)
+                {
+                    SoundStyle sound = RandomProj switch
+                    {
+                        5 or 6 or 7 => SoundID.Item106,
+                        >= 8 => SoundID.NPCHit2,
+                        _ => SoundID.Item101
+                    };
+                    SoundEngine.PlaySound(sound, NPC.Center);
+                    if (FargoSoulsUtil.HostCheck)
+                    {
 
-						Vector2 vel = dir;
+                        Vector2 vel = dir;
                         float bound = 0.25f;
                         float rotationBound = 0.025f;
                         if (Phase < 2)
@@ -792,48 +760,49 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                             bound = 0.3f;
                             rotationBound = 0.029f;
                         }
-                           
-						vel *= Main.rand.NextFloat(1 - bound, 1 + bound);
+
+                        vel *= Main.rand.NextFloat(1 - bound, 1 + bound);
                         dir = dir.RotatedByRandom(MathHelper.PiOver2 * rotationBound);
 
                         Vector2 offsetDir = Vector2.Normalize(dir);
                         Vector2 posOffset = offsetDir.RotatedBy(MathF.PI / 2) * Main.rand.NextFloat(-NPC.height / 3, NPC.height / 3);
-						posOffset -= offsetDir * 10;
+                        posOffset -= offsetDir * 10;
 
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center + posOffset, vel, ModContent.ProjectileType<CoffinRandomStuff>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 1f, Main.myPlayer, RandomProj);
                     }
-				}
-			}
-			else
-			{
-				NPC.velocity *= 0.96f;
-				if (++NPC.frameCounter % 30 == 29 && Frame > 0)
-					Frame--;
+                }
+            }
+            else
+            {
+                NPC.velocity *= 0.96f;
+                Closing = true;
+                if (++NPC.frameCounter % 30 == 29 && Frame > 0)
+                    Frame--;
                 NPC.rotation *= 0.95f;
             }
-		}
-		#endregion
+        }
+        #endregion
 
-		#region Help Methods
-		public void HoverSound() => SoundEngine.PlaySound(SoundID.Item24 with { MaxInstances = 1, SoundLimitBehavior = SoundLimitBehavior.IgnoreNew, Pitch = -0.5f, Volume = 10f }, NPC.Center);
+        #region Help Methods
+        public void HoverSound() => SoundEngine.PlaySound(SoundID.Item24 with { MaxInstances = 1, SoundLimitBehavior = SoundLimitBehavior.IgnoreNew, Pitch = -0.5f, Volume = 10f }, NPC.Center);
 
-		public void Movement(Vector2 pos, float accel = 0.03f, float maxSpeed = 20, float lowspeed = 5, float decel = 0.03f, float slowdown = 30)
-		{
+        public void Movement(Vector2 pos, float accel = 0.03f, float maxSpeed = 20, float lowspeed = 5, float decel = 0.03f, float slowdown = 30)
+        {
             accel = accel * 5;
             decel = decel * 5;
             float resistance = NPC.velocity.Length() * accel / (maxSpeed);
             NPC.velocity = FargoSoulsUtil.SmartAccel(NPC.Center, pos, NPC.velocity, accel - resistance, decel + resistance);
         }
-		public bool Targeting()
-		{
-			Player player = Main.player[NPC.target];
-			//Targeting
-			if (!player.active || player.dead || player.ghost || NPC.Distance(player.Center) > CoffinArena.Width * 24)
-			{
-				NPC.TargetClosest(false);
-				player = Main.player[NPC.target];
-				if (!player.active || player.dead || player.ghost || NPC.Distance(player.Center) > CoffinArena.Width * 24)
-				{
+        public bool Targeting()
+        {
+            Player player = Main.player[NPC.target];
+            //Targeting
+            if (!player.active || player.dead || player.ghost || NPC.Distance(player.Center) > CoffinArena.Width * 24)
+            {
+                NPC.TargetClosest(false);
+                player = Main.player[NPC.target];
+                if (!player.active || player.dead || player.ghost || NPC.Distance(player.Center) > CoffinArena.Width * 24)
+                {
                     bool canDespawn = false;
                     if (Main.projectile.Any(p => p.TypeAlive<CoffinPlayerSoul>() && p.Distance(NPC.Center) > NPC.width / 2))
                     {
@@ -843,6 +812,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                     }
                     else
                     {
+                        Closing = true;
                         if (++NPC.frameCounter % 6 == 5)
                             if (Frame > 0)
                                 Frame--;
@@ -857,10 +827,10 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin
                         NPC.active = false;
 
                     return false;
-				}
-			}
-			return true;
-		}
+                }
+            }
+            return true;
+        }
         #endregion
     }
 }

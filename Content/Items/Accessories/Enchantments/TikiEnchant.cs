@@ -1,6 +1,6 @@
-﻿using FargowiltasSouls.Core.AccessoryEffectSystem;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -42,14 +42,15 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             .AddIngredient(ItemID.TikiShirt)
             .AddIngredient(ItemID.TikiPants)
             //leaf wings
-            .AddIngredient(ItemID.Blowgun)
-            //toxic flask
+            //blowgun
             .AddIngredient(ItemID.PygmyStaff)
-            .AddIngredient(ItemID.PirateStaff)
+            .AddIngredient(ItemID.ThornWhip) //Snapthorne, change to Plantera whip in 1.4.5
+            //toxic flask
+            .AddIngredient(ItemID.TikiTotem)
             //kaledoscope
             //.AddIngredient(ItemID.TikiTotem);
 
-            .AddTile(TileID.CrystalBall)
+                .AddTile<EnchantedTreeSheet>()
             .Register();
         }
     }

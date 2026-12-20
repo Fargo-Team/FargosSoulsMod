@@ -1,7 +1,9 @@
-﻿using FargowiltasSouls.Content.Buffs.Masomode;
+﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
+using System.Collections.Generic;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -42,38 +44,42 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
             NPCID.ZombieElfGirl,
             NPCID.SmallSlimedZombie,
             NPCID.BigSlimedZombie,
-            NPCID.ZombieMerman
+            NPCID.ZombieMerman,
+            NPCID.TheGroom,
+            NPCID.TheBride,
+            NPCID.MaggotZombie
         );
-
-        private static void transformZombie(NPC npc, int armedId = -1)
-        {
-            if (npc.type != NPCID.ZombieEskimo && Main.LocalPlayer.ZoneSnow && Main.rand.NextBool())
-            {
-                npc.Transform(NPCID.ZombieEskimo);
-            }
-
-            if (Main.rand.NextBool(8) && npc.FargoSouls().CanHordeSplit)
-                EModeGlobalNPC.Horde(npc, 6);
-            if (armedId != -1 && Main.rand.NextBool(5))
-                npc.Transform(armedId);
-        }
+        public static List<int> RegularZombies = //no halloween/christmas or biome variants 
+        [
+            NPCID.Zombie,
+            NPCID.ArmedZombie,
+            NPCID.ArmedZombieCenx,
+            NPCID.ArmedZombiePincussion,
+            NPCID.ArmedZombieSlimed,
+            NPCID.ArmedZombieSwamp,
+            NPCID.ArmedZombieTwiggy,
+            NPCID.BaldZombie,
+            NPCID.FemaleZombie,
+            NPCID.PincushionZombie,
+            NPCID.SlimedZombie,
+            NPCID.TwiggyZombie,
+            NPCID.SwampZombie,
+            NPCID.SmallSwampZombie,
+            NPCID.BigSwampZombie,
+            NPCID.TorchZombie,
+            NPCID.ArmedTorchZombie,
+            NPCID.SmallSlimedZombie,
+            NPCID.BigSlimedZombie
+        ];
 
         public override void OnFirstTick(NPC npc)
         {
             base.OnFirstTick(npc);
+            if (Main.rand.NextBool(8) && npc.FargoSouls().CanHordeSplit && npc.type != NPCID.ZombieMerman && npc.type != NPCID.TheGroom && npc.type != NPCID.TheBride)
+                EModeGlobalNPC.Horde(npc, 4);
 
-            switch (npc.type)
-            {
-                case NPCID.Zombie: transformZombie(npc, NPCID.ArmedZombie); break;
-                case NPCID.ZombieEskimo: transformZombie(npc, NPCID.ArmedZombieEskimo); break;
-                case NPCID.PincushionZombie: transformZombie(npc, NPCID.ArmedZombiePincussion); break;
-                case NPCID.FemaleZombie: transformZombie(npc, NPCID.ArmedZombieCenx); break;
-                case NPCID.SlimedZombie: transformZombie(npc, NPCID.ArmedZombieSlimed); break;
-                case NPCID.TwiggyZombie: transformZombie(npc, NPCID.ArmedZombieTwiggy); break;
-                case NPCID.SwampZombie: transformZombie(npc, NPCID.ArmedZombieSwamp); break;
-
-                default: break;
-            }
+            if (RegularZombies.Contains(npc.type) && Main.raining && Main.LocalPlayer.ZoneOverworldHeight)
+                npc.Transform(NPCID.ZombieRaincoat);
         }
 
         public override void AI(NPC npc)
@@ -85,12 +91,12 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
                 if (npc.wet)
                 {
                     //slime ai
-                    npc.aiStyle = 1;
+                    npc.aiStyle = NPCAIStyleID.Slime;
                 }
                 else
                 {
                     //zombie ai
-                    npc.aiStyle = 3;
+                    npc.aiStyle = NPCAIStyleID.Fighter;
                 }
             }
 
@@ -107,6 +113,31 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
                         NetMessage.SendData(MessageID.ToggleDoorState, -1, -1, null, 0, tileX, tileY, npc.direction);
                 }
             }
+
+            if (Death)
+            {
+                npc.velocity *= 0.96f;
+                npc.damage = 0;
+                if (DeathTimer % 7 == 0)
+                {
+                    Projectile p = Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Bottom - Vector2.UnitY * 20, Vector2.UnitX * 6f * Main.rand.Next(1, 4) * (Main.rand.NextBool() ? 1 : -1) + Vector2.UnitY * Main.rand.NextFloat(-3f, 3f), ProjectileID.Mushroom, 0, 0, -1);
+                    if (p != null)
+                    {
+                        p.hostile = true;
+                        p.friendly = false;
+                        p.DamageType = DamageClass.Default;
+                        p.extraUpdates = 0;
+                        p.Opacity *= 0.4f;
+                    }
+                }
+                if (++DeathTimer >= 90)
+                {
+                    npc.dontTakeDamage = false;
+                    SoundEngine.PlaySound(SoundID.Item14, npc.Center);
+                    npc.StrikeInstantKill();
+                }
+                return;
+            }
         }
 
 
@@ -116,39 +147,29 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
             base.OnHitPlayer(npc, target, hurtInfo);
 
             target.AddBuff(ModContent.BuffType<RottingBuff>(), 300);
-
-            switch (npc.type)
-            {
-                case NPCID.ZombieMushroom:
-                case NPCID.ZombieMushroomHat:
-                    target.AddBuff(ModContent.BuffType<InfestedBuff>(), 300);
-                    break;
-
-                case NPCID.ZombieEskimo:
-                case NPCID.ArmedZombieEskimo:
-                    target.AddBuff(ModContent.BuffType<HypothermiaBuff>(), 300);
-                    break;
-
-                case NPCID.ZombieElf:
-                case NPCID.ZombieElfBeard:
-                case NPCID.ZombieElfGirl:
-                    target.AddBuff(ModContent.BuffType<RottingBuff>(), 900);
-                    break;
-
-                default: break;
-            }
         }
 
         public override void OnHitNPC(NPC npc, NPC target, NPC.HitInfo hit)
         {
             base.OnHitNPC(npc, target, hit);
-
-            if (target.townNPC && (hit.InstantKill || target.life < hit.Damage))
-            {
-                target.Transform(npc.type);
-            }
         }
+        public bool Death;
+        public int DeathTimer;
+        public override bool CheckDead(NPC npc)
+        {
+            if (npc.type != NPCID.ZombieMushroom && npc.type != NPCID.ZombieMushroomHat)
+                return base.CheckDead(npc);
 
+            if (Death && DeathTimer >= 90)
+                return true;
+            npc.life = 1;
+            npc.active = true;
+            Death = true;
+            npc.dontTakeDamage = true;
+            npc.netUpdate = true;
+            npc.damage = 0;
+            return false;
+        }
         public override void OnKill(NPC npc)
         {
             base.OnKill(npc);
@@ -162,7 +183,23 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
                     if (Main.rand.NextBool() && FargoSoulsUtil.HostCheck)
                         FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromAI(), npc.Center, NPCID.BlueSlime);
                     break;
-
+                case NPCID.ZombieMushroom:
+                case NPCID.ZombieMushroomHat:
+                    if (FargoSoulsUtil.HostCheck)
+                    {
+                        for (int i = -3; i < 3; i++)
+                        {
+                            Projectile p = Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Bottom - Vector2.UnitY * 20, Vector2.UnitX * 6f * i + Vector2.UnitY * Main.rand.NextFloat(-3f, 3f), ProjectileID.Mushroom, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1, -1);
+                            if (p != null)
+                            {
+                                p.hostile = true;
+                                p.friendly = false;
+                                p.DamageType = DamageClass.Default;
+                                p.extraUpdates = 0;
+                            }
+                        }
+                    }
+                    break;
                 default:
                     break;
             }

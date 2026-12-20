@@ -1,13 +1,13 @@
-﻿using FargowiltasSouls.Content.Buffs.Souls;
+﻿using Fargowiltas.Content.UI;
+
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.Items.Accessories.Masomode;
-using FargowiltasSouls.Content.UI;
+using FargowiltasSouls.Content.Items.Accessories.Eternity;
+using FargowiltasSouls.Content.UI.ActiveSkills;
+using FargowiltasSouls.Content.UI.Elements;
+using FargowiltasSouls.Content.UI.SoulToggler;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Terraria;
-using Terraria.Audio;
 using Terraria.GameInput;
-using Terraria.ID;
-using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Core.ModPlayers
 {
@@ -15,8 +15,8 @@ namespace FargowiltasSouls.Core.ModPlayers
     {
         public override void ProcessTriggers(TriggersSet triggersSet)
         {
-            bool stunned = GoldShell || SpectreGhostTime > 0 || Player.CCed || NoUsingItems > 0;
-            
+            bool stunned = Player.GetCooldown<SpectreEffect>() > 0 || Player.CCed || NoUsingItems > 0;
+
             var keys = FargowiltasSouls.ActiveSkillKeys;
             for (int i = 0; i < keys.Length; i++)
             {
@@ -37,7 +37,10 @@ namespace FargowiltasSouls.Core.ModPlayers
             #region ignores stuns
 
             if (FargowiltasSouls.ActiveSkillMenuKey.JustPressed && Player.whoAmI == Main.myPlayer)
-                FargoUIManager.Toggle<ActiveSkillMenu>();
+                CombinedUI.ToggleUI<ActiveSkillUI>();
+
+            if (FargowiltasSouls.SoulToggleKey.JustPressed && Player.whoAmI == Main.myPlayer)
+                CombinedUI.ToggleUI<SoulTogglerUI>();
 
             if (Mash)
             {
@@ -119,9 +122,6 @@ namespace FargowiltasSouls.Core.ModPlayers
                 Player.doubleTapCardinalTimer[3] = 0;
             }
 
-            if (FargowiltasSouls.SoulToggleKey.JustPressed)
-                FargoUIManager.Toggle<SoulToggler>();
-
             #endregion
 
             if (stunned)
@@ -131,13 +131,12 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             #region blocked by stuns
 
-            //if (FargowiltasSouls.SmokeBombKey.JustPressed && CrystalEnchantActive && SmokeBombCD == 0)
-            //    CrystalAssassinEnchant.SmokeBombKey(this);
-
-            if (Player.HasEffect<FrigidGemstoneKeyEffect>())
+            if (Player.HasEffect<FreezingLungsKeyEffect>())
             {
-                if (FrigidGemstoneCD > 0)
-                    FrigidGemstoneCD--;
+                Player.IncrementCooldownTowards<FreezingLungsKeyEffect>(-1, 0);
+                if (Player.whoAmI == Main.myPlayer)
+                    CooldownBarManager.Activate("FreezingLungsCooldown", FargoTexture.Content.Items.Accessories.Eternity.FreezingLungs.Asset.Value, Color.LightBlue,
+                        () => Main.LocalPlayer.GetCooldown<FreezingLungsKeyEffect>() / (60f * 20), new(0, 2), true, activeFunction: Main.LocalPlayer.HasEffect<FreezingLungsKeyEffect>, animationFrames: 7);
             }
 
             #endregion

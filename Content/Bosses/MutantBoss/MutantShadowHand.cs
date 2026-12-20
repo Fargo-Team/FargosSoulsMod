@@ -1,12 +1,12 @@
+using Fargowiltas;
+using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Content.Buffs.Boss;
-using FargowiltasSouls.Content.Buffs.Masomode;
-using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -14,9 +14,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantShadowHand : MutantFishron
     {
-        public override string Texture => FargoSoulsUtil.AprilFools ?
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantShadowHand_April" :
-            "Terraria/Images/Projectile_965";
+        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.InsanityShadowHostile);
 
         public override void SetStaticDefaults()
         {
@@ -40,8 +38,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (Projectile.localAI[1] == 0f)
             {
                 Projectile.localAI[1] = 1;
-                SoundEngine.PlaySound(SoundID.DD2_GhastlyGlaiveImpactGhost, Projectile.Center);
-                p = LumUtils.AnyBosses() ? Main.npc[FargoSoulsGlobalNPC.boss].target : Player.FindClosest(Projectile.Center, 0, 0);
+                p = FargoUtils.AnyBossAlive() ? Main.npc[FargoGlobalNPC.Boss].target : Player.FindClosest(Projectile.Center, 0, 0);
                 Projectile.netUpdate = true;
                 Projectile.rotation = Main.rand.NextFloat(MathHelper.TwoPi);
             }
@@ -90,13 +87,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
-            {
-                target.FargoSouls().MaxLifeReduction += 100;
-                target.AddBuff(ModContent.BuffType<OceanicMaulBuff>(), 5400);
+            target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
-            }
-            target.AddBuff(ModContent.BuffType<HypothermiaBuff>(), 900);
         }
 
         public override bool PreDraw(ref Color lightColor)
@@ -116,14 +109,16 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (Projectile.spriteDirection < 0)
                 drawRotation += (float)Math.PI;
 
-            float opacityMod = Projectile.localAI[0] > 85 ? 0.6f : 0.3f;
+            float opacityMod = 0.3f + 0.3f * Math.Min(1f, Projectile.localAI[0] / 85f);
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
             {
                 Color color27 = Color.LightBlue * Projectile.Opacity * opacityMod;
-                color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
+                float ratio = (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
+                color27 *= ratio * ratio;
+                float scale = Projectile.scale * 1.1f * ratio;
                 Vector2 value4 = Projectile.oldPos[i];
                 float num165 = Projectile.oldRot[i] + drawRotation;
-                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale * 1.2f, effects, 0);
+                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, scale, effects, 0);
             }
 
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color26, Projectile.rotation + drawRotation, origin2, Projectile.scale, effects, 0);

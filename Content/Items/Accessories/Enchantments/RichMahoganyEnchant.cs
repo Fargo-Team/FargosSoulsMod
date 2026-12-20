@@ -1,7 +1,7 @@
 ﻿
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -35,15 +35,15 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         {
             CreateRecipe()
 
-            .AddIngredient(ItemID.RichMahoganyHelmet)
-            .AddIngredient(ItemID.RichMahoganyBreastplate)
-            .AddIngredient(ItemID.RichMahoganyGreaves)
-            .AddIngredient(ItemID.Moonglow)
-            .AddIngredient(ItemID.Pineapple)
-            .AddIngredient(ItemID.GrapplingHook)
+                .AddIngredient(ItemID.RichMahoganyHelmet)
+                .AddIngredient(ItemID.RichMahoganyBreastplate)
+                .AddIngredient(ItemID.RichMahoganyGreaves)
+                .AddIngredient(ItemID.Moonglow)
+                .AddRecipeGroup("FargowiltasSouls:MangoOrPineapple")
+                .AddIngredient(ItemID.GrapplingHook)
 
-            .AddTile(TileID.DemonAltar)
-            .Register();
+                .AddTile<EnchantedTreeSheet>()
+                .Register();
         }
     }
     public class MahoganyEffect : AccessoryEffect
@@ -51,7 +51,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
         public override Header ToggleHeader => Header.GetHeader<TimberHeader>();
         public override int ToggleItemType => ModContent.ItemType<RichMahoganyEnchant>();
-        
+
         public override void PostUpdateEquips(Player player)
         {
             FargoSoulsPlayer modPlayer = player.FargoSouls();
@@ -59,20 +59,37 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
             if (player.grapCount > 0)
             {
-                player.thorns += forceEffect ? 5.0f : 0.5f;
-                modPlayer.MahoganyTimer = 0;
+                player.SetCooldown<MahoganyEffect>(0);
             }
             else //when not grapple, refresh DR
             {
-                if (modPlayer.MahoganyTimer >= 60)
+                if (player.GetCooldown<MahoganyEffect>() >= 60)
                 {
                     modPlayer.MahoganyCanUseDR = true;
                 }
-                else
-                    modPlayer.MahoganyTimer++;
+                else player.IncrementCooldown<MahoganyEffect>(1);
             }
-            if (modPlayer.MahoganyCanUseDR && modPlayer.MahoganyTimer < 60)
+            if (modPlayer.MahoganyCanUseDR && player.GetCooldown<MahoganyEffect>() < 60)
+            {
                 player.endurance += forceEffect ? 0.3f : 0.1f;
+                player.noKnockback = true;
+                //player.thorns += forceEffect ? 5.0f : 0.5f;
+
+                //launch damage
+                float speed = player.velocity.Length() * 5;
+                if (speed > 1000)
+                    speed = 1000; //no mappygaming moment allowed
+                if (forceEffect)
+                    speed *= 3;
+                for (int i = 0; i < Main.maxNPCs; i++)
+                {
+                    NPC npc = Main.npc[i];
+                    if (player.velocity.Length() > 10 && npc.active && !npc.friendly && !npc.dontTakeDamage && !npc.CountsAsACritter)
+                    {
+                        player.CollideWithNPCs(player.Hitbox, speed, speed * 0.3f, 5, 0, DamageClass.Melee);
+                    }
+                }
+            }
         }
         public static void MahoganyHookAI(Projectile projectile, FargoSoulsPlayer modPlayer)
         {

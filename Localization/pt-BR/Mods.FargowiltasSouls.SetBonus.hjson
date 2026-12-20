@@ -1,3 +1,15 @@
+/* Squirrel:
+	'''
+	Increases jump height, building up the longer you stay grounded
+	Increased movement speed after moving in the same direction for 3 seconds
+	''' */
+/* BrambleBattlemage:
+	'''
+	Your attacks are accompanied by a magic slash once per second, consuming mana and dealing magic damage
+	Melee weapon swings steal mana
+	Your other mana regeneration is reduced, but increases the closer you are to enemies
+	Halved the mana restoration of mana potions
+	''' */
 Nekomi:
 	'''
 	7% de aumento nos danos e na chance de acerto crítico da sua classe de armas atual
@@ -53,3 +65,10 @@ Mutant:
 	Você irrompe em um gigantesco raio da morte quando revivido
 	20% de aumento na velocidade de uso das armas
 	'''
+/* Adept:
+	'''
+	{0}% increased summon damage
+	Being close to your sentries increases summon tag critical strike chance by {1}%
+	Allies close to your sentries instead gain {2} defense and {3}% critical strike chance
+	''' */
+// Explorer: Increased movement speed, life regeneration and +20% mining speed after 5 seconds of not taking damage

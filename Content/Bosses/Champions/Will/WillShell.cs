@@ -1,4 +1,3 @@
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.ID;
@@ -8,11 +7,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
 {
     public class WillShell : ModProjectile
     {
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Will Shell");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 100;
@@ -22,7 +16,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Will
             Projectile.timeLeft = 600;
 
             Projectile.scale = 1.5f;
-            CooldownSlot = 1;
+            CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
         public override void AI()

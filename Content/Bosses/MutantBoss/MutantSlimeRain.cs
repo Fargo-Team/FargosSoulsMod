@@ -1,6 +1,7 @@
+
 using FargowiltasSouls.Content.Buffs.Boss;
-using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
@@ -11,13 +12,10 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantSlimeRain : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.AprilFools ?
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantSlimeRain_April" :
-            "FargowiltasSouls/Content/Items/Weapons/FinalUpgrades/SlimeRain";
+        public override string Texture => FargoTexture.Content.Items.Weapons.FinalUpgrades.SlimeRain.KEY;
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Slime Rain");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -31,7 +29,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
             Projectile.penetrate = -1;
-            CooldownSlot = 1;
+            CooldownSlot = ImmunityCooldownID.Bosses;
             Projectile.FargoSouls().DeletionImmuneRank = 2;
         }
 
@@ -40,11 +38,12 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         public override void AI()
         {
             NPC npc = FargoSoulsUtil.NPCExists(Projectile.ai[0], ModContent.NPCType<MutantBoss>());
-            if (npc != null && (npc.ai[0] == 36 || npc.ai[0] == 48))
+            if (npc != null && (npc.ai[0] == 36 || npc.ai[0] == 12))
             {
                 Projectile.timeLeft = 2;
                 Projectile.Center = npc.Center;
-                Projectile.position.X += Projectile.width / 2 * npc.spriteDirection;
+                Projectile.position.X += 1.2f * Projectile.width / 2 * npc.spriteDirection;
+                Projectile.position.Y -= Projectile.height / 10;
                 Projectile.spriteDirection = npc.spriteDirection;
                 Projectile.rotation = (float)Math.PI / 4 * Projectile.spriteDirection;
             }
@@ -57,8 +56,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            target.AddBuff(BuffID.Slimed, 300);
-            if (WorldSavingSystem.EternityMode)
+            target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
         }
 

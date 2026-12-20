@@ -1,7 +1,9 @@
-﻿using FargowiltasSouls.Content.Items.Materials;
+﻿using Fargowiltas.Content.Items.Tiles;
+
+using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
-using FargowiltasSouls.Content.Projectiles.BossWeapons;
-using Microsoft.Xna.Framework;
+using FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades;
+using FargowiltasSouls.Content.Rarities;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
@@ -11,10 +13,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
 {
     public class PhantasmalLeashOfCthulhu : SoulsItem
     {
-        public override void SetStaticDefaults()
-        {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
+        public override string Texture => FargoTexture.Content.Items.Weapons.FinalUpgrades.PhantasmalLeashOfCthulhu.KEY;
 
         public override void SetDefaults()
         {
@@ -22,7 +21,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             Item.width = 30;
             Item.height = 10;
             Item.value = Item.sellPrice(1);
-            Item.rare = ItemRarityID.Purple;
+            Item.rare = ModContent.RarityType<EternitySoulRarity>();
             Item.noMelee = true;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.autoReuse = true;
@@ -52,10 +51,10 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
         {
             CreateRecipe()
 
-            .AddIngredient(ModContent.ItemType<MechanicalLeashOfCthulhu>(), 1)
-            .AddIngredient(ModContent.ItemType<EternalEnergy>(), 15)
+            .AddIngredient<LeashofCthulhu>()
+            .AddIngredient<EternalEnergy>(15)
 
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddTile<CrucibleCosmosSheet>()
 
             .Register();
         }

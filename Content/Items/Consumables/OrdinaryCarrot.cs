@@ -1,6 +1,9 @@
-﻿using FargowiltasSouls.Core.AccessoryEffectSystem;
+﻿
+using FargowiltasSouls.Content.Rarities;
+using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -8,50 +11,52 @@ namespace FargowiltasSouls.Content.Items.Consumables
 {
     public class OrdinaryCarrot : SoulsItem
     {
+        public override string Texture => FargoTexture.Content.Items.Consumables.OrdinaryCarrot.KEY;
         public override bool Eternity => true;
 
         public override void SetStaticDefaults()
         {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 20;
+            DrawAnimationVertical drawAnim = new(1, 3);
+            drawAnim.NotActuallyAnimating = true;
+
+            Main.RegisterItemAnimation(Type, drawAnim);
+
+            ItemID.Sets.FoodParticleColors[Type] = [
+                Color.Orange,
+                Color.DarkOrange,
+                Color.Green
+                ];
+            Item.ResearchUnlockCount = 20;
+            ItemID.Sets.IsFood[Type] = true;
         }
 
         public override void SetDefaults()
         {
-            Item.width = 20;
-            Item.height = 20;
-            Item.maxStack = 30;
-            Item.rare = ItemRarityID.LightRed;
-            Item.useStyle = ItemUseStyleID.EatFood;
-            Item.useAnimation = 17;
-            Item.useTime = 17;
-            Item.consumable = true;
-            Item.UseSound = SoundID.Item2;
-            Item.value = Item.sellPrice(0, 0, 10, 0);
+            Item.DefaultToFood(30, 52, BuffID.NightOwl, 10800);
+            Item.rare = ModContent.RarityType<EternityRarity>();
         }
-
-        public override void UpdateInventory(Player player)
+        public override bool CanUseItem(Player player)
         {
-            player.AddEffect<MasoCarrotEffect>(Item);
+            if (player.FargoSouls().OrdinaryCarrot)
+            {
+                return false;
+            }
+            else return base.CanUseItem(player);
         }
-
         public override bool? UseItem(Player player)
         {
             if (player.itemAnimation > 0 && player.itemTime == 0)
             {
-                player.AddBuff(BuffID.NightOwl, 3600);
-                player.AddBuff(BuffID.WellFed, 3600);
+                player.AddBuff(BuffID.WellFed, 10800);
+                player.FargoSouls().OrdinaryCarrot = true;
             }
             return true;
         }
     }
     public class MasoCarrotEffect : AccessoryEffect
     {
-        public override Header ToggleHeader => Header.GetHeader<BionomicHeader>();
+        public override bool DefaultToggle => false;
+        public override Header ToggleHeader => Header.GetHeader<DeviEnergyHeader>();
         public override int ToggleItemType => ModContent.ItemType<OrdinaryCarrot>();
-        
-        public override void PostUpdateEquips(Player player)
-        {
-            player.scope = true;
-        }
     }
 }

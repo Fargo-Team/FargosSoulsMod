@@ -1,8 +1,10 @@
-﻿using FargowiltasSouls.Content.Projectiles.BossWeapons;
-using Microsoft.Xna.Framework;
-using System;
+﻿using Fargowiltas.Content.Items.Summons.SwarmSummons.Energizers;
+using Fargowiltas.Content.Items.Tiles;
+ 
+using FargowiltasSouls.Content.Items.Weapons.BossDrops;
+using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
+using FargowiltasSouls.Content.Rarities;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -10,10 +12,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
 {
     public class SlimeSlingingSlasher : SoulsItem
     {
-        public override void SetStaticDefaults()
-        {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
+        public override string Texture => FargoTexture.Content.Items.Weapons.SwarmDrops.SlimeSlingingSlasher.KEY;
 
         public override void SetDefaults()
         {
@@ -25,8 +24,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
             Item.useAnimation = 23;
             Item.useStyle = ItemUseStyleID.Swing;
             Item.knockBack = 6;
-            Item.value = Item.sellPrice(0, 10);
-            Item.rare = ItemRarityID.Purple;
+            Item.value = Item.sellPrice(0, 20);
+            Item.rare = ModContent.RarityType<CosmosRarity>();
             //Item.UseSound = SoundID.Item1;
             Item.autoReuse = true;
             Item.scale = 1.5f;
@@ -40,31 +39,26 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
 
         public override void HoldItem(Player player) //fancy momentum swing, this should be generalized and applied to other swords imo
         {
-            
+
 
         }
         public override void ModifyHitNPC(Player player, NPC target, ref NPC.HitModifiers modifiers)
         {
-            if (target.onFire || target.onFire2 || target.onFire3)
-            {
-                modifiers.FinalDamage *= 1.2f;
-            }
+
         }
         public override void OnHitNPC(Player player, NPC target, NPC.HitInfo hit, int damageDone)
         {
-            target.AddBuff(BuffID.Slimed, 240);
-            SoundEngine.PlaySound(SoundID.Item17);
-            Projectile.NewProjectile(player.GetSource_FromThis(), target.Center, Vector2.Zero, ModContent.ProjectileType<Slimesplosion>(), damageDone, 1f, Item.whoAmI, 1, 1, 1);
+
         }
 
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(null, "SlimeKingsSlasher")
-            .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "EnergizerSlime"))
+            .AddIngredient<SlimeKingsSlasher>()
+            .AddIngredient<EnergizerSlime>()
             .AddIngredient(ItemID.LunarBar, 10)
 
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
+            .AddTile<LuminiteOmniforgeTile>()
 
             .Register();
         }

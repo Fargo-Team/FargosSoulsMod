@@ -1,11 +1,12 @@
-﻿using Terraria;
-using Terraria.ID;
+﻿ 
+using Terraria;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Buffs.Souls
 {
     public class SolarBuff : ModBuff
     {
+        public override string Texture => FargoTexture.Content.Buffs.Souls.SolarBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.buffNoSave[Type] = true;

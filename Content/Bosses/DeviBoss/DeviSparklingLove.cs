@@ -1,7 +1,8 @@
-﻿using FargowiltasSouls.Assets.Sounds;
+﻿
+using FargowiltasSouls.Common.Graphics.Camera;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles;
-using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -15,13 +16,12 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 {
     public class DeviSparklingLove : ModProjectile
     {
-        public override string Texture => "FargowiltasSouls/Content/Items/Weapons/FinalUpgrades/SparklingLove";
+        public override string Texture => FargoTexture.Content.Items.Weapons.FinalUpgrades.SparklingLove.KEY;
 
         public int scaleCounter;
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Sparkling Love");
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 12;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -29,8 +29,8 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         const int maxTime = 60 * 10;
         public override void SetDefaults()
         {
-            Projectile.width = 100;
-            Projectile.height = 100;
+            Projectile.width = 16;
+            Projectile.height = 16;
             Projectile.hostile = true;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
@@ -39,11 +39,30 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             Projectile.aiStyle = -1;
             Projectile.penetrate = -1;
             Projectile.FargoSouls().DeletionImmuneRank = 2;
+            CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
-        public override bool? CanDamage()
+        public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
         {
-            return false;
+            NPC npc = FargoSoulsUtil.NPCExists(Projectile.ai[0], ModContent.NPCType<DeviBoss>());
+            if (npc == null)
+                return false;
+
+            float collisionPoint = 0f;
+            return Collision.CheckAABBvLineCollision(targetHitbox.TopLeft(), targetHitbox.Size(),
+                npc.Center, npc.Center + 1.8f * (Projectile.Center - npc.Center), 16f * Projectile.scale, ref collisionPoint);
+        }
+
+        public override void OnHitPlayer(Player target, Player.HurtInfo info)
+        {
+            NPC npc = FargoSoulsUtil.NPCExists(Projectile.ai[0], ModContent.NPCType<DeviBoss>());
+            if (npc == null)
+                return;
+
+            target.velocity.X = target.Center.X < npc.Center.X ? -15f : 15f;
+            target.velocity.Y = -10f;
+            target.AddBuff(ModContent.BuffType<HexedBuff>(), 120);
+            target.FargoSouls().HexedInflictor = npc.whoAmI;
         }
 
         public override void AI()
@@ -55,7 +74,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 if (Projectile.localAI[0] == 0)
                 {
                     Projectile.localAI[0] = 1;
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                         Projectile.localAI[0] = 30;
                     Projectile.localAI[1] = Projectile.DirectionFrom(npc.Center).ToRotation();
                     if (FargoSoulsUtil.HostCheck)
@@ -88,9 +107,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
                         if (FargoSoulsUtil.HostCheck)
                             Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<GlowRing>(), 0, 0f, Main.myPlayer, -1, -16 + scaleCounter);
-
-                        
-
                     }
                 }
 
@@ -105,25 +121,20 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
             if (Projectile.timeLeft == 2)
             {
-                //SoundEngine.PlaySound(SoundID.NPCDeath6, Projectile.Center);
-
                 if (FargoSoulsUtil.HostCheck)
                     Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<GlowRing>(), 0, 0f, Main.myPlayer, -1, -14);
 
-                if (!Main.dedServ && Main.LocalPlayer.active)
-                    ScreenShakeSystem.StartShake(10, shakeStrengthDissipationIncrement: 10f / 30);
-                
-                    
-                
+                if (Main.LocalPlayer.active)
+                    CameraSystem.StartScreenshake(Projectile.Center, 10, 3);
 
                 if (FargoSoulsUtil.HostCheck)
                 {
-                    float baseRotation = WorldSavingSystem.EternityMode ? Main.rand.NextFloat(MathHelper.TwoPi) : 0;
+                    float baseRotation = ModeHandler.EternityMode ? Main.rand.NextFloat(MathHelper.TwoPi) : 0;
 
                     int max = 8;
-                    if (WorldSavingSystem.EternityMode)
+                    if (ModeHandler.EternityMode)
                         max = 12;
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                         max = 8; //lowered because maso doubles down on it
 
                     for (int i = 0; i < max; i++)
@@ -140,7 +151,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                         Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, speed, ModContent.ProjectileType<GlowLine>(), Projectile.damage, 0f, Main.myPlayer, 2, rotation - MathHelper.PiOver2);
                     }
 
-                    if (WorldSavingSystem.MasochistModeReal)
+                    if (ModeHandler.MasochistMode)
                     {
                         for (int i = 0; i < max; i++)
                         {
@@ -192,12 +203,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 dustPoint.X -= 23;
                 dustPoint.Y -= 23;
 
-                /*for (int i = 0; i < 5; i++)
-                {
-                    int dust = Dust.NewDust(dustPoint, 46, 46, 86, 0f, 0f, 0, new Color(), scaleModifier * 2f);
-                    Main.dust[dust].velocity *= 1.4f * scaleModifier;
-                }*/
-
                 for (int index1 = 0; index1 < 15; ++index1)
                 {
                     int index2 = Dust.NewDust(dustPoint, 46, 46, DustID.GemAmethyst, 0f, 0f, 0, new Color(), scaleModifier * 2.5f);
@@ -216,13 +221,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             }
         }
 
-        /*public override void OnHitPlayer(Player target, int damage, bool crit)
-        {
-            target.velocity.X = target.Center.X < Main.npc[(int)Projectile.ai[0]].Center.X ? -15f : 15f;
-            target.velocity.Y = -10f;
-            target.AddBuff(ModContent.BuffType<Lovestruck>(), 240);
-        }*/
-
         public override bool PreDraw(ref Color lightColor)
         {
             Vector2 offset = Vector2.Zero;
@@ -234,7 +232,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
             int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
+            Rectangle rectangle = texture2D13.Frame();
             Vector2 origin2 = rectangle.Size() / 2f;
 
             Color color26 = lightColor;
@@ -266,7 +264,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             }
 
             Main.EntitySpriteDraw(texture2D13, Projectile.Center + offset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
-            Texture2D texture2D14 = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Items/Weapons/FinalUpgrades/SparklingLove_glow", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+            Texture2D texture2D14 = FargoTexture.Content.Items.Weapons.FinalUpgrades.SparklingLove_glow.Asset.Value;
             Main.EntitySpriteDraw(texture2D14, Projectile.Center + offset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Color.White * Projectile.Opacity, Projectile.rotation, origin2, Projectile.scale, effects, 0);
             return false;
         }

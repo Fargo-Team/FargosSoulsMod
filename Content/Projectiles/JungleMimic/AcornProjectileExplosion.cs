@@ -1,4 +1,3 @@
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -7,11 +6,7 @@ namespace FargowiltasSouls.Content.Projectiles.JungleMimic
 {
     public class AcornProjectileExplosion : ModProjectile
     {
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Acorn Explosion");
-        }
-
+        public override string Texture => FargoTexture.Content.Projectiles.JungleMimic.AcornProjectileExplosion.KEY;
         public override void SetDefaults()
         {
             Projectile.width = 140;

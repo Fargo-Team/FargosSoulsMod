@@ -1,6 +1,4 @@
 ﻿using System.ComponentModel;
-using System.Runtime.Serialization;
-using Terraria;
 using Terraria.ModLoader.Config;
 
 namespace FargowiltasSouls.Core
@@ -100,6 +98,14 @@ namespace FargowiltasSouls.Core
 
         [DefaultValue(true)]
         [ReloadRequired]
+        public bool PatreonRailgun;
+
+        [DefaultValue(true)]
+        [ReloadRequired]
+        public bool PatreonTopHat;
+
+        [DefaultValue(true)]
+        [ReloadRequired]
         public bool PatreonNanoCore;
 
         [DefaultValue(true)]
@@ -108,7 +114,31 @@ namespace FargowiltasSouls.Core
 
         [DefaultValue(true)]
         [ReloadRequired]
+        public bool PatreonVest;
+
+        [DefaultValue(true)]
+        [ReloadRequired]
+        public bool PatreonRazor;
+
+        [DefaultValue(true)]
+        [ReloadRequired]
         public bool PatreonTouhou;
+
+        [DefaultValue(true)]
+        [ReloadRequired]
+        public bool PatreonDragon;
+
+        [DefaultValue(true)]
+        [ReloadRequired]
+        public bool PatreonDogs;
+
+        [DefaultValue(true)]
+        [ReloadRequired]
+        public bool PatreonMadoka;
+
+        [DefaultValue(true)]
+        [ReloadRequired]
+        public bool PatreonGlasses;
 
         #endregion
     }

@@ -1,12 +1,13 @@
-﻿using ReLogic.Content;
+﻿ 
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
+using System.Runtime.CompilerServices;
 using Terraria;
 using Terraria.GameContent.UI.Elements;
 using Terraria.IO;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Terraria.UI;
-using System.Runtime.CompilerServices;
-using Microsoft.Xna.Framework.Graphics;
 
 
 
@@ -15,7 +16,7 @@ namespace FargowiltasSouls.Core.Systems
     public class WorldBorderSystem : ModSystem
     {
         private static Asset<Texture2D> mutantBorder;
-        
+
         public override void OnModLoad()
         {
             Main.QueueMainThreadAction(() =>
@@ -23,11 +24,11 @@ namespace FargowiltasSouls.Core.Systems
                 On_UIWorldListItem.ctor += UseCustomBorder;
             });
 
-            mutantBorder = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/UI/MutantWorldBorder", ReLogic.Content.AssetRequestMode.ImmediateLoad);
+            mutantBorder = FargoTexture.UI.MutantWorldBorder.Asset;
         }
 
         private static void UseCustomBorder(On_UIWorldListItem.orig_ctor orig, UIWorldListItem self, WorldFileData data, int orderInList, bool canBePlayed)
-        {   
+        {
             orig(self, data, orderInList, canBePlayed);
 
             [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_worldIcon")]
@@ -51,7 +52,7 @@ namespace FargowiltasSouls.Core.Systems
                     };
                     worldIcon.Append(border);
                 }
-                    
+
             }
 
         }

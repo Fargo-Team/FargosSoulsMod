@@ -1,11 +1,12 @@
-﻿using Terraria;
+﻿ 
+using Terraria;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Buffs.Souls
 {
     public class EarthPoison : ModBuff
     {
-        public override string Texture => "FargowiltasSouls/Content/Buffs/Souls/LeadPoisonBuff";
+        public override string Texture => FargoTexture.Content.Buffs.Souls.OriPoisonBuff.KEY;
         public override void SetStaticDefaults()
         {
             Main.buffNoSave[Type] = true;

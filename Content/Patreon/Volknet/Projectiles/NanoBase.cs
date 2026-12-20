@@ -9,20 +9,17 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
 {
     public class NanoBase : ModProjectile
     {
-        public int AtkTimer = 0;
+        public float AtkTimer = 0;
+        public int SubAtkTimer = 0;
         //public float MeleeDamageModifier = 1;                   //may helpful with modifying damage
         //public float RangedDamageModifier = 1;
         //public float MagicDamageModifier = 1;
         //public float SummonDamageModifier = 1;
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Nano Core");
-            //DisplayName.AddTranslation(GameCulture.Chinese, "纳米基核");
-        }
         public override void SetDefaults()
         {
             Projectile.width = 4;
             Projectile.height = 4;
+            Projectile.aiStyle = ProjAIStyleID.HeldProjectile;
             Projectile.hide = true;
             Projectile.friendly = false;
             Projectile.hostile = false;
@@ -43,7 +40,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
         {
             Player owner = Main.player[Projectile.owner];
 
-            if (owner.channel && owner.GetModPlayer<NanoPlayer>().NanoCoreMode == 1 && NPCUtils.AnyProj(ModContent.ProjectileType<NanoProbe>(), owner.whoAmI))
+            if (owner.channel && owner.GetModPlayer<NanoPlayer>().NanoCoreMode == 1 && owner.ownedProjectileCounts[ModContent.ProjectileType<NanoProbe>()] > 0)
             {
                 bool Allset = true;
                 foreach (Projectile proj in Main.projectile)
@@ -66,7 +63,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
 
         public override bool? CanDamage() => false;
 
-        public override void AI()
+        public override bool PreAI()
         {
             if (Main.player[Projectile.owner].active)
             {
@@ -115,9 +112,9 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
                     {
                         if (AllSet(owner))
                         {
-                            if (!NPCUtils.AnyProj(ModContent.ProjectileType<NanoBlade>(), owner.whoAmI))
+                            if (owner.ownedProjectileCounts[ModContent.ProjectileType<NanoBlade>()] == 0)
                             {
-                                const float damageMultiplier = 1.5f;
+                                const float damageMultiplier = 1.3f;
                                 Projectile.NewProjectile(owner.GetSource_ItemUse(owner.HeldItem), owner.Center, Vector2.Zero, ModContent.ProjectileType<NanoBlade>(), 0, Projectile.knockBack, owner.whoAmI, 0f, damageMultiplier);
                             }
                         }
@@ -125,11 +122,10 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
 
                     if (owner.GetModPlayer<NanoPlayer>().NanoCoreMode == 1)            //bow
                     {
-                        if (AtkTimer > 0) AtkTimer--;
+                        if (AtkTimer > 0) AtkTimer -= owner.FargoSouls().CachedAttackSpeed;
                         if (AllSet(owner))
                         {
-
-                            if (AtkTimer == 0)
+                            if (AtkTimer <= 0)
                             {
                                 AtkTimer = 6;
 
@@ -146,7 +142,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
                                         damage = (int)(damage * 2f);
                                         speed = 3;
                                     }
-                                    damage = (int)(damage / 1.75);
+                                    damage = (int)(damage / 1.5 * 0.8);
                                     //damage = (int)(damage * RangedDamageModifier);
                                     if (cs)
                                     {
@@ -168,14 +164,14 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
                             if (AllSet(owner))
                             {
 
-                                if (!owner.CheckMana(2, true))
+                                if (!owner.CheckMana(owner.HeldItem, 2, true))
                                 {
                                     owner.channel = false;
                                     AtkTimer = 180;
-                                    return;
+                                    return false;
                                 }
                                 owner.manaRegenDelay = 10;
-                                if (!NPCUtils.AnyProj(ModContent.ProjectileType<PlasmaDeathRay>(), owner.whoAmI))
+                                if (owner.ownedProjectileCounts[ModContent.ProjectileType<PlasmaDeathRay>()] == 0)
                                 {
                                     Vector2 FirePos = owner.Center + Vector2.Normalize(Main.MouseWorld - owner.Center) * 130;
                                     float num1 = 0.33f;
@@ -185,7 +181,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
                                         {
                                             float f = Main.rand.NextFloat() * MathHelper.TwoPi;
                                             float num2 = Main.rand.NextFloat();
-                                            Dust dust = Dust.NewDustPerfect(FirePos + f.ToRotationVector2() * (110 + 200 * num2), 157, (f - MathHelper.Pi).ToRotationVector2() * (14 + 8 * num2), 0, default, 1f);  //GreenFx
+                                            Dust dust = Dust.NewDustPerfect(FirePos + f.ToRotationVector2() * (110 + 200 * num2), DustID.ChlorophyteWeapon, (f - MathHelper.Pi).ToRotationVector2() * (14 + 8 * num2), 0, default, 1f);  //GreenFx
                                             dust.scale = 0.9f;
                                             dust.fadeIn = 1.15f + num2 * 0.3f;
                                             dust.noGravity = true;
@@ -195,8 +191,8 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
 
                                 }
 
-                                if (AtkTimer > 0) AtkTimer--;
-                                if (AtkTimer == 0)
+                                if (AtkTimer > 0) AtkTimer -= owner.FargoSouls().CachedAttackSpeed;
+                                if (AtkTimer <= 0)
                                 {
                                     AtkTimer = 180;
 
@@ -205,7 +201,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
                                         SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Zombie_104"), Projectile.Center);
                                     }
 
-                                    Projectile.NewProjectile(owner.GetSource_ItemUse(owner.HeldItem), owner.Center, Vector2.Zero, ModContent.ProjectileType<PlasmaDeathRay>(), (int)(Projectile.damage * 2.5), Projectile.knockBack, owner.whoAmI);
+                                    Projectile.NewProjectile(owner.GetSource_ItemUse(owner.HeldItem), owner.Center, Vector2.Zero, ModContent.ProjectileType<PlasmaDeathRay>(), (int)(Projectile.damage * 2.5 * 1.1), Projectile.knockBack, owner.whoAmI);
                                 }
                             }
 
@@ -231,23 +227,28 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
                     {
                         if (owner.channel)
                         {
-                            if (!owner.CheckMana(2, true))
+                            if (!owner.CheckMana(owner.HeldItem, 2, true))
                             {
                                 owner.channel = false;
                                 AtkTimer = 0;
-                                return;
+                                return false;
                             }
                             owner.manaRegenDelay = 10;
 
-                            AtkTimer = (AtkTimer + 1) % 30;
-                            if (AtkTimer % 5 == 3)
+                            AtkTimer += owner.FargoSouls().CachedAttackSpeed;
+                            if (AtkTimer > 5)
                             {
+                                AtkTimer = 0;
+                                if (++SubAtkTimer >= 6)
+                                {
+                                    SubAtkTimer = 0;
+                                }
                                 foreach (Projectile proj in Main.projectile)
                                 {
                                     if (proj.active && proj.type == ModContent.ProjectileType<NanoProbe>() && proj.owner == owner.whoAmI
                                         && proj.ai[1] != 0)
                                     {
-                                        if (proj.ai[0] == AtkTimer / 5 || proj.ai[0] == AtkTimer / 5 + 1 || proj.ai[0] == 6)
+                                        if (proj.ai[0] == SubAtkTimer || proj.ai[0] == SubAtkTimer + 1 || proj.ai[0] == 6)
                                         {
                                             SoundEngine.PlaySound(SoundID.Item91, proj.Center);
                                             int dmg = (int)(Projectile.damage * 1.05 / 2.0 * 1.2);
@@ -261,6 +262,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
                         else
                         {
                             AtkTimer = 0;
+                            SubAtkTimer = 0;
                         }
                     }
 
@@ -274,13 +276,15 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
             {
                 Projectile.Kill();
             }
+            return false;
         }
 
 
         public static bool AllSet(Player owner)
         {
             bool channel = owner.channel;
-            bool anyp = NPCUtils.AnyProj(ModContent.ProjectileType<NanoProbe>(), owner.whoAmI);
+            bool anyp = owner.ownedProjectileCounts[ModContent.ProjectileType<NanoProbe>()] > 0;
+            //bool anyp = NPCUtils.AnyProj(ModContent.ProjectileType<NanoProbe>(), owner.whoAmI);
             bool Allset = true;
             foreach (Projectile proj in Main.projectile)
             {

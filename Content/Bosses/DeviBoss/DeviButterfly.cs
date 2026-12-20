@@ -17,7 +17,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Moth");
             Main.projFrames[Projectile.type] = Main.npcFrameCount[NPCID.Moth];//24;
         }
 
@@ -30,7 +29,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             Projectile.hostile = true;
             Projectile.penetrate = -1;
             Projectile.tileCollide = false;
-
             //Projectile.scale = 2f;
             Projectile.hide = true;
 
@@ -95,29 +93,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                             Projectile.damage, Projectile.knockBack, Projectile.owner);
                     }
                 }
-
-                /*SoundEngine.PlaySound(SoundID.Item27, Projectile.position);
-                Projectile.localAI[1] = 0f;
-                if (FargoSoulsUtil.HostCheck)
-                {
-                    if (Math.Abs(npc.Center.X - Projectile.Center.X) > (npc.localAI[3] > 1 ? 300 : 450))
-                    {
-                        Vector2 speed = new Vector2(Main.rand.Next(-1000, 1001), Main.rand.Next(-1000, 1001));
-                        speed.Normalize();
-                        speed *= 8f;
-                        Projectile.NewProjectile(Projectile.InheritSource(Projectile), Projectile.Center + speed * 4f, speed, ModContent.ProjectileType<AbomFrostShard>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
-                        Projectile.NewProjectile(Projectile.InheritSource(Projectile), Projectile.Center + Vector2.UnitY * 8f, Vector2.UnitY * 8f, ModContent.ProjectileType<AbomFrostShard>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
-                    }
-                    if (Main.player[npc.target].active && !Main.player[npc.target].dead && Main.player[npc.target].Center.Y < Projectile.Center.Y)
-                    {
-                        SoundEngine.PlaySound(SoundID.Item120, Projectile.position);
-                        if (FargoSoulsUtil.HostCheck)
-                        {
-                            Vector2 vel = Projectile.SafeDirectionTo(Main.player[npc.target].Center + new Vector2(Main.rand.Next(-200, 201), Main.rand.Next(-200, 201))) * 12f;
-                            Projectile.NewProjectile(Projectile.InheritSource(Projectile), Projectile.Center, vel, ModContent.ProjectileType<AbomFrostWave>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
-                        }
-                    }
-                }*/
             }
 
             Projectile.direction = Projectile.spriteDirection = Math.Sign(Projectile.velocity.X);
@@ -133,17 +108,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 Projectile.frame = 1;
             else
                 Projectile.frameCounter = 0;
-
-            /*if (Projectile.frame < drawBase)
-                Projectile.frame = drawBase;
-
-            if (++Projectile.frameCounter > 6)
-            {
-                Projectile.frameCounter = 0;
-
-                if (++Projectile.frame >= drawBase + 3)
-                    Projectile.frame = drawBase;
-            }*/
         }
 
         public override bool? CanDamage()
@@ -179,6 +143,20 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
             SpriteEffects effects = Projectile.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
+            for (int j = 0; j < 9; j++)
+            {
+                Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 8f * Projectile.scale;
+                Color glowColor = Color.Purple;
+                float opacity = 0.5f;
+                glowColor *= opacity;
+                float scale = Projectile.scale;
+                Main.EntitySpriteDraw(texture2D13, Projectile.Center + afterimageOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, glowColor, Projectile.rotation, origin2, scale, effects, 0);
+            }
+            Main.spriteBatch.ResetToDefault();
+
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
             return false;
         }

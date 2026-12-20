@@ -1,5 +1,4 @@
-﻿using Microsoft.Xna.Framework;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -7,10 +6,9 @@ namespace FargowiltasSouls.Content.Buffs.Souls
 {
     public class TimeStopCDBuff : ModBuff
     {
+        public override string Texture => FargoTexture.Content.Buffs.Souls.TimeStopCDBuff.KEY;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Time Stop Cooldown");
-            // Description.SetDefault("You cannot stop time yet");
             Main.debuff[Type] = true;
             BuffID.Sets.NurseCannotRemoveDebuff[Type] = true;
         }

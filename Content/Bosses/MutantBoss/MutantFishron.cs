@@ -1,14 +1,14 @@
+using Fargowiltas;
+using Fargowiltas.Content.NPCs;
 using FargowiltasSouls.Content.Buffs.Boss;
-using FargowiltasSouls.Content.Buffs.Masomode;
-using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
-using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -16,15 +16,12 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantFishron : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.AprilFools ?
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantFishron_April" :
-            "FargowiltasSouls/Assets/ExtraTextures/Resprites/NPC_370";
+        public override string Texture => FargoTexture.EModeResprites.NPC_370.KEY;
 
         protected int p = -1;
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Spectral Fishron");
             Main.projFrames[Projectile.type] = 8;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 11;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
@@ -41,7 +38,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             Projectile.ignoreWater = true;
             Projectile.timeLeft = 240;
             Projectile.alpha = 100;
-            CooldownSlot = 1;
+            CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
         public override bool CanHitPlayer(Player target)
@@ -66,7 +63,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override bool PreAI()
         {
-            if (Projectile.localAI[0] > 85) //dust during dash
+            if (Projectile.localAI[0] > 85 && Projectile.localAI[0] % 3 == 0) //dust during dash
             {
                 int num22 = 5;
                 for (int index1 = 0; index1 < num22; ++index1)
@@ -74,12 +71,11 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     Vector2 vector2_1 = (Vector2.Normalize(Projectile.velocity) * new Vector2((Projectile.width + 50) / 2f, Projectile.height) * 0.75f).RotatedBy((index1 - (num22 / 2 - 1)) * Math.PI / num22, new Vector2()) + Projectile.Center;
                     Vector2 vector2_2 = ((float)(Main.rand.NextDouble() * 3.14159274101257) - (float)Math.PI / 2).ToRotationVector2() * Main.rand.Next(3, 8);
                     Vector2 vector2_3 = vector2_2;
-                    int index2 = Dust.NewDust(vector2_1 + vector2_3, 0, 0, DustID.Granite, vector2_2.X * 2f, vector2_2.Y * 2f, 100, new Color(), 1.4f);
+                    int index2 = Dust.NewDust(vector2_1 + vector2_3, 0, 0, DustID.DungeonWater, vector2_2.X * 2f, vector2_2.Y * 2f, 100, new Color(), 1.4f);
                     Main.dust[index2].noGravity = true;
                     Main.dust[index2].noLight = true;
-                    //Main.dust[index2].shader = GameShaders.Armor.GetSecondaryShader(41, Main.LocalPlayer);
                     Main.dust[index2].velocity /= 4f;
-                    Main.dust[index2].velocity -= Projectile.velocity;
+                    Main.dust[index2].velocity -= Projectile.velocity / 2;
                 }
             }
             return true;
@@ -91,7 +87,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             {
                 Projectile.localAI[1] = 1;
                 SoundEngine.PlaySound(SoundID.Zombie20, Projectile.Center);
-                p = LumUtils.AnyBosses() ? Main.npc[FargoSoulsGlobalNPC.boss].target : Player.FindClosest(Projectile.Center, 0, 0);
+                p = FargoUtils.AnyBossAlive() ? Main.npc[FargoGlobalNPC.Boss].target : Player.FindClosest(Projectile.Center, 0, 0);
                 Projectile.netUpdate = true;
             }
 
@@ -137,33 +133,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     else
                         Projectile.velocity = FargoSoulsUtil.SmartAccel(Projectile.Center, targetPos, Projectile.velocity, 3f, 2f);
                     Projectile.position += Main.player[ai0].velocity / 2f;
-                    /*vel.Y -= 200f;
-                    vel.Normalize();
-                    vel *= 12f;
-                    if (Projectile.velocity.X < vel.X)
-                    {
-                        Projectile.velocity.X += moveSpeed;
-                        if (Projectile.velocity.X < 0 && vel.X > 0)
-                            Projectile.velocity.X += moveSpeed;
-                    }
-                    else if (Projectile.velocity.X > vel.X)
-                    {
-                        Projectile.velocity.X -= moveSpeed;
-                        if (Projectile.velocity.X > 0 && vel.X < 0)
-                            Projectile.velocity.X -= moveSpeed;
-                    }
-                    if (Projectile.velocity.Y < vel.Y)
-                    {
-                        Projectile.velocity.Y += moveSpeed;
-                        if (Projectile.velocity.Y < 0 && vel.Y > 0)
-                            Projectile.velocity.Y += moveSpeed;
-                    }
-                    else if (Projectile.velocity.Y > vel.Y)
-                    {
-                        Projectile.velocity.Y -= moveSpeed;
-                        if (Projectile.velocity.Y > 0 && vel.Y < 0)
-                            Projectile.velocity.Y -= moveSpeed;
-                    }*/
                     if (++Projectile.frameCounter > 5)
                     {
                         Projectile.frameCounter = 0;
@@ -177,42 +146,10 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
-            {
-                target.FargoSouls().MaxLifeReduction += 100;
-                target.AddBuff(ModContent.BuffType<OceanicMaulBuff>(), 5400);
+            target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
-            }
-            target.AddBuff(ModContent.BuffType<MutantNibbleBuff>(), 900);
-            target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 900);
         }
-
-        /*public override void Kill(int timeleft)
-        {
-            SoundEngine.PlaySound(SoundID.Item84, Projectile.Center);
-            if (FargoSoulsUtil.HostCheck)
-            {
-                SpawnRazorbladeRing(6, 12f, 1f);
-                SpawnRazorbladeRing(6, 12f, -1f);
-            }
-        }
-
-        private void SpawnRazorbladeRing(int max, float speed, float rotationModifier)
-        {
-            float rotation = 2f * (float)Math.PI / max;
-            Vector2 vel = Projectile.velocity;
-            vel.Normalize();
-            vel *= speed;
-            int type = ModContent.ProjectileType<MutantTyphoon>();
-            for (int i = 0; i < max; i++)
-            {
-                vel = vel.RotatedBy(rotation);
-                int p = Projectile.NewProjectile(Projectile.InheritSource(Projectile), Projectile.Center, vel, type, Projectile.damage, 0f, Main.myPlayer, rotationModifier * Math.Sign(Projectile.velocity.X), speed);
-                if (p != 1000)
-                    Main.projectile[p].timeLeft = 240;
-            }
-            SoundEngine.PlaySound(SoundID.Item84, Projectile.Center);
-        }*/
 
         public override bool PreDraw(ref Color lightColor)
         {

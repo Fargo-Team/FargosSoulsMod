@@ -1,19 +1,13 @@
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantGlowything : ModProjectile
     {
-
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-            // DisplayName.SetDefault("Retiray telegraph");
-        }
-
+        public override string Texture => FargoTexture.Content.Bosses.MutantBoss.MutantGlowything.KEY;
         public override void SetDefaults()
         {
             Projectile.width = 18;
@@ -23,7 +17,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             Projectile.aiStyle = -1;
             Projectile.scale = 0.5f;
             Projectile.alpha = 0;
-            CooldownSlot = 1;
+            CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
         Vector2 spawnPoint;

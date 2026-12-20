@@ -1,5 +1,5 @@
-﻿using FargowiltasSouls.Content.Projectiles.Pets;
-using Microsoft.Xna.Framework;
+﻿
+using FargowiltasSouls.Content.Projectiles.Pets;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -7,10 +7,9 @@ namespace FargowiltasSouls.Content.Buffs.Pets
 {
     public class BiteSizeBaronBuff : ModBuff
     {
+        public override string Texture => FargoTexture.Content.Buffs.Pets.BiteSizeBaronBuff.KEY;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Bite-size Baron");
-            // Description.SetDefault("EX form not included");
             Main.buffNoTimeDisplay[Type] = true;
             Main.vanityPet[Type] = true;
         }

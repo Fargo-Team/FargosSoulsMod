@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Core.NPCMatching;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System.Collections.Generic;
@@ -64,7 +63,7 @@ namespace FargowiltasSouls.Core.Globals
         {
             base.ModifyHitByItem(npc, player, item, ref modifiers);
 
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
 
             SafeModifyHitByItem(npc, player, item, ref modifiers);
@@ -76,7 +75,7 @@ namespace FargowiltasSouls.Core.Globals
         {
             base.ModifyHitByProjectile(npc, projectile, ref modifiers);
 
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
 
             SafeModifyHitByProjectile(npc, projectile, ref modifiers);
@@ -91,7 +90,7 @@ namespace FargowiltasSouls.Core.Globals
         {
             base.OnHitByItem(npc, player, item, hit, damageDone);
 
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
 
             SafeOnHitByItem(npc, player, item, hit, damageDone);
@@ -103,7 +102,7 @@ namespace FargowiltasSouls.Core.Globals
         {
             base.OnHitByProjectile(npc, projectile, hit, damageDone);
 
-            if (!WorldSavingSystem.EternityMode)
+            if (!ModeHandler.EternityMode)
                 return;
 
             SafeOnHitByProjectile(npc, projectile, hit, damageDone);
@@ -128,7 +127,7 @@ namespace FargowiltasSouls.Core.Globals
         {
             if (!Main.dedServ)
             {
-                bool recolor = SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
+                bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
                 if (recolor || FargowiltasSouls.Instance.LoadedNewSprites)
                 {
                     FargowiltasSouls.Instance.LoadedNewSprites = true;
@@ -141,7 +140,7 @@ namespace FargowiltasSouls.Core.Globals
 
         #region Sprite Loading
         protected static Asset<Texture2D> LoadSprite(string texture)
-            => ModContent.Request<Texture2D>("FargowiltasSouls/Assets/ExtraTextures/Resprites/" + texture, AssetRequestMode.ImmediateLoad);
+            => ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/EModeResprites/" + texture, AssetRequestMode.ImmediateLoad);
 
         protected static void LoadSpriteBuffered(bool recolor, int type, Asset<Texture2D>[] vanillaTexture, Dictionary<int, Asset<Texture2D>> fargoBuffer, string texturePrefix)
         {

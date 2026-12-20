@@ -1,4 +1,4 @@
-﻿using Microsoft.Xna.Framework;
+﻿using Fargowiltas.Content.Items.Tiles;
 using Terraria;
 using Terraria.ID;
 
@@ -25,6 +25,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             player.FargoSouls().PlatinumEffect = Item;
+            player.FargoSouls().PlatinumVisual = !hideVisual;
         }
 
         public override void AddRecipes()
@@ -33,12 +34,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 .AddIngredient(ItemID.PlatinumHelmet)
                 .AddIngredient(ItemID.PlatinumChainmail)
                 .AddIngredient(ItemID.PlatinumGreaves)
-                .AddIngredient(ItemID.GardenGnome)
+                .AddIngredient(ItemID.DiamondStaff)
                 .AddIngredient(ItemID.GemSquirrelDiamond)
-                .AddIngredient(ItemID.LadyBug)
+                .AddIngredient(ItemID.PlatinumCoin)
 
-            .AddTile(TileID.DemonAltar)
-            .Register();
+                .AddTile<EnchantedTreeSheet>()
+                .Register();
         }
     }
 }

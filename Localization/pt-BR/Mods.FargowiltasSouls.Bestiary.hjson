@@ -1,29 +1,46 @@
-TophatSquirrelCritter: Esse esquilo encontrou um chapéu elegante para usar! O que ele vai fazer com esse poder novo? Honestamente, nada de muito especial.
-GuttedCreeper: Continua defendendo o coração do carmim mesmo quando estufado no bolso de alguém. Eles eram maus, mas agora são bons!
-RoyalSubject: O crescimento dessas possíveis rainhas foi parado. Os feromônios liberados por sua majestade as trazem para a luta.
-GelatinSubject: Guardiões de elite da rainha. Eles erguem uma barreira mágica e entregam suas vidas pela sua majestade.
-AbomSaucer: A cabine está cheia de partes mecânicas. Abominationn controla eles por um chip em seu canhão detonador.
-LesserFairy: Atraídas pela radiância do Campeão da Vida, essas pixies se preocupam apenas em cumprir seus comandos.
-LesserSquirrel: Essas pequenas criaturas ajudaram a construir o Esquilo de Tróia. Não sabem dos pequenos explosivos ligados a elas.
-ShadowOrb: Aglomerados de escuridão que focalizam seu poder. Eles mantém a cortina de luz baixa para servir seu mestre.
-ShadowOrbNPC: Aglomerados de escuridão que focalizam seu poder. Eles mantém a cortina de luz baixa para servir seu mestre.
-TrojanSquirrel: Construido por esquilos, para esquilos! Feito de madeiras coletadas de várias terras. Cabe muito mais esquilos do que parece.
-GuardianOfAncientTreasures: Espreita no subterrânea profundo, Guardando zelosamente sua pilha de jóias e metais preciosos. Suas escamas são duras como pedra.
-CursedCoffin: Uma fusão de cem almas perdidas. Se alimenta dos corpos de viajantes perdidos e adiciona suas almas a si mesmo.
-LifeChallenger: O brilho emitido pelo seu núcleo é calmo mas hipnotizante. Mantém controle sobre organismos inferiores. Sua forma verdadeira não pode ser compreendida.
-Silhouette: Um ser elusivo que sempre viaja sob uma cortina de neblina durante a noite. Se sente sensível quando sua forma verdadeira é exposta.
-FrigidHydrangaea: Essa besta dracônica hiberna nas cavernas congeladas, acordando apenas quando provocada. Será que ela realmente deveria estar vivendo no frio?
-BanishedBaron: Expulso da hierarquia, ele se escondeu enquanto se consertava. Trabalho imperfeito deixou sua força e velocidade atrofiadas.
-MagmaConstruct: Observador do núcleo do planeta. Tomou controle do submundo na ausência do antigo mestre da terra. Não possui nenhuma parte orgânica.
-TimberChampion: Canalizar uma força concedeu a esta engenhoca de madeira um poder fantástico. Mas aquele esquilo na cabine não parece familiar?
-TerraChampion: Apenas o cérebro desta colossal serpente ainda é orgânico. Transformado em pedras e metais encantados, seu corpo é imune a ataques.
-SpiritChampion: Essas almas perdidas recuperaram uma inteligência superior absorvendo uma força. Não que ele vá parar de comer humanos tão cedo.
-LifeChampion: Diz-se que suas penas são relíquias abençoadas que afastam pesadelos. Tem uma opinião baixa de outras formas de vida e é muito territorial.
-ShadowChampion: Se alimenta das emoções negativas de outras criaturas. Inalar a sua névoa pode infligir um sono sem fim cheio de pesadelos.
-NatureChampion: Essa criatura foi expulsa de sua casa por uma planta enorme. Ela pensa em voltar às vezes, mas o frio não a incomoda mais.
-WillChampion: Transbordando de raiva. Ataca com grande poder e resiste a ataques por pura força do ódio. Quem é este exilado sem nome?
-EarthChampion: Se fundir com uma força lhe deu grande poder. Este campeão irrompe do magma e aniquila todos que cruzam seu caminho.
-CosmosChampion: Esse nobre guerreiro já viajou pelas estrelas em busca de oponentes dignos. Se estabeleceu por perto após encontrar um certo trio mutado.
-DeviBoss: Lança feitiçoes de luz e amor usando um machado vivo feito do mal. Ela deve ser muito negligente sobre a morte, já que ela nunca luta tanto para proteger uma cidade.
+TophatSquirrelCritter: Este esquilo encontrou um chapéu elegante! O que ele fará com este novo poder? Provavelmente nada demais, honestamente.
+// CactusMimic: Did that cactus just move? Or was it simply a hallucination from the desert heat...?
+GuttedCreeper: Continua a defender o coração do Carmim mesmo quando está enfiado no bolso de alguém. Eles eram do mal, mas agora são do bem!
+// DD2Shielder: A recent addition to the Etherian forces. Creates a projectile absorbing forcefield.
+// DD2Jammer: This electrifying fiend aims to paralyse your defenses! Keep an eye out for any sentries in need of assistance.
+RoyalSubject: O crescimento destas pretensas rainhas foi interrompido. Os feromônios emitidos por sua líder as invocou em seu auxílio.
+GelatinSubject: Guardiões de elite da rainha. Eles erguem uma barreira mágica e dão suas vidas para defender a sua líder.
+AbomSaucer: A cabine do piloto está cheia de partes de máquinas. Abominationn comanda estas torres de controle remoto usando um chip em seu canhão detonador.
+LesserFairy: Atraídas pelo brilho do Campeão da Vida, estas pixies não se importam com nada além de cumprir seus comandos.
+LesserSquirrel: Estas pequenas criaturas ajudaram a construir o Esquilo de Tróia. Não estão cientes dos pequenos explosivos ligados a ele.
+ShadowOrb: Aglomerados de escuridão que concentram seu poder. Eles mantêm a cortina da noite baixa a serviço de seu mestre.
+// ShadowOrbNPC: Clusters of darkness that focus its power. They keep the curtain of night drawn low in service of their master.
+TrojanSquirrel: Construído por esquilos, para esquilos! Feito de madeiras coletadas de várias terras. Nele, cabe muito mais esquilos do que parece.
+GuardianOfAncientTreasures: Espreitando nas profundezas do subterrâneo, ele guarda zelosamente sua horda de joias e metais preciosos. Suas escamas são duras como pedra.
+CursedCoffin: Uma fusão irracional de mais de cem almas perversas. Ele se alimenta de corpos de viajantes perdidos e adiciona seus espíritos a si mesmo.
+// Lifelight: The brilliance emitting from its core is soothing but hypnotic. Holds sway over lesser organisms. Its true form cannot be perceived.
+Silhouette: Um ser elusivo que sempre viaja sob a cobertura de uma núvem de névoa preta na noite. Ele se sente sensível quando sua verdadeira forma é exposta.
+FrigidHydrangaea: Esta fera dracônica hiberna nas cavernas congeladas, acordando apenas quando provocada. Ela deveria realmente estar vivendo no frio?
+BanishedBaron: Expulso da hierarquia, ele escondeu-se enquanto tentava se reparar. O trabalho imperfeito deixou sua força e velocidade prejudicadas.
+MagmaConstruct: Supervisor do núcleo do planeta. Ele assumiu o submundo na ausência do antigo mestre da terra. Ele não possui partes orgânicas.
+TimberChampion: Canalizar uma Força concedeu a esta engenhoca de madeira um poder fantástico. Aquele esquilo na cabine de comando não parece familiar?
+TerraChampion: Apenas o cérebro desta serpente colossal ainda é orgânico. Transformada em pedra e metal encantados, seu corpo é imune a ataques.
+SpiritChampion: Estas almas perdidas recuperaram uma inteligência superior absorvendo uma Força. Não que ele vá parar de comer humanos tão cedo.
+LifeChampion: Diz-se que suas penas são relíquias abençoadas que afastam pesadelos. Tem uma opinião baixa sobre as outras formas de vida e é muito territorial.
+ShadowChampion: Alimenta-se das emoções negativas de outras criaturas. Respirar a sua névoa é dito infligir um sono sem fim repleto de pesadelos.
+NatureChampion: Esta criatura foi expulsa de sua casa por uma planta gigante. Às vezes, ela pensa em voltar, mas o frio não a incomoda mais.
+WillChampion: Transbordando de raiva. Ataca com grande poder e resiste a ataques por pura força de raiva. Quem é este exilado sem nome?
+EarthChampion: A fusão com uma Força deu a ele um poder alto. Este campeão irrompe do magma e ataca todos que cruza seu caminho.
+CosmosChampion: Este nobre guerreiro uma vez viajou pelas estrelas em busca de oponentes dignos. Ele se estabeleceu por perto depois de encontrar um certo trio mutado.
+DeviBoss: Lança feitiços de luz e amor usando um machado vivo feito do mal. Ela deve ser muito negligente com a morte, já que ela não luta tanto para proteger uma cidade.
 AbomBoss: Sua lâmina divide a própria alma. Todos os fenômenos sobrenaturais são de seu domínio, mas ele não usa ataques celestiais por respeito ao Mutant.
-MutantBoss: O guardião da eternidade. Poder supremo incarnado. Mestre de tudo com domínio de todos os aspectos do combate. Talvez ele tenha vindo de um mundo além daquela fenda dimensional...
+MutantBoss: O guardião da eternidade. A incarnação do poder supremo. Mestre de tudo com domínio sobre todos os aspectos do combate. Talvez ele tenha vindo de um mundo além daquela fenda dimensional...
+// VagrantSoul: Sometimes the souls residing in the Cursed Coffin escape their confinement and wander off deep into the desert.
+// Harpoyle: A brutish harpy that fiercely defends its territory with forceful bashing attacks.
+// Flonx: An elder of its tribe. It leads the way for the young Flunx through the frigid caves with their immaculous schnozzle, keeping them warm with its lustrous white fur.
+// Tyrantlion: Ruling his nest in a strange change from his species' norm, Tyrantlion orders around the antlions to patrol the tunnels; looting valuable gems and trinkets from throughout the desert to adorn his crusted mane.
+// Escarghost: Stories tell of an apparition of floating nerves and organs drifting through the blinding blizzards, leading lost adventurers deep into the cold night...
+// Chipmunk: These small, general-purpose squirrels maintain the workshop and throw acorns at intruders like bricks.
+// SquirrelSquire: Fearless squirrel that would charge at Cthulhu himself with nothing but a pointy stick if given the opportunity.
+// SquirrelMage: Occasionally, a gem squirrel develops an interest in magic, puts on a robe and wizard hat, and starts showing off.
+// SquirrelBrute: Punches trees to make acorns rain down to the ground for collection. Hobbies include pummeling, clobbering, and walloping.
+// Bungus: Evolved bounshrooms that utilize their hightened elasticity to gain nutrients in a more... aggresive fashion. The name comes from the combination of bounce and fungus.
+// SnowElemental: Weak water elementals may find themselves sublimating under the harsh cold of the tundra. Their new snowy forms grant them effective camouflage.
+// DragonSnatcher: Fiercely protective of its nest, this exotic sharp-toothed plant has the unusual ability to spit fire like a dragon. How has it not burned down its underground digs?
+// Matthew: This little guy was found by Abominationn, who then gifted him to Deviantt in hopes it could make her stronger. Though annoyed at first, he's gotten attached to Deviantt and the two now form a deadly duo.
+// Wendidog: Lurking in the tundra are snow dog cryptids crazed by a cursed skull. These dogs know only hunger and rage, and will stop at nothing to get their next meal.

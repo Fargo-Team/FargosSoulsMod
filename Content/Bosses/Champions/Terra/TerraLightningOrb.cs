@@ -1,6 +1,5 @@
-using FargowiltasSouls.Content.Buffs.Masomode;
-using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.ID;
@@ -14,7 +13,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Lightning Orb");
             Main.projFrames[Projectile.type] = 4;
         }
 
@@ -30,7 +28,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
             Projectile.timeLeft = 600;
             Projectile.penetrate = -1;
             Projectile.scale = 0.5f;
-            CooldownSlot = 1;
+            CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
         public override bool? CanDamage()
@@ -47,11 +45,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
                 Projectile.alpha -= 10;
                 if (Projectile.alpha < 0)
                     Projectile.alpha = 0;
-
-                /*if (Projectile.Distance(Main.player[Main.npc[ai0].target].Center) > 600)
-                {
-                    Projectile.velocity = 3f * Projectile.SafeDirectionTo(Main.player[Main.npc[ai0].target].Center);
-                }*/
             }
             else
             {
@@ -102,9 +95,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
             {
-                target.AddBuff(ModContent.BuffType<LivingWastelandBuff>(), 600);
                 target.AddBuff(ModContent.BuffType<LightningRodBuff>(), 600);
             }
         }
@@ -121,7 +113,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
+            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
             return false;
         }
     }

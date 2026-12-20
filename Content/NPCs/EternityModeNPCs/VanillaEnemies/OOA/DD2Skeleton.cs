@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Content.Buffs.Masomode;
+﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Terraria;
@@ -39,8 +39,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.OOA
         {
             base.OnHitPlayer(npc, target, hurtInfo);
 
-            target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 300);
-            target.AddBuff(ModContent.BuffType<RottingBuff>(), 1200);
+            target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 60);
+            //target.AddBuff(ModContent.BuffType<RottingBuff>(), 1200);
         }
     }
 }

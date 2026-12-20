@@ -1,5 +1,4 @@
-using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.ID;
@@ -9,11 +8,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 {
     public class TimberTree : ModProjectile
     {
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Tree");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 96;
@@ -47,7 +41,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 
         public override void OnKill(int timeLeft)
         {
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
                 FargoSoulsUtil.NewNPCEasy(Terraria.Entity.InheritSource(Projectile), Projectile.Top - 20 * Vector2.UnitY, ModContent.NPCType<LesserSquirrel>(), velocity: new Vector2(Main.rand.NextFloat(-10, 10), Main.rand.NextFloat(-20, -10)));
 
             if (FargoSoulsUtil.HostCheck)

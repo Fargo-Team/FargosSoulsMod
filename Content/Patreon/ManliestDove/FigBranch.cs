@@ -1,5 +1,4 @@
 ﻿using FargowiltasSouls.Core;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -11,8 +10,6 @@ namespace FargowiltasSouls.Content.Patreon.ManliestDove
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-            // DisplayName.SetDefault("Fig Branch");
-            // Tooltip.SetDefault("Summons a Dove companion");
         }
 
         public override void SetDefaults()
@@ -22,12 +19,13 @@ namespace FargowiltasSouls.Content.Patreon.ManliestDove
             Item.buffType = ModContent.BuffType<DoveBuff>();
         }
 
-        public override void UseStyle(Player player, Rectangle heldItemFrame)
+        public override bool? UseItem(Player player)
         {
-            if (player.whoAmI == Main.myPlayer && player.itemTime == 0)
+            if (player.whoAmI == Main.myPlayer)
             {
-                player.AddBuff(Item.buffType, 3600, true);
+                player.AddBuff(Item.buffType, 3600);
             }
+            return true;
         }
 
         public override void AddRecipes()

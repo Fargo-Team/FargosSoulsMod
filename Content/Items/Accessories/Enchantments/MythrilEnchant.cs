@@ -1,10 +1,8 @@
-using FargowiltasSouls.Content.Items.Accessories.Forces;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.Audio;
@@ -40,15 +38,15 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddRecipeGroup("FargowiltasSouls:AnyMythrilHead")
-            .AddIngredient(ItemID.MythrilChainmail)
-            .AddIngredient(ItemID.MythrilGreaves)
-            .AddIngredient(ItemID.ClockworkAssaultRifle)
-            .AddIngredient(ItemID.Gatligator)
-            .AddIngredient(ItemID.OnyxBlaster)
+                .AddRecipeGroup("FargowiltasSouls:AnyMythrilHead")
+                .AddIngredient(ItemID.MythrilChainmail)
+                .AddIngredient(ItemID.MythrilGreaves)
+                .AddIngredient(ItemID.LaserRifle)
+                .AddIngredient(ItemID.ClockworkAssaultRifle)
+                .AddIngredient(ItemID.FlowerofFire)
 
-            .AddTile(TileID.CrystalBall)
-            .Register();
+                .AddTile<EnchantedTreeSheet>()
+                .Register();
         }
     }
 
@@ -82,7 +80,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (modPlayer.WeaponUseTimer > 0)
             {
                 modPlayer.MythrilTimer--;
-                modPlayer.MythrilDelay = 20;
+                modPlayer.MythrilDelay = 15;
             }
             else
             {
@@ -90,16 +88,18 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     modPlayer.MythrilDelay--;
                 else
                 {
-                    modPlayer.MythrilTimer += 1.125f;
-                    float diff = (modPlayer.MythrilMaxTime - modPlayer.MythrilTimer);
+                    modPlayer.MythrilTimer += 1.135f;
+                    float diff = modPlayer.MythrilMaxTime - modPlayer.MythrilTimer;
                     if (diff > 0 && diff < 2 && player.whoAmI == Main.myPlayer && modPlayer.MythrilSoundCooldown <= 0)
                     {
-                        SoundEngine.PlaySound(new SoundStyle($"{nameof(FargowiltasSouls)}/Assets/Sounds/Accessories/MythrilCharged") with { Volume = 0.6f }, player.Center);
+                        SoundEngine.PlaySound(new SoundStyle($"{nameof(FargowiltasSouls)}/Assets/Sounds/Accessories/MythrilCharged") with { Volume = 0.5f }, player.Center);
                         modPlayer.MythrilSoundCooldown = 90;
                         //Projectile.NewProjectile(GetSource_EffectItem(player), player.Top, Vector2.Zero, ModContent.ProjectileType<EffectVisual>(), 0, 0, player.whoAmI, (float)EffectVisual.Effects.MythrilEnchant);
                     }
                 }
             }
+            if (modPlayer.MythrilTimer < modPlayer.MythrilMaxTime / 2)
+                modPlayer.MythrilDelay = 0;
 
             if (modPlayer.MythrilTimer > modPlayer.MythrilMaxTime)
                 modPlayer.MythrilTimer = modPlayer.MythrilMaxTime;
@@ -107,8 +107,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 modPlayer.MythrilTimer = mythrilEndTime;
 
             if (player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("MythrilEnchantCharge", ModContent.Request<Texture2D>("FargowiltasSouls/Content/Items/Accessories/Enchantments/MythrilEnchant").Value, MythrilEnchant.NameColor, 
-                    () => (float)Main.LocalPlayer.FargoSouls().MythrilTimer / Main.LocalPlayer.FargoSouls().MythrilMaxTime, true, 60 * 10, activeFunction: () => player.HasEffect<MythrilEffect>() && player.HasEffectEnchant<MythrilEffect>());
+                CooldownBarManager.Activate("MythrilEnchantCharge", FargoTexture.Content.Items.Accessories.Enchantments.MythrilEnchant.Asset.Value, MythrilEnchant.NameColor,
+                    () => (float)Main.LocalPlayer.FargoSouls().MythrilTimer / Main.LocalPlayer.FargoSouls().MythrilMaxTime, default, true, 60 * 10, activeFunction: () => player.HasEffect<MythrilEffect>() && player.HasEffectEnchant<MythrilEffect>());
         }
     }
 

@@ -1,4 +1,2 @@
 NEW UPDATE - V {ModVersion}
-- Fixed Enchantments crashing the game when viewed outside of the game world via external mods.
-- Fixed Eternity Mode Eater of Worlds despawning in multiplayer.
-- Fixed Force of Life tooltip incorrect critical strike chance bonus.
+- Removed Angry Nimbus early-bird

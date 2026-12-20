@@ -1,7 +1,7 @@
-using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs;
-using Luminance.Core.Graphics;
+using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -15,9 +15,9 @@ namespace FargowiltasSouls.Content.Projectiles
 {
     public class GlowRing : ModProjectile
     {
+        public override string Texture => FargoTexture.Content.Projectiles.GlowRing.KEY;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Glow Ring");
             ProjectileID.Sets.DrawScreenCheckFluff[Projectile.type] = 2400;
         }
 
@@ -31,7 +31,6 @@ namespace FargowiltasSouls.Content.Projectiles
             Projectile.penetrate = -1;
             Projectile.hostile = true;
             Projectile.alpha = 0;
-            //Projectile.timeLeft = 1200;
             Projectile.FargoSouls().TimeFreezeImmune = true;
             Projectile.FargoSouls().DeletionImmuneRank = 2;
         }
@@ -40,17 +39,27 @@ namespace FargowiltasSouls.Content.Projectiles
 
         public override void AI()
         {
-
+            Projectile proj = FargoSoulsUtil.ProjectileExists(Projectile.ai[2]);
+            if (proj != null && Projectile.ai[1] == -1)
+                Projectile.Center = proj.Center;
             NPC npc = FargoSoulsUtil.NPCExists(Projectile.ai[0]);
             if (npc != null)
                 Projectile.Center = npc.Center;
 
-            float scale = 12f;
+            float scale = 8f;
             int maxTime = 30;
             bool customScaleAlpha = false;
 
+            bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
+
             switch ((int)Projectile.ai[1])
             {
+                case -26: // mutant golem
+                    {
+                        color = Color.LightSkyBlue with { A = 0 };
+                        scale = 18f;
+                    }
+                    break;
                 case -25: // shadow champion telegraph tentacle explosion
                     {
                         customScaleAlpha = true;
@@ -77,7 +86,10 @@ namespace FargowiltasSouls.Content.Projectiles
                         maxTime = 90;
                         float modifier = Projectile.localAI[0] / maxTime;
                         float progress = 1 - modifier;
-                        color = new Color(255, 105, 180);
+                        color = Color.DodgerBlue;
+
+                        //color = new Color(255, 105, 180);
+
                         //color = new Color(51, 255, 191) * modifier; OLD BLUE
                         //if (maxTime - Projectile.localAI[0] < 10)
                         //color = Color.White;
@@ -94,8 +106,15 @@ namespace FargowiltasSouls.Content.Projectiles
                         float sparkTime = 15;
                         Vector2 sparkVel = (Projectile.Center - sparkCenter) / sparkTime;
                         float sparkScale = 2f - modifier * 1.2f;
-                        Particle spark = new SparkParticle(sparkCenter, sparkVel, color, sparkScale, (int)sparkTime);
-                        spark.Spawn();
+
+                        SparkParticleEmitter.SpawnSpark(new()
+                        {
+                            SpawnPosition = sparkCenter,
+                            Velocity = sparkVel,
+                            DrawColor = color,
+                            Scale = new(sparkScale),
+                            Lifetime = (int)sparkTime
+                        });
                     }
                     break;
 
@@ -138,7 +157,10 @@ namespace FargowiltasSouls.Content.Projectiles
                         maxTime = 200;
                         float modifier = Projectile.localAI[0] / maxTime;
                         float progress = 1 - modifier;
-                        color = new Color(255, 105, 180);
+                        color = Color.DodgerBlue;
+
+                        //color = new Color(255, 105, 180);
+
                         //color = new Color(51, 255, 191) * modifier; OLD BLUE
                         //if (maxTime - Projectile.localAI[0] < 10)
                         //color = Color.White;
@@ -156,8 +178,14 @@ namespace FargowiltasSouls.Content.Projectiles
                         float sparkTime = 15;
                         Vector2 sparkVel = (Projectile.Center - sparkCenter) / sparkTime;
                         float sparkScale = 2f - modifier * 1.2f;
-                        Particle spark = new SparkParticle(sparkCenter, sparkVel, color, sparkScale, (int)sparkTime);
-                        spark.Spawn();
+                        SparkParticleEmitter.SpawnSpark(new()
+                        {
+                            SpawnPosition = sparkCenter,
+                            Velocity = sparkVel,
+                            DrawColor = color,
+                            Scale = new(sparkScale),
+                            Lifetime = (int)sparkTime
+                        });
                     }
                     break;
 
@@ -231,7 +259,7 @@ namespace FargowiltasSouls.Content.Projectiles
 
                 case -5: //shadow champ purple
                     color = new Color(200, 0, 255, 0);
-                    scale = 18f;
+                    scale = 10f;
                     break;
 
                 case -4: //life champ yellow
@@ -253,16 +281,22 @@ namespace FargowiltasSouls.Content.Projectiles
 
                 case -1: //purple shadowbeam
                     color = new Color(200, 0, 200, 0);
-                    maxTime = 60;
+                    scale = 5f;
+                    maxTime = 40;
                     break;
 
                 case NPCID.EyeofCthulhu:
-                    color = new Color(51, 255, 191, 0);
+                    color = ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors ? new Color(51, 255, 191, 0) : new Color(255, 0, 0, 0);
                     maxTime = 45;
                     break;
 
                 case NPCID.QueenBee:
                     color = new Color(255, 255, 100, 0);
+                    maxTime = 45;
+                    break;
+
+                case NPCID.Golem:
+                    color = recolor ? Color.Lerp(Color.Cyan, Color.LightSkyBlue, 0.5f) : new Color(255, 255, 100, 0);
                     maxTime = 45;
                     break;
 
@@ -322,7 +356,7 @@ namespace FargowiltasSouls.Content.Projectiles
                         color = npc.life < npc.lifeMax / 3 ? Color.Red : Color.LightSkyBlue;
                         Projectile.Center = npc.direction < 0 ? npc.TopLeft : npc.TopRight;
                     }
-                        
+
                     break;
 
                 default:
@@ -352,7 +386,7 @@ namespace FargowiltasSouls.Content.Projectiles
         {
             return color * Projectile.Opacity;
         }
-
+        private static Core.WrapperShaderData<ShaderEffect.Auras.GlowRingShader.Parameters> Shader;
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
@@ -362,7 +396,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.Default, RasterizerState.CullNone, null, Main.Transform);
                 GameShaders.Misc["HallowBoss"].Apply(new Terraria.DataStructures.DrawData?());
 
-                
+
                 int num156 = texture2D13.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
                 int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
                 Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
@@ -374,38 +408,31 @@ namespace FargowiltasSouls.Content.Projectiles
                 return false;
             }
 
-            if (false)
-            {
-                int num156 = texture2D13.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-                int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-                Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-                Vector2 origin2 = rectangle.Size() / 2f;
-                Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
-                return false;
-            }
-
             Vector2 auraPos = Projectile.Center + new Vector2(0f, Projectile.gfxOffY);
             float radius = texture2D13.Width * Projectile.scale / 2;
             var blackTile = TextureAssets.MagicPixel;
-            //var diagonalNoise = FargoAssets.WavyNoise;
+            //var diagonalNoise = FargoTexture.Noise.WavyNoise.Asset;
             if (!blackTile.IsLoaded) // || !diagonalNoise.IsLoaded)
                 return false;
             var maxOpacity = Projectile.Opacity * 1.25f;
 
             Vector4 shaderColor = color.ToVector4();
             shaderColor.W = 1;
-            ManagedShader borderShader = ShaderManager.GetShader("FargowiltasSouls.GlowRingShader");
-            borderShader.TrySetParameter("radius", radius);
-            borderShader.TrySetParameter("midColor", shaderColor);
-            borderShader.TrySetParameter("anchorPoint", auraPos);
-            borderShader.TrySetParameter("screenPosition", Main.screenPosition);
-            borderShader.TrySetParameter("screenSize", Main.ScreenSize.ToVector2());
-            borderShader.TrySetParameter("maxOpacity", maxOpacity);
+            Shader ??= ShaderEffect.Auras.GlowRingShader.CreateAutoloadPass();
+            Shader.Parameters.radius = radius;
+            Shader.Parameters.midColor = shaderColor;
+            Shader.Parameters.anchorPoint = auraPos;
+            Shader.Parameters.screenPosition =  Main.screenPosition;
+            Shader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+            Shader.Parameters.maxOpacity = maxOpacity;
 
             Main.spriteBatch.GraphicsDevice.Textures[1] = blackTile.Value;
 
+            
+
             Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, borderShader.WrappedEffect, Main.GameViewMatrix.TransformationMatrix);
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Shader.Shader, Main.GameViewMatrix.TransformationMatrix);
+            Shader.Apply();
             Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
             Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
             Main.spriteBatch.End();

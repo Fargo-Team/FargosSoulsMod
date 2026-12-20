@@ -32,7 +32,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Martians
 
             npc.buffImmune[BuffID.Confused] = true;
             npc.buffImmune[BuffID.Electrified] = true;
-            npc.buffImmune[BuffID.Suffocation] = true;
         }
 
         public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)

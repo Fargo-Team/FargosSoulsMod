@@ -3,7 +3,7 @@ AbomDeathray.DisplayName: Raio da Morte Abominável
 AbomDeathrayMark.DisplayName: Raio da Morte
 AbomDeathraySmall.DisplayName: Raio da Morte Abominável
 AbomDeathraySmall2.DisplayName: Raio da Morte
-AbomFlocko.DisplayName: Super Flocko
+// AbomFlocko.DisplayName: Super Flocko
 AbomFrostShard.DisplayName: Estilhaço Congelado
 AbomFrostWave.DisplayName: Onda de Gelo
 AbomReticle.DisplayName: Retículo do Abominationn
@@ -24,19 +24,18 @@ AbomSword.DisplayName: Lâmina do Contemplador de Styx
 AbomSwordHandle.DisplayName: Lâmina do Contemplador de Styx
 FargoArrowProj.DisplayName: Flecha do Fargo
 FargoBulletProj.DisplayName: Projétil do Fargo
-BigSting22.DisplayName: "22"
+// BigSting22.DisplayName: "22"
 BigStinger.DisplayName: Ferroadona
 BeeDash.DisplayName: Corrida
 BlenderOrbital.DisplayName: O Liquidificador
 BlenderPetal.DisplayName: O Liquidificador
-BlenderProj3.DisplayName: O Liquidificador
 BlenderSpray.DisplayName: Disparo do Liquidificador
 BlenderYoyoProj.DisplayName: O Liquidificador
 Bonez.DisplayName: Ossoz
 MechElectricOrbFriendly.DisplayName: Estrela das Sombras
 Dash.DisplayName: Corrida
 Dash2.DisplayName: Corrida2
-DicerMine.DisplayName: Mina do Cortador
+// DicerPetal.DisplayName: The Dicer
 DicerSpray.DisplayName: Disparo do Cortador
 DicerYoyo.DisplayName: Ioiô do Cortador
 DragonBreathProj.DisplayName: Sopro do Dragão
@@ -49,16 +48,16 @@ FishNuke.DisplayName: Peixe Nuclear
 FishNukeExplosion.DisplayName: Peixe Nuclear
 FishStickProj.DisplayName: Palito de Peixe
 FishStickShark.DisplayName: Tubarão
-FleshLaser.DisplayName: Laser Vermelho
+// RegurgitatorLaser.DisplayName: Blood Laser
 GibExplosion.DisplayName: Explosão
-GolemGib.DisplayName: Pedaço do Golem
+// RockslideRock.DisplayName: Lihzahrd Boulder
 GolemHeadProj.DisplayName: Cabeça do Golem
 HellBone.DisplayName: Osso do Inferno
 HellBonez.DisplayName: Ossoz do Inferno
 HellFlame.DisplayName: Chama do Inferno
 HellSkeletron.DisplayName: Esqueletron do Inferno
 HellSkull2.DisplayName: Caveira do Inferno
-HentaiNuke.DisplayName: Explosão Fantasmagórica
+PenetratorNuke.DisplayName: Explosão Fantasmagórica
 Penetrator.DisplayName: O Penetrador
 PenetratorArc.DisplayName: Arco do Relâmpago
 PenetratorBigDeathray.DisplayName: Raio da Morte Fantasmagórico
@@ -71,12 +70,12 @@ PenetratorSpinBoundary.DisplayName: O Penetrador
 PenetratorSpinThrown.DisplayName: O Penetrador
 PenetratorThrown.DisplayName: O Penetrador
 PenetratorWand.DisplayName: O Penetrador
-HentaiSphereRing.DisplayName: Anel Fantasmagórico
-Hungry.DisplayName: Faminto
-Hungry2.DisplayName: Faminto
-LeashFlail.DisplayName: Mangual da Coleira
-MechEyeProjectile.DisplayName: Projétil de Olho mecânico
-MechFlail.DisplayName: Mangual Mecânico
+PenetratorSphereRing.DisplayName: Anel Fantasmagórico
+// FleshHandHungry.DisplayName: Hungry
+// RegurgitatorEye.DisplayName: Hungry
+// EyeleashFlail.DisplayName: Eyeleash Flail
+// LeashofCthulhuEyeProjectile.DisplayName: Leash of Cthulhu Eye
+// LeashofCthulhuFlail.DisplayName: Leash of Cthulhu Flail
 PhantasmalBlast.DisplayName: Explosão Fantasmagórica
 PhantasmalBolt.DisplayName: Raio Fantasmagórico
 PhantasmalEyeBoundary.DisplayName: Olho Fantasmagórico
@@ -87,7 +86,7 @@ PhantasmalSphere2.DisplayName: Esfera Fantasmagórica
 PrimeDeathray.DisplayName: Raio da Morte Ardente
 PrimeLaser.DisplayName: Laser Alfa
 RazorbladeTyphoonFriendly.DisplayName: Tufão de Navalhas
-RefractorBlaster2Held.DisplayName: Detonador Difrator
+// DiffractorBlasterHeld.DisplayName: Diffractor Blaster
 RetiDeathray.DisplayName: Raio da Morte Ardente
 Retiglaive.DisplayName: Retigládio
 Retirang.DisplayName: Retirangue
@@ -96,7 +95,7 @@ SlimeBallHoming.DisplayName: Bola de Geleia
 SlimeRainBall.DisplayName: Chuva de Geleias
 SlimeSpikeFriendly.DisplayName: Espinho da Geleia
 SmallStinger.DisplayName: Ferroadinha
-SparklingDevi.DisplayName: Deviantt
+// SparklingDevi.DisplayName: Deviantt
 SparklingLove.DisplayName: Amor Cintilante
 SparklingLoveBig.DisplayName: Amor Cintilante
 SparklingLoveDeathray.DisplayName: Raio do Amor
@@ -116,8 +115,7 @@ Whirlpool.DisplayName: Redemoinho
 WhirlpoolBase.DisplayName: Redemoinho
 Acorn.DisplayName: Bolota
 RollingSnowball.DisplayName: Bola de Neve Rolante
-Sprout.DisplayName: Broto
-SproutingAcorn.DisplayName: Bolota
+// MiniAcorn.DisplayName: Acorn
 TheLightning.DisplayName: Arco do Relâmpago
 TheLightningRodProj.DisplayName: O Para-raios
 TrojanAcorn.DisplayName: Bolota
@@ -153,7 +151,7 @@ LifeDeathray.DisplayName: Raio da Morte Sagrado
 LifeDeathray2.DisplayName: Raio da Morte Sagrado
 LifeDeathraySmall.DisplayName: Raio da Morte Sagrado
 LifeDeathraySmall2.DisplayName: Raio da Morte Sagrado
-LifeFireball.DisplayName: Bola de Fogo
+// LifePumpkin.DisplayName: Pumpkin
 LifeRitual.DisplayName: Selo da Vida
 NatureBullet.DisplayName: Projétil da Natureza
 NatureCloudMoving.DisplayName: Nuvem da Natureza
@@ -178,7 +176,7 @@ TerraFireball.DisplayName: Bola de Fogo
 TerraLightningOrb.DisplayName: Esfera Relâmpago
 TerraLightningOrb2.DisplayName: Esfera Relâmpago
 TerraLightningOrbDeathray.DisplayName: Relâmpago da Morte
-TerraLightning.DisplayName: Relâmpago do solo
+// TerraLightning.DisplayName: Terra Lightning
 TimberAcorn.DisplayName: Bolota
 TimberHook.DisplayName: Gancho do Esquilo
 TimberHook2.DisplayName: Gancho do Esquilo
@@ -212,8 +210,8 @@ DeviDeathray.DisplayName: Raio do Amor
 DeviDeathraySmall.DisplayName: Raio do Amor
 DeviLightBeam.DisplayName: Raio de Luz
 GolemBeam.DisplayName: Raio da Morte Ardente
-PhantasmalDeathrayML.DisplayName: Raio da Morte Fantasmagórico II
-PhantasmalDeathrayMLSmall.DisplayName: Raio da Morte Fantasmagórico II
+// StardustDeathrayML.DisplayName: Phantasmal Deathray II
+// StardustDeathrayMLSmall.DisplayName: Phantasmal Deathray II
 PhantasmalDeathrayWOF.DisplayName: Raio da Morte Divino
 PhantasmalDeathrayWOFS.DisplayName: Raio da Morte Divino
 DeviAxe.DisplayName: Amor Cintilante
@@ -299,7 +297,6 @@ FishronRitual2.DisplayName: Ritual Oceânico
 FlamingJack.DisplayName: Abóbora Flamejante
 FragmentRitual.DisplayName: Ritual Lunar
 FriendHeart.DisplayName: Coração Amigo
-FrostFireball.DisplayName: Bola de Fogo Congelado
 FrostfireballHostile.DisplayName: Bola de Fogo Congelado
 FuseBomb.DisplayName: Bomba com Pavio
 FusedExplosion.DisplayName: Explosão Solar
@@ -331,7 +328,7 @@ MoonLordNebulaBlaze2.DisplayName: Chama de Nébula
 MoonLordSun.DisplayName: Sol
 MoonLordSunBlast.DisplayName: Explosão do Sol
 MoonLordVortex.DisplayName: Vórtice
-MothDust.DisplayName: Poeira de Mariposa
+// MothWave.DisplayName: Moth Wave
 MothronZenith.DisplayName: Zênite
 PhantasmalBolt2.DisplayName: Raio Fantasmagórico
 PhantasmalSphereDeathray.DisplayName: Raio da Morte Fantasmagórico
@@ -341,7 +338,7 @@ PlanteraTentacle.DisplayName: Tentáculo Plantoso
 PrimeGuardian.DisplayName: Guardião do Calabouço Alfa
 PrimeTrail.DisplayName: Rastro
 PumpkingFlamingScythe.DisplayName: Gadanha Flamejante
-QueenFlocko.DisplayName: Super Flocko
+// QueenFlocko.DisplayName: Super Flocko
 RainbowSlimeSpike.DisplayName: Espinho da Geleia Arco-íris
 RazorbladeTyphoon.DisplayName: Tufão de Navalhas
 ShadowflamePortal.DisplayName: Portal de Chamas das Sombras
@@ -362,7 +359,7 @@ VultureFeather.DisplayName: Pena de Abutre
 WOFBlast.DisplayName: Explosão Divina
 WOFChain.DisplayName: O Faminto
 WOFReticle.DisplayName: Retículo da Parede de Carne
-AbomMinion.DisplayName: Abominationn
+// AbomMinion.DisplayName: Abominationn
 AbomMinionScythe.DisplayName: Gadanha do Abominationn
 AbomMinionSickle.DisplayName: Foice do Abominationn
 BigBrainIllusion.DisplayName: Grande Cérebro
@@ -383,12 +380,11 @@ EaterTail.DisplayName: Cauda do Devorador
 EridanusBullet.DisplayName: Projétil do Eridanus
 EridanusDeathray.DisplayName: Raio da Morte Cósmico
 EridanusFist.DisplayName: Punho de Eridanus
-EridanusMinion.DisplayName: Eridanus
+// EridanusMinion.DisplayName: Eridanus
 EridanusRitual.DisplayName: Ritual Lunar
 FlameburstMinion.DisplayName: Lacaio de Chamas Explosivas
 FriendRay.DisplayName: Raio do Amor
 HallowSword.DisplayName: Espada Consagrada
-KamikazeSquirrel.DisplayName: Esquilo Kamikaze
 LunarCultist.DisplayName: Cultista da Lua
 LunarCultistFireball.DisplayName: Bola de Fogo
 LunarCultistIceMist.DisplayName: Névoa de Gelo
@@ -398,7 +394,7 @@ LunarCultistLightningArc.DisplayName: Arco do Relâmpago
 LunarCultistLightningOrb.DisplayName: Esfera Relâmpago
 MiniSaucer.DisplayName: Mini Disco Voador
 NekomiAxe.DisplayName: Amor Cintilante
-NekomiDevi.DisplayName: Deviantt
+// NekomiDevi.DisplayName: Deviantt
 NekomiRitual.DisplayName: Ritual da Nekomi
 // OpticFlamethrower.DisplayName: Cursed Flamethrower
 // OpticElectricOrb.DisplayName: Ichor Orb
@@ -406,7 +402,7 @@ OpticRetinazer.DisplayName: Retinaser
 OpticSpazmatism.DisplayName: Spazmatismo
 PalmTreeSentry.DisplayName: Palmeira
 PhantasmalBoltTrueEye.DisplayName: Raio Fantasmagórico
-PhantasmalDeathrayPungent.DisplayName: Raio da Morte Divino
+// ShadowflameBeam.DisplayName: Shadowflame Beam
 PhantasmalDeathrayTrueEye.DisplayName: Raio da Morte Fantasmagórico
 PhantasmalRing.DisplayName: Anel Fantasmagórico
 PhantasmalRing2.DisplayName: Anel Fantasmagórico
@@ -420,13 +416,12 @@ PungentEyeball.DisplayName: Olho Pungente
 RainbowSlime.DisplayName: Geleia Arco-íris
 RingDeathray.DisplayName: Raio da Morte Fantasmagórico
 SaucerDeathray.DisplayName: Feixe do Disco Voador
-SaucerLaser.DisplayName: Laser
+// SaucerLaser.DisplayName: Laser
 SaucerRocket.DisplayName: Foguete
 SeedPlanterasChild.DisplayName: Semente
 ShadowflamesFriendly.DisplayName: Chamas das Sombras
 SilverSword.DisplayName: Espada de Prata
-SkeletronArmL.DisplayName: Braço do Esqueletron
-SkeletronArmR.DisplayName: Braço do Esqueletron
+SkeletronArm.DisplayName: Braço do Esqueletron
 SpikyBallPlanterasChild.DisplayName: Bola com Espinhos
 TrueEyeL.DisplayName: Verdadeiro Olho do Cthulhu
 TrueEyeR.DisplayName: Verdadeiro Olho do Cthulhu
@@ -458,6 +453,7 @@ MutantMark1.DisplayName: Esfera Fantasmagórica
 MutantMark2.DisplayName: Esfera Fantasmagórica
 MutantNuke.DisplayName: Peixe Nuclear
 MutantPillar.DisplayName: Coluna Celestial
+// MutantQueenSlime.DisplayName: Queen Slime
 MutantReticle.DisplayName: Retículo do Mutant
 MutantReticle2.DisplayName: Retículo do Mutant
 MutantRetirang.DisplayName: Retirangue
@@ -465,9 +461,8 @@ MutantRitual.DisplayName: Selo do Mutant
 MutantRitual2.DisplayName: Selo do Mutant
 MutantRitual3.DisplayName: Selo do Mutant
 MutantRitual4.DisplayName: Selo do Mutant
-MutantRitual5.DisplayName: Selo do Mutant
+// MutantRitualRing.DisplayName: Eternal Seal
 MutantScythe1.DisplayName: Foice do Mutant
-MutantScythe2.DisplayName: Foice do Mutant
 MutantSlimeBall.DisplayName: Chuva de Geleias
 MutantSlimeBall2.DisplayName: Chuva de Geleias
 MutantSlimeRain.DisplayName: Chuva de Geleias
@@ -504,10 +499,8 @@ ForbiddenTornado.DisplayName: Tornado Proibído
 FossilBone.DisplayName: Osso do Fóssil
 FrostIcicle.DisplayName: Gelo Congelado
 GladiatorJavelin.DisplayName: Dardo
-GoldShellProj.DisplayName: Casco de Ouro
 GrowingPumpkin.DisplayName: Abóbora
 IronParry.DisplayName: Bloqueio de Ferro
-MegaFlameburst.DisplayName: Mega Chamas Explosivas
 NecroGrave.DisplayName: Necro Túmulo
 PalladOrb.DisplayName: Esfera de Cura de Paládio
 PumpkinFlame.DisplayName: Chama
@@ -524,7 +517,7 @@ TurtleShield.DisplayName: Escudo da Tartaruga
 Void.DisplayName: Vazio
 AbomScytheFriendly.DisplayName: Gadanha Abominável
 BetsyDash.DisplayName: Corrida
-CreeperHitbox.DisplayName: Creeper
+// CreeperHitbox.DisplayName: Creeper
 Explosion.DisplayName: Explosão
 ExplosionSmall.DisplayName: Explosão
 GalacticReformerProj.DisplayName: Bomba Nuclear
@@ -546,6 +539,7 @@ StyxArmorScythe2.DisplayName: Gadanha de Styx
 StyxGazerArmor.DisplayName: Contemplador de Styx
 UniversalCollapseProj.DisplayName: Bomba Nuclear
 KingSlimeBallPiercing.DisplayName: Bola de Geleia
+// KingSlimeBall.DisplayName: King Slime Ball
 KingSlimeMinion.DisplayName: Geleia Rei
 KingSlimeSpike.DisplayName: Espinho da Geleia
 DukeFishronMinion.DisplayName: Duque Peixe-dragão
@@ -569,220 +563,542 @@ PufferRang.DisplayName: BaiaRangue
 PufferSpray.DisplayName: BaiaBorrifo
 SpikyLure.DisplayName: Isca com Espinhos
 WaterStream.DisplayName: Fluxo de Água
-Crimetroid.DisplayName: Crimetroid
+// Crimetroid.DisplayName: Crimetroid
 NanoBase.DisplayName: Nanonúcleo
 NanoBlade.DisplayName: Lâmina de Plasma
 NanoProbe.DisplayName: Nanosonda
 PlasmaArrow.DisplayName: Flecha de Plasma
 PlasmaProj.DisplayName: Raio de Plasma
-AbomBlast.DisplayName: Explosão fantasmagórica
-AbomFlocko2.DisplayName: Super Flocko
-AbomFlocko3.DisplayName: Super Flocko
-AbomLaser.DisplayName: Laser
-EyeProjectile.DisplayName: Projétil de olho 2
-PenetratorDash.DisplayName: O Penetrador
-CosmosFireball.DisplayName: Bola de Fogo Cósmica
-CosmosFireball2.DisplayName: Bola de Fogo Cósmica
-ShadowFlameburst.DisplayName: Explosão de Chamas
-ShadowFlamingScythe.DisplayName: Foice Flamejante
-DeviRitual2.DisplayName: Selo da Deviantt
-CursedFireballHoming.DisplayName: Chama amaldiçoada
-CursedFlameHostile2.DisplayName: Chama amaldiçoada
-ElfCopterBulletExplosion.DisplayName: Bala explosiva
-MoonLordVortexOld.DisplayName: Vórtice
-RazorbladeTyphoon2.DisplayName: Tufão de Navalhas
-VenomSpit.DisplayName: Cuspida Venenosa
-RainbowSlimeSpikeFriendly.DisplayName: Espinho da geleia arco-íris
-PlasmaDeathRay.DisplayName: Raio da morte de Plasma
-AbomBossProjectile.DisplayName: Abominationn
-BaronMine.DisplayName: Mina do Banished Baron
-BaronNuke.DisplayName: Torpedo Nuclear da Morte e Destruição do Banished Baron
-BaronRocket.DisplayName: Foguete do Banished Baron
-BaronScrap.DisplayName: Sucata do Banished Baron
-BaronShrapnel.DisplayName: lâminas de mina do Banished Baron
-ShadowOrbProjectile.DisplayName: Orbe sombrio
-WillDeathrayBig.DisplayName: Raio da morte da Vontade
-DeviBossProjectile.DisplayName: Deviantt
-JevilScar.DisplayName: Lâmina Viva encantada
-LifeBlaster.DisplayName: Explosão da Vida
-LifeBomb.DisplayName: Mina da Vida
-LifeTransitionBomb.DisplayName: Mina da Vida
-LifeBombExplosion.DisplayName: Bomba da Vida
-LifeCageExplosion.DisplayName: Explosão de jaula
-LifeCageProjectile.DisplayName: Jaula da vida
-LifeCageTelegraph.DisplayName: Telégrafo da jaula
-LifeChalBlasterDeathray.DisplayName: Raio da morte sagrado
-LifeChalDeathray.DisplayName: Raio da morte sagrado
-LifeCrosshair.DisplayName: Mira da vida
-LifeHomingProj.DisplayName: Fada menor
-LifeNeggravProj.DisplayName: Cruz
-LifeNuke.DisplayName: Bomba da vida
-LifeProjLarge.DisplayName: Cruz
-LifeProjSmall.DisplayName: Tiro da Vida
-LifeRuneHitbox.DisplayName: Runa da Vida
-LifeScar.DisplayName: Mina da vida
-LifeSlurp.DisplayName: Gema
-LifeSplittingProjSmall.DisplayName: Tiro da Vida
-LifeTpTelegraph.DisplayName: Telégrafo do teletransporte
-LifeWave.DisplayName: Onda da vida
-MutantBossProjectile.DisplayName: Mutant
-ArcTelegraph.DisplayName: Telégrafo do Arco
-BloomLine.DisplayName: Linha do florescimento
-FishStickProjTornado.DisplayName: Palito de Peixe
-PrismaRegaliaProj.DisplayName: Regalia prismática
-PrismaRegaliaStar.DisplayName: Estrela
-CrystallineCongregationProj.DisplayName: Bola de Cristal
-EnchantedLifebladeProjectile.DisplayName: Lâmina da vida encantada
-LightslingerBomb.DisplayName: Bomba de luz
-LightslingerBombshot.DisplayName: Tiro de luz
-LightslingerShot.DisplayName: Tiro de luz
-SpiritArrow.DisplayName: Flecha espiritual
-SpiritArrowFlame.DisplayName: Chama espiritual
-CirnoBomb.DisplayName: Bomba da Cirno
-RetinazerDeathray.DisplayName: Raio da morte flamejante
-MimicDagger.DisplayName: Adaga mágica
-MimicHallowStar.DisplayName: Estrela consagrada
-MimicTitanGlove.DisplayName: Luva do titã
-KamikazePixie.DisplayName: Fada
-BabyLifelight.DisplayName: Pet de luz
-Nibble.DisplayName: Nibble
-SolarMeteor.DisplayName: Meteoro Solar
-SolarFlamePillarSpawner.DisplayName: Invocador de Pilar de chamas solar
-SolarFlamePillar.DisplayName: Pilar de chamas solar
-LightningTelegraph.DisplayName: Telégrafo de relâmpago
-PillarSpawner.DisplayName: Invocador de pilar
-VortexVortex.DisplayName: Vórtice do Vórtice
-VortexVortexProjectile.DisplayName: Projétil do Vórtice do Vórtice
-PillarNebulaBlaze.DisplayName: Chama do Pilar nebuloso
-NebulaDeathray.DisplayName: Raio da morte nebuloso
-NebulaPillarProj.DisplayName: Projétil do pilar nebuloso
-NebulaTelegraph.DisplayName: Telégrafo nebuloso
-PillarArcanum.DisplayName: Arcanum do pilar
-BaronWhirlpool.DisplayName: Redemoinho do Barão
-BaronWhirlpoolBolt.DisplayName: Raio do Redemoinho do Barão
-BaronArenaWhirlpool.DisplayName: Redemoinho da Arena do Barão
-BaronDeathray.DisplayName: Laser do Barão
-BaronEyeFlash.DisplayName: Lampejo do olho do Barão
-BaronTuskShrapnel.DisplayName: Lâmina da Presa do Barão
-DecrepitAirstrike.DisplayName: Ataque aéreo Decrépito
-DecrepitAirstrikeNuke.DisplayName: Bomba nuclear do Ataque aéreo Decrépito
-DecrepitAirstrikeNukeSplinter.DisplayName: Lasca do Ataque aéreo Decrépito
-MechLureProjectile.DisplayName: Isca mecânica
-RoseTintedVisorDeathray.DisplayName: Laser do Visor pintado de rosa
-GladiatorStandard.DisplayName: Bandeira do gladiador
-HiveSentry.DisplayName: Colmeia
-ROB.DisplayName: R.O.B
-MeteorEnchantMeatball.DisplayName: Meteoro massivo
-RainUmbrella.DisplayName: Guarda-chuva
-BeeFlower.DisplayName: Flor de abelha
-MonkDashDamage.DisplayName: Corrida de monge
-EaterRocketJr.DisplayName: Pedaço podre
-VortexLightningDeathray.DisplayName: Raio da morte do Vórtice
-SpectralEoC.DisplayName: Olho de Cthulhu Espectral
-MonkDashSlash.DisplayName: Corte da corrida do monge
-ObsidianExplosion.DisplayName: Explosão de obsidiana
-DeviGuardianHarmless.DisplayName: Guardiã Devi
-MagmawJaw.DisplayName: Jaula do Magmaw
-MagmawHand.DisplayName: Mão do Magmaw
-PungentEyeballMinion.DisplayName: Lacaio do olho pungente
-MinosPrime.DisplayName: Minos Prime
-RainLightning.DisplayName: Relâmpago
-PlanteraTooth.DisplayName: Dente da Plantera
-PlanteraRitual.DisplayName: Ritual da Plantera
-PlanteraManEater.DisplayName: Comedor de Homens Plantera
-PlanteraSnatcher.DisplayName: Pegador da Plantera
-PlanteraTrapper.DisplayName: Caçador da Plantera
-PlanteraMushroomThing.DisplayName: Coisa de Cogumelo da Plantera
-RainExplosion.DisplayName: Explosão de chuva
-CoffinSlamShockwave.DisplayName: Onde de choque
-CoffinWaveShot.DisplayName: Tiro de Chama das sombras
-CoffinDarkSouls.DisplayName: Alma Sombria
-CoffinHand.DisplayName: Mão do Cursed Coffin
-CoffinRandomStuff.DisplayName: Artilharia Almadiçoada
-FishStickWhirlpool.DisplayName: Redemoinho de Palito de peixe
-BetsyHomingFireball.DisplayName: Bola de fogo teleguiada da Betsy
-HellGuardian.DisplayName: Guardião do Inferno
-RazorBlade.DisplayName: Serra
-MutantShadowHand.DisplayName: Mão Sombria do Mutant
-TwentyTwo.DisplayName: VINTE E DOIS
-MutantSlimeSpike.DisplayName: Espinho de Geleia do Mutant
-MutantSansBeam.DisplayName: Raio do SANS do Mutant
-MutantSansHead.DisplayName: Cabeça do SANS do Mutant
-MoonBowHeld.DisplayName: Arco Lunar Carregado
-MoonBowPortal.DisplayName: Portal do Arco Lunar
-FlightBall.DisplayName: Bola de Voo
-AbomPhoenix.DisplayName: Fênix Fantasma
-FrostShardFriendly.DisplayName: Fragmento de gelo amigável
-HentaiSword.DisplayName: Espada do Mutant
-HentaiSwordBlast.DisplayName: Explosão da Espada do Mutant
-HentaiSphereOkuu.DisplayName: Esfera de Okku do Mutant
-AbomRitualFTW.DisplayName: Ritual do Abominationn
-FallingSandstone.DisplayName: Pedra de Areia Caindo
-CoffinPlayerSoul.DisplayName: Sua Alma
-GildedSceptreProj.DisplayName: Tiro do Cetro de Chama das Sombras
-RoyalSubjectProjectile.DisplayName: Sujeito Real
-SandstoneBoulder.DisplayName: Pedra de Areia
-SandstoneShrapnel.DisplayName: Lâmina de Pedra de Areia
-EgyptianFlailProjectile.DisplayName: Nekhakha
-SpiritBow.DisplayName: Arco Espiritual
-TimberBranch.DisplayName: Galho de Madeira
-CosmosForceMoon.DisplayName: Lua da força dos cosmos
-GladiatorSpirit.DisplayName: Espírito Gladiador
-ShadowDash.DisplayName: Corrida Sombria
-SpiritTornado.DisplayName: Tornado Espiritual
-TerrariaSoulMoon.DisplayName: Lua do Terraria
-DeviDevilScythe.DisplayName: Gadanha Demoníaca
-LifeHomingProjSmall.DisplayName: Tiro da vida
-LifeRuneExplosion.DisplayName: Explosão de Runa
-LifeRunespearHitbox.DisplayName: Lança de Runas da Vida
-LifeRunespearExplosion.DisplayName: Explosão da lança de runas
-LifeRuneRetractHitbox.DisplayName: Runa da vida
-Slimesplosion.DisplayName: Slimexplosão
-TwinsEyeFlash.DisplayName: Lampejo dos Olhos dos Gêmeos
-UmbraRegaliaProj.DisplayName: Regalia Sombria
-EffectVisual.DisplayName: Efeito Visual
-SpectreGhostProj.DisplayName: Fantasma Espectral
-SpectreSpirit.DisplayName: Espirito Espectral
-VortexLaser.DisplayName: Laser do Vórtice
-DicerPlanteraSeed.DisplayName: Semente explosiva do triturador
-MoltenAuraProj.DisplayName: Aura Derretida
-LifelightEnvironmentStar.DisplayName: Estrela da Luz
-NebulaShot.DisplayName: Tiro Nebuloso
-SolarEnchFlare.DisplayName: Explosão Solar
-DeerclopsDarknessHand.DisplayName: Mão da Sombra
-SlimeKingSlasherProj.DisplayName: Cortador esmagador de geleia
-AbomStyxGazerDash.DisplayName: Contemplador de Styx
-EbonwoodAuraProj.DisplayName: Aura de madeira do Ébano
-ShadewoodAuraProj.DisplayName: Aura da madeira sombria
-MeteorExplosion.DisplayName: Explosão de meteoro
-SlimeSlingingSlasherProj.DisplayName: Cortador lançador de geleia
-PlanteraSpikevine.DisplayName: Vinha Espinho da Plantera
-ElectricWhipProj.DisplayName: Laço Voltaíco
-ElectricWhipLightning.DisplayName: Relâmpago do laço voltaíco
-TheDestroyerProj.DisplayName: O destruidor
-DestroyerBodyWhip.DisplayName: Corpo do destruidor
-DestroyerHeadWhip.DisplayName: Cabeça do destruidor
-DestroyerTailWhip.DisplayName: Cauda do destruidor
-DestroyerScanTelegraph.DisplayName: Telégrafo da investida do destruidor
-PungentAuraProj.DisplayName: Aura pungente
-RockeaterAuraProj.DisplayName: Aura do devorafoguetes
-FallenStarDay.DisplayName: Dia da Estrela cadente
-LightningRodLightning.DisplayName: Relâmpago do Pára-raios
-ReleasedMechFlail.DisplayName: Coleira de Cthulhu
-Tome.DisplayName: Tomo
-TomeShot.DisplayName: Tiro de Tomo
-TungstenShockwave.DisplayName: Onda de choque de tungstênio
-CirnoIceCube.DisplayName: Cubo de Gelo da Cirno
-CirnoMinion.DisplayName: Lacaio da Cirno
-DaiyouseiMinion.DisplayName: Lacaio Daiyousei
-MystiaMinion.DisplayName: Lacaio Mystia
-RumiaMinion.DisplayName: Lacaio Rumia
-WriggleMinion.DisplayName: Lacaio Wriggle
-CirnoIceChunk.DisplayName: Pedaço de gelo da Cirno
-DaiyoLeaf.DisplayName: Folha da Daiyo
-MystiaNote.DisplayName: Nota da Mystia
-MystiaNote2.DisplayName: Nota da Mystia 2
-RumiaOrb.DisplayName: Orbe da Rumia
-EmpressRitual.DisplayName: Ritual da Imperatriz
+// AbomBlast.DisplayName: Phantasmal Blast
+// AbomFlocko2.DisplayName: Super Flocko
+// AbomFlocko3.DisplayName: Super Flocko
+// AbomLaser.DisplayName: Laser
+// EyeleashProjectile.DisplayName: Eyeleash Servant
+// PenetratorDash.DisplayName: The Penetrator
+// CosmosFireball.DisplayName: Cosmic Fireball
+// CosmosFireball2.DisplayName: Cosmic Fireball
+// ShadowFlameburst.DisplayName: Flameburst
+// ShadowFlamingScythe.DisplayName: Flaming Scythe
+// DeviRitual2.DisplayName: Deviantt Seal
+// CursedFireballHoming.DisplayName: Cursed Flame
+// CursedFlameHostile2.DisplayName: Cursed Flame
+// ElfCopterBulletExplosion.DisplayName: Explosive Bullet
+// MoonLordVortexOld.DisplayName: Vortex
+// RazorbladeTyphoon2.DisplayName: Razorblade Typhoon
+// VenomSpit.DisplayName: Venom Spit
+// RainbowSlimeSpikeFriendly.DisplayName: Rainbow Slime Spike
+// PlasmaDeathRay.DisplayName: Plasma Deathray
+// AbomBossProjectile.DisplayName: Abominationn
+// BaronMine.DisplayName: Banished Baron's Mine
+// BaronNuke.DisplayName: Banished Baron's Spicy Beeping Nuclear Torpedo of Death and Destruction
+// BaronRocket.DisplayName: Banished Baron's Rocket
+// BaronScrap.DisplayName: Banished Baron Scrap
+// BaronShrapnel.DisplayName: Banished Baron Mine Shrapnel
+// ShadowOrbProjectile.DisplayName: Shadow Orb
+// WillDeathrayBig.DisplayName: Will Deathray
+// DeviBossProjectile.DisplayName: Deviantt
+// LifelightLifeblade.DisplayName: Enchanted Lightblade
+// PixieBomb.DisplayName: Life Mine
+// PixieBombExplosion.DisplayName: Life Bomb
+// LifelightDeathray.DisplayName: Holy Deathray
+// HomingPixie.DisplayName: Homing Pixie
+// NegativeGravityPixie.DisplayName: Cross
+// PixieNuke.DisplayName: Life Bomb
+// SmallPixie.DisplayName: Lifeshot
+// LifeRuneHitbox.DisplayName: Life Rune
+// LifeSlurp.DisplayName: Gem
+// LifeTpTelegraph.DisplayName: Teleport Telegraph
+// LifeWave.DisplayName: Life Wave
+// MutantBossProjectile.DisplayName: Mutant
+// ArcTelegraph.DisplayName: Arc Telegraph
+// BloomLine.DisplayName: Bloom Line
+// FishStickProjTornado.DisplayName: Fish Stick
+// PrismaRegaliaProj.DisplayName: Prisma Regalia
+// PrismaRegaliaStar.DisplayName: Star
+// CrystallineCongregationProj.DisplayName: Crystal Ball
+// EnchantedLifebladeProjectile.DisplayName: Enchanted Lifeblade
+// LightslingerBomb.DisplayName: Pixiebomb
+// ExpixiveShot.DisplayName: Light Wave
+// LightslingerShot.DisplayName: Small Pixie
+// SpiritArrow.DisplayName: Spirit Arrow
+// SpiritArrowFlame.DisplayName: Spirit Flame
+// RetinazerDeathray.DisplayName: Blazing Deathray
+// MimicDagger.DisplayName: Magic Dagger
+// MimicHallowStar.DisplayName: Hallow Star
+// MimicTitanGlove.DisplayName: Titan Glove
+// KamikazePixie.DisplayName: Pixie
+// BabyLifelight.DisplayName: Petlight
+// Nibble.DisplayName: Nibble
+// SolarMeteor.DisplayName: Solar Meteor
+// SolarFlamePillarSpawner.DisplayName: Solar Flame Pillar Spawner
+// SolarFlamePillar.DisplayName: Solar Flame Pillar
+// LightningTelegraph.DisplayName: Lightning Telegraph
+// PillarSpawner.DisplayName: Pillar Spawner
+// VortexVortex.DisplayName: Vortex Vortex
+// VortexVortexProjectile.DisplayName: Vortex Vortex Projectile
+// PillarNebulaBlaze.DisplayName: Pillar Nebula Blaze
+// NebulaDeathray.DisplayName: Nebula Deathray
+// NebulaPillarProj.DisplayName: Nebula Pillar Proj
+// NebulaTelegraph.DisplayName: Nebula Telegraph
+// PillarArcanum.DisplayName: Pillar Arcanum
+// BaronWhirlpool.DisplayName: Baron Whirlpool
+// BaronWhirlpoolBolt.DisplayName: Baron Whirlpool Bolt
+// BaronArenaWhirlpool.DisplayName: Baron Arena Whirlpool
+// BaronDeathray.DisplayName: Baron's Laser
+// BaronEyeFlash.DisplayName: Baron Eye Flash
+// BaronTuskShrapnel.DisplayName: Baron's Tusk Shrapnel
+// DecrepitAirstrike.DisplayName: Decrepit Airstrike
+// DecrepitAirstrikeNuke.DisplayName: Decrepit Airstrike Nuke
+// DecrepitAirstrikeNukeSplinter.DisplayName: Decrepit Airstrike Nuke Splinter
+// MechLureProjectile.DisplayName: Mechanical Lure
+// RoseTintedVisorDeathray.DisplayName: Rose-Tinted Visor Laser
+// GladiatorStandard.DisplayName: Gladiator Standard
+// HiveSentry.DisplayName: Hive
+// ROB.DisplayName: R.O.B
+// MeteorEnchantMeatball.DisplayName: Massive Meteor
+// RainUmbrella.DisplayName: Rain Umbrella
+// BeeFlower.DisplayName: Bee Flower
+// MonkDashDamage.DisplayName: Monk Dash
+// EaterRocketJr.DisplayName: Rotten Chunk
+// VortexLightningDeathray.DisplayName: Vortex Lightning Deathray
+// SpectralEoC.DisplayName: Spectral Eye of Cthulhu
+// MonkDashSlash.DisplayName: Monk Dash Slash
+// ObsidianExplosion.DisplayName: Obsidian Explosion
+// DeviGuardianHarmless.DisplayName: Devi Guardian Harmless
+// MagmawJaw.DisplayName: Magmaw Jaw
+// MagmawHand.DisplayName: Magmaw Hand
+// GloomingLantern.DisplayName: Glooming Lantern
+// RainLightning.DisplayName: Rain Lightning
+// PlanteraTooth.DisplayName: Plantera Tooth
+// PlanteraRitual.DisplayName: Plantera Ritual
+// PlanteraManEater.DisplayName: Plantera Man Eater
+// PlanteraSnatcher.DisplayName: Plantera Snatcher
+// PlanteraTrapper.DisplayName: Plantera Trapper
+// PlanteraMushroomThing.DisplayName: Plantera Mushroom Thing
+// RainExplosion.DisplayName: Rain Explosion
+// CoffinSlamShockwave.DisplayName: Slam Shockwave
+// CoffinWaveShot.DisplayName: Shadowflame Snake
+// CoffinDarkSouls.DisplayName: Dark Soul
+// CoffinHand.DisplayName: Cursed Coffin's Hand
+// CoffinRandomStuff.DisplayName: Cursed Artillery
+// FishStickWhirlpool.DisplayName: Fish Stick Whirlpool
+// BetsyHomingFireball.DisplayName: Betsy Homing Fireball
+// HellGuardian.DisplayName: Hell Guardian
+// RazorBlade.DisplayName: Razor Blade
+// MutantShadowHand.DisplayName: Shadow Hand
+// TwentyTwo.DisplayName: Twenty Two
+// MutantSlimeSpike.DisplayName: Slime Spike
+// MutantGolemBeam.DisplayName: Golem Crusher
+// MutantGolemHead.DisplayName: Golem Head
+// MoonBowHeld.DisplayName: Moon Bow Held
+// MoonBowPortal.DisplayName: Moon Bow Portal
+// FlightBall.DisplayName: Flight Feather
+// AbomPhoenix.DisplayName: Phantom Phoenix
+// FrostShardFriendly.DisplayName: Frost Shard Friendly
+// PenetratorSword.DisplayName: Mutant Sword
+// PenetratorSwordBlast.DisplayName: Mutant Sword Blast
+// PenetratorSphereOkuu.DisplayName: Mutant Sphere Okuu
+// AbomRitualFTW.DisplayName: Abominationn Ritual
+// FallingSandstone.DisplayName: Falling Sandstone
+// CoffinPlayerSoul.DisplayName: Your Soul
+// GildedSceptreProj.DisplayName: Shadowflame Sceptre Shot
+// RoyalSubjectProjectile.DisplayName: Royal Subject
+// SandstoneBoulder.DisplayName: Sandstone Boulder
+// SandstoneShrapnel.DisplayName: Sandstone Shrapnel
+// EgyptianFlailProjectile.DisplayName: Nekhakha
+// SpiritLongbowHoldout.DisplayName: Spirit Bow
+// TimberBranch.DisplayName: Timber Branch
+// CosmosForceMoon.DisplayName: Cosmos Force Moon
+// GladiatorSpirit.DisplayName: Gladiator Spirit
+// ShadowDash.DisplayName: Shadow Dash
+// SpiritTornado.DisplayName: Spirit Tornado
+// TerrariaSoulMoon.DisplayName: Moon of Terraria
+// DeviDevilScythe.DisplayName: Devil Scythe
+// HomingSmallPixie.DisplayName: Homing Small Pixie
+// LifeRuneExplosion.DisplayName: Life Rune Explosion
+// LifeRunespearHitbox.DisplayName: Life Runespear
+// LifeRunespearExplosion.DisplayName: Life Runespear Explosion
+// LifeRuneRetractHitbox.DisplayName: Life Rune
+// Slimesplosion.DisplayName: Slimesplosion
+// TwinsEyeFlash.DisplayName: Twins Eye Flash
+// UmbraRegaliaProj.DisplayName: Umbra Regalia
+// EffectVisual.DisplayName: Effect Visual
+// SpectreGhostProj.DisplayName: Spectre Ghost
+// SpectreSpirit.DisplayName: Spectre Spirit
+// VortexLaser.DisplayName: Vortex Laser
+// DicerPlanteraSeed.DisplayName: Rafflesia Spore
+// MoltenAuraProj.DisplayName: Molten Aura
+// LifelightEnvironmentStar.DisplayName: Star of Light
+// NebulaShot.DisplayName: Nebula Shot
+// SolarEnchFlare.DisplayName: Solar Flare
+// DeerclopsDarknessHand.DisplayName: Hand of Shadow
+// SlimeKingSlasherProj.DisplayName: Slime King's Slasher
+// AbomStyxGazerDash.DisplayName: Styx Gazer
+// EbonwoodAuraProj.DisplayName: Ebonwood Aura
+// ShadewoodAuraProj.DisplayName: Shadewood Aura
+// MeteorExplosion.DisplayName: Meteor Explosion
+// SlimeSlingingSlasherProj.DisplayName: Slime Slinging Slasher
+// PlanteraSpikevine.DisplayName: Plantera Spikevine
+// ElectricWhipProj.DisplayName: Voltaic Lasher
+// ElectricWhipLightning.DisplayName: Voltaic Lasher Lightning
+// TheDestroyerProj.DisplayName: The Destroyer
+// DestroyerBodyWhip.DisplayName: Destroyer Body
+// DestroyerHeadWhip.DisplayName: Destroyer Head
+// DestroyerTailWhip.DisplayName: Destroyer Tail
+// DestroyerScanTelegraph.DisplayName: Destroyer Scan
+// PungentAuraProj.DisplayName: Pungent Aura
+// RockeaterAuraProj.DisplayName: Rockeater Aura
+// FallenStarDay.DisplayName: Fallen Star Day
+// LightningRodLightning.DisplayName: Lightning
+// ReleasedLeashofCthulhu.DisplayName: Leash of Cthulhu
+// Tome.DisplayName: Tome
+// TomeShot.DisplayName: Tome Shot
+// TungstenShockwave.DisplayName: Tungsten Shockwave
+// CirnoIceCube.DisplayName: Cirno Ice Cube
+// CirnoMinion.DisplayName: Cirno Minion
+// DaiyouseiMinion.DisplayName: Daiyousei Minion
+// MystiaMinion.DisplayName: Mystia Minion
+// RumiaMinion.DisplayName: Rumia Minion
+// WriggleMinion.DisplayName: Wriggle Minion
+// CirnoIceChunk.DisplayName: Cirno Ice Chunk
+// DaiyoLeaf.DisplayName: Daiyo Leaf
+// MystiaNote.DisplayName: Mystia Note
+// MystiaNote2.DisplayName: Mystia Note
+// RumiaOrb.DisplayName: Rumia Orb
+// EmpressRitual.DisplayName: Empress Ritual
+// BoneSpear.DisplayName: Bone Spear
+// BoneFlail.DisplayName: Bone Flail
+// BoneShield.DisplayName: Bone Shield
+// BloodDroplet.DisplayName: Blood Droplet
+// BloodPuddle.DisplayName: Blood Puddle
+// VikingHook.DisplayName: Viking Hook
+// PaladinHammer.DisplayName: Paladin Hammer
+// DungeonDebris.DisplayName: Dungeon Debris
+// PalmwoodShot.DisplayName: Palmwood Shot
+// BeetleEnchantBeetle.DisplayName: Beetle
+// SpookySpinScythe.DisplayName: Deathhunt Scythe
+// SnowMist.DisplayName: Snow Mist
+// IceShard.DisplayName: Ice Shard
+// DeviSniperTelegraph.DisplayName: Sniper Rifle
+// SmallStingHitbox.DisplayName: Small Stinger
+// DeviShadowbeam.DisplayName: Shadowbeam
+// SupremeDash.DisplayName: Supreme Dash
+// RemoteLightningExplosion.DisplayName: Lightning Explosion
+// RemoteLightning.DisplayName: Lightning
+// RemoteScanTelegraph.DisplayName: Scan
+// RemoteProbe.DisplayName: Remote Probe
+// CorruptionSludge.DisplayName: Corrupted Sludge
 // WillDashTrail.DisplayName: Dash Trail
+// MechElectricOrbTelegraphed.DisplayName: Electric Orb
+// DiabolistExplosion.DisplayName: Diabolist Explosion
+// FireEffect.DisplayName: Fire Effect
+// PigronBubble.DisplayName: Bubble
+// NymphHeart.DisplayName: Nymph Heart
+// SpiderEnchantSpiderling.DisplayName: Spiderling
+// AbomFlamePillar.DisplayName: Flame Pillar
+// AbomFlamePillarMark.DisplayName: Flame Pillar Mark
+// DemonFireball.DisplayName: Demon Fireball
+// ImpFireOrb.DisplayName: Imp Fire Orb
+// BatExplosion.DisplayName: Bat Explosion
+// HallowRay.DisplayName: Hallow Ray
+// TrawlerFog.DisplayName: Trawler Fog
+// IceShield.DisplayName: Ice Shield
+// KingSlimeBallFriendly.DisplayName: Slime Ball
+// CultistFireballSpin.DisplayName: Fireball
+// CultistIceBall.DisplayName: Ice Sphere
+// CultistIceShard.DisplayName: Ice Shard
+// CosmosTelegraph.DisplayName: Punch Telegraph
 // NatureExplosionTelegraph.DisplayName: Explosion Telegraph
+// RockeaterLauncherHeld.DisplayName: Rockeater Launcher
+// MutantPenetratorNuke.DisplayName: Penetrator Nuke
+// MutantNukeBomb.DisplayName: Mutant Nuke Bomb
+// MutantSpikevine.DisplayName: Mutant Spikevine
+// TopazBoltExplosion.DisplayName: Topaz Burst
+// MutantTwin.DisplayName: Mutant Twin
+// EarthFireball.DisplayName: Earth Fireball
+// GraniteBolt.DisplayName: Granite Bolt
+// GranitePebble.DisplayName: Granite Pebble
+// DarkRune.DisplayName: Dark Rune
+// DarkTomeHostile.DisplayName: Dark Tome
+// DarkBolt.DisplayName: Dark Bolt
+// TomeShotHostile.DisplayName: Tome Shot
+// AbomShip.DisplayName: Abominable Ship
+// AbomCannonball.DisplayName: Ship Cannonball
+// AbomReticle2.DisplayName: Ship Reticle
+// AbomBullet.DisplayName: Ship Bullet
+// FallingIcicle.DisplayName: Falling Icicle
+// AbomGhost.DisplayName: Ship Ghost
+// MutantSphereHelix.DisplayName: Mutant Sphere Helix
+// Pumpscare.DisplayName: Pumpscare
+// CosmosDeathray3.DisplayName: Cosmic Rift
+// MutantChain.DisplayName: Vein Chain
+// MutantWallOfFlesh.DisplayName: Wall Of Flesh
+// MutantWofDeathray.DisplayName: Divine Deathray
+// MutantWofPart.DisplayName: Wall of Flesh
+// MutantCursedFlame.DisplayName: Cursed Flames
+// MutantIchor.DisplayName: Golden Shower
+// ExplosionVisual.DisplayName: Explosion
+// OOAForcefield.DisplayName: OOA Forcefield
+// OOAForceFieldProj.DisplayName: OOA Force Field Proj
+// LithoFlame.DisplayName: Glooming Spirits
+// CactusBall.DisplayName: Cactus Ball
+// DarkBall.DisplayName: Dark Feather
+// RoseFruitTransform.DisplayName: Rose Fruit Transform
+// JavelinSpin.DisplayName: Spinning Javelin
+// WyvernClone.DisplayName: Wyvern Clone
+// StinkBomb.DisplayName: Stink Bomb
+// StinkBombProj.DisplayName: Lingering Stink Cloud
+// SnotBaseball.DisplayName: Spit Ball
+// SnotBaseballSplit.DisplayName: Spit Chunk
+// TwilightStar.DisplayName: Twilight Galaxy
+// TwilightStarSpawn.DisplayName: Twilight Star
+// TimsInspectProjectile.DisplayName: Tims Inspect Projectile
+// LifeForceBeetle.DisplayName: Life Turret
+// LifeForceSpider.DisplayName: Life Turret
+// LifeForceWasp.DisplayName: Life Turret
+// TimMagicBlast.DisplayName: Magic Blast
+// TimInferno.DisplayName: Inferno Ring
+// TimFireball.DisplayName: Fireball
+// TimHatSummon.DisplayName: Tim's Magic Hat
+// BloodTrail.DisplayName: Blood Trail
+// MermanAnchor.DisplayName: Bloody Anchor
+// MoonChaliceCup.DisplayName: Moon Chalice Cup
+// MutantFancyMovementTell.DisplayName: Mutant Fancy Movement Tell
+// TrojanSnowPile.DisplayName: Snow Pile
+// ChloroBomb.DisplayName: Chlorophyte Bomb
+// ChloroRay.DisplayName: Chlorophyte Ray
+// ShadowBolt.DisplayName: Shadow Bolt
+// BetsyDarkMageClone.DisplayName: Dark Mage Clone
+// BetsyFusedSigil.DisplayName: Fused Sigil
+// BetsyFusedSigilProj.DisplayName: Sigil Explosion
+// BetsyKoboldClone.DisplayName: Kobold Clone
+// BetsyLightningAura.DisplayName: Lightning Aura
+// BetsyLightningBugClone.DisplayName: Lightning Bug Clone
+// BetsySpawnPortal.DisplayName: Spawn Portal
+// BetsyWindVortex.DisplayName: Wind Vortex
+// BetsyWyvernClone.DisplayName: Wyvern Clone
+// DD2CrystalAura.DisplayName: Crystal Aura
+// DD2CrystalDeathray.DisplayName: Crystal Deathray
+// FlyingDragonHostile.DisplayName: Flying Dragon Hostile
+// PhantasmalBoltEoC.DisplayName: Phantasmal Bolt
+// BloodThornWarning.DisplayName: Blood Thorn Warning
+// DreadSuck.DisplayName: Dreadnautilus Vortex
+// EelChum.DisplayName: Chum
+// EelChumBucket.DisplayName: Chum Bucket
+// EelDrippler.DisplayName: Eel Drippler
+// LacBeetleCloud.DisplayName: Violet Cloud
+// JavelinSpark.DisplayName: Javelin Spark
+// BetsyDD2Shield.DisplayName: Etherian Shield
+// DreadBat.DisplayName: Dread Bat
+// CursedFlameThrower.DisplayName: Cursed Flamethrower
+// MushroomSpore.DisplayName: Mushroom Spore
+// NekhakhaExplosion.DisplayName: Shadowflame Explosion
+// SuperBloodCut.DisplayName: Super Blood Cut
+// PalmwoodAcorn.DisplayName: Palm Acorn
+// ShadowTendril.DisplayName: Shadow Tendril
+// TimberLeafStorm.DisplayName: Timber Leaf Storm
+// CursedSkullShot.DisplayName: Cursed Skull Shot
+// FusedBomb.DisplayName: Fused Bomb
+// DD2KoboldDeathExplosion.DisplayName: Explosion
+// SnowEnchantMist.DisplayName: Icy Mist
+// NatureSporeCloud.DisplayName: Nature Spore Cloud
+// TerraBolt.DisplayName: Terra Bolt
+// SniperLaser.DisplayName: Sniper Laser
+// Landmine.DisplayName: Landmine
+// CactusMineNeedle.DisplayName: Cactus Needle
+// AbomMinionStyxGazer.DisplayName: Styx Gazer Soul
+// DragonSupportMinion.DisplayName: Tartarian Dragon
+// DragonSupportFireball.DisplayName: Tartarian Fireball
+// Eridinis.DisplayName: Eridinis
+// BabyNature.DisplayName: Hydraling
+// MiniCoffin.DisplayName: Pocket Coffin
+// MiniTrojanSquirrel.DisplayName: Trojan Squirrel
+// BabyEarth.DisplayName: Dirt
+// ProbeLaserHostile.DisplayName: Death Laser
+// Rambo.DisplayName: Rambo
+// TreeChainsawProj.DisplayName: Splintering Chainsaw
+// TreeChainsawSplinter.DisplayName: Wooden Splinter
+// FleshHandHeld.DisplayName: Flesh Hand
+// FleshHandLaser.DisplayName: Hand Laser
+// RegurgitatorHeld.DisplayName: Regurgitator
+// RegurgitatorMass.DisplayName: Regurgitated Mass
+// RockslideHeld.DisplayName: Rockslide
+// RockslideSolarFragment.DisplayName: Solar Fragment
+// GolemGib.DisplayName: Golem Gib
+// Dingo.DisplayName: Dingo
+// AcornCannonHeld.DisplayName: Acorn Cannon
+// AcornLog.DisplayName: Acorn Log
+// MeltingSnow.DisplayName: Melting Snow
+// MeltedSnowPile.DisplayName: Melted Snow Pile
+// WriggleFly.DisplayName: Wriggle Fly
+// GelatinMinion.DisplayName: Gelatin Subject
+// GelatinCrystalProj.DisplayName: Gelatin Crystal
+// BabyBaron.DisplayName: Baronet
+// GoblinArrow.DisplayName: Wooden Arrow
+// ChaosBall.DisplayName: Chaos Ball
+// GoblinSword.DisplayName: Sword
+// ChaosBallWarlock.DisplayName: Chaos Ball
+// ShadowTentacle.DisplayName: Shadow Tentacle
+// TentaclePortal.DisplayName: Tentacle Portal
+// BigCannonball.DisplayName: Big Cannonball
+// BorealSnowball.DisplayName: Boreal Snowball
+// SquirrelScratch.DisplayName: Dynamite Squirrel
+// DynamiteSquirrel.DisplayName: Dynamite Squirrel
+// Dynamite.DisplayName: Dynamite
+// QueenSlimeFlash.DisplayName: Queen Slime Flash
+// CrystallineCongregationHeld.DisplayName: Crystalline Congregation
+// BloodyGore.DisplayName: Bloody Gore
+// SwordHitbox.DisplayName: Sword
+// HazardCircle.DisplayName: Hazard Circle
+// SlimeBloodsplosion.DisplayName: Slime Explosion
+// ShadowflameSlash.DisplayName: Shadowflame Slash
+// ShadowflameStab.DisplayName: Shadowflame Stab
+// BrambleSlash.DisplayName: Magic Slash
+// GolemDeathrayBig.DisplayName: Metal Crusher
+// BloodyTeeth.DisplayName: Bloody Teeth
+// RuneWizardStaffHeld.DisplayName: Runeflame Staff
+// RuneWizardAura.DisplayName: Rune Ritual
+// RuneWizardStaffHostile.DisplayName: Runeflame Staff
+// RuneWizardStaffShot.DisplayName: Rune
+// RuneWizardStaffHostileShot.DisplayName: Rune
+// DemonFireballDash.DisplayName: Demon Dash
+// DeviMedusaTelegraph.DisplayName: Medusa Telegraph
+// SilverSkewerProj.DisplayName: Silver Skewer
+// TungstenSkewerProj.DisplayName: Tungsten Skewer
+// BaronShockwave.DisplayName: Water Shockwave
+// UndeadMinerBomb.DisplayName: Undead Miner Bomb
+// SoulpiercerProj.DisplayName: Soulpiercer
+// TerrorclawProj.DisplayName: Terrorclaw
+// WiffleBatProj.DisplayName: Wiffle Bat
+// WiffleBall.DisplayName: Wiffle Ball
+// TyrantlionSpike.DisplayName: Tyrantlion Spike
+// TyrantlionSpikeDiagonal.DisplayName: Tyrantlion Spike
+// TyrantlionAntlion.DisplayName: Antlion
+// DesertEagleHoldout.DisplayName: Desert Eagle
+// SandstoneRocks.DisplayName: Sandstone Rocks
+// DerplingTongue.DisplayName: Bloodsucking Tongue
+// RefractorBlasterHoldout.DisplayName: Refractor Blaster Holdout
+// AcornPileProjectile.DisplayName: Acorn Pile
+// LooseSpikeBall.DisplayName: Loose Spike Ball
+// ShadowMimicBallofFire.DisplayName: Ball of Fire
+// EscarghostSlam.DisplayName: Escarghost Slam
+// DestroyerWhipLaser.DisplayName: Death Laser
+// SandWave.DisplayName: Sand Wave
+// BoneRain.DisplayName: Bone Rain
+// GoblinFlagAura.DisplayName: Goblin Flag Aura
+// HallowReflectStar.DisplayName: Hallowed Missile
+// OrbitingStar.DisplayName: Orbiting Star
+// SoulMinion.DisplayName: Drifted Spirit
+// BrainBomb.DisplayName: Brain Bomb
+// NekomiToken.DisplayName: Nekomi Token
+// StyxToken.DisplayName: Styx Token
+// CongregatingPixie.DisplayName: Congregating Pixie
+// MantisBladeProj.DisplayName: Mantis Blade
+// SpiritShot.DisplayName: Escarghost Ectoplasm
+// BlowKissHeart.DisplayName: Fake Heart
+// OmmatophoreStaffProj.DisplayName: Ommatophore Staff
+// SpiritShotFriendly.DisplayName: Ommatophore Staff Ectoplasm
+// BlenderCounterweight.DisplayName: The Blender
+// BlenderCounterweightLoose.DisplayName: The Blender
+// ChipmunkAcorn.DisplayName: Acorn
+// ApprenticeApparition.DisplayName: Apprentice Apparition
+// TrojanShockwave.DisplayName: Shockwave
+// GolemShockwave.DisplayName: Shockwave
+// TrojanEmber.DisplayName: Ember
+// SparkthrowerEmber.DisplayName: Sparkthrower Ember
+// SparkthrowerHoldout.DisplayName: Sparkthrower
+// SquirrelMageStaff.DisplayName: Squirrel Mage Staff
+// SquirrelMageStaffShot.DisplayName: Squirrel Mage Blast
+// HiveHornet.DisplayName: Hornet
+// CoinProjectile.DisplayName: Coin
+// NinjaShuriken.DisplayName: Shuriken
+// RocksongHeld.DisplayName: Rocksong
+// RocksongProjHostile.DisplayName: Rocksong
+// RocksongProj.DisplayName: Pebble
+// RockSlam.DisplayName: Rock Slam
+// BeeField.DisplayName: Bee Field
+// BeeVisual.DisplayName: Bee Field
+// Parachute.DisplayName: Parachute
+// PirateExplosion.DisplayName: Pirate Explosion
+// LaunchedNPC.DisplayName: ???
+// PirateDebris.DisplayName: Pirate Debris
+// SlimyShieldExplosion.DisplayName: Slimy Explosion
+// FreezingLungsProjectile.DisplayName: Freezing Lungs
+// HiveField.DisplayName: Bee Swarm
+// Cannonball.DisplayName: Cannonball
+// GoldCannonball.DisplayName: Gold Cannonball
+// SilverCannonball.DisplayName: Silver Cannonball
+// GhostCutlass.DisplayName: Ghost Cutlass
+// CorpseFlower.DisplayName: Corpse Flower
+// PollenProjectile.DisplayName: Pollen Cloud
+// SpazmatismFlameThrower.DisplayName: Cursed Flamethrower
+// AcornHammerProj.DisplayName: Acorn Hammer
+// MutantQueenExplosion.DisplayName: Queen Slimesplosion
+// QueenSlimesplosion.DisplayName: Queen Slimesplosion
+// Razorleaf.DisplayName: Razorleaf
+// GuyThatKillsIceBlocks.DisplayName: Guy That Kills Ice Blocks
+// BeelProjectile.DisplayName: Beel
+// HoneyLightning.DisplayName: Honey Jolt
+// TerrariaExplosion.DisplayName: Terra Bolt
+// MoonLordSphereRing.DisplayName: Phantasmal Sphere
+// TrueEyeMinion.DisplayName: Eternal Eye
+// PhantasmalEyeShot.DisplayName: Eternal Eye
+// MasterBeam.DisplayName: Master Beam
+// TailWhipProj.DisplayName: Tail Whip
+// StormDiverShot.DisplayName: Vortex Shot
+// StormDiverChargedShot.DisplayName: Vortex Shot
+// VortexianLaser.DisplayName: Vortexian Laser
+// AlienQueenShot.DisplayName: Vortex Shot
+// SolarBomb.DisplayName: Solar Bomb
+// EridanusExplosion.DisplayName: Bullet
+// EridanusMeteor.DisplayName: Meteor
+// GlaiveLightning.DisplayName: Lightning
+// ApprenticeFireball.DisplayName: Fireball
+// ApprenticeExplosion.DisplayName: Explosion
+// DeviWyvernShockwave.DisplayName: Air Blast
+// FakeHeartGravity.DisplayName: Fake Heart
+// DeviFrostStaff.DisplayName: Sparkling Wand
+// DeviHeartStaff.DisplayName: Sparkling Wand
+// DeviMagesStaff.DisplayName: Sparkling Wand
+// DeviMimicStaff.DisplayName: Sparkling Wand
+// DeviWyvernStaff.DisplayName: Sparkling Wand
+// DeviRay.DisplayName: Sparkling Blast
+// DeviRayStaff.DisplayName: Sparkling Wand
+// HeartilleryHat.DisplayName: Matthew
+// DeviDeathrayStaff.DisplayName: Sparkling Ray
+// DeviInferno.DisplayName: Inferno
+// DeviAxeDash.DisplayName: Sparkling Love
+// DeviAxeSlam.DisplayName: Sparkling Love
+// SquirrelBruteShockwave.DisplayName: Shockwave
+// OrganPileBrain.DisplayName: Ghastly Brain
+// OrganPileHeart.DisplayName: Ghastly Heart
+// OrganPileStomach.DisplayName: Ghastly Stomach
+// OrganHeartShockwave.DisplayName: Ghastly Heartbeat
+// OrganBrainBolt.DisplayName: Ghastly Brain Bolt
+// OrganStomachBile.DisplayName: Stomach Acid
+// PoisonCloud.DisplayName: Venom Cloud
+// PoisonFireball.DisplayName: Venomous Fireball
+// PoisonFlamethrower.DisplayName: Venomous Flames
+// VenomDrop.DisplayName: Venom Drop
+// SnatcherSeed.DisplayName: Snatcher Seed
+// VenomousFlames.DisplayName: Venomous Flames
+// BurstingBulbProjectile.DisplayName: Bursting Bulb
+// BurstingBulbCloud.DisplayName: Venom Cloud
+// BurstingBulbShockwave.DisplayName: Shockwave
+// ShadowNinjaStar.DisplayName: Ninja Star
+// ShadowSpinScythe.DisplayName: Shadow Scythe
+// MutantEyeServant.DisplayName: Mutant Eye Servant
+// MutantMark3.DisplayName: Eternal Vortex
+// StargazerLaser.DisplayName: Stargazer Laser
+// WillArrow.DisplayName: Arrow
+// TerraInferno.DisplayName: Inferno
+// TerraInfernoGravity.DisplayName: Inferno
+// TerraDebris.DisplayName: Debris
+// PumpkingFireball.DisplayName: Fireball
+// RetiglaiveFireball.DisplayName: Fireball
+// QueenIceSpike.DisplayName: Ice Spike
+// BrokenHeroSwordSlash.DisplayName: Hero Slash
+// MilkyWay.DisplayName: Milky Way
+// MatthewHeart.DisplayName: Heartthew
+// GoblinKnife.DisplayName: Goblin Knife
+// BaronLightningStrike.DisplayName: Baron Lightning Strike

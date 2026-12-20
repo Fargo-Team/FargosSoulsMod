@@ -1,14 +1,16 @@
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 {
     public class TimberHook : TrojanHook
     {
-        public override string Texture => "Terraria/Images/Projectile_13";
+        public override string Texture => FargoTexture.Content.Bosses.TrojanSquirrel.TrojanHook.KEY;
 
         public override void SetDefaults()
         {
@@ -76,6 +78,49 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                 if (Projectile.timeLeft > 180)
                     Projectile.timeLeft = 180;
             }
+        }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            NPC npc = FargoSoulsUtil.NPCExists(Projectile.ai[0], ModContent.NPCType<TimberChampion>());
+            if (npc != null)
+            {
+                Texture2D texture = FargoTexture.Content.Bosses.TrojanSquirrel.TrojanChain.Asset.Value;
+                Vector2 position = Projectile.Center;
+                Vector2 mountedCenter = npc.Center;
+                Rectangle? sourceRectangle = new Rectangle?();
+                Vector2 origin = new(texture.Width * 0.5f, texture.Height * 0.5f);
+                float num1 = texture.Height;
+                Vector2 vector24 = mountedCenter - position;
+                float rotation = (float)Math.Atan2(vector24.Y, vector24.X) - 1.57f;
+                bool flag = true;
+                if (float.IsNaN(position.X) && float.IsNaN(position.Y))
+                    flag = false;
+                if (float.IsNaN(vector24.X) && float.IsNaN(vector24.Y))
+                    flag = false;
+                while (flag)
+                    if (vector24.Length() < num1 + 1.0)
+                    {
+                        flag = false;
+                    }
+                    else
+                    {
+                        Vector2 vector21 = vector24;
+                        vector21.Normalize();
+                        position += vector21 * num1;
+                        vector24 = mountedCenter - position;
+                        Color color2 = Projectile.GetAlpha(lightColor);
+                        Main.EntitySpriteDraw(texture, position - Main.screenPosition, sourceRectangle, color2, rotation, origin, 1f, SpriteEffects.None, 0);
+                    }
+            }
+
+            Texture2D hookHead = TextureAssets.Projectile[Projectile.type].Value;
+            Rectangle rectangle = hookHead.Frame();
+            Vector2 origin2 = rectangle.Size() / 2f;
+            SpriteEffects effects = SpriteEffects.None;
+
+            Main.EntitySpriteDraw(hookHead, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+            return false;
         }
 
         public override bool OnTileCollide(Vector2 oldVelocity)

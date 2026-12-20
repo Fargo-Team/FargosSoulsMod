@@ -1,4 +1,3 @@
-using Microsoft.Xna.Framework;
 using System;
 using Terraria;
 using Terraria.Audio;
@@ -9,12 +8,8 @@ namespace FargowiltasSouls.Content.Projectiles.JungleMimic
 {
     public class AcornProjectile : ModProjectile
     {
+        public override string Texture => FargoTexture.Content.Projectiles.JungleMimic.AcornProjectile.KEY;
         public float bounce = 1;
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Acorn");
-
-        }
         public override void SetDefaults()
         {
             Projectile.aiStyle = 0;

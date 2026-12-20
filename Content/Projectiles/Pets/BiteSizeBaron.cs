@@ -1,5 +1,4 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
+﻿using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -8,11 +7,12 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
 {
     public class BiteSizeBaron : ModProjectile
     {
+        public override string Texture => FargoTexture.Content.Projectiles.Pets.BiteSizeBaron.KEY;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Bite-size Baron");
             Main.projFrames[Projectile.type] = 8;
             Main.projPet[Projectile.type] = true;
+            ProjectileID.Sets.CharacterPreviewAnimations[Type] = ProjectileID.Sets.SimpleLoop(0, 8, 5).WithOffset(new(-9, -15)).WithSpriteDirection(-1);
         }
 
         public override void SetDefaults()
@@ -27,6 +27,8 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
             return true;
         }
 
+        int realFrameCounter;
+        int realFrame;
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];
@@ -39,6 +41,14 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
             {
                 Projectile.timeLeft = 2;
             }
+
+            if (++realFrameCounter > 5 * Projectile.MaxUpdates)
+            {
+                realFrameCounter = 0;
+                if (++realFrame >= Main.projFrames[Type])
+                    realFrame = 0;
+            }
+            Projectile.frame = realFrame;
         }
 
         public override bool PreDraw(ref Color lightColor)

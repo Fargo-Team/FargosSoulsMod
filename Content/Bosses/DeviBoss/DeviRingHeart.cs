@@ -1,20 +1,22 @@
-﻿using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Projectiles;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.DeviBoss
 {
     public class DeviRingHeart : ModProjectile
     {
-        public override string Texture => "FargowiltasSouls/Content/Bosses/DeviBoss/DeviEnergyHeart";
+        public override string Texture => FargoTexture.Content.Bosses.DeviBoss.DeviEnergyHeart.KEY;
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Energy Heart");
+            Main.projFrames[Type] = 5;
+            A_SourceNPCGlobalProjectile.SourceNPCSync[Type] = true;
         }
-
         public override void SetDefaults()
         {
             Projectile.width = 30;
@@ -24,7 +26,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             Projectile.tileCollide = false;
             Projectile.timeLeft = 480;
             Projectile.alpha = 200;
-            //CooldownSlot = 1; //deliberate, so deathray will always hit
+            CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
         public override void AI()
@@ -38,11 +40,21 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                     Projectile.alpha = 0;
             }
             Projectile.scale = 1f - Projectile.alpha / 255f;
+
+            if (++Projectile.frameCounter >= 5)
+            {
+                Projectile.frame++;
+                Projectile.frameCounter = 0;
+                if (Projectile.frame >= 5)
+                    Projectile.frame = 1;
+            }
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            target.AddBuff(ModContent.BuffType<Buffs.Masomode.LovestruckBuff>(), 240);
+            target.AddBuff(ModContent.BuffType<HexedBuff>(), 120);
+            if (Projectile.GetSourceNPC() != null)
+            target.FargoSouls().HexedInflictor = Projectile.GetSourceNPC().whoAmI;
         }
 
         public override void OnKill(int timeleft)

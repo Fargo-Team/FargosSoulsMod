@@ -1,5 +1,4 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
+﻿using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.ModLoader;
@@ -8,13 +7,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 {
     public class TimberPalmTree : ModProjectile
     {
-        public override string Texture => "FargowiltasSouls/Content/Projectiles/Minions/PalmTreeSentry";
-
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Palm Tree");
-        }
-
+        public override string Texture => FargoTexture.Content.Projectiles.Weapons.Minions.PalmTreeSentry.KEY;
         public override void SetDefaults()
         {
             Projectile.width = 70;

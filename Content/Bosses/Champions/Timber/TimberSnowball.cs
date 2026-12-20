@@ -1,4 +1,4 @@
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -10,11 +10,11 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 {
     public class TimberSnowball : ModProjectile
     {
-        public override string Texture => "Terraria/Images/Projectile_109";
+        public override string Texture => FargoTexture.Content.Bosses.TrojanSquirrel.TrojanSnowball.KEY;
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Snowball");
+            Main.projFrames[Type] = 3;
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
         }
@@ -29,8 +29,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 
             Projectile.tileCollide = false;
             Projectile.coldDamage = true;
-            Projectile.scale = 2f;
-            CooldownSlot = 1;
+            Projectile.scale = 1.5f;
+            CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
         public override void AI()
@@ -45,6 +45,8 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                     Dust dust = Main.dust[index2];
                     dust.velocity *= 0.6f;
                 }
+                Projectile.frame = Main.rand.Next(2);
+                Projectile.rotation = Main.rand.NextFloat(MathHelper.TwoPi);
             }
 
             if (Projectile.ai[0] == 0)
@@ -61,13 +63,15 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                     }
                 }
             }
+
+            Projectile.rotation += 0.22f;
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
-                target.AddBuff(BuffID.Chilled, 180);
-            target.AddBuff(BuffID.Frostburn, 180);
+            if (ModeHandler.EternityMode)
+                FargoSoulsUtil.AddDebuffFixedDuration(target, BuffID.Chilled, 180);
+            //FargoSoulsUtil.AddDebuffFixedDuration(target, BuffID.Frostburn, 180);
         }
 
         public override void OnKill(int timeLeft)
@@ -88,10 +92,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
             Vector2 origin2 = rectangle.Size() / 2f;
-
-            Color color26 = lightColor;
-            color26 = Projectile.GetAlpha(color26);
-
             SpriteEffects effects = Projectile.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
 
             for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)

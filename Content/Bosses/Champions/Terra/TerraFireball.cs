@@ -1,6 +1,6 @@
-using FargowiltasSouls.Content.Buffs.Masomode;
-using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
@@ -13,11 +13,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
     {
         public override string Texture => "Terraria/Images/Projectile_258";
 
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Fireball");
-        }
-
         public override void SetDefaults()
         {
             Projectile.width = 16;
@@ -28,18 +23,32 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
             Projectile.hostile = true;
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
-            Projectile.timeLeft = 240;
+            Projectile.timeLeft = 300;
             Projectile.extraUpdates = 1;
-            CooldownSlot = 1;
+            CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
         public override void AI()
         {
-            if (Projectile.localAI[0] == 0)
+            int rampupTime = ModeHandler.MasochistMode ? 75 : 150;
+
+            Projectile.rotation += 0.3f;
+
+            if (Projectile.localAI[0]++ == 0)
             {
-                Projectile.localAI[0] = 1f;
+                if (Projectile.velocity != Vector2.Zero)
+                {
+                    Projectile.localAI[1] = Projectile.velocity.Length() / rampupTime;
+                    Projectile.velocity /= rampupTime;
+                }
                 SoundEngine.PlaySound(SoundID.Item20, Projectile.position);
             }
+
+            if (Projectile.localAI[0] < rampupTime)
+            {
+                Projectile.velocity = Projectile.velocity.SafeNormalize(Vector2.Zero) * (Projectile.velocity.Length() + Projectile.localAI[1]);
+            }
+
             for (int index1 = 0; index1 < 2; ++index1)
             {
                 int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch,
@@ -55,49 +64,14 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Terra
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
-
-            for (int i = 0; i < 30; i++)
-            {
-                int dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Smoke, 0f, 0f, 100, default, 3f);
-                Main.dust[dust].velocity *= 1.4f;
-            }
-
-            for (int i = 0; i < 20; i++)
-            {
-                int dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Torch, 0f, 0f, 100, default, 3.5f);
-                Main.dust[dust].noGravity = true;
-                Main.dust[dust].velocity *= 7f;
-                dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Torch, 0f, 0f, 100, default, 1.5f);
-                Main.dust[dust].velocity *= 3f;
-            }
-
-            float scaleFactor9 = 0.5f;
-            for (int j = 0; j < 4; j++)
-            {
-                int gore = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center,
-                    default,
-                    Main.rand.Next(61, 64));
-
-                Main.gore[gore].velocity *= scaleFactor9;
-                Main.gore[gore].velocity.X += 1f;
-                Main.gore[gore].velocity.Y += 1f;
-            }
-
-            Projectile.rotation += 0.3f;
+            Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<ObsidianExplosion>(), 0, 0);
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            target.AddBuff(BuffID.OnFire, 600);
-            if (WorldSavingSystem.EternityMode)
-            {
-                target.AddBuff(ModContent.BuffType<LivingWastelandBuff>(), 600);
-                target.AddBuff(ModContent.BuffType<LightningRodBuff>(), 600);
-            }
+            if (ModeHandler.EternityMode)
+                target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
+            else target.AddBuff(BuffID.OnFire, 300);
         }
 
         public override Color? GetAlpha(Color lightColor)

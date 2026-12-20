@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.Buffs.Masomode;
+﻿ 
+using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.WallOfFlesh;
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
@@ -9,14 +10,12 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
 {
     public class ChainDeathrayWOFS : BaseDeathray
     {
-        public override string Texture => "FargowiltasSouls/Content/Projectiles/Deathrays/PhantasmalDeathrayWOF";
+        public override string Texture => FargoTexture.Content.Projectiles.Deathrays.PhantasmalDeathrayWOF.KEY;
         public ChainDeathrayWOFS() : base(90, 0.5f) { }
 
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
-
-            // DisplayName.SetDefault("Divine Deathray");
         }
 
         public override void AI()
@@ -26,38 +25,16 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             {
                 Projectile.velocity = -Vector2.UnitY;
             }
-            /*if (Main.npc[(int)Projectile.ai[1]].active && Main.npc[(int)Projectile.ai[1]].type == NPCID.WallofFleshEye)
-            {
-                //Vector2 value21 = new Vector2(27f, 59f);
-                //Vector2 fireFrom = new Vector2(Main.npc[(int)Projectile.ai[1]].Center.X, Main.npc[(int)Projectile.ai[1]].Center.Y);
-                //Vector2 value22 = Utils.Vector2FromElipse(Main.npc[(int)Projectile.ai[1]].localAI[2].ToRotationVector2(), value21 * Main.npc[(int)Projectile.ai[1]].localAI[3]);
-                //Projectile.position = fireFrom + value22 - new Vector2(Projectile.width, Projectile.height) / 2f;
-                Vector2 offset;
-                if (Projectile.ai[0] == 0f)
-                    offset = new Vector2(Main.npc[(int)Projectile.ai[1]].width - 36, 6).RotatedBy(Main.npc[(int)Projectile.ai[1]].rotation + Math.PI);
-                else
-                    offset = new Vector2(Main.npc[(int)Projectile.ai[1]].width - 36, -6).RotatedBy(Main.npc[(int)Projectile.ai[1]].rotation);
-                Projectile.Center = Main.npc[(int)Projectile.ai[1]].Center + offset;
-            }
-            else
-            {
-                Projectile.Kill();
-                return;
-            }*/
             if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
             {
                 Projectile.velocity = -Vector2.UnitY;
             }
-            /*if (Projectile.localAI[0] == 0f)
-            {
-                SoundEngine.PlaySound(SoundID.Zombie104, Projectile.Center);
-            }*/
             float num801 = 0.2f;
             Projectile.localAI[0] += 1f;
             if (Projectile.localAI[0] == 30 && FargoSoulsUtil.HostCheck)
             {
                 Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Projectile.velocity * Projectile.ai[0],
-                    ModContent.ProjectileType<Masomode.WOFChain>(), Projectile.damage, 0f, Main.myPlayer);
+                    ModContent.ProjectileType<WOFChain>(), Projectile.damage, 0f, Main.myPlayer);
             }
             if (Projectile.localAI[0] >= maxTime)
             {
@@ -69,13 +46,8 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
             {
                 Projectile.scale = num801;
             }
-            //float num804 = Projectile.velocity.ToRotation();
-            //num804 += Projectile.ai[0];
-            //Projectile.rotation = num804 - 1.57079637f;
-            float num804 = Projectile.velocity.ToRotation();// Main.npc[(int)Projectile.ai[1]].rotation + 1.57079637f;
-                                                            //if (Projectile.ai[0] != 0f) num804 -= (float)Math.PI;
+            float num804 = Projectile.velocity.ToRotation();
             Projectile.rotation = num804 - MathHelper.PiOver2;
-            //num804 += 1.57079637f;
             Projectile.velocity = num804.ToRotationVector2();
             float num805 = 3f;
             float num806 = Projectile.width;
@@ -117,15 +89,12 @@ namespace FargowiltasSouls.Content.Projectiles.Deathrays
                 dust.velocity *= 0.5f;
                 Main.dust[num813].velocity.Y = -Math.Abs(Main.dust[num813].velocity.Y);
             }
-            //DelegateMethods.v3_1 = new Vector3(0.3f, 0.65f, 0.7f);
-            //Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.velocity * Projectile.localAI[1], (float)Projectile.width * Projectile.scale, new Utils.PerLinePoint(DelegateMethods.CastLight));
 
             Projectile.position -= Projectile.velocity;
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            target.AddBuff(ModContent.BuffType<FlippedBuff>(), 300);
             target.AddBuff(BuffID.Confused, 300);
         }
 

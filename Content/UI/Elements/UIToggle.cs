@@ -1,9 +1,8 @@
-﻿using FargowiltasSouls.Assets.UI;
+﻿using Fargowiltas.Assets.Textures;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.Items.Accessories.Essences;
-using FargowiltasSouls.Content.Items.Accessories.Expert;
 using FargowiltasSouls.Content.Items.Accessories.Forces;
-using FargowiltasSouls.Content.Projectiles.Souls;
+using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
+using FargowiltasSouls.Content.UI.SoulToggler;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -13,6 +12,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using Terraria.ModLoader.UI;
 using Terraria.UI;
 
 namespace FargowiltasSouls.Content.UI.Elements
@@ -26,13 +26,15 @@ namespace FargowiltasSouls.Content.UI.Elements
         public AccessoryEffect Effect;
         public string Mod;
 
+        public float Opacity = 1f;
+
         public UIToggle(AccessoryEffect effect, string mod)
         {
             Effect = effect;
             Mod = mod;
 
-            Width.Set(19, 0);
-            Height.Set(21, 0);
+            Width.Set(18, 0);
+            Height.Set(18, 0);
         }
 
         protected override void DrawSelf(SpriteBatch spriteBatch)
@@ -42,33 +44,70 @@ namespace FargowiltasSouls.Content.UI.Elements
             Player player = Main.LocalPlayer;
             FargoSoulsPlayer modPlayer = player.FargoSouls();
 
-            if (IsMouseHovering && Main.mouseLeft && Main.mouseLeftRelease)
-            {
-                modPlayer.Toggler.Toggles[Effect].ToggleBool = !modPlayer.Toggler.Toggles[Effect].ToggleBool;
-
-                if (Main.netMode == NetmodeID.MultiplayerClient)
-                    modPlayer.SyncToggle(Effect);
-            }
-
             bool disabledByMinos = Effect.MinionEffect && modPlayer.GalacticMinionsDeactivated;
-            bool disabledByPresence = modPlayer.MutantPresence && (Effect.MutantsPresenceAffects || Effect.MinionEffect);
-            bool disabledByGlobalToggle = (Effect.MinionEffect && modPlayer.Toggler_MinionsDisabled) || (Effect.ExtraAttackEffect && modPlayer.Toggler_ExtraAttacksDisabled);
+            bool disabledByPresence = modPlayer.MutantPresence && (Effect.MutantsPresenceAffects);
+            bool disabledByMinionToggle = Effect.MinionEffect && modPlayer.Toggler_MinionsDisabled;
+            bool disabledByAttackToggle = Effect.ExtraAttackEffect && modPlayer.Toggler_ExtraAttacksDisabled;
+            bool disabledByJumpToggle = Effect.ExtraJumpEffect && player.wingTimeMax > 0 && modPlayer.Toggler_ExtraJumpsDisabled;
+            bool disabledByGlobalToggle = disabledByMinionToggle || disabledByAttackToggle || disabledByJumpToggle;
             bool toggled = Main.LocalPlayer.GetToggleValue(Effect, true);
 
-            spriteBatch.Draw(FargoUIManager.CheckBox.Value, position, Color.White);
+            if (IsMouseHovering)
+            {
+                if (Main.mouseLeft && Main.mouseLeftRelease)
+                {
+                    modPlayer.Toggler.Toggles[Effect].ToggleBool = !modPlayer.Toggler.Toggles[Effect].ToggleBool;
+
+                    if (Main.netMode == NetmodeID.MultiplayerClient)
+                        modPlayer.SyncToggle(Effect);
+                }
+
+                if (disabledByPresence)
+                {
+                    UICommon.TooltipMouseText(Language.GetTextValue("Mods.FargowiltasSouls.Toggler.DisabledByPresence"));
+                }
+                else
+                {
+                    TogglerSettingState hoverState = TogglerSettingState.None;
+                    if (disabledByMinos)
+                        hoverState = TogglerSettingState.GalacticMinions;
+                    if (disabledByMinionToggle)
+                        hoverState = TogglerSettingState.Minions;
+                    if (disabledByAttackToggle)
+                        hoverState = TogglerSettingState.Attacks;
+                    if (disabledByJumpToggle)
+                        hoverState = TogglerSettingState.ExtraJumps;
+                    if (hoverState != TogglerSettingState.None)
+                    {
+                        modPlayer.Toggler_HoveredState = hoverState;
+                        modPlayer.Toggler_HoverBuffer = true;
+                        UICommon.TooltipMouseText(Language.GetTextValue("Mods.FargowiltasSouls.Toggler.DisabledByToggle"));
+                    }
+                }
+            }
+
+
+            spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckBox.Value, position + new Vector2(0, 0), Color.White * Opacity);
 
             if (disabledByMinos)
-                spriteBatch.Draw(FargoUIManager.Cross.Value, position, Color.Cyan);
+                spriteBatch.Draw(FargoMutantAssets.UI.Toggler.Cross.Value, position + new Vector2(-2, -2), Color.Cyan * Opacity);
             else if ((disabledByPresence && modPlayer.PresenceTogglerTimer <= 50) || disabledByGlobalToggle)
-                spriteBatch.Draw(FargoUIManager.Cross.Value, position, toggled ? Color.White : Color.Gray);
+                spriteBatch.Draw(FargoMutantAssets.UI.Toggler.Cross.Value, position + new Vector2(-2, -2), (toggled ? Color.White : Color.Gray) * Opacity);
             else if (toggled)
-                spriteBatch.Draw(FargoUIManager.CheckMark.Value, position, Color.White);
+            {
+                spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckMark.Value, position + new Vector2(0, -4), Color.White * Opacity);
+                if (IsMouseHovering)
+                {
+                    spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckMarkGlow.Value, position + new Vector2(0, -4), Color.White * Opacity);
+                }
+            }
+
 
             string text = Effect.ToggleDescription;
             position += new Vector2(Width.Pixels * Main.UIScale, 0);
             position += new Vector2(CheckboxTextSpace, 0);
-            position += new Vector2(0, Font.MeasureString(text).Y * 0.175f);
-            Color color = Color.White;
+            //position += new Vector2(0, Font.MeasureString(text).Y * 0.175f);
+            Color color = Color.White * Opacity;
             if (Effect.ToggleItemType > 0)
             {
                 Item item = ContentSamples.ItemsByType[Effect.ToggleItemType];
@@ -76,8 +115,6 @@ namespace FargowiltasSouls.Content.UI.Elements
                 {
                     if (item.ModItem is BaseEnchant enchant)
                         color = enchant.nameColor;
-                    else if (item.ModItem is BaseEssence essence)
-                        color = essence.nameColor;
                     else if (item.ModItem is BaseForce force)
                         color = Color.BlueViolet;
                 }
@@ -96,9 +133,10 @@ namespace FargowiltasSouls.Content.UI.Elements
                 else
                 {
                     color = gray;
-                    text += $" [i:{ModContent.ItemType<OncomingMutantItem>()}]";
+                    text += $" [s:FargowiltasSouls/OncomingMutant]";
                 }
             }
+            //ChatManager.DrawColorCodedStringWithShadow(spriteBatch, Font, text, position, color, 0f, Vector2.Zero, Vector2.One);
             Utils.DrawBorderString(spriteBatch, text, position, color);
 
             if (modPlayer.PresenceTogglerTimer > 0) // draw slash
@@ -152,8 +190,8 @@ namespace FargowiltasSouls.Content.UI.Elements
         public ExtraAttacksToggle()
         {
 
-            Width.Set(19, 0);
-            Height.Set(21, 0);
+            Width.Set(18, 0);
+            Height.Set(18, 0);
         }
 
         protected override void DrawSelf(SpriteBatch spriteBatch)
@@ -168,10 +206,16 @@ namespace FargowiltasSouls.Content.UI.Elements
                 modPlayer.Toggler_ExtraAttacksDisabled = !modPlayer.Toggler_ExtraAttacksDisabled;
             }
 
-            spriteBatch.Draw(FargoUIManager.CheckBox.Value, position, Color.White);
+            spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckBox.Value, position + new Vector2(0, 0), Color.White);
 
             if (modPlayer.Toggler_ExtraAttacksDisabled)
-                spriteBatch.Draw(FargoUIManager.CheckMark.Value, position, Color.White);
+            {
+                spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckMark.Value, position + new Vector2(0, -4), Color.White);
+                if (IsMouseHovering)
+                {
+                    spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckMarkGlow.Value, position + new Vector2(0, -4), Color.White);
+                }
+            }
 
             string text = Language.GetTextValue($"Mods.FargowiltasSouls.Toggler.DisableAllAttackEffects");
             position += new Vector2(Width.Pixels * Main.UIScale, 0);
@@ -190,8 +234,8 @@ namespace FargowiltasSouls.Content.UI.Elements
         public MinionsToggle()
         {
 
-            Width.Set(19, 0);
-            Height.Set(21, 0);
+            Width.Set(18, 0);
+            Height.Set(18, 0);
         }
 
         protected override void DrawSelf(SpriteBatch spriteBatch)
@@ -206,12 +250,64 @@ namespace FargowiltasSouls.Content.UI.Elements
                 modPlayer.Toggler_MinionsDisabled = !modPlayer.Toggler_MinionsDisabled;
             }
 
-            spriteBatch.Draw(FargoUIManager.CheckBox.Value, position, Color.White);
+            spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckBox.Value, position, Color.White);
 
             if (modPlayer.Toggler_MinionsDisabled)
-                spriteBatch.Draw(FargoUIManager.CheckMark.Value, position, Color.White);
+            {
+                spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckMark.Value, position + new Vector2(0, -4), Color.White);
+                if (IsMouseHovering)
+                {
+                    spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckMarkGlow.Value, position + new Vector2(0, -4), Color.White);
+                }
+            }
+
 
             string text = Language.GetTextValue($"Mods.FargowiltasSouls.Toggler.DisableAllMinionEffects");
+            position += new Vector2(Width.Pixels * Main.UIScale, 0);
+            position += new Vector2(CheckboxTextSpace, 0);
+            position += new Vector2(0, Font.MeasureString(text).Y * 0.175f);
+            Color color = Color.White;
+            Utils.DrawBorderString(spriteBatch, text, position, color);
+        }
+    }
+    public class ExtraJumpsDisabledToggle : UIElement
+    {
+        public const int CheckboxTextSpace = UIToggle.CheckboxTextSpace;
+
+        public static DynamicSpriteFont Font => UIToggle.Font;
+
+        public ExtraJumpsDisabledToggle()
+        {
+
+            Width.Set(18, 0);
+            Height.Set(18, 0);
+        }
+
+        protected override void DrawSelf(SpriteBatch spriteBatch)
+        {
+            base.DrawSelf(spriteBatch);
+            Vector2 position = GetDimensions().Position();
+            Player player = Main.LocalPlayer;
+            FargoSoulsPlayer modPlayer = player.FargoSouls();
+
+            if (IsMouseHovering && Main.mouseLeft && Main.mouseLeftRelease)
+            {
+                modPlayer.Toggler_ExtraJumpsDisabled = !modPlayer.Toggler_ExtraJumpsDisabled;
+            }
+
+            spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckBox.Value, position, Color.White);
+
+            if (modPlayer.Toggler_ExtraJumpsDisabled)
+            {
+                spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckMark.Value, position + new Vector2(0, -4), Color.White);
+                if (IsMouseHovering)
+                {
+                    spriteBatch.Draw(FargoMutantAssets.UI.Toggler.CheckMarkGlow.Value, position + new Vector2(0, -4), Color.White);
+                }
+            }
+
+
+            string text = Language.GetTextValue($"Mods.FargowiltasSouls.Toggler.DisableAllExtraJumpEffects");
             position += new Vector2(Width.Pixels * Main.UIScale, 0);
             position += new Vector2(CheckboxTextSpace, 0);
             position += new Vector2(0, Font.MeasureString(text).Y * 0.175f);

@@ -1,11 +1,12 @@
-using FargowiltasSouls.Content.Projectiles.BossWeapons;
+ 
+using FargowiltasSouls.Content.Projectiles.Accessories;
 using Terraria.ID;
 
 namespace FargowiltasSouls.Content.Patreon.Catsounds
 {
     public class KingSlimeBallPiercing : SlimeBall
     {
-        public override string Texture => "FargowiltasSouls/Content/Projectiles/BossWeapons/SlimeBall";
+        public override string Texture => FargoTexture.Content.Projectiles.Accessories.SlimeBall.KEY;
 
         public override void SetStaticDefaults()
         {
@@ -22,7 +23,6 @@ namespace FargowiltasSouls.Content.Patreon.Catsounds
 
             Projectile.usesIDStaticNPCImmunity = true;
             Projectile.idStaticNPCHitCooldown = 10;
-            Projectile.FargoSouls().noInteractionWithNPCImmunityFrames = true;
         }
     }
 }

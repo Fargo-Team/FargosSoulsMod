@@ -1,55 +1,35 @@
-﻿using Fargowiltas.NPCs;
-using FargowiltasSouls.Assets.Particles;
+﻿using Fargowiltas.Content.NPCs.MutantNPC;
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Common.Graphics.Particles;
-using FargowiltasSouls.Core.ModPlayers;
-using FargowiltasSouls.Core;
-using Luminance.Core.Graphics;
-using Luminance.Core.Sounds;
+using FargowiltasSouls.Common.Graphics.Camera;
+using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using Terraria.ModLoader.IO;
-using FargowiltasSouls.Core.Systems;
 
 namespace FargowiltasSouls.Content.NPCs
 {
-    [AutoloadHead]
     public class ReleasedMutant : ModNPC
     {
-        bool landsound = false;
-        int slide;
-        float number;
-        int questionmarkinterpolant;
-
+        public override string Texture => FargoTexture.Content.NPCs.ReleasedMutant.KEY;
         public override void SetStaticDefaults()
         {
             Main.npcFrameCount[NPC.type] = 3;
             NPCID.Sets.NoTownNPCHappiness[Type] = true;
-            this.ExcludeFromBestiary();
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
         }
 
         public override void ChatBubblePosition(ref Vector2 position, ref SpriteEffects spriteEffects)
         {
+            //position.Y += 4;
 
-            position.Y += 8;
-            if (NPC.spriteDirection == -1)
-            {
-                position.X += -10;
-            }
-            else
-                position.X += 10;
-            base.ChatBubblePosition(ref position, ref spriteEffects);
+            //position.X += NPC.direction == -1 ? 28 : 78;
+            //spriteEffects = NPC.direction == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
         }
 
         public override void SetDefaults()
@@ -59,8 +39,8 @@ namespace FargowiltasSouls.Content.NPCs
             NPC.lifeMax = 250;
             NPC.dontTakeDamageFromHostiles = true;
             NPC.noTileCollide = false;
-            NPC.height = 46;
-            NPC.width = 18;
+            NPC.width = 36;
+            NPC.height = 40;
         }
 
         public override bool CanChat() => true;
@@ -86,13 +66,13 @@ namespace FargowiltasSouls.Content.NPCs
                     NPC.Transform(ModContent.NPCType<Mutant>());
                     WorldSavingSystem.HaveForcedMutantFromKS = true;
                 }
-                    
+
                 int mutant = NPC.FindFirstNPC(ModContent.NPCType<Mutant>());
                 if (mutant != -1)
                 {
                     Main.npcChatText = Language.GetTextValue("Mods.FargowiltasSouls.NPCs.ReleasedMutant.Introduction");
                 }
-                
+
             }
         }
 
@@ -104,57 +84,49 @@ namespace FargowiltasSouls.Content.NPCs
         public override void OnSpawn(IEntitySource source)
         {
             if (NPC.Center.X < Main.LocalPlayer.Center.X)
-            {
-                NPC.spriteDirection = 1;
-                NPC.velocity += new Vector2(4f, -10);
-                number = 3;
-            }
+                NPC.direction = 1;
             else
-            {
-                NPC.spriteDirection = -1;
-                NPC.velocity += new Vector2(-4f, -10);
-                number = -3;
-            }
-
+                NPC.direction = -1;
+          
+            NPC.velocity += new Vector2(4f * NPC.direction, -10);
 
             base.OnSpawn(source);
         }
 
-
+        public float slidingInterpolant;
         public override void AI()
         {
             DrawOffsetY = -2;
-            
 
-            if (NPC.ai[0] == 1)
+            if (NPC.ai[0] == 0) //falling
             {
-                NPC.velocity.X = MathHelper.Lerp(number, 0, ++slide * 0.02f);
-                NPC.netUpdate = true;
-                if (NPC.velocity.X >= 0 && number == -3)
+                if (NPC.velocity.Y == 0)
                 {
-                    NPC.velocity.X = 0;
-                    NPC.ai[0] = 2;
-
-                }
-
-                if (NPC.velocity.X <= 0 && number == 3)
-                {
-                    NPC.velocity.X = 0;
-                    NPC.ai[0] = 2;
+                    CameraSystem.StartUniversalScreenshake(5, 5);
+                    SoundEngine.PlaySound(FargosSoundRegistry.MutantLand, NPC.Center);
+                    NPC.ai[0] = 1;
+                    Gore.NewGoreDirect(NPC.GetSource_FromThis(), NPC.Bottom, new Vector2(5, 0), Main.rand.Next(11, 14), Scale: 0.8f);
+                    Gore.NewGoreDirect(NPC.GetSource_FromThis(), NPC.Bottom, new Vector2(-5, 0), Main.rand.Next(11, 14), Scale: 0.8f);
                 }
             }
+            if (NPC.ai[0] == 1)
+            {
+                slidingInterpolant = MathHelper.Clamp(slidingInterpolant + 0.014f, 0, 1);
+                NPC.velocity.X = MathHelper.Lerp(3 * NPC.direction, 0, slidingInterpolant);
+
+
+                if (NPC.velocity.X == 0)
+                    NPC.ai[0] = 2;
+            }
             if (NPC.ai[0] == 2)
-            {   
+            {
                 if (NPC.ai[1] >= 30)
                 {
                     if (NPC.Center.X < Main.LocalPlayer.Center.X)
-                    {
-                        NPC.spriteDirection = 1;
-                    }
+                        NPC.direction = 1;
                     else
-                    {
-                        NPC.spriteDirection = -1;
-                    }
+                        NPC.direction = -1;
+                    
                 }
 
                 int p = Player.FindClosest(NPC.Center, 3000, 3000);
@@ -165,17 +137,7 @@ namespace FargowiltasSouls.Content.NPCs
                     if (Main.netMode == NetmodeID.Server)
                         NetMessage.SendData(MessageID.WorldData);
                 }
-                
-            }
 
-            if (NPC.velocity.Y == 0 && landsound == false)
-            {
-                FargoSoulsUtil.ScreenshakeRumble(5);
-                SoundEngine.PlaySound(FargosSoundRegistry.MutantLand, NPC.Center);
-                NPC.ai[0] = 1;
-                landsound = true;
-                Gore gore = Gore.NewGoreDirect(NPC.GetSource_FromThis(), NPC.Bottom, new Vector2(5, 0), Main.rand.Next(11, 14), Scale: 0.8f);
-                Gore gore1 = Gore.NewGoreDirect(NPC.GetSource_FromThis(), NPC.Bottom, new Vector2(-5, 0), Main.rand.Next(11, 14), Scale: 0.8f);
             }
         }
         public override void FindFrame(int frameHeight)
@@ -192,37 +154,20 @@ namespace FargowiltasSouls.Content.NPCs
 
             if (NPC.ai[0] == 2 && ++NPC.ai[1] >= 15)
             {
-                NPC.frame.Y = 2 * frameHeight;               
+                NPC.frame.Y = 2 * frameHeight;
             }
         }
 
-        public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            Vector2 bluh = new Vector2(0, (float)Math.Sin(Main.GameUpdateCount / 90f * MathHelper.TwoPi) * 2f);
-            Texture2D QuestionMark = ModContent.Request<Texture2D>("FargowiltasSouls/Content/NPCs/ReleasedMutant_Head", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
-            Rectangle rectangle = new(0, 0, QuestionMark.Width, QuestionMark.Height);
-            if (NPC.ai[0] == 2 && NPC.ai[1] >= 15)
-            {
-                float opacity = MathHelper.Lerp(0, 1f, ++questionmarkinterpolant * 0.08f);
-                if (opacity >= 1f)
-                {
-                    opacity = 1f;
-                }
+            Texture2D texture = TextureAssets.Npc[Type].Value;
+            Rectangle rectangle = NPC.frame;
+            Vector2 origin = rectangle.Size() / 2f;
+            SpriteEffects effects = NPC.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
-                float scale = MathHelper.Lerp(0, 1f, questionmarkinterpolant * 0.04f);
-                if (scale >= 1f)
-                {
-                    scale = 1f;
-                }
-
-                Vector2 origin2 = rectangle.Size() / 2f;
-                    spriteBatch.Draw(QuestionMark, NPC.Center + bluh - Main.screenPosition + new Vector2(5 * NPC.spriteDirection, -45), new Rectangle?(rectangle), Color.White * opacity, 0, origin2, scale, SpriteEffects.None, 0);
-            }
-            
-            base.PostDraw(spriteBatch, screenPos, drawColor);
+            Vector2 position = NPC.Center - screenPos + new Vector2(5 * NPC.direction, NPC.gfxOffY - 5);
+            spriteBatch.Draw(texture, position, new Microsoft.Xna.Framework.Rectangle?(rectangle), NPC.GetAlpha(drawColor), NPC.rotation, origin, NPC.scale, effects, 0);
+            return false;
         }
-
-
-
     }
 }

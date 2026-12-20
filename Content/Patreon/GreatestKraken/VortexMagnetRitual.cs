@@ -1,5 +1,7 @@
-﻿using FargowiltasSouls.Content.Items.Accessories.Masomode;
-using Microsoft.Xna.Framework;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Items.Accessories.Eternity;
+using FargowiltasSouls.Content.Rarities;
+using FargowiltasSouls.Core;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -9,23 +11,14 @@ namespace FargowiltasSouls.Content.Patreon.GreatestKraken
 {
     public class VortexMagnetRitual : PatreonModItem
     {
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-            base.SetStaticDefaults();
-
-            // DisplayName.SetDefault("Vortex Ritual");
-            // Tooltip.SetDefault("'Power surges in your hand'");
-        }
-
         public override void SetDefaults()
         {
-            Item.damage = 111;
+            Item.damage = 144;
             Item.DamageType = DamageClass.Magic;
             Item.useTime = 16;
             Item.useAnimation = 16;
             Item.knockBack = 4f;
-            Item.mana = 15;
+            Item.mana = 22;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.autoReuse = true;
             Item.noMelee = true;
@@ -36,7 +29,7 @@ namespace FargowiltasSouls.Content.Patreon.GreatestKraken
             Item.width = 28;
             Item.height = 30;
             Item.value = Item.sellPrice(0, 12);
-            Item.rare = ItemRarityID.Red;
+            Item.rare = ModContent.RarityType<CosmosRarity>();
             Item.UseSound = SoundID.Item21;
         }
 
@@ -56,17 +49,16 @@ namespace FargowiltasSouls.Content.Patreon.GreatestKraken
 
         public override void AddRecipes()
         {
-            CreateRecipe()
-
-            .AddIngredient(ItemID.MagnetSphere)
-            .AddIngredient(ItemID.FragmentVortex, 35)
-            .AddIngredient(ItemID.LunarBar, 5)
-            .AddIngredient(ModContent.ItemType<CelestialRune>())
-            //.AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "EnergizerCultist"))
-
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
-
-            .Register();
+            if (SoulConfig.Instance.PatreonVortex)
+            {
+                CreateRecipe()
+                .AddIngredient(ItemID.MagnetSphere)
+                .AddIngredient(ItemID.FragmentVortex, 35)
+                .AddIngredient(ItemID.LunarBar, 5)
+                .AddIngredient<CelestialRune>()
+                .AddTile<LuminiteOmniforgeTile>()
+                .Register();
+            }
         }
     }
 }

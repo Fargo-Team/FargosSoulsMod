@@ -1,7 +1,6 @@
 using FargowiltasSouls.Content.Buffs.Boss;
-using FargowiltasSouls.Content.Buffs.Masomode;
-using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
@@ -12,13 +11,10 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantGuardian : ModProjectile
     {
-        public override string Texture => FargoSoulsUtil.AprilFools ?
-            "FargowiltasSouls/Content/Bosses/MutantBoss/MutantGuardian_April" :
-            "FargowiltasSouls/Assets/ExtraTextures/Resprites/NPC_127";
+        public override string Texture => FargoTexture.EModeResprites.NPC_127.KEY;
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Skeletron Prime");
             Main.projFrames[Projectile.type] = Main.npcFrameCount[NPCID.SkeletronPrime];
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
             ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
@@ -32,7 +28,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.aiStyle = -1;
-            CooldownSlot = 1;
+            CooldownSlot = ImmunityCooldownID.Bosses;
 
             Projectile.timeLeft = 240;
             Projectile.hide = true;
@@ -68,19 +64,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
-            {
-                target.FargoSouls().MaxLifeReduction += 100;
-                target.AddBuff(ModContent.BuffType<OceanicMaulBuff>(), 5400);
-                if (WorldSavingSystem.MasochistModeReal)
-                {
-                    target.AddBuff(ModContent.BuffType<GodEaterBuff>(), 420);
-                }
-                target.AddBuff(ModContent.BuffType<FlamesoftheUniverseBuff>(), 420);
-                target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 420);
+            target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
-            }
-            target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 480);
         }
 
         public override void OnKill(int timeLeft)

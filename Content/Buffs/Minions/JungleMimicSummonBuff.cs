@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Content.Projectiles.JungleMimic;
+﻿ 
+using FargowiltasSouls.Content.Projectiles.JungleMimic;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -6,10 +7,9 @@ namespace FargowiltasSouls.Content.Buffs.Minions
 {
     public class JungleMimicSummonBuff : ModBuff
     {
+        public override string Texture => FargoTexture.Content.Buffs.Minions.JungleMimicSummonBuff.KEY;
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Jungle Mimic");
-            // Description.SetDefault("The Jungle Mimic will fight for you");
             Main.buffNoTimeDisplay[Type] = true;
             Main.buffNoSave[Type] = true;
         }
@@ -18,6 +18,7 @@ namespace FargowiltasSouls.Content.Buffs.Minions
         {
             if (player.ownedProjectileCounts[ModContent.ProjectileType<JungleMimicSummon>()] > 0)
             {
+                player.FargoSouls().JungleKeyMinion = true;
                 player.buffTime[buffIndex] = 2;
             }
         }

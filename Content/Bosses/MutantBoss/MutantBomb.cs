@@ -1,6 +1,6 @@
 ﻿using FargowiltasSouls.Content.Buffs.Boss;
-using FargowiltasSouls.Content.Buffs.Masomode;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -13,12 +13,11 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantBomb : ModProjectile
     {
-        public override string Texture => $"Terraria/Images/Projectile_{(FargoSoulsUtil.AprilFools ? "687" : "645")}";
+        public override string Texture => FargoTexture.Content.Bosses.MutantBoss.MutantBombSmall.KEY;
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Phantasmal Blast");
-            Main.projFrames[Projectile.type] = Main.projFrames[ProjectileID.LunarFlare];
+            Main.projFrames[Projectile.type] = Main.projFrames[7];
         }
 
         public override void SetDefaults()
@@ -32,7 +31,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             Projectile.timeLeft = 60;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
-            CooldownSlot = 1;
+            CooldownSlot = ImmunityCooldownID.Bosses;
             Projectile.FargoSouls().TimeFreezeImmune = true;
             Projectile.FargoSouls().DeletionImmuneRank = 2;
             Projectile.FargoSouls().GrazeCheck = projectile => { return false; };
@@ -67,45 +66,13 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 Projectile.rotation = Main.rand.NextFloat(MathHelper.TwoPi);
 
                 SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
-                for (int i = 0; i < 2; i++)
-                {
-                    int dust = Dust.NewDust(Projectile.position, Projectile.width,
-                        Projectile.height, DustID.Smoke, 0f, 0f, 100, default, 3f);
-                    Main.dust[dust].velocity *= 1.4f;
-                }
-                for (int i = 0; i < 5; i++)
-                {
-                    int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.IceTorch, 0f, 0f, 0, default, 3.5f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].noLight = true;
-                    Main.dust[d].velocity *= 4f;
-                }
-                for (int i = 0; i < 2; i++)
-                {
-                    int dust = Dust.NewDust(Projectile.position, Projectile.width,
-                        Projectile.height, DustID.Torch, 0f, 0f, 100, default, 3.5f);
-                    Main.dust[dust].noGravity = true;
-                    Main.dust[dust].velocity *= 7f;
-                    dust = Dust.NewDust(Projectile.position, Projectile.width,
-                        Projectile.height, DustID.Torch, 0f, 0f, 100, default, 1.5f);
-                    Main.dust[dust].velocity *= 3f;
-                }
-
-                float scaleFactor9 = 0.5f;
-
-                int gore = Gore.NewGore(Projectile.GetSource_FromThis(), Projectile.Center,
-                    default,
-                    Main.rand.Next(61, 64));
-
-                Main.gore[gore].velocity *= scaleFactor9;
-                Main.gore[gore].velocity.X += 1f;
-                Main.gore[gore].velocity.Y += 1f;
             }
 
             if (++Projectile.frameCounter >= 3)
             {
                 Projectile.frameCounter = 0;
-                if (++Projectile.frame >= Main.projFrames[Projectile.type])
+                Projectile.frame++;
+                if (Projectile.frame > 7)
                 {
                     Projectile.frame--;
                     Projectile.Kill();
@@ -115,14 +82,9 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            if (WorldSavingSystem.EternityMode)
-            {
-                target.FargoSouls().MaxLifeReduction += 100;
-                target.AddBuff(ModContent.BuffType<OceanicMaulBuff>(), 5400);
+            target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
+            if (ModeHandler.EternityMode)
                 target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
-            }
-            target.AddBuff(ModContent.BuffType<MutantNibbleBuff>(), 900);
-            target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 900);
         }
 
         public override Color? GetAlpha(Color lightColor)
@@ -133,15 +95,14 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
+            int y3 = 250 * Projectile.frame; //ypos of upper left corner of sprite to draw
+            Rectangle rectangle = new(0, y3, texture2D13.Width, 250);
             Vector2 origin2 = rectangle.Size() / 2f;
             Color color = Projectile.GetAlpha(lightColor);
-            color.A = 210;
+            color.A = 255;
             Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY),
-                new Microsoft.Xna.Framework.Rectangle?(rectangle), color, Projectile.rotation, origin2,
-                Projectile.scale * 4, SpriteEffects.None, 0);
+                new Rectangle?(rectangle), color, Projectile.rotation, origin2,
+                Projectile.scale * 2, SpriteEffects.None, 0);
             return false;
         }
     }

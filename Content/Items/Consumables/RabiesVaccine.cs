@@ -1,22 +1,19 @@
-﻿using Terraria;
+﻿ 
+using Terraria;
 using Terraria.ID;
-using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items.Consumables
 {
     public class RabiesVaccine : SoulsItem
     {
-        public override void SetStaticDefaults()
-        {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
+        public override string Texture => FargoTexture.Content.Items.Consumables.RabiesVaccine.KEY;
 
         public override void SetDefaults()
         {
             Item.width = 20;
             Item.height = 20;
             Item.rare = ItemRarityID.Orange;
-            Item.maxStack = 1;
+            Item.maxStack = Item.CommonMaxStack;
             Item.useStyle = ItemUseStyleID.EatFood;
             Item.useAnimation = 17;
             Item.useTime = 17;
@@ -37,17 +34,6 @@ namespace FargowiltasSouls.Content.Items.Consumables
             }
 
             return true;
-        }
-
-        public override void AddRecipes()
-        {
-            CreateRecipe()
-
-            .AddIngredient(ModContent.ItemType<RabiesShot>(), 30)
-
-            .AddTile(TileID.Bottles)
-
-            .Register();
         }
     }
 }

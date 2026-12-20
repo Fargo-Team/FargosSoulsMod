@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Common.Graphics.Camera;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 using Terraria;
@@ -14,11 +15,6 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
         public float LaserHeight = 30;
         public float LaserLen = 5000;
         public int LaserTime = 30;
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Plasma Deathray");
-            //DisplayName.AddTranslation(GameCulture.Chinese, "等离子致命光");
-        }
         public override void SetDefaults()
         {
             Projectile.width = 2;
@@ -47,8 +43,7 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
         {
             CastLights();
 
-            if (!Main.dedServ)
-                FargoSoulsUtil.ScreenshakeRumble(6);
+            CameraSystem.StartUniversalScreenshake(6, 5);
 
             if (Projectile.ai[1] < LaserWidth / 2)       //20
             {
@@ -113,10 +108,9 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
             }
             return false;
         }
-        
+
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            target.AddBuff(BuffID.WitheredArmor, 1800);
             target.AddBuff(BuffID.Frostburn, 1800);
             target.AddBuff(BuffID.CursedInferno, 1800);
             target.AddBuff(BuffID.Ichor, 1800);
@@ -146,13 +140,13 @@ namespace FargowiltasSouls.Content.Patreon.Volknet.Projectiles
         {
             DelegateMethods.tilecut_0 = TileCuttingContext.AttackProjectile;
             Vector2 unit = Projectile.rotation.ToRotationVector2();
-			Utils.PlotTileLine(Projectile.Center, Projectile.Center + unit * LaserLen, (LaserWidth + 16) * Projectile.scale, DelegateMethods.CutTiles);
+            Utils.PlotTileLine(Projectile.Center, Projectile.Center + unit * LaserLen, (LaserWidth + 16) * Projectile.scale, DelegateMethods.CutTiles);
         }
 
         private void CastLights()
         {
             DelegateMethods.v3_1 = new Vector3(0.6f, 1f, 0.6f);
-			Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.rotation.ToRotationVector2() * LaserLen, LaserWidth, DelegateMethods.CastLight);
+            Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.rotation.ToRotationVector2() * LaserLen, LaserWidth, DelegateMethods.CastLight);
         }
 
     }

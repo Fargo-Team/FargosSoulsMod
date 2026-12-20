@@ -1,5 +1,5 @@
-﻿using FargowiltasSouls.Content.Buffs.Mounts;
-using Microsoft.Xna.Framework;
+﻿
+using FargowiltasSouls.Content.Buffs.Mounts;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 using Terraria;
@@ -62,6 +62,8 @@ namespace FargowiltasSouls.Content.Items.Mounts
                 return;
             }
 
+            MountData.backTexture = FargoTexture.Content.Items.Mounts.TrojanSquirrelMount_Back.Asset;
+            MountData.frontTexture = FargoTexture.Content.Items.Mounts.TrojanSquirrelMount_Front.Asset;
             MountData.textureWidth = MountData.backTexture.Width();
             MountData.textureHeight = MountData.backTexture.Height();
         }

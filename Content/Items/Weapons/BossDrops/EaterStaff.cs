@@ -1,6 +1,6 @@
-﻿using FargowiltasSouls.Content.Buffs.Minions;
-using FargowiltasSouls.Content.Projectiles.Minions;
-using Microsoft.Xna.Framework;
+﻿
+using FargowiltasSouls.Content.Buffs.Minions;
+using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using System.Linq;
 using Terraria;
 using Terraria.DataStructures;
@@ -11,17 +11,12 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
 {
     public class EaterStaff : SoulsItem
     {
+        public override string Texture => FargoTexture.Content.Items.Weapons.BossDrops.EaterStaff.KEY;
         public override bool IsLoadingEnabled(Mod mod) => false;
         public override void SetStaticDefaults()
         {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-            // DisplayName.SetDefault("Eater of Worlds Staff");
-            //DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "世界吞噬者法杖");
-            //Tooltip.AddTranslation((int)GameCulture.CultureName.Chinese,
-            //@"一个被迫屈服的老对手..
-            //每个召唤栏召唤4段身体");
+            ItemID.Sets.GamepadWholeScreenUseRange[Type] = true;
         }
-
         public override void SetDefaults()
         {
             Item.mana = 10;
@@ -40,7 +35,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
             Item.buffType = ModContent.BuffType<EaterMinionBuff>();
             Item.buffTime = 3600;
             Item.DamageType = DamageClass.Summon;
-            Item.value = 40000;
+            Item.value = Item.sellPrice(0, 2);
         }
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)

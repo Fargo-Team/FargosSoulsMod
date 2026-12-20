@@ -1,8 +1,8 @@
+
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using System;
 using Terraria;
 using Terraria.Audio;
@@ -12,11 +12,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 {
     public class MutantReticle : ModProjectile
     {
-        public override void SetStaticDefaults()
-        {
-            // DisplayName.SetDefault("Mutant Reticle");
-        }
-
+        public override string Texture => FargoTexture.Content.Projectiles.Eternity.TargetingReticle.KEY;
         public override void SetDefaults()
         {
             Projectile.width = 110;
@@ -27,8 +23,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             Projectile.penetrate = -1;
             Projectile.hostile = true;
             Projectile.alpha = 255;
-            Projectile.timeLeft = WorldSavingSystem.MasochistModeReal ? 120 : 150;
-            //CooldownSlot = 1;
+            Projectile.timeLeft = ModeHandler.MasochistMode ? 120 : 150;
+            //CooldownSlot = ImmunityCooldownID.Bosses;
         }
 
         public override bool? CanDamage()
@@ -38,7 +34,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override void AI()
         {
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>())
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>())
                 && !Main.npc[EModeGlobalNPC.mutantBoss].dontTakeDamage)
             {
                 if (Projectile.localAI[0] == 0)
@@ -50,6 +46,8 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 int modifier = Math.Min(60, 90 - Projectile.timeLeft);
 
                 Projectile.scale = 1.5f - 0.5f / 60f * modifier; //start big, shrink down
+                if (Projectile.ai[2] == 1)
+                    Projectile.scale *= 0.9f;
 
                 Projectile.velocity = Vector2.Zero;
                 Projectile.rotation += MathHelper.ToRadians(6) * Projectile.localAI[0];
@@ -75,14 +73,14 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
 
         public override Color? GetAlpha(Color lightColor)
         {
-            return new Color(255, 255, 255, 128) * (1f - Projectile.alpha / 255f);
+            Color c = Projectile.ai[2] == 0 ? Color.CornflowerBlue : Color.MediumPurple;
+            c.A = 128;
+            return c * (1f - Projectile.alpha / 255f);
         }
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D texture2D13 = Projectile.ai[2] == 0
-                ? Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value
-                : ModContent.Request<Texture2D>($"{Texture}_Queen", AssetRequestMode.ImmediateLoad).Value;
+            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
             int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
             int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
             Rectangle rectangle = new(0, y3, texture2D13.Width, num156);

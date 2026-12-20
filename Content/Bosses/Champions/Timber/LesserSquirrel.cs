@@ -1,4 +1,4 @@
-﻿using FargowiltasSouls.Core.Systems;
+﻿using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using System.Linq;
 using Terraria;
@@ -12,17 +12,17 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 {
     public class LesserSquirrel : ModNPC
     {
-        public override string Texture => "FargowiltasSouls/Content/NPCs/Critters/TophatSquirrelCritter";
+        public override string Texture => FargoSoulsUtil.VanillaTextureNPC(NPCID.Squirrel);
 
         public int counter;
 
         public override void SetStaticDefaults()
         {
-            // DisplayName.SetDefault("Lesser Squirrel");
-            //DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "小松鼠");
             Main.npcFrameCount[NPC.type] = 6;
             NPCID.Sets.BossBestiaryPriority.Add(NPC.type);
             NPCID.Sets.CantTakeLunchMoney[Type] = true;
+
+            NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -52,9 +52,9 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 
             AnimationType = NPCID.Squirrel;
 
-            NPC.aiStyle = 7;
+            NPC.aiStyle = NPCAIStyleID.Passive;
             AIType = NPCID.Squirrel;
-            if (WorldSavingSystem.EternityMode)
+            if (ModeHandler.EternityMode)
             {
                 NPC.aiStyle = NPCAIStyleID.Herpling;
                 AIType = NPCID.Herpling;
@@ -81,10 +81,10 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
 
             if (++counter > 900)
             {
-                NPC.SimpleStrikeNPC(int.MaxValue, 0, false, 0, null, false, 0, true);
+                NPC.SimpleStrikeNPC(NPC.lifeMax, 0, false, 0, null, false, 0, true);
             }
 
-            if (!NPC.dontTakeDamage && WorldSavingSystem.EternityMode)
+            if (!NPC.dontTakeDamage && ModeHandler.EternityMode)
             {
                 Vector2 nextPos = NPC.position;
                 nextPos.X += NPC.velocity.X * 1.5f;
@@ -120,7 +120,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                     if (canAttack)
                     {
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, 6f * -Vector2.UnitY.RotatedByRandom(MathHelper.PiOver4),
-                            ProjectileID.HallowBossRainbowStreak, FargoSoulsUtil.ScaledProjectileDamage(110), 0, Main.myPlayer, npc.target, Main.rand.NextFloat());
+                            ProjectileID.HallowBossRainbowStreak, 55, 0, Main.myPlayer, npc.target, Main.rand.NextFloat());
                     }
                 }
             }
@@ -158,11 +158,13 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Timber
                     Main.gore[gore].velocity += new Vector2(1f, 1f).RotatedBy(MathHelper.TwoPi / 4 * j);
                 }
 
+                /*
                 if (!Main.dedServ)
                 {
-                    int g = Gore.NewGore(NPC.GetSource_FromThis(), NPC.Center, Main.rand.NextFloat(6f) * -Vector2.UnitY.RotatedByRandom(MathHelper.PiOver4), ModContent.Find<ModGore>(Mod.Name, Main.rand.NextBool() ? "TrojanSquirrelGore2" : "TrojanSquirrelGore2_2").Type, NPC.scale);
+                    int g = Gore.NewGore(NPC.GetSource_FromThis(), NPC.Center, Main.rand.NextFloat(6f) * -Vector2.UnitY.RotatedByRandom(MathHelper.PiOver4), ModContent.Find<ModGore>(Mod.Name, "TrojanSquirrelGore2_2").Type, NPC.scale);
                     Main.gore[g].rotation = Main.rand.NextFloat(MathHelper.TwoPi);
                 }
+                */
             }
         }
     }

@@ -1,5 +1,12 @@
-DisableAllAttackEffects: Disable All Extra Attack Effects
-DisableAllMinionEffects: Disable All Minion Effects
+Disable: Off
+Enable: On
+DisableAllAttackEffects: Disable All Extra Attack Effects: {0}
+DisableAllMinionEffects: Disable All Minion Effects: {0}
+DisableAllExtraJumpEffects: Wings Disable All Extra Jumps: {0}
+OpenTabs: Open All Tabs
+CloseTabs: Close All Tabs
+DisabledByToggle: Disabled by toggle settings
+DisabledByPresence: Disabled by Mutant's Presence
 TimberHeader: "{$Mods.FargowiltasSouls.Items.TimberForce.DisplayName}"
 WoodCompletionEffect: Wood Completion Speedup
 BorealEffect: Boreal Snowballs
@@ -10,18 +17,17 @@ PalmwoodEffect: Palmwood Sentry
 PearlwoodStarEffect: Pearlwood Stars
 PearlwoodManaEffect: Pearlwood Mana Pickups
 PearlwoodRainbowEffect: Pearlwood Rainbow Trail
-TimberEffect: Concise Timber Force
+LeafStormEffect: Leaf Storm
 EarthHeader: "{$Mods.FargowiltasSouls.Items.EarthForce.DisplayName}"
 AdamantiteEffect: Adamantite Speed and Spread
 CobaltEffect: Cobalt Boosted Jumps
 AncientCobaltEffect: Ancient Cobalt Explosion Jump
 AncientCobaltFallEffect: Ancient Cobalt Fall Speed
 MythrilEffect: Mythril Weapon Speed
-OrichalcumEffect: Orichalcum Petals
+OrichalcumEffect: Orichalcum Poison
 PalladiumHealing: Palladium Healing
 PalladiumEffect: Palladium Orbs
 TitaniumEffect: Titanium Shards
-EarthForceEffect: Concise Earth Force
 TerraHeader: "{$Mods.FargowiltasSouls.Items.TerraForce.DisplayName}"
 CopperEffect: Copper Lightning
 IronPassiveEffect: Iron Reforges
@@ -33,7 +39,6 @@ TungstenEffect: Tungsten Size
 TungstenShockwaveEffect: Tungsten Shockwave
 ObsidianProcEffect: Obsidian Explosions
 AshWoodFireballs: Ash Fireballs
-TerraLightningEffect: Concise Terra Force
 WillHeader: "{$Mods.FargowiltasSouls.Items.WillForce.DisplayName}"
 GladiatorSpears: Gladiator Spears
 GladiatorBanner: Gladiator Zone
@@ -41,69 +46,66 @@ GoldEffect: Gold Lucky Coin
 GoldToPiggy: Gold To Piggy Bank
 HuntressEffect: Huntress Ability
 RedRidingEffect: Red Riding Arrow Rain
-ValhallaDash: Valhalla Mount Dash
+ValhallaDashEffect: Valhalla Mount Dash
 SquireMountJump: Squire Mount Jump
 SquireMountSpeed: Squire Mount Speed
-WillEffect: Concise Will Force
 LifeHeader: "{$Mods.FargowiltasSouls.Items.LifeForce.DisplayName}"
 BeeEffect: Bee Flowers
 BeetleEffect: Beetles
 CactusEffect: Cactus Needles
 PumpkinEffect: Grow Pumpkins
 SpiderEffect: Spider Crits
-TurtleEffect: Turtle Shell Buff
-LifeForceEffect: Concise Life Force
+TurtleEffect: Turtle Shell
+TurtleSmashEffect: Shell Smash
 NatureHeader: "{$Mods.FargowiltasSouls.Items.NatureForce.DisplayName}"
-ChloroMinion: Chlorophyte Leaf Crystal
+JungleDashCooldownEffect: Dash Delay Reduction
 CrimsonEffect: Crimson Healing
 RainUmbrellaEffect: Umbrella Shield
 RainInnerTubeEffect: Inner Tube
 RainFeatherfallEffect: Umbrella Featherfall
-SnowEffect: Freezing Snowballs
-JungleJump: Jungle Jump and Spores
+SnowEffect: Snow Mist
 JungleDashEffect: Jungle Dash
+JungleSporesEffect: Jungle Poisoning
 MoltenEffect: Molten Inferno
 ShroomiteHealEffect: Shroomite Consumption Buff
 ShroomiteMushroomPriority: Mushrooms Take Potion Priority
 ShroomiteShroomEffect: Shroomite Mushroom Cloud
-NatureEffect: Concise Nature Force
-ShadowHeader: "{$Mods.FargowiltasSouls.Items.ShadowForce.DisplayName}"
+ShadowHeader: "{$Mods.FargowiltasSouls.Items.DeathForce.DisplayName}"
 DarkArtistMinion: Flameburst Minion
 ApprenticeSupport: Apprentice Effect
 NecroEffect: Necro Graves
 ShadowBalls: Shadow Orbs
-AncientShadowDarkness: Ancient Shadow Darkness
+AncientShadowBolt: Ancient Shadow Bolts
 MonkDashEffect: Monk Dash
 ShinobiDashEffect: Shinobi Monk Dash Upgrade
 ShinobiThroughWalls: Shinobi Through Walls
-SpookyEffect: Spooky Scythes
-NinjaEffect: Ninja Speed
+SpookyEffect: Spooky Scythe
+NinjaEffect: Ninja Shurikens
 CrystalAssassinDash: Crystal Assassin Dash
 CrystalDiagonalDash: Diagonal Dash
+ShadowForceTendrilEffect: Shadow Tendrils
 ShadowForceDashEffect: Shadow Dash
-ShadowForceEffect: Concise Death Force
 SpiritHeader: "{$Mods.FargowiltasSouls.Items.SpiritForce.DisplayName}"
 FossilBones: Fossil Bones On Hit
-HallowEffect: Hallowed Healing Potions
+HallowEffect: Hallowed Potion Repel
 AncientHallowMinion: Ancient Hallowed Blade
 SpectreOnHitEffect: Spirits On Hit
 ForbiddenEffect: Forbidden Storm
-TikiEffect: Tiki Minions
-SpiritTornadoEffect: Concise Spirit Force
+TikiEffect: Tiki Whips
 CosmoHeader: "{$Mods.FargowiltasSouls.Items.CosmoForce.DisplayName}"
-MeteorMomentumEffect: Meteor Speed
+MeteorMomentumEffect: Magiluminescence
 MeteorEffect: Meteor Strike
-MeteorTrailEffect: Meteor Spark Trail
 NebulaEffect: Nebula Blazes
 SolarEffect: Solar Shield & Dash
 SolarFlareEffect: Solar Flare
 StardustMinionEffect: Stardust Guardian
 VortexEffect: Vortex Laser
 CosmosMoonEffect: Cosmic Moons
-CosmoForceEffect: Concise Cosmo Force
-DeviEnergyHeader: Eternity Mode Accessories
+DeviEnergyHeader: Eternity Mode Items
+MasoCarrotEffect: Carrot Zoom
+RainbowHealEffect: Auto-Use Healing Potions
 DeerSinewEffect: Deer Sinew Dash
-ZephyrJump: Fart Jump
+ZephyrJump: Zephyrus Jump
 MasoAeolusFlower: Flower Boots
 MasoAeolusFrog: Frog Jump
 SinisterIconEffect: Sinister Icon Spawn Rates
@@ -111,168 +113,77 @@ SinisterIconDropsEffect: Sinister Icon Drops
 MasoGraze: Graze
 MasoGrazeRing: Graze Radius Visual
 DevianttHearts: Homing Hearts On Hit
-AbomWandCrit: Spectral Abominationn Support
 SupremeFairyHeader: "{$Mods.FargowiltasSouls.Items.SupremeDeathbringerFairy.DisplayName}"
 SlimyShieldEffect: Slimy Balls
 PlatformFallthroughEffect: Fall Through Platforms
 SlimeFallEffect: Increased Fall Speed
-AgitatingLensEffect: Scythes When Dashing
 AgitatingLensInstall: Berserker Install
+LensDashBoost: Increased Dash Speed
 SkeleMinionEffect: Skeletron Arms Minion
-NecroBrewSpin: Skeletron Spin Dash
+DeerclawpsEffect: Deerclawps Spike Dash Trail
 BionomicHeader: "{$Mods.FargowiltasSouls.Items.BionomicCluster.DisplayName}"
 TimsConcoctionEffect: Tim's Concoction
-MasoCarrotEffect: Carrot Zoom
-RainbowSlimeMinion: Rainbow Slime Minion
-RainbowHealEffect: Auto-Use Healing Potions
 NymphPerfumeEffect: Attacks Spawn Hearts
 SqueakEffect: Squeaky Toy On Hit
+LithosphericHeader: "{$Mods.FargowiltasSouls.Items.LithosphericLantern.DisplayName}"
+PungentMinion: Crystal Skull Minion
 WretchedPouchEffect: Wretched Shadowflame
-WyvernBalls: Flight Light Orbs
-TribalCharmClickBonus: Tribal Charm Click Bonus
+DreadShellEffect: Dread Shell Parry
+WyvernBalls: Flight Orbs
 StabilizedGravity: Stabilized Gravity
 DubiousHeader: "{$Mods.FargowiltasSouls.Items.DubiousCircuitry.DisplayName}"
 FusedLensInstall: Twins Install
-GroundStickDR: Supercharge When Hit
+RemoteControlDR: Supercharge When Hit
 ProbeMinionEffect: Probes Minion
+RemoteLightningEffect: Lightning Strike
+InstallLightningEffect: Lightning Infuse
 PureHeartHeader: "{$Mods.FargowiltasSouls.Items.PureHeart.DisplayName}"
-DarkenedHeartEaters: Tiny Eaters
-GuttedHeartMinions: Creeper Shield
+RottingHeartEaters: Tiny Eaters
+GuttedHeartEffect: Creeper Shield
 GelicWingSpikes: Gelic Spikes
 GelicWingJump: Gelic Jump
-LumpofFleshHeader: "{$Mods.FargowiltasSouls.Items.LumpOfFlesh.DisplayName}"
 PungentEyeballCursor: Pungent Eye Cursor
-PungentMinion: Lump of Flesh Minion
-DeerclawpsDive: Deerclawps Dive
-DeerclawpsEffect: Deerclawps Spike Dash Trail
-DreadShellEffect: Dread Shell Parry
-ChaliceHeader: "{$Mods.FargowiltasSouls.Items.ChaliceoftheMoon.DisplayName}"
-PlantMinionEffect: Plantera Minion
-LihzahrdGroundPound: Lihzahrd Fastfall
+VerdantHeader: "{$Mods.FargowiltasSouls.Items.VerdantDoomsayerMask.DisplayName}"
+IvyVenomEffect: Ivy Venom
 LihzahrdBoulders: Ground Pound Spray
 CelestialRuneAttacks: Celestial Rune Support
-// CelestialRuneOnhit: Ancient Visions On Hit
-MinionsDeactivatedEffect: Disabled Minion Effects for Damage
-HeartHeader: "{$Mods.FargowiltasSouls.Items.HeartoftheMasochist.DisplayName}"
+HeartHeader: "{$Mods.FargowiltasSouls.Items.MarkoftheMaster.DisplayName}"
 PrecisionSealHurtbox: Reduced Hurtbox Size
 PumpkingsCapeEffect: Pumpking's Cape Parry
-IceQueenGraze: Graze
 UfoMinionEffect: Saucer Minion
 ChalicePotionEffect: Free Potion Buffs
-MasoTrueEyeMinion: True Eye Minions
+MasoTrueEyeMinion: Eternal Eye Minion
 MutantArmorHeader: Eternal Armor
 MasoAbom: Abominationn Minion
 MasoRing: Phantasmal Ring Minion
 UniverseHeader: "{$Mods.FargowiltasSouls.Items.UniverseSoul.DisplayName}"
 MeleeSpeedEffect: Melee Speed
-SniperScopeEffect: Sniper Scope
 UniverseSpeedEffect: Universe Attack Speed
 WorldShaperHeader: "{$Mods.FargowiltasSouls.Items.WorldShaperSoul.DisplayName}"
-MiningHunt: Mining Hunter Buff
-MiningDanger: Mining Dangersense Buff
-MiningSpelunk: Mining Spelunker Buff
-MiningShine: Mining Shine Buff
+MiningSpelunk: Mining Light and Spelunker
+MiningArea: Prospector Mining Area
 BuilderEffect: Builder Mode
 ColossusHeader: "{$Mods.FargowiltasSouls.Items.ColossusSoul.DisplayName}"
-DefenseStarEffect: Stars On Hit
-DefenseBrainEffect: Brain of Confusion
-DefenseBeeEffect: Bees On Hit
 FleshKnuckleEffect: Flesh Knuckles Aggro
 PaladinShieldEffect: Paladin's Shield
-FrozenTurtleEffect: Frozen Turtle Shell
 ShimmerImmunityEffect: Shimmer Immunity
 FlightMasteryHeader: "{$Mods.FargowiltasSouls.Items.FlightMasterySoul.DisplayName}"
 FlightMasteryInsignia: Soaring Insignia Acceleration
 FlightMasteryGravity: Amplified Gravity
-JumpsDisabled: Disable All Jumps
 SupersonicHeader: "{$Mods.FargowiltasSouls.Items.SupersonicSoul.DisplayName}"
 RunSpeed: Higher Base Run Speed
 NoMomentum: No Momentum
-SupersonicTabi: Tabi Dash
+SupersonicDashEffect: Supersonic Dash
 SupersonicClimbing: Tiger Climbing Gear
 SupersonicJumps: Supersonic Jumps
 SupersonicRocketBoots: Supersonic Rocket Boots
 SupersonicCarpet: Supersonic Carpet
 CthulhuShield: Shield of Cthulhu
-BlackBelt: Black Belt
+SupersonicDodge: Supersonic Dodge
+HallowedPendantEffect: Rays On Hit
 SupersonicPanic: Panic On Hit
 TrawlerHeader: "{$Mods.FargowiltasSouls.Items.TrawlerSoul.DisplayName}"
-TrawlerSporeSac: Spore Sac
-TrawlerJump: Trawler Jump
-TrawlerGel: Volatile Gelatin
+TrawlerFogEffect: Damaging Fog
 EternityHeader: "{$Mods.FargowiltasSouls.Items.EternitySoul.DisplayName}"
 EternityTin: Eternity Crit Effect Stacking
-PetHeader: Pets
-// the pets are no longer existing in game
-PetDinoConfig: Dino Pet
-PetEaterConfig: Eater Pet
-PetFaceMonsterConfig: Face Monster Pet
-PetGrinchConfig: Grinch Pet
-PetHornetConfig: Hornet Pet
-PetImpConfig: Imp Pet
-PetPenguinConfig: Penguin Pet
-PetPandaConfig: Pet Red Panda
-PetDGConfig: Dungeon Guardian Pet
-PetSnowmanConfig: Snowman Pet
-PetShroomConfig: Truffle Pet
-PetWerewolfConfig: Pet Werewolf
-PetBernieConfig: Pet Bernie
-PetBlackCatConfig: Black Cat Pet
-PetChesterConfig: Chester Pet
-PetCompanionCubeConfig: Companion Cube Pet
-PetCursedSaplingConfig: Cursed Sapling Pet
-PetKittenConfig: Kitten Pet
-PetEsteeConfig: Estee Pet
-PetEyeSpringConfig: Eye Spring Pet
-PetFoxConfig: Fennec Fox Pet
-PetButterflyConfig: Butterfly Pet
-PetGlommerConfig: Glommer Pet
-PetDragonConfig: Dragon Pet
-PetHarpyConfig: Harpy Pet
-PetLizardConfig: Lizard Pet
-PetMinitaurConfig: Mini Minotaur Pet
-PetParrotConfig: Parrot Pet
-PetPigmanConfig: Pigman Pet
-PetPlanteroConfig: Plantero Pet
-PetGatoConfig: Gato Pet
-PetPupConfig: Puppy Pet
-PetSeedConfig: Seedling Pet
-PetSpiderConfig: Spider Pet
-PetMimicConfig: Mimic Pet
-PetSharkConfig: Shark Pet
-PetSquashConfig: Squashling Pet
-PetGliderConfig: Sugar Glider Pet
-PetTikiConfig: Tiki Pet
-PetTurtleConfig: Turtle Pet
-PetVoltConfig: Volt Bunny Pet
-PetZephyrConfig: Zephyr Fish Pet
-PetHeartConfig: Crimson Heart Pet
-PetNaviConfig: Fairy Pet
-PetFlickerConfig: Flickerwick Pet
-PetLanternConfig: Magic Lantern Pet
-PetOrbConfig: Shadow Orb Pet
-PetSuspEyeConfig: Suspicious Eye Pet
-PetWispConfig: Wisp Pet
-PetKSConfig: King Slime Pet
-PetEoCConfig: Eye of Cthulhu Pet
-PetEoWConfig: Eater of World Pet
-PetBoCConfig: Brain of Cthulhu Pet
-PetDeerConfig: Deerclops Pet
-PetQBConfig: Queen Bee Pet
-PetSkeleConfig: Skeletron Pet
-PetQSConfig: Queen Slime Pet
-PetDestroyerConfig: Destroyer Pet
-PetTwinsConfig: Twins Pet
-PetSkelePrimeConfig: Skeletron Prime Pet
-PetOgreConfig: Ogre Pet
-PetPlanteraConfig: Plantera Pet
-PetPumpkingConfig: Pumpking Pet
-PetEverscreamConfig: Everscream Pet
-PetIceQueenConfig: Ice Queen Pet
-PetDukeConfig: Duke Fishron Pet
-PetGolemConfig: Golem Pet
-PetEoLConfig: Empress of Light Pet
-PetBetsyConfig: Besty Pet
-PetMartianConfig: Martian Pet
-PetLCConfig: Phantasmal Dragon Pet
-PetMLConfig: Moonling Pet
+SpinDashVisual: Spin Dash Visual

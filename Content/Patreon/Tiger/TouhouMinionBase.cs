@@ -1,20 +1,23 @@
-﻿using FargowiltasSouls.Content.Projectiles.Minions;
-using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Patreon.Tiger
 {
     public abstract class TouhouMinionBase : ModProjectile
     {
-        public abstract int frameCount { get;}
-        public abstract int attackSpeed { get;}
-
+        public abstract int frameCount { get; }
+        public abstract int attackSpeed { get; }
+        public override void SetStaticDefaults()
+        {
+            ProjectileID.Sets.MinionTargettingFeature[Type] = true;
+            ProjectileID.Sets.MinionSacrificable[Type] = true;
+            Main.projPet[Type] = true;
+            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
+        }
         public override void SetDefaults()
         {
             Projectile.ignoreWater = true;
@@ -90,7 +93,7 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
                         if (Projectile.owner == Main.myPlayer)
                         {
                             //face target
-                            Projectile.spriteDirection = (target.X - Projectile.Center.X) > 0 ? 1 : -1;
+                            Projectile.spriteDirection = Projectile.direction = (target.X - Projectile.Center.X) > 0 ? 1 : -1;
 
                             //Main.NewText(Projectile.spriteDirection);
 
@@ -115,6 +118,8 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
                     Projectile.Center = player.Center;
                 else if (Projectile.Distance(targetPos) > 200)
                     Movement(targetPos, 0.5f);
+
+                Projectile.spriteDirection = Projectile.direction = Math.Sign(Projectile.velocity.X);
 
                 if (++Projectile.localAI[1] > 6)
                 {
@@ -171,6 +176,10 @@ namespace FargowiltasSouls.Content.Patreon.Tiger
         }
 
 
-
+        public override bool PreDraw(ref Color lightColor)
+        {
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
+            return false;
+        }
     }
 }

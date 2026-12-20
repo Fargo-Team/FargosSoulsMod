@@ -271,7 +271,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
                 tempRoomPaths[z] = tempRoomPaths[z].Replace(".shstruct", "");
             }
 
-            if (!WorldGen.genRand.NextBool(20))
+            if (!WorldGen.genRand.NextBool(10))
             {
                 var roomList = tempRoomPaths.ToList();
                 roomList.RemoveAll(i => i.Contains("ForgottenTree"));

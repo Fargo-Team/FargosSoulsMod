@@ -241,7 +241,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Snow
 
                         if (Timer == 5 && !Main.dedServ)
                         {
-                            SoundEngine.PlaySound(FargosSoundRegistry.SnowElementalCharge with { Volume = 0.9f}, NPC.Center);
+                            SoundEngine.PlaySound(FargosSoundRegistry.SnowElementalCharge with { Volume = 0.8f}, NPC.Center);
                         }
 
                         if (Timer < teleTime)

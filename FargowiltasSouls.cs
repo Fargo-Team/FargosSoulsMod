@@ -313,11 +313,6 @@ namespace FargowiltasSouls
 
         public override object Call(params object[] args) => SoulsModCalls.HandleModCall(args); // Our mod calls can be found in ModCalls.cs.
 
-        public static void DropDevianttsGift(Player player)
-        {
-            Item.NewItem(null, player.Center, ModContent.ItemType<DevianttStarterBag>());
-        }
-
         //bool sheet
         public override void PostSetupContent()
         {
@@ -631,7 +626,7 @@ namespace FargowiltasSouls
                         if (Main.netMode == NetmodeID.Server)
                         {
                             Player player = Main.player[reader.ReadByte()];
-                            DropDevianttsGift(player);
+                            player.QuickSpawnItem(new EntitySource_WorldEvent(), ModContent.ItemType<DevianttStarterBag>());
                         }
                         break;
 

@@ -48,13 +48,13 @@ namespace FargowiltasSouls.Core.ModPlayers
 
             if (WorldSavingSystem.DownedMatthew && !ReceivedMasoGift)
             {
-                if (Player.TalkNPC?.type == ModContent.NPCType<Deviantt>())
+                if (Player.whoAmI == Main.myPlayer && Player.TalkNPC?.type == ModContent.NPCType<Deviantt>())
                 {
                     Main.npcChatText = Language.GetTextValue("Mods.FargowiltasSouls.NPCs.UnconsciousDeviantt.HatReward", Player.TalkNPC.GivenName);
                     ReceivedMasoGift = true;
 
                     if (Main.netMode != NetmodeID.Server)
-                        FargowiltasSouls.Instance.Call("GiveDevianttGifts");
+                        FargowiltasSouls.Instance.Call("GiveDevianttGifts", Player.whoAmI);
                 }
             }
 

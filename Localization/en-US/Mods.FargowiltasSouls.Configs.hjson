@@ -93,7 +93,7 @@ ClientConfig: {
 			'''
 			Controls how many custom particles can exist at once in the world
 			Adjust this if you are experiencing performance issues
-			[c/FF232C:Lowering this value too much will cause affect gameplay, like making certain enemy attacks unnoticeable]
+			[c/FF232C:Lowering this value too much will affect gameplay, like making certain enemy attacks unnoticeable]
 			'''
 	}
 

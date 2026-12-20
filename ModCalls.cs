@@ -238,6 +238,17 @@ namespace FargowiltasSouls
             return WorldSavingSystem.DownedFishronEX;
         }
     }
+    internal sealed class DownedMatthewCall : ModCall
+    {
+        public override IEnumerable<string> GetCallCommands()
+        {
+            yield return "DownedMatthew";
+        }
+        internal override object SafeProcess(params object[] argsWithoutCommand)
+        {
+            return WorldSavingSystem.DownedMatthew;
+        }
+    }
     internal sealed class PureHeartCall : ModCall
     {
         public override IEnumerable<string> GetCallCommands()

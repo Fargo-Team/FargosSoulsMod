@@ -15,6 +15,7 @@ using Terraria.GameContent.Generation;
 using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.ModLoader.Core;
 using Terraria.UI;
 using static FargowiltasSouls.ILEditUtils_Souls;
 namespace FargowiltasSouls
@@ -550,15 +551,17 @@ namespace FargowiltasSouls
     }
     internal sealed class Player_UpdateManaRegen_ILEdit : ModSystem
     {
-        public static MethodInfo? TerrariaOverhaulCondition;
+        public static PropertyInfo? TerrariaOverhaulCondition;
         public override void OnModLoad()
         {
-            if (ModLoader.TryGetMod("TerrariaOverhaul", out Mod overhaul) && overhaul.TryFind("PlayerManaRebalance", out ModPlayer modPlayer))
+            if (ModLoader.TryGetMod("TerrariaOverhaul", out Mod overhaul))
             {
-                TerrariaOverhaulCondition = modPlayer.GetType().GetProperty("IsEnabled", FargoSoulsUtil.UniversalBindingFlags)?.GetGetMethod();
+                Type[] types = AssemblyManager.GetLoadableTypes(overhaul.Code);
+                if (types.FirstOrDefault(t => t?.Name == "PlayerManaRebalance" && t.IsSubclassOf(typeof(ModPlayer)), null) is Type modPlayer)
+                    TerrariaOverhaulCondition = modPlayer.GetProperty("IsEnabled", FargoSoulsUtil.UniversalBindingFlags);
             }
 
-            //IL_Player.UpdateManaRegen += Player_UpdateManaRegen_IL;
+            IL_Player.UpdateManaRegen += Player_UpdateManaRegen_IL;
         }
         public static void Player_UpdateManaRegen_IL(ILContext context)
         {
@@ -574,15 +577,16 @@ namespace FargowiltasSouls
                 i => i.MatchLdfld<Player>(nameof(Player.manaRegen)),
                 i => i.MatchAdd()
             ))*/
-            if (cursor.TryGotoNext(MoveType.Before, i => i.MatchLdfld<Player>(nameof(Player.manaRegenCount))))
+            if (cursor.TryGotoNext(MoveType.After, i => i.MatchStfld<Player>(nameof(Player.manaRegenCount))))
             {
+                cursor.Emit(OpCodes.Ldarg_0);
                 cursor.EmitDelegate(EditManaRegen);
             }
         }
-        public static Player EditManaRegen(Player player)
+        public static void EditManaRegen(Player player)
         {
             float regenMultiplier = 1;
-            if (ModeHandler.EternityMode && TerrariaOverhaulCondition?.Invoke(null, []) is not true) // portion of mana regen potion -> base stats
+            if (ModeHandler.EternityMode && TerrariaOverhaulCondition?.GetValue(null) is not true) // portion of mana regen potion -> base stats
             {
                 bool manaRegenCondition = player.IsStandingStillForSpecialEffects || player.grappling[0] >= 0 || player.manaRegenBuff;
                 float regenDelayDeduction = 0;
@@ -619,7 +623,6 @@ namespace FargowiltasSouls
                 // - 1 because vanilla already did a += regen
                 player.manaRegenCount += (int)(player.manaRegen * (regenMultiplier - 1));
             }
-            return player;
 
         }
     }

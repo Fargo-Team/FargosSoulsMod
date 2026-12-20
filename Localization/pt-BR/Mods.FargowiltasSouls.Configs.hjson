@@ -21,7 +21,7 @@ ClientConfig: {
 
 	RainbowHealThreshold: {
 		// Label: "[i:FargowiltasSouls/ConcentratedRainbowMatter] Automatic Heal Threshold (%)"
-		// Tooltip: Adjusts the automatic healing threshold when using Concetrated Rainbow Matter
+		// Tooltip: Adjusts the automatic healing threshold when using Concentrated Rainbow Matter
 	}
 
 	PrecisionSealIsHold: {

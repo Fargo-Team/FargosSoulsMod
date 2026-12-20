@@ -3,11 +3,11 @@ global using FargowiltasSouls.Core.Toggler;
 global using Color = Microsoft.Xna.Framework.Color;
 global using FargoTexture = FargowiltasSouls.Core.AssetReferences.Assets.Textures;
 global using OpCodes = Mono.Cecil.Cil.OpCodes;
+global using Player = Terraria.Player;
 global using Point = Microsoft.Xna.Framework.Point;
 global using Rectangle = Microsoft.Xna.Framework.Rectangle;
 global using ShaderEffect = FargowiltasSouls.Core.AssetReferences.Assets.Effects.Shaders;
 global using Vector2 = Microsoft.Xna.Framework.Vector2;
-global using Player = Terraria.Player;
 using Fargowiltas.Common.Systems.Collections;
 using Fargowiltas.Content.NPCs.MutantNPC;
 using Fargowiltas.Content.UI;
@@ -52,6 +52,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using Terraria;
+using Terraria.Audio;
 using Terraria.Chat;
 using Terraria.DataStructures;
 using Terraria.GameContent;
@@ -1194,6 +1195,7 @@ namespace FargowiltasSouls
                             }
                         }
                         break;
+
                     default:
                         break;
                 }

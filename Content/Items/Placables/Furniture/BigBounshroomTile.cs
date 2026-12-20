@@ -375,6 +375,14 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
                             Dust.NewDust(entity.position, 0, 0, ModContent.DustType<BounshroomDust>());
                         }
                     }
+                    if (Main.netMode != NetmodeID.SinglePlayer)
+                    {
+                        if (entity is Projectile p2)
+                            p2.netUpdate = true;
+                        if (entity is NPC npc2)
+                            npc2.netUpdate = true;
+                        NetMessage.SendData(MessageID.PlayerControls, number: entity.whoAmI);
+                    }
                     return true;
                 }
                 if (top && !side)
@@ -411,6 +419,14 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture
                         {
                             Dust.NewDust(entity.position, 0, 0, ModContent.DustType<BounshroomDust>());
                         }
+                    }
+                    if (Main.netMode != NetmodeID.SinglePlayer)
+                    {
+                        if (entity is Projectile p2)
+                            p2.netUpdate = true;
+                        if (entity is NPC npc2)
+                            npc2.netUpdate = true;
+                        NetMessage.SendData(MessageID.PlayerControls, number: entity.whoAmI);
                     }
                     return true;
                 }

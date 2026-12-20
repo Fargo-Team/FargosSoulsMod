@@ -75,7 +75,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
             bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement>
             {
                 BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.UndergroundDesert,
-                new FlavorTextBestiaryInfoElement($"Mods.FargowiltasSouls.Bestiary.{Type}"),
+                new FlavorTextBestiaryInfoElement($"Mods.FargowiltasSouls.Bestiary.{Name}"),
             });
             base.SetBestiary(database, bestiaryEntry);
         }

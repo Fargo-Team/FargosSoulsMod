@@ -1787,6 +1787,7 @@ namespace FargowiltasSouls.Content.Projectiles
                             SoundEngine.PlaySound(SoundID.Item56, projectile.position);
 
                             projectile.velocity.X = -oldVelocity.X;
+                            projectile.netUpdate = true;
                             if (Main.projPet[projectile.type])
                                 MushroomBounceCD += 50;
                             else
@@ -1814,6 +1815,7 @@ namespace FargowiltasSouls.Content.Projectiles
                             SoundEngine.PlaySound(SoundID.Item56, projectile.position);
 
                             projectile.velocity.Y = -oldVelocity.Y;
+                            projectile.netUpdate = true;
                             if (Main.projPet[projectile.type])
                                 MushroomBounceCD += 50;
                             else

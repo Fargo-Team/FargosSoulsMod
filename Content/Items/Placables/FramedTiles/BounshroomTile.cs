@@ -163,7 +163,6 @@ namespace FargowiltasSouls.Content.Items.Placables.FramedTiles
             var nextHitbox = new Rectangle((int)(position.X + entity.velocity.X), (int)(position.Y + entity.velocity.Y), width, height);
             if (!tileCoordinates.Intersects(playerHitbox) && tileCoordinates.Intersects(nextHitbox))
             {
-
                 bool side = oldPlayerHitbox.Right < tileCoordinates.Left || oldPlayerHitbox.Left > tileCoordinates.Right;
                 bool top = oldPlayerHitbox.Bottom < tileCoordinates.Top || oldPlayerHitbox.Top > tileCoordinates.Bottom;
                 float mult = 0.8f;
@@ -191,6 +190,13 @@ namespace FargowiltasSouls.Content.Items.Placables.FramedTiles
                         {
                             Dust.NewDust(entity.position, 0, 0, ModContent.DustType<BounshroomDust>());
                         }
+                    }
+
+                    if (Main.netMode != NetmodeID.SinglePlayer)
+                    {
+                        if (entity is NPC npc2)
+                            npc2.netUpdate = true;
+                        NetMessage.SendData(MessageID.PlayerControls, number: entity.whoAmI);
                     }
                     return true;
                 }
@@ -223,6 +229,12 @@ namespace FargowiltasSouls.Content.Items.Placables.FramedTiles
                         {
                             Dust.NewDust(entity.position, 0, 0, ModContent.DustType<BounshroomDust>());
                         }
+                    }
+                    if (Main.netMode != NetmodeID.SinglePlayer)
+                    {
+                        if (entity is NPC npc2)
+                            npc2.netUpdate = true;
+                        NetMessage.SendData(MessageID.PlayerControls, number: entity.whoAmI);
                     }
                     return true;
                 }

@@ -7,6 +7,8 @@ using Microsoft.CodeAnalysis;
 using StructureHelper.API;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
+using System.IO;
 using System.Linq;
 using Terraria;
 using Terraria.DataStructures;
@@ -17,6 +19,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Terraria.WorldBuilding;
+using static Daybreak.Common.Mathematics.Angle;
 
 namespace FargowiltasSouls.Content.SquirrelWorkshop
 {
@@ -34,8 +37,11 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
 
         public static bool ShouldGenerate = true;
         public static bool GeneratedWorkshop = false;
-
+        public static bool ValidPosition = false;
         internal static List<Rectangle> _rooms = [];
+        internal static List<CachedRoom> cachedRooms;
+        internal static List<CachedChasm> cachedChasms;
+        internal static List<CachedConnection> cachedConnections;
         public static List<Rectangle> SquirrelWorkshopRooms = [];
 
         public static Rectangle FinalRoomRectangle;
@@ -98,9 +104,9 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
 
             for (int attempt = 0; attempt < attempts; attempt++)
             {
-                int deadzone = 400;
+                int deadzone = 100;
 
-                int x = GenVars.dungeonSide > 0 ? WorldGen.genRand.Next(200, Main.maxTilesX / 2 - deadzone) : WorldGen.genRand.Next(Main.maxTilesX / 2 + deadzone, Main.maxTilesX - 200);
+                int x = WorldGen.genRand.NextBool() ? WorldGen.genRand.Next(Main.maxTilesX / 2 - deadzone * 10, Main.maxTilesX / 2 - deadzone) : WorldGen.genRand.Next(Main.maxTilesX / 2 + deadzone, Main.maxTilesX / 2 + deadzone * 10);
                 if (x < 200 || x > Main.maxTilesX - 200)
                     continue;
                 // avoid desert
@@ -108,23 +114,24 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
                 int desertRight = GenVars.UndergroundDesertLocation.Right;
                 if (x > desertLeft - 120 && x < desertRight + 120)
                     continue;
-                int checkHeight = 40;
+                int checkHeight = 100;
                 int y = WorldGen.genRand.Next((int)GenVars.worldSurface - checkHeight, (int)GenVars.worldSurface + checkHeight);
 
                 Point origin = new(x, y);
-                if (GenerateWorkshop(origin.X, origin.Y))
+                if (GenerateWorkshop(origin.X, origin.Y, true))
                 {
                     GeneratedWorkshop = true;
                     break;
                 }
             }
+
             if (!GeneratedWorkshop)
             {
                 for (int attempt = 0; attempt < attempts; attempt++)
                 {
-                    int deadzone = 100;
+                    int deadzone = 400;
 
-                    int x = WorldGen.genRand.NextBool() ? WorldGen.genRand.Next(Main.maxTilesX / 2 - deadzone * 10, Main.maxTilesX / 2 - deadzone) : WorldGen.genRand.Next(Main.maxTilesX / 2 + deadzone, Main.maxTilesX / 2 + deadzone * 10);
+                    int x = GenVars.dungeonSide > 0 ? WorldGen.genRand.Next(200, Main.maxTilesX / 2 - deadzone) : WorldGen.genRand.Next(Main.maxTilesX / 2 + deadzone, Main.maxTilesX - 200);
                     if (x < 200 || x > Main.maxTilesX - 200)
                         continue;
                     // avoid desert
@@ -132,11 +139,11 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
                     int desertRight = GenVars.UndergroundDesertLocation.Right;
                     if (x > desertLeft - 120 && x < desertRight + 120)
                         continue;
-                    int checkHeight = 100;
+                    int checkHeight = 40;
                     int y = WorldGen.genRand.Next((int)GenVars.worldSurface - checkHeight, (int)GenVars.worldSurface + checkHeight);
 
                     Point origin = new(x, y);
-                    if (GenerateWorkshop(origin.X, origin.Y, true))
+                    if (GenerateWorkshop(origin.X, origin.Y))
                     {
                         GeneratedWorkshop = true;
                         break;
@@ -147,35 +154,15 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
         public static float MaxHeight;
         public static void GenerateRoom(string path, Point16 pos, Rectangle rect)
         {
-            Generator.GenerateStructure(path, pos, FargowiltasSouls.Instance);
-
-            _rooms.Add(rect);
-
-            // do not add tree to valid rooms list.
-            if (path != "Content/SquirrelWorkshop/Entrance1")
-                SquirrelWorkshopRooms.Add(rect);
-
-            if (path == "Content/SquirrelWorkshop/Rooms/FinalRoom")
-                FinalRoomRectangle = rect;
-
-            if (GenVars.structures != null)
-                GenVars.structures.AddProtectedStructure(rect);
-
-
-            for (int x = 0; x < rect.Width; x++)
-            {
-                for (int y = 0; y < rect.Height; y++)
-                {
-                    Point p = new(rect.X + x, rect.Y + y);
-                    int wallType = Main.tile[p].WallType;
-                    if (wallType > 0 && SquirrelWorkshopUnsafeWalls.WallConversion.TryGetValue(wallType, out int unsafeType))
-                        WorldGen.ConvertWall(p.X, p.Y, unsafeType);
-                }
-            }
-
+            cachedRooms.Add(new(pos, path, rect));
         }
         public static bool GenerateWorkshop(int i, int j, bool lenient = false)
         {
+            ValidPosition = true;
+            cachedRooms = [];
+            cachedChasms = [];
+            cachedConnections = [];
+
             string path = "Content/SquirrelWorkshop/";
             Mod mod = FargowiltasSouls.Instance;
 
@@ -248,6 +235,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
             MaxHeight = entrancePos.Y + size.Y + 30;
             MaxHeight = MathF.Max(MaxHeight, (float)GenVars.worldSurfaceHigh + 10);
 
+            List<Point> chasmPoints = [];
 
             for (int chasmY = 0; chasmY < chasm; chasmY++)
             {
@@ -257,28 +245,13 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
                     pos = new(pos.X + (WorldGen.genRand.NextBool() ? 1 : -1), pos.Y);
                     nextSwitch = WorldGen.genRand.Next(6, 10);
                 }
-                for (int chasmX = -3; chasmX <= 3; chasmX++)
-                {
-                    Point chasmPoint = new(pos.X + chasmX, entrancePos.Y + size.Y + chasmY);
-                    WorldGen.KillTile(chasmPoint.X, chasmPoint.Y, noItem: true);
-                    WorldGen.KillWall(chasmPoint.X, chasmPoint.Y);
-                    if (Math.Abs(chasmX) <= 1) // chute
-                    {
-                        WorldGen.PlaceWall(chasmPoint.X, chasmPoint.Y, ModContent.WallType<LivingWoodWallUnsafe>(), true);
-
-                    }
-                    else // walls
-                    {
-                        WorldGen.PlaceTile(chasmPoint.X, chasmPoint.Y, TileID.LivingWood, true);
-                        WorldGen.PlaceWall(chasmPoint.X, chasmPoint.Y, ModContent.WallType<LivingWoodWallUnsafe>(), true);
-                    }
-                }
+                chasmPoints.Add(new(pos.X, entrancePos.Y + size.Y + chasmY));
+                
 
             }
 
             Rectangle chasmRect = new(pos.X - 2, entrancePos.Y + size.Y + 2, 4, chasm - 4);
-            if (GenVars.structures != null)
-                GenVars.structures.AddProtectedStructure(chasmRect);
+            cachedChasms.Add(new(chasmPoints, chasmRect));
 
             // ENTRANCE HUB
             string pathHub = path + "EntranceHub1";
@@ -313,7 +286,8 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
             roomPaths = tempRoomPaths; //[roomsDirectory + "/Squirrel_Workshop_fightLRUD", roomsDirectory + "/Squirrel_Workshop_FightLR"];
             roomEntrances = dict;
             GenerateFromCore(new(hubPos.X, hubPos.Y), new(size.X, size.Y));
-            return true;
+            
+            return ValidPosition;
         }
 
         public static int[] PrimaryLoot =>
@@ -399,39 +373,11 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
         }
         public static void GenerateFromCore(Point topLeft, Point size)
         {
-            bool Empty(int i, int j) => !Main.tile[i, j].HasTile && (Main.tile[i, j].WallType == WallID.LivingWood || SquirrelWorkshopUnsafeWalls.Types.Contains(Main.tile[i, j].WallType));
-            bool VerticalEntrance(int i, int j)
-            {
-                return Empty(i, j) && Empty(i, j - 1) && Empty(i, j + 1) && !Empty(i, j - 2) && !Empty(i, j + 2);
-            }
-            bool HorizontalEntrance(int i, int j)
-            {
-                return Empty(i, j) && Empty(i - 1, j) && Empty(i + 1, j) && !Empty(i - 2, j) && !Empty(i + 2, j);
-            }
 
             List<(Point Position, EntranceDirection Direction, string PreviousRoom)> startLocations = [];
-            for (int y = 0; y < size.Y; y++)
-            {
-                Point p = new(topLeft.X, topLeft.Y + y);
-                if (VerticalEntrance(p.X, p.Y))
-                {
-                    startLocations.Add((p, EntranceDirection.Left, ""));
-                }
-                p = new(topLeft.X + (size.X - 1), topLeft.Y + y);
-                if (VerticalEntrance(p.X, p.Y))
-                {
-                    startLocations.Add((p, EntranceDirection.Right, ""));
-                }
-            }
-            for (int x = 0; x < size.X; x++)
-            {
-                Point p = new(topLeft.X + x, topLeft.Y);
-                p = new(topLeft.X + x, topLeft.Y + (size.Y - 1));
-                if (HorizontalEntrance(p.X, p.Y))
-                {
-                    startLocations.Add((p, EntranceDirection.Down, ""));
-                }
-            }
+            startLocations.Add(new(new(topLeft.X, topLeft.Y + 24), EntranceDirection.Left, ""));
+            startLocations.Add(new(new(topLeft.X + size.X - 1, topLeft.Y + 28), EntranceDirection.Right, ""));
+            startLocations.Add(new(new(topLeft.X + size.X / 2 - 1, topLeft.Y + size.Y - 1), EntranceDirection.Down, ""));
 
             count = 0;
 
@@ -448,7 +394,11 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
                     leftoverExits.Add(location);
             }
 
-            GeneratePathToFinalRoom(pathStart.Position, pathStart.Direction, 9, 0, "", leftoverExits, deadEndExits);
+            bool succeed = GeneratePathToFinalRoom(pathStart.Position, pathStart.Direction, 10, 0, "", leftoverExits, deadEndExits);
+            if (!succeed)
+                ValidPosition = false;
+            if (!ValidPosition)
+                return;
 
             List<(Point Position, EntranceDirection Direction, string PreviousRoom)> connectorExits = [.. leftoverExits];
             foreach (var location in connectorExits)
@@ -467,6 +417,23 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
             {
                 TryGenerateDeadEnd(location.Position, location.Direction, location.PreviousRoom);
             }
+
+            // ACTUALLY GENERATE
+
+            if (!ValidPosition)
+                return;
+
+            foreach (var room in cachedRooms)
+                room.Generate();
+            foreach (var chasm in cachedChasms)
+                chasm.Generate();
+            foreach (var connection in cachedConnections)
+                connection.Generate();
+
+            // don't need to keep this data
+            cachedRooms = [];
+            cachedChasms = [];
+            cachedConnections = [];
 
             var rooms = new List<Rectangle>(_rooms);
             rooms = rooms.OrderBy(_ => WorldGen.genRand.NextBool()).ToList();
@@ -614,7 +581,16 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
             if (finalRoom == null)
                 return false;
 
-            bool tryFinal = maxRooms <= 1 || (count >= 9 && WorldGen.genRand.NextBool(2) || count >= 12);
+            if (!ValidPosition)
+                return false;
+
+            if (maxRooms <= -3 || count >= 25)
+            {
+                ValidPosition = false;
+                return false;
+            }
+
+            bool tryFinal = maxRooms <= 1 || (count >= 18 && WorldGen.genRand.NextBool(2) || count >= 22);
             if (tryFinal && TryGenerateSpecificRoom(entrance, direction, finalRoom, previousRoom, out Point16 finalPos, out Entrance finalEntrance))
             {
                 count++;
@@ -823,6 +799,17 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
                 return false;
             }
 
+            foreach (var room in cachedRooms)
+            {
+                if (room.Rect.Intersects(roomRect))
+                    return false;
+            }
+            foreach (var chasm in cachedChasms)
+            {
+                if (chasm.ChasmRect.Intersects(roomRect))
+                    return false;
+            }
+
 
             MakeConnection(entrance, direction, amt);
 
@@ -843,46 +830,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
         }
         public static void MakeConnection(Point origin, EntranceDirection direction, int amt)
         {
-            // origin is middle center
-            // advance 2 tiles and fill in
-
-            bool open = WorldGen.genRand.NextBool(3);
-
-            Point forward = direction switch
-            {
-                EntranceDirection.Left => new(-1, 0),
-                EntranceDirection.Right => new(1, 0),
-                EntranceDirection.Up => new(0, -1),
-                EntranceDirection.Down => new(0, 1),
-                _ => new(0, 0)
-            };
-            bool sideways = direction is EntranceDirection.Left or EntranceDirection.Right;
-            // sideways is forward flipped
-            Point side = new(forward.Y, forward.X);
-
-            for (int i = 1; i <= amt; i++) // forward march
-            {
-                int start = WorldGen.genRand.Next(4, 7);
-                int end = WorldGen.genRand.Next(4, 7);
-                for (int j = -start; j <= end; j++) // sideways
-                {
-                    Point16 pos = new(origin.X + i * forward.X + j * side.X, origin.Y + i * forward.Y + j * side.Y);
-                    WorldGen.KillTile(pos.X, pos.Y, noItem: true);
-                    WorldGen.KillWall(pos.X, pos.Y);
-                    bool condition = !sideways ? Math.Abs(j) <= 1 : j <= -1 && j >= 2;
-                    if (condition && open) // chute
-                    {
-                        WorldGen.PlaceWall(pos.X, pos.Y, ModContent.WallType<LivingWoodWallUnsafe>(), true);
-
-                    }
-                    else // walls
-                    {
-                        WorldGen.PlaceTile(pos.X, pos.Y, ModContent.TileType<TermiteWood>(), true);
-                        WorldGen.PlaceWall(pos.X, pos.Y, ModContent.WallType<LivingWoodWallUnsafe>(), true);
-                    }
-
-                }
-            }
+            cachedConnections.Add(new(origin, direction, amt));
         }
         private static int GenerateRoomsRecursive(Point entrance, EntranceDirection direction, int maxRooms, string previousRoom, int depth)
         {
@@ -937,6 +885,27 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
                     {
                         continue;
                     }
+
+                    bool intersects = false;
+
+                    foreach (var room in cachedRooms)
+                    {
+                        if (room.Rect.Intersects(roomRect))
+                        {
+                            intersects = true;
+                            break;
+                        }
+                    }
+                    foreach (var chasm in cachedChasms)
+                    {
+                        if (chasm.ChasmRect.Intersects(roomRect))
+                        {
+                            intersects = true;
+                            break;
+                        }
+                    }
+                    if (intersects)
+                        continue;
 
 
                     MakeConnection(entrance, direction, amt);
@@ -1113,5 +1082,137 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
 
             return result;
         }
+
+        #region Gen Cache
+        public struct CachedRoom
+        {
+            public Point16 Position;
+            public string Path;
+            public Rectangle Rect;
+            public CachedRoom(Point16 position, string path, Rectangle rect)
+            {
+                Position = position;
+                Path = path;
+                Rect = rect;
+            }
+            public void Generate()
+            {
+                Generator.GenerateStructure(Path, Position, FargowiltasSouls.Instance);
+
+                _rooms.Add(Rect);
+
+                // do not add tree to valid rooms list.
+                if (Path != "Content/SquirrelWorkshop/Entrance1")
+                    SquirrelWorkshopRooms.Add(Rect);
+
+                if (Path == "Content/SquirrelWorkshop/Rooms/FinalRoom")
+                    FinalRoomRectangle = Rect;
+
+                if (GenVars.structures != null)
+                    GenVars.structures.AddProtectedStructure(Rect);
+
+                for (int x = 0; x < Rect.Width; x++)
+                {
+                    for (int y = 0; y < Rect.Height; y++)
+                    {
+                        Point p = new(Rect.X + x, Rect.Y + y);
+                        int wallType = Main.tile[p].WallType;
+                        if (wallType > 0 && SquirrelWorkshopUnsafeWalls.WallConversion.TryGetValue(wallType, out int unsafeType))
+                            WorldGen.ConvertWall(p.X, p.Y, unsafeType);
+                    }
+                }
+            }
+
+        }
+        public struct CachedChasm
+        {
+            public List<Point> ChasmPoints = [];
+            public Rectangle ChasmRect;
+            public CachedChasm(List<Point> chasmPoints, Rectangle chasmRect)
+            {
+                ChasmPoints = chasmPoints;
+                ChasmRect = chasmRect;
+            }
+            public void Generate()
+            {
+                foreach (var chasmPointCenter in ChasmPoints)
+                {
+                    for (int chasmX = -3; chasmX <= 3; chasmX++)
+                    {
+                        Point chasmPoint = new(chasmPointCenter.X + chasmX, chasmPointCenter.Y);
+                        WorldGen.KillTile(chasmPoint.X, chasmPoint.Y, noItem: true);
+                        WorldGen.KillWall(chasmPoint.X, chasmPoint.Y);
+                        if (Math.Abs(chasmX) <= 1) // chute
+                        {
+                            WorldGen.PlaceWall(chasmPoint.X, chasmPoint.Y, ModContent.WallType<LivingWoodWallUnsafe>(), true);
+
+                        }
+                        else // walls
+                        {
+                            WorldGen.PlaceTile(chasmPoint.X, chasmPoint.Y, TileID.LivingWood, true);
+                            WorldGen.PlaceWall(chasmPoint.X, chasmPoint.Y, ModContent.WallType<LivingWoodWallUnsafe>(), true);
+                        }
+                    }
+                }
+                if (GenVars.structures != null)
+                    GenVars.structures.AddProtectedStructure(ChasmRect);
+            }
+        }
+        public struct CachedConnection
+        {
+            public Point Origin;
+            public EntranceDirection Direction;
+            public int Amount;
+            public CachedConnection(Point origin, EntranceDirection direction, int amount)
+            {
+                Origin = origin;
+                Direction = direction;
+                Amount = amount;
+            }
+            public void Generate()
+            {
+                // origin is middle center
+                // advance 2 tiles and fill in
+
+                bool open = WorldGen.genRand.NextBool(3);
+
+                Point forward = Direction switch
+                {
+                    EntranceDirection.Left => new(-1, 0),
+                    EntranceDirection.Right => new(1, 0),
+                    EntranceDirection.Up => new(0, -1),
+                    EntranceDirection.Down => new(0, 1),
+                    _ => new(0, 0)
+                };
+                bool sideways = Direction is EntranceDirection.Left or EntranceDirection.Right;
+                // sideways is forward flipped
+                Point side = new(forward.Y, forward.X);
+
+                for (int i = 1; i <= Amount; i++) // forward march
+                {
+                    int start = WorldGen.genRand.Next(4, 7);
+                    int end = WorldGen.genRand.Next(4, 7);
+                    for (int j = -start; j <= end; j++) // sideways
+                    {
+                        Point16 pos = new(Origin.X + i * forward.X + j * side.X, Origin.Y + i * forward.Y + j * side.Y);
+                        WorldGen.KillTile(pos.X, pos.Y, noItem: true);
+                        WorldGen.KillWall(pos.X, pos.Y);
+                        bool condition = !sideways ? Math.Abs(j) <= 1 : j <= -1 && j >= 2;
+                        if (condition && open) // chute
+                        {
+                            WorldGen.PlaceWall(pos.X, pos.Y, ModContent.WallType<LivingWoodWallUnsafe>(), true);
+
+                        }
+                        else // walls
+                        {
+                            WorldGen.PlaceTile(pos.X, pos.Y, ModContent.TileType<TermiteWood>(), true);
+                            WorldGen.PlaceWall(pos.X, pos.Y, ModContent.WallType<LivingWoodWallUnsafe>(), true);
+                        }
+
+                    }
+                }
+            }
+        }
+        #endregion
     }
 }

@@ -1,8 +1,9 @@
-﻿ 
+﻿
 using FargowiltasSouls.Content.Achievements.Obtainment;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent.Achievements;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Achievements.Gameplay
@@ -19,6 +20,24 @@ namespace FargowiltasSouls.Content.Achievements.Gameplay
             Achievement.SetCategory(Terraria.Achievements.AchievementCategory.Challenger);
 
             Condition = AddCondition("ReviveCondition");
+
+            AchievementsHelper.OnNPCKilled += NPCKilledListener;
+        }
+
+        public override void Unload()
+        {
+            AchievementsHelper.OnNPCKilled -= NPCKilledListener;
+        }
+
+        private void NPCKilledListener(Player player, short npcId)
+        {
+            if (player.whoAmI != Main.myPlayer)
+                return;
+            if (!ContentSamples.NpcsByNetId.TryGetValue(npcId, out NPC sample) || !sample.boss)
+                return;
+
+            if (player.TryGetModPlayer(out ReviveAchievementPlayer revivePlayer) && revivePlayer.hasRevived)
+                Condition.Complete();
         }
 
         public override Position GetDefaultPosition() => new Before("EYE_ON_YOU");

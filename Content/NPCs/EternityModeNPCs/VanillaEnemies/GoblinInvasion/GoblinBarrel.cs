@@ -43,7 +43,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         }
         public override void HitEffect(NPC.HitInfo hit)
         {
-            if (NPC.life <= 0)
+
+            if (NPC.life <= 0 && !Main.dedServ)
             {
                 //may have gotten overly conscious about how this gore looks
                 for (int i = -1; i <= 1; i += 2)

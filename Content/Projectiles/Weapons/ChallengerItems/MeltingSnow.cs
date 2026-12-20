@@ -139,7 +139,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems
 
         public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
         {
-            fallThrough = (Projectile.numHits <= 0 || Projectile.ai[0] > 20) ? false : fallThrough;
+            //fallThrough = (Projectile.numHits <= 0 || Projectile.ai[0] > 20) ? false : fallThrough;
             return base.TileCollideStyle(ref width, ref height, ref fallThrough, ref hitboxCenterFrac);
         }
 

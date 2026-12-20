@@ -1106,21 +1106,24 @@ namespace FargowiltasSouls.Core.Globals
                         {
                             SoundEngine.PlaySound(SoundID.ResearchComplete with { Pitch = 1 }, npc.Center);
 
-                            for (int i = 0; i < 2; i++)
+                            if (!Main.dedServ)
                             {
-                                Color lightColor = Lighting.GetColor(npc.Center.ToTileCoordinates());
-                                float lightLevel = (lightColor.R + lightColor.G + lightColor.B) / 3f / 200f;
-                                Color c = Color.Lerp(Color.Silver, Color.White, 0.25f) * lightLevel;
-                                ParticleSpawnSettings settings = new()
+                                for (int i = 0; i < 2; i++)
                                 {
-                                    SpawnPosition = Main.rand.NextVector2FromRectangle(npc.Hitbox),
-                                    Velocity = Main.rand.NextVector2CircularEdge(2, 2),
-                                    DrawColor = c,
-                                    Scale = Vector2.One * Main.rand.NextFloat(0.6f, 1.4f) * 1.5f,
-                                    Lifetime = Main.rand.Next(20, 30),
-                                    Rotation = MathHelper.PiOver4
-                                };
-                                SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: Main.rand.NextFloat(-0.05f, 0.05f));
+                                    Color lightColor = Lighting.GetColor(npc.Center.ToTileCoordinates());
+                                    float lightLevel = (lightColor.R + lightColor.G + lightColor.B) / 3f / 200f;
+                                    Color c = Color.Lerp(Color.Silver, Color.White, 0.25f) * lightLevel;
+                                    ParticleSpawnSettings settings = new()
+                                    {
+                                        SpawnPosition = Main.rand.NextVector2FromRectangle(npc.Hitbox),
+                                        Velocity = Main.rand.NextVector2CircularEdge(2, 2),
+                                        DrawColor = c,
+                                        Scale = Vector2.One * Main.rand.NextFloat(0.6f, 1.4f) * 1.5f,
+                                        Lifetime = Main.rand.Next(20, 30),
+                                        Rotation = MathHelper.PiOver4
+                                    };
+                                    SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: Main.rand.NextFloat(-0.05f, 0.05f));
+                                }
                             }
                         }
                     }

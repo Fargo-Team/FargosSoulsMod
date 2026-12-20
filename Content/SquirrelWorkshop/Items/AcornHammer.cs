@@ -104,10 +104,13 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
                 Projectile.Damage();
             Projectile.tileCollide = false;
 
-            for (int i = 0; i < 12; i++)
+            if (!Main.dedServ)
             {
-                Vector2 vel = Vector2.UnitX.RotatedBy(MathF.Tau * i / 12f).RotatedByRandom(MathHelper.PiOver2 / 40f) * 6f * Projectile.scale;
-                SmokeCloudParticle.EasySpawn(Projectile.Center + vel * 3, vel, Lighting.GetColor(Projectile.Center.ToTileCoordinates(), Color.SandyBrown * 0.7f), 15, 0.4f, 0.98f);
+                for (int i = 0; i < 12; i++)
+                {
+                    Vector2 vel = Vector2.UnitX.RotatedBy(MathF.Tau * i / 12f).RotatedByRandom(MathHelper.PiOver2 / 40f) * 6f * Projectile.scale;
+                    SmokeCloudParticle.EasySpawn(Projectile.Center + vel * 3, vel, Lighting.GetColor(Projectile.Center.ToTileCoordinates(), Color.SandyBrown * 0.7f), 15, 0.4f, 0.98f);
+                }
             }
 
             Projectile.position -= Projectile.velocity.SafeNormalize(Vector2.Zero) * width;
@@ -218,11 +221,13 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
                             Projectile.oldPos[i] = Vector2.Zero;
                         }
                     }
-                    for (int i = 0; i < 1; i++)
+                    if (!Main.dedServ)
                     {
-                        SmokeCloudParticle.EasySpawn(Projectile.Center + Projectile.rotation.ToRotationVector2() * Projectile.width * Projectile.scale * Main.rand.NextFloat(0f, 0.6f), (Projectile.rotation + MathHelper.PiOver2 * Projectile.direction).ToRotationVector2() * -2, Lighting.GetColor(Projectile.Center.ToTileCoordinates(), Color.SandyBrown * 0.7f), 25, 0.25f, 0.98f);
+                        for (int i = 0; i < 1; i++)
+                        {
+                            SmokeCloudParticle.EasySpawn(Projectile.Center + Projectile.rotation.ToRotationVector2() * Projectile.width * Projectile.scale * Main.rand.NextFloat(0f, 0.6f), (Projectile.rotation + MathHelper.PiOver2 * Projectile.direction).ToRotationVector2() * -2, Lighting.GetColor(Projectile.Center.ToTileCoordinates(), Color.SandyBrown * 0.7f), 25, 0.25f, 0.98f);
+                        }
                     }
-
                 }
                 SwingRotation = MathHelper.SmoothStep(-maxAngle, maxAngle, swingProgress);
 

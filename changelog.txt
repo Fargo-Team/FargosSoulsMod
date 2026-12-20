@@ -1,2 +1,1 @@
 NEW UPDATE - V {ModVersion}
-Complete overhaul of the mod! Read the wiki for changelogs.

@@ -177,6 +177,8 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
         }
         public void BeCompanionCube()
         {
+            if (Main.dedServ)
+                return;
             Player player = Main.player[Projectile.owner];
             Color color;
             color = Lighting.GetColor((int)Projectile.Center.X / 16, (int)Projectile.Center.Y / 16);
@@ -213,7 +215,7 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
                         break;
 
                     case 1: //spawn mutant
-                        if (FargoSoulsUtil.HostCheck)
+                        if (Projectile.owner == Main.myPlayer)
                         {
                             FargoSoulsUtil.NewNPCEasy(Projectile.GetSource_FromThis(), Projectile.Center, ModContent.NPCType<MutantBoss>());
                             FargoSoulsUtil.PrintLocalization("Announcement.HasAwoken", new Color(175, 75, 255), Language.GetTextValue($"Mods.{Mod.Name}.NPCs.MutantBoss.DisplayName"));

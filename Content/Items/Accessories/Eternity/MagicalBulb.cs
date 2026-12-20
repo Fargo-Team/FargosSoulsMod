@@ -63,7 +63,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override void PostUpdateEquips(Player player)
         {
             Point pos = player.Center.ToTileCoordinates();
-            if (pos.X > 0 && pos.Y > 0 && pos.X < Main.maxTilesX && pos.Y < Main.maxTilesY && player.whoAmI == Main.myPlayer) //check for multiplayer hopefully
+            if (pos.X > 0 && pos.Y > 0 && pos.X < Main.maxTilesX && pos.Y < Main.maxTilesY && player.whoAmI == Main.myPlayer && !Main.dedServ) //check for multiplayer hopefully
             {
                 int power = player.FargoSouls().SoulofTheMaster ? 12 : 6;
                 float lightStrength = Lighting.GetColor(pos).ToVector3().Length();

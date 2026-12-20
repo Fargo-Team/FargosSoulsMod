@@ -82,7 +82,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Environment
                 if (!player.Alive())
                     return;
 
-                if (!FromDeerclops)
+                if (!FromDeerclops && !Main.dedServ)
                 {
                     Color light = Lighting.GetColor(player.Center.ToTileCoordinates());
                     float lightLevel = light.R + light.G + light.B;

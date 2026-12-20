@@ -90,7 +90,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
                     }
 
                     dustPos += offset;
-                    if (npc.Center.Y >= dustPos.Y - suckYDist && dustPos.Distance(npc.Center) < suckDist)
+                    if (npc.Center.Y >= dustPos.Y - suckYDist && dustPos.Distance(npc.Center) < suckDist && !Main.dedServ)
                     {
                         Vector2 vel = (dustPos.SafeDirectionTo(npc.Bottom) * Main.rand.NextFloat(1.5f, 2.5f)).RotatedByRandom(MathHelper.PiOver4);
                         Color lightColor = Lighting.GetColor(dustPos.ToTileCoordinates());

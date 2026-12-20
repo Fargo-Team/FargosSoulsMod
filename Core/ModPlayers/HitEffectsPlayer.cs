@@ -164,7 +164,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 float maxBonus = 0.15f;
 
-                Color light = Lighting.GetColor(Player.Center.ToTileCoordinates());
+                Color light = Main.dedServ ? Color.White : Lighting.GetColor(Player.Center.ToTileCoordinates());
                 float modifier = (light.R + light.G + light.B) / 700f;
                 modifier = MathHelper.Clamp(modifier, 0, 1);
 
@@ -270,7 +270,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 float maxDRReduction = 0.25f;
 
-                Color light = Lighting.GetColor(Player.Center.ToTileCoordinates());
+                Color light = Main.dedServ ? Color.White : Lighting.GetColor(Player.Center.ToTileCoordinates());
                 float modifier = (light.R + light.G + light.B) / 700f;
                 modifier = MathHelper.Clamp(modifier, 0, 1);
 
@@ -297,7 +297,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             {
                 float maxDRReduction = 0.25f;
 
-                Color light = Lighting.GetColor(Player.Center.ToTileCoordinates());
+                Color light = Main.dedServ ? Color.White : Lighting.GetColor(Player.Center.ToTileCoordinates());
                 float modifier = (light.R + light.G + light.B) / 700f;
                 modifier = MathHelper.Clamp(modifier, 0, 1);
 

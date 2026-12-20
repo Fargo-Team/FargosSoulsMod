@@ -46,12 +46,16 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Desert
                     n.velocity.X = Projectile.direction * 2;
 
                     SoundEngine.PlaySound(SoundID.DD2_BookStaffCast with { MaxInstances = 3 }, n.Center);
-                    for (int i = 0; i < 3; i++)
+                    if (!Main.dedServ)
                     {
-                        Color lightColor = Lighting.GetColor(n.Bottom.ToTileCoordinates());
-                        float lightLevel = (lightColor.R + lightColor.G + lightColor.B) / 3f / 200f;
-                        CloudParticle.Spawn(n.Bottom, new(2 * Main.rand.NextFloat(), Main.rand.NextFloat(0, -3)), new Color(218f / 255, 206f / 255, 110f / 255) * lightLevel, 30, Vector2.One / 2, 1);
+                        for (int i = 0; i < 3; i++)
+                        {
+                            Color lightColor = Lighting.GetColor(n.Bottom.ToTileCoordinates());
+                            float lightLevel = (lightColor.R + lightColor.G + lightColor.B) / 3f / 200f;
+                            CloudParticle.Spawn(n.Bottom, new(2 * Main.rand.NextFloat(), Main.rand.NextFloat(0, -3)), new Color(218f / 255, 206f / 255, 110f / 255) * lightLevel, 30, Vector2.One / 2, 1);
+                        }
                     }
+                    
                 }
             }
 

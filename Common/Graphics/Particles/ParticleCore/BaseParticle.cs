@@ -128,6 +128,8 @@ public abstract class BaseParticle : IPooledParticle, IParticle
 
     protected Color AdjustDrawColorToLightingColor(Color color)
     {
+        if (Main.dedServ) // just in case..
+            return color;
         Color lightColor = Lighting.GetColor(Position.ToTileCoordinates());
         return lightColor.MultiplyRGBA(color);
     }

@@ -12,6 +12,12 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Nature
     {
         public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.CrystalLeaf);
 
+        public override void SetStaticDefaults()
+        {
+            base.SetStaticDefaults();
+            Main.projFrames[Type] = 1;
+        }
+
         public override void SetDefaults()
         {
             base.SetDefaults();

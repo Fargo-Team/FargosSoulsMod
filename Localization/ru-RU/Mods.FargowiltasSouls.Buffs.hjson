@@ -1,4 +1,4 @@
-TrojanSquirrelMountBuff: {
+﻿TrojanSquirrelMountBuff: {
 	DisplayName: Троянская белка
 	Description: Вы катаетесь верхом на меха-белке
 }
@@ -135,7 +135,7 @@ DeviPresenceBuff: {
 
 GrabbedBuff: {
 	DisplayName: В захвате
-	Description: Долбите по кнопкам передвижения, чтобы выбраться!
+	Description: Долбите по клавишам передвижения, чтобы выбраться!
 }
 
 MutantFangBuff: {
@@ -640,7 +640,7 @@ SilverBuff: {
 
 GrabbedHarmlessBuff: {
 	DisplayName: В захвате
-	Description: Долбите по кнопкам передвижения, чтобы выбраться!
+	Description: Долбите по клавишам передвижения, чтобы выбраться!
 }
 
 DaybrokenBuff: {

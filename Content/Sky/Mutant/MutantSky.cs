@@ -216,7 +216,7 @@ namespace FargowiltasSouls.Content.Sky.Mutant
 
         #region Draw Methods
 
-        private static WrapperShaderData<ShaderEffect.Sky.BaronSkyShader.Parameters> Shader;
+        private static WrapperShaderData<ShaderEffect.Sky.BaronSkyShader.Parameters>? Shader;
         private void DrawDarkClouds(SpriteBatch spriteBatch, Texture2D pixel, Rectangle fullScreen)
         {
             Shader ??= ShaderEffect.Sky.BaronSkyShader.CreateAutoloadPass();
@@ -237,9 +237,9 @@ namespace FargowiltasSouls.Content.Sky.Mutant
         }
 
         #region Static
-        private static WrapperShaderData<ShaderEffect.Sky.MutantNewBackgroundShader.Parameters> Sky;
-        private static WrapperShaderData<ShaderEffect.Sky.Aurora.Parameters> Aurora;
-        private static WrapperShaderData<ShaderEffect.Sky.MutantBackgroundShader.Parameters> MutantBackground;
+        private static WrapperShaderData<ShaderEffect.Sky.MutantNewBackgroundShader.Parameters>? Sky;
+        private static WrapperShaderData<ShaderEffect.Sky.Aurora.Parameters>? Aurora;
+        private static WrapperShaderData<ShaderEffect.Sky.MutantBackgroundShader.Parameters>? MutantBackground;
         public static void DrawMutantSky(bool ui, float opacity, Color? newColor = null, float extraElements = 1, float mutantIntensity = 1, Vector2 positionOffset = default)
         {
             Vector2 centerOffset = Vector2.UnitY * 50;
@@ -248,7 +248,7 @@ namespace FargowiltasSouls.Content.Sky.Mutant
             Rectangle fullScreen = new(0, 0, Main.screenWidth, Main.screenHeight);
 
             var spriteBatch = Main.spriteBatch;
-            Matrix transformMatrix = ui ? Main.UIScaleMatrix : FargoSoulsUtil.VanillaTransformationMatrix;
+            Matrix transformMatrix = FargoSoulsUtil.VanillaTransformationMatrix;
             float yLerp = ui ? 0.7f : Utils.GetLerpValue(0, (float)Main.worldSurface * 16, screenCenter.Y, true);
 
             Color color = newColor is null ? MutantSky.MutantColor : (Color)newColor;

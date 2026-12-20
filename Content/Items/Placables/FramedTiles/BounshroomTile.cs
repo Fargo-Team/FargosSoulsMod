@@ -70,7 +70,25 @@ namespace FargowiltasSouls.Content.Items.Placables.FramedTiles
             short tileFrameX = tile.TileFrameX;
             short tileFrameY = tile.TileFrameY;
             Vector2 zero = Main.drawToScreen ? Vector2.Zero : new Vector2(Main.offScreenRange);
-            Main.instance.TilesRenderer.GetTileDrawData(i, j, tile, tile.TileType, ref tileFrameX, ref tileFrameY, out int tileWidth, out int tileHeight, out int tileTop, out int halfBrickHeight, out int addFrX, out int addFrY, out SpriteEffects tileSpriteEffect, out Texture2D _, out Rectangle _, out Color _);
+            Main.instance.TilesRenderer.GetTileDrawData(
+                i,
+                j,
+                tile,
+                tile.TileType,
+                ref tileFrameX,
+                ref tileFrameY,
+                out int tileWidth,
+                out int tileHeight,
+                out int tileTop,
+                out int halfBrickHeight,
+                out int addFrX,
+                out int addFrY,
+                out SpriteEffects tileSpriteEffect,
+                out Texture2D _,
+                out Rectangle _,
+                out Color _
+                );
+
             var texture2D = ModContent.Request<Texture2D>(Texture + "_Glow").Value;
             float drawX = i * 16 - (int)Main.screenPosition.X - (tileWidth - 16f) / 2f;
             int drawY = j * 16 - (int)Main.screenPosition.Y;
@@ -83,7 +101,7 @@ namespace FargowiltasSouls.Content.Items.Placables.FramedTiles
             if (tile.Slope == 0 && !tile.IsHalfBlock)
             {
                 spriteBatch.Draw(
-                ModContent.Request<Texture2D>(Texture + "_Glow").Value,
+                texture2D,
                 new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y) + zero,
                 new Rectangle(tileFrameX, tileFrameY, 16, 16),
                 Color.White * 0.25f, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
@@ -91,7 +109,8 @@ namespace FargowiltasSouls.Content.Items.Placables.FramedTiles
             else if (tile.IsHalfBlock)
             {
                 spriteBatch.Draw(
-                    texture2D, new Vector2(drawX, drawY + 10) + zero,
+                    texture2D,
+                    new Vector2(drawX, drawY + 10) + zero,
                     new Rectangle(tileFrameX + addFrX, tileFrameY + addFrY + 10, tileWidth, 6),
                     Color.White * 0.25f, 0f, Vector2.Zero, 1f, tileSpriteEffect, 0f);
             }
@@ -120,7 +139,9 @@ namespace FargowiltasSouls.Content.Items.Placables.FramedTiles
                     }
 
                     spriteBatch.Draw(
-                        texture2D, new Vector2(drawX + xOff, drawY + k * 2) + zero, frame,
+                        texture2D,
+                        new Vector2(drawX + xOff, drawY + k * 2) + zero,
+                        frame,
                         Color.White * 0.25f, 0f, Vector2.Zero, 1f, tileSpriteEffect, 0f);
                 }
             }

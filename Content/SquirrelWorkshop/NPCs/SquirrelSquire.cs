@@ -30,7 +30,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
         }
         public override void SetDefaults()
         {
-            NPC.damage = 20;
+            NPC.damage = 15;
 
             NPC.width = 22;
             NPC.height = 30;
@@ -39,7 +39,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
             NPC.aiStyle = NPCAIStyleID.Fighter;
 
             NPC.knockBackResist = 1f;
-            NPC.lifeMax = 42;
+            NPC.lifeMax = 36;
             NPC.HitSound = SoundID.NPCHit1;
             NPC.DeathSound = SoundID.NPCDeath1;
             

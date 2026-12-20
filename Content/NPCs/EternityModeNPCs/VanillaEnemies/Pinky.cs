@@ -74,7 +74,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies
                         Main.dust[p].noGravity = true;
                         Main.dust[p].velocity = -npc.velocity;
                     }
-                    if (npc.collideY)
+                    if (npc.collideY || !Collision.CanHitLine(npc.position, npc.width, npc.height, npc.position + npc.velocity, npc.width, npc.height))
                     {
                         Counter = 0;
                         State = 0;

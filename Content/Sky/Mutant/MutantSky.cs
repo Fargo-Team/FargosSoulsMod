@@ -248,7 +248,7 @@ namespace FargowiltasSouls.Content.Sky.Mutant
             Rectangle fullScreen = new(0, 0, Main.screenWidth, Main.screenHeight);
 
             var spriteBatch = Main.spriteBatch;
-            Matrix transformMatrix = FargoSoulsUtil.VanillaTransformationMatrix;
+            Matrix transformMatrix = ui ? Main.UIScaleMatrix : FargoSoulsUtil.VanillaTransformationMatrix;
             float yLerp = ui ? 0.7f : Utils.GetLerpValue(0, (float)Main.worldSurface * 16, screenCenter.Y, true);
 
             Color color = newColor is null ? MutantSky.MutantColor : (Color)newColor;

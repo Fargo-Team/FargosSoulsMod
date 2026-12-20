@@ -83,6 +83,11 @@ namespace FargowiltasSouls.Content.Bosses.Matthew
             [
                 BuffID.Confused
             ]);
+            NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, new NPCID.Sets.NPCBestiaryDrawModifiers()
+            {
+                Position = new Vector2(0f, -20f),
+                PortraitPositionYOverride = -40f,
+            });
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -90,8 +95,10 @@ namespace FargowiltasSouls.Content.Bosses.Matthew
             bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement>
             {
                 BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.Surface,
-                new FlavorTextBestiaryInfoElement($"Mods.FargowiltasSouls.Bestiary.{Type}"),
+                new FlavorTextBestiaryInfoElement($"Mods.FargowiltasSouls.Bestiary.{Name}"),
             });
+
+            bestiaryEntry.UIInfoProvider = new CommonEnemyUICollectionInfoProvider(ContentSamples.NpcBestiaryCreditIdsByNpcNetIds[Type], quickUnlock: true);
         }
 
         public override void SetDefaults()
@@ -170,6 +177,9 @@ namespace FargowiltasSouls.Content.Bosses.Matthew
                     if (Main.netMode == NetmodeID.Server)
                         NetMessage.SendData(MessageID.WorldData);
                 }
+
+                if (Main.netMode != NetmodeID.MultiplayerClient)
+                    Main.BestiaryTracker.Kills.RegisterKill(NPC);
 
                 SoundEngine.PlaySound(SoundID.NPCHit47.WithPitchOffset(0.12f).WithVolume(1.2f), NPC.Center);
                 NPC.life = NPC.lifeMax;
@@ -307,12 +317,12 @@ namespace FargowiltasSouls.Content.Bosses.Matthew
                 for (int i = 0; i < trailLength; i++)
                 {
                     Color oldColor = (Color.HotPink * 0.75f) * ((float)(trailLength - i) / trailLength) * TrailOpacity;
-                    Vector2 trailDrawPosition = NPC.oldPos[i] + NPC.Size * 0.5f + offset + shakeOffset - Main.screenPosition + new Vector2(0f, NPC.gfxOffY);
+                    Vector2 trailDrawPosition = NPC.oldPos[i] + NPC.Size * 0.5f + offset + shakeOffset - screenPos + new Vector2(0f, NPC.gfxOffY);
                     spriteBatch.Draw(texture, trailDrawPosition, rectangle, NPC.GetAlpha(oldColor) with { A = 0 }, NPC.oldRot[i], origin, scale, spriteEffects, 0);
                 }
             }
 
-            Vector2 drawPos = NPC.Center + offset + shakeOffset - Main.screenPosition + new Vector2(0f, NPC.gfxOffY);
+            Vector2 drawPos = NPC.Center + offset + shakeOffset - screenPos + new Vector2(0f, NPC.gfxOffY);
             spriteBatch.Draw(texture, drawPos, rectangle, NPC.GetAlpha(drawColor), NPC.rotation, origin, scale, spriteEffects, 0);
 
             // Heartillery charge-up visuals.

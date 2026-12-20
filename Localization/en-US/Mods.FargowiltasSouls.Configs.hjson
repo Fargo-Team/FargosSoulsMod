@@ -21,7 +21,7 @@ ClientConfig: {
 
 	RainbowHealThreshold: {
 		Label: "[i:FargowiltasSouls/ConcentratedRainbowMatter] Automatic Heal Threshold (%)"
-		Tooltip: Adjusts the automatic healing threshold when using Concetrated Rainbow Matter
+		Tooltip: Adjusts the automatic healing threshold when using Concentrated Rainbow Matter
 	}
 
 	PrecisionSealIsHold: {
@@ -93,7 +93,7 @@ ClientConfig: {
 			'''
 			Controls how many custom particles can exist at once in the world
 			Adjust this if you are experiencing performance issues
-			[c/FF232C:Lowering this value too much will cause affect gameplay, like making certain enemy attacks unnoticeable]
+			[c/FF232C:Lowering this value too much will affect gameplay, like making certain enemy attacks unnoticeable]
 			'''
 	}
 

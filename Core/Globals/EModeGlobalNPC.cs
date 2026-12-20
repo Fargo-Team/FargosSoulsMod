@@ -368,7 +368,9 @@ namespace FargowiltasSouls.Core.Globals
 
                             if (Main.moonPhase == 0) //full moon
                             {
-                                pool[NPCID.Raven] = .3f;
+                                if (!ocean && !snow && !jungle && !desert && !hallow)
+                                    pool[NPCID.Raven] = .3f;
+                                else pool[NPCID.Raven] = .1f;
                             }
 
                             if (jungle && !NPC.AnyNPCs(NPCID.DoctorBones))
@@ -461,7 +463,9 @@ namespace FargowiltasSouls.Core.Globals
 
                                 if (Main.moonPhase == 0) //full moon
                                 {
-                                    pool[NPCID.Raven] = .1f;
+                                    if (!ocean && !snow && !jungle && !desert && !hallow)
+                                        pool[NPCID.Raven] = .1f;
+                                    else pool[NPCID.Raven] = .033f;
                                 }
                             }
                         }

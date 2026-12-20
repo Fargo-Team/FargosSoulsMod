@@ -207,9 +207,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
             if (!SkyManager.Instance["FargowiltasSouls:DeviSky"].IsActive())
                 SkyManager.Instance.Activate("FargowiltasSouls:DeviSky");
 
-            Main.dayTime = true;
-            Main.time = 27000; // noon
-
             Main.raining = false; // disable rain
             Main.rainTime = 0;
             Main.maxRaining = 0;

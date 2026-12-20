@@ -1818,47 +1818,4 @@ namespace FargowiltasSouls.Content.Bosses.AbomBoss
             return false;
         }
     }
-    public class AbomLightingSystem : ModSystem
-    {
-        public override void ModifySunLightColor(ref Color tileColor, ref Color backgroundColor)
-        {
-            if (EModeGlobalNPC.abomBoss != -1)
-            {
-                tileColor = Color.White;
-                // Vanilla eclipse background colors
-                float num9 = 1f - 0.925f;
-                float num10 = 1f - 0.96f;
-                float num11 = 1f - 1f;
-                int num12 = (int)(backgroundColor.R * num9);
-                int num13 = (int)(backgroundColor.G * num10);
-                int num14 = (int)(backgroundColor.B * num11);
-                backgroundColor.R = (byte)num12;
-                backgroundColor.G = (byte)num13;
-                backgroundColor.B = (byte)num14;
-                if (backgroundColor.R < 20)
-                {
-                    backgroundColor.R = 20;
-                }
-                if (backgroundColor.G < 10)
-                {
-                    backgroundColor.G = 10;
-                }
-                if (!Lighting.NotRetro)
-                {
-                    if (backgroundColor.R < 20)
-                    {
-                        backgroundColor.R = 20;
-                    }
-                    if (backgroundColor.G < 14)
-                    {
-                        backgroundColor.G = 14;
-                    }
-                    if (backgroundColor.B < 6)
-                    {
-                        backgroundColor.B = 6;
-                    }
-                }
-            }
-        }
-    }
 }

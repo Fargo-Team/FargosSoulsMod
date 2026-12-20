@@ -237,9 +237,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             EModeGlobalNPC.mutantBoss = NPC.whoAmI;
             Lighting.AddLight(NPC.Center, 1, 1, 1);
 
-            Main.dayTime = false;
-            Main.time = 16200; //midnight, for empress visuals
-
             Main.raining = false; //disable rain
             Main.rainTime = 0;
             Main.maxRaining = 0;
@@ -4184,126 +4181,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             }
         }
     }
-    public class MutantLightingSystem : ModSystem
-    {
-        public override void ModifySunLightColor(ref Color tileColor, ref Color backgroundColor)
-        {
-            if (EModeGlobalNPC.mutantBoss != -1)
-            {
-                tileColor = Color.White;
-                if (SkyManager.Instance["FargowiltasSouls:MutantBoss"].IsActive())
-                {
-                    backgroundColor = Color.White;
-                }
-                // The below unused section is modified Main.SetBackColor + Main.ApplyColorOfTheSkiesToTiles
-                // Its purpose was adapting to night time visuals without actually setting night time
-                /*else
-                {
-                    num2 = (float)((num / Main.nightLength - 0.5) * 2.0);
-                    bgColorToSet.R = (byte)(num2 * 20f + 5f);
-                    bgColorToSet.G = (byte)(num2 * 30f + 5f);
-                    bgColorToSet.B = (byte)(num2 * 30f + 5f);
-                }
-                var info = new Main.InfoToSetBackColor() with { isInGameMenuOrIsServer = Main.netMode == NetmodeID.Server };
-                double num = Main.time;
-                Color bgColorToSet = Color.White;
-                float num2 = 0f;
-                bool isInGameMenuOrIsServer = info.isInGameMenuOrIsServer;
 
-                if (Main.cloudAlpha > 0f)
-                {
-                    float num3 = 1f - Main.cloudAlpha * 0.9f * Main.atmo;
-                    bgColorToSet.R = (byte)((float)(int)bgColorToSet.R * num3);
-                    bgColorToSet.G = (byte)((float)(int)bgColorToSet.G * num3);
-                    bgColorToSet.B = (byte)((float)(int)bgColorToSet.B * num3);
-                }
-
-                byte minimalLight = 19;
-
-                if (bgColorToSet.R < minimalLight)
-                {
-                    bgColorToSet.R = minimalLight;
-                }
-
-                if (bgColorToSet.G < minimalLight)
-                {
-                    bgColorToSet.G = minimalLight;
-                }
-
-                if (bgColorToSet.B < minimalLight)
-                {
-                    bgColorToSet.B = minimalLight;
-                }
-
-                ref var eclipseLight = ref Main.eclipseLight;
-                if (eclipseLight > 0f)
-                {
-                    eclipseLight -= 0.01f;
-                    if (eclipseLight < 0f)
-                    {
-                        eclipseLight = 0f;
-                    }
-                }
-
-                if (eclipseLight > 0f)
-                {
-                    float num9 = 1f - 0.925f * eclipseLight;
-                    float num10 = 1f - 0.96f * eclipseLight;
-                    float num11 = 1f - 1f * eclipseLight;
-                    int num12 = (int)((float)(int)bgColorToSet.R * num9);
-                    int num13 = (int)((float)(int)bgColorToSet.G * num10);
-                    int num14 = (int)((float)(int)bgColorToSet.B * num11);
-                    bgColorToSet.R = (byte)num12;
-                    bgColorToSet.G = (byte)num13;
-                    bgColorToSet.B = (byte)num14;
-                    if (bgColorToSet.R < 20)
-                    {
-                        bgColorToSet.R = 20;
-                    }
-
-                    if (bgColorToSet.G < 10)
-                    {
-                        bgColorToSet.G = 10;
-                    }
-
-                    if (!Lighting.NotRetro)
-                    {
-                        if (bgColorToSet.R < 20)
-                        {
-                            bgColorToSet.R = 20;
-                        }
-
-                        if (bgColorToSet.G < 14)
-                        {
-                            bgColorToSet.G = 14;
-                        }
-
-                        if (bgColorToSet.B < 6)
-                        {
-                            bgColorToSet.B = 6;
-                        }
-                    }
-                }
-
-                if (Main.lightning > 0f)
-                {
-                    float value = bgColorToSet.R / 255f;
-                    float value2 = bgColorToSet.G / 255f;
-                    float value3 = bgColorToSet.B / 255f;
-                    value = MathHelper.Lerp(value, 1f, Main.lightning);
-                    value2 = MathHelper.Lerp(value2, 1f, Main.lightning);
-                    value3 = MathHelper.Lerp(value3, 1f, Main.lightning);
-                    bgColorToSet.R = (byte)(value * 255f);
-                    bgColorToSet.G = (byte)(value2 * 255f);
-                    bgColorToSet.B = (byte)(value3 * 255f);
-                }
-
-                Main.ColorOfTheSkies = bgColorToSet;
-                Main.tileColor.A = byte.MaxValue;
-                Main.tileColor.R = (byte)((bgColorToSet.R + bgColorToSet.G + bgColorToSet.B + bgColorToSet.R * 7) / 10);
-                Main.tileColor.G = (byte)((bgColorToSet.R + bgColorToSet.G + bgColorToSet.B + bgColorToSet.G * 7) / 10);
-                Main.tileColor.B = (byte)((bgColorToSet.R + bgColorToSet.G + bgColorToSet.B + bgColorToSet.B * 7) / 10);*/
-            }
-        }
-    }
+    
 }

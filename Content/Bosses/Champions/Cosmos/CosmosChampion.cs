@@ -181,9 +181,6 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
             if (!SkyManager.Instance["FargowiltasSouls:EridanusSky"].IsActive())
                 SkyManager.Instance.Activate("FargowiltasSouls:EridanusSky");
 
-            Main.dayTime = false;
-            Main.time = 16200; //midnight, for empress visuals
-
             Main.raining = false; //disable rain
             Main.rainTime = 0;
             Main.maxRaining = 0;

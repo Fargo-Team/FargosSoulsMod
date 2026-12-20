@@ -1,5 +1,6 @@
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Core;
+using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -386,5 +387,36 @@ namespace FargowiltasSouls.Content.Sky.Mutant
         }
         #endregion
         #endregion
+    }
+
+    public class MutantLightingSystem : ModSystem
+    {
+        public float progress;
+        public bool shouldFillProgress => Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()) && !Main.gameMenu;
+
+        public override void ModifySunLightColor(ref Color tileColor, ref Color backgroundColor)
+        {
+            if (!shouldFillProgress && progress <= 0)
+                return;
+
+            if (shouldFillProgress)
+                progress += 0.05f;
+            else
+                progress -= 0.05f;
+            progress = MathHelper.Clamp(progress, 0, 1);
+
+            if (progress > 0f)
+            {
+                float backgroundLightingMult = 0.12f;
+                backgroundColor.R = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.R, Color.White.R * backgroundLightingMult, progress);
+                backgroundColor.G = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.G, Color.White.G * backgroundLightingMult, progress);
+                backgroundColor.B = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.B, Color.White.B * backgroundLightingMult, progress);
+
+                float tileBrightness = 150f;
+                tileColor.R = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.R, tileBrightness, progress);
+                tileColor.G = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.G, tileBrightness, progress);
+                tileColor.B = (byte)MathHelper.Lerp(Main.ColorOfTheSkies.B, tileBrightness, progress);
+            }
+        }
     }
 }

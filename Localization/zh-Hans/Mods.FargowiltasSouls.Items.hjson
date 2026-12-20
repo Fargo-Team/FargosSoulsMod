@@ -736,7 +736,7 @@ TungstenEnchant: {
 	Tooltip:
 		'''
 		近战武器大小增加50%，鞭子范围增加25%
-		你的攻击会造成冲击波，造成75%命中伤害
+		其他武器攻击会造成冲击波，造成75%命中伤害
 		此效果有2.5秒冷却时间
 		“习至重以为常，万物皆轻”
 		'''
@@ -1384,7 +1384,7 @@ MutantEye: {
 }
 
 RunicCandle: {
-	DisplayName: 神秘头骨
+	DisplayName: 符文蜡烛
 	Tooltip:
 		'''
 		放在背包和时装栏中也可生效
@@ -1392,7 +1392,7 @@ RunicCandle: {
 		免疫窒息减益
 		需要时自动使用魔力药水
 		扩大魔力星的拾取范围
-		“被打败敌人的喃喃自语的脑袋”
+		“燃烧着转瞬即逝的灵魂之焰”
 		'''
 	VanityTooltip:
 		'''
@@ -1403,14 +1403,14 @@ RunicCandle: {
 }
 
 RunicCandleInactive: {
-	DisplayName: 神秘头骨（未启用）
+	DisplayName: 符文蜡烛（未启用）
 	Tooltip:
 		'''
 		当前未启用，右键点击以启用
 		免疫窒息减益
 		需要时自动使用魔力药水
 		扩大魔力星的拾取范围
-		“被打败敌人的喃喃自语的脑袋”
+		“燃烧着转瞬即逝的灵魂之焰”
 		'''
 	VanityTooltip:
 		'''
@@ -3789,8 +3789,8 @@ FortissimoHairpin: {
 }
 
 MiniTopHat: {
-	// DisplayName: Tiny Top Hat
-	// Tooltip: Summons Eridinis
+	DisplayName: 迷你高帽
+	Tooltip: 召唤厄里达尼斯
 }
 
 Minibrella: {
@@ -3803,21 +3803,21 @@ Minibrella: {
 }
 
 ToyScepter: {
-	// DisplayName: Toy Scepter
-	/* Tooltip:
+	DisplayName: 玩具权杖
+	Tooltip:
 		'''
-		Summons Pocket Coffin
-		'Even pocket sized, it hungers for spirits all the same'
-		''' */
+		召唤微型咒缚灵棺
+		“比那个大的还想要更多灵魂”
+		'''
 }
 
 TrojanPet: {
-	// DisplayName: Wooden Controller
-	/* Tooltip:
+	DisplayName: 木质遥控器
+	Tooltip:
 		'''
-		Summons a miniature squirrel mech
-		'Perfectly fit for one lucky squirrel'
-		''' */
+		召唤微型特洛伊松鼠
+		“看着不大，但居然还能再塞几只松鼠……”
+		'''
 }
 
 EarthRock: {
@@ -4443,7 +4443,7 @@ BounshroomInABottle: {
 }
 
 BungusBanner: {
-	DisplayName: 弹跳真菌
+	DisplayName: 弹跳真菌旗
 	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.Bungus.DisplayName}"
 }
 

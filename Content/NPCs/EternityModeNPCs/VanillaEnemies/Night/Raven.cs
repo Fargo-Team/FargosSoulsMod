@@ -84,7 +84,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
                 {
                     if (SwoopTimer == startupEnd + 1)
                     {
-                        FargoSoulsUtil.DustRing(npc.Center, 32, DustID.InfernoFork, 10f);
+                        FargoSoulsUtil.DustRing(npc.Center, 32, DustID.InfernoFork, 10f, scale: 1.5f);
                         SoundEngine.PlaySound(FargosSoundRegistry.RavenSwoop, npc.Center);
                     }
                     npc.velocity *= 0.85f;

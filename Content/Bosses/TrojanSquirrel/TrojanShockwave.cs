@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
         public override void SetDefaults()
         {
             Projectile.width = 100;
-            Projectile.height = 100;
+            Projectile.height = 40;
             Projectile.friendly = false;
             Projectile.hostile = true;
             Projectile.ignoreWater = false;
@@ -28,14 +28,14 @@ namespace FargowiltasSouls.Content.Bosses.TrojanSquirrel
         {
             Rectangle area = Projectile.Hitbox;
             area.Inflate(0, -32);
-            for (int i = 0; i < 45; i++)
+            for (int i = 0; i < 24; i++)
             {
-                Vector2 vel = Vector2.UnitY * -Main.rand.NextFloat(1, 7);
+                Vector2 vel = Vector2.UnitY * -Main.rand.NextFloat(1, 4);
                 SmokeCloudParticle.EasySpawn(Main.rand.NextVector2FromRectangle(area), vel, Main.rand.NextBool(3) ? Color.PaleGoldenrod : Color.OrangeRed, 60, 0.3f, 1f);
             }
-            for (int i = 0; i < 22; i++)
+            for (int i = 0; i < 11; i++)
             {
-                Vector2 vel = Vector2.UnitY * -Main.rand.NextFloat(1, 7);
+                Vector2 vel = Vector2.UnitY * -Main.rand.NextFloat(1, 4);
                 ParticleSpawnSettings p = new() { SpawnPosition = Main.rand.NextVector2FromRectangle(area), Velocity = vel, DrawColor = Color.Black, Lifetime = 40, Scale = new(1.6f) };
                 SmokeParticleEmitter.SpawnSmoke(p, scaleChangeRate: 0.04f, rotationOffset: Main.rand.NextFloat(MathHelper.TwoPi), fadeToGray: true, drawLayer: Common.Graphics.Layering.DrawLayer.AfterNPCs);
             }

@@ -513,7 +513,7 @@ RedRidingEnchant: {
 	Tooltip:
 		'''
 		Projectiles shot by weapons deal 5 flat extra damage
-		Landing a shot grant a stack, granting an additional 5 flat damage per stack up to 10 stacks
+		Landing a shot grants a stack, granting an additional 5 flat damage per stack up to 10 stacks
 		Reaching 10 stacks creates an arrow storm to be rained from the sky onto foes
 		Arrow storm takes from your ammo slots, dealing damage based on arrow damage
 		Arrow type defaults to Venom if no arrows are present
@@ -1354,7 +1354,7 @@ MutantEye: {
 		Grants immunity to Mutant Fang
 		25% increased graze bonus damage cap
 		Increases damage gained per graze
-		Graze Bomb unleashes a wave of spheres and destroy most hostile projectiles
+		Graze Bomb unleashes a wave of spheres and destroys most hostile projectiles
 		Graze Bomb has a 60 second cooldown
 		'Only a little suspicious'
 		'''
@@ -1652,7 +1652,7 @@ WretchedPouch: {
 		Grants immunity to Shadowflame
 		While attacking, builds up shadowflame charge but reduces damage reduction by up to 10%
 		Stop attacking to consume shadowflame charge, releasing a burst of shadowflame tentacles
-		'Don't breath it in!'
+		'Don't breathe it in!'
 		'''
 }
 

@@ -1,4 +1,5 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+﻿using FargowiltasSouls.Common.Graphics.Layering;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -13,7 +14,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles
         public static int FadeTime => 15;
         public bool UseBloom;
         public Color BloomColor;
-        public static void Spawn(Vector2 worldPosition, Vector2 velocity, Color drawColor, float scale, int lifetime, bool useBloom = true, Color? bloomColor = null)
+        public static void Spawn(Vector2 worldPosition, Vector2 velocity, Color drawColor, float scale, int lifetime, bool useBloom = true, Color? bloomColor = null, DrawLayer drawLayer = DrawLayer.AfterDusts)
         {
             ElectricSpark p = GlobalParticlePools.ElectricSparkPool.RequestParticle();
             p.Position = worldPosition;
@@ -24,7 +25,7 @@ namespace FargowiltasSouls.Common.Graphics.Particles
             p.UseBloom = useBloom;
             bloomColor ??= Color.White;
             p.BloomColor = bloomColor.Value;
-            GlobalParticleSystem.AddParticleToSystem(p, Layering.DrawLayer.AfterDusts, true);
+            GlobalParticleSystem.AddParticleToSystem(p, drawLayer, true);
         }
         public override void Update(ref ParticleRendererSettings settings)
         {

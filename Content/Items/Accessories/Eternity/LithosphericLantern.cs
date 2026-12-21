@@ -85,7 +85,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             .AddIngredient<DeviatingEnergy>(10)
 
             .AddTile(TileID.MythrilAnvil)
-            .DisableDecraft()
             .Register();
         }
         public override bool AltFunctionUse(Player player)

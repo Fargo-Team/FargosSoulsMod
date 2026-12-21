@@ -160,8 +160,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             player.buffImmune[ModContent.BuffType<CrystalSkullBuff>()] = true;
 
             //sinister icon
-            player.AddEffect<SinisterIconEffect>(Item);
-            player.AddEffect<SinisterIconDropsEffect>(Item);
+            //player.AddEffect<SinisterIconEffect>(Item);
+            //player.AddEffect<SinisterIconDropsEffect>(Item);
 
             //dubious circuitry
             player.buffImmune[BuffID.CursedInferno] = true;

@@ -41,7 +41,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override void SafeModifyTooltips(List<TooltipLine> tooltips)
         {
             base.SafeModifyTooltips(tooltips);
-
+            
 
             FargoSoulsPlayer localSoulsPlayer = Main.LocalPlayer.FargoSouls();
             if (localSoulsPlayer.ApprenticeForceList != null)
@@ -49,7 +49,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 foreach (int force in localSoulsPlayer.ApprenticeForceList)
                 {
                     ModItem forceItem = ContentSamples.ItemsByType[force].ModItem;
-                    tooltips.Add(new TooltipLine(forceItem.Mod, "apprenticeforce", $"[i:{forceItem.Item.type}]: {Language.GetTextValue($"Mods.FargowiltasSouls.Items.{forceItem.Name}.ApprenticeEffect")}"));
+                    if (forceItem != null)
+                        tooltips.Add(new TooltipLine(forceItem.Mod, "apprenticeforce", $"[i:{forceItem.Item.type}]: {Language.GetTextValue($"Mods.FargowiltasSouls.Items.{forceItem.Name}.ApprenticeEffect")}"));
                 }
             }
         }

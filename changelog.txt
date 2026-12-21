@@ -1,10 +1,6 @@
 NEW UPDATE - V {ModVersion}
-- Livingwood Tree Chipmunk spawnrate reduced to 34% of original value
-- Livingwood Planks and Panels can now merge with Gray Brick, Dirt and Grass
-- Boreal Staff snow piles now always go through platforms
-- Fixed Deerclops despawning granting Eternity "kill a boss" achievement
-- Fixed issues with Matthew bestiary
-- Fixed(?) the main menu background not drawing correctly on huge monitors
-- Fixed IL conflict with Terraria Overhaul
-- Fixed typo in Rainbow Matter config desc
-- Fixed grammatical error in Particle Limit config desc
+- Dragon Snatcher multiplayer fix
+- Fixed Master+Eternity not forcing Masochist sometimes
+- Fixed leech emode resprite missing pixels
+- Fixed typo in Red Riding Enchant's tooltip
+- Fixed visual issue with Wandering Eye telegraph

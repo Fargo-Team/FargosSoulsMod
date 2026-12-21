@@ -75,6 +75,7 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
                 BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.UndergroundJungle,
                 new FlavorTextBestiaryInfoElement($"Mods.FargowiltasSouls.Bestiary.{Name}")
             ]);
+            bestiaryEntry.UIInfoProvider = new CommonEnemyUICollectionInfoProvider(ContentSamples.NpcBestiaryCreditIdsByNpcNetIds[NPC.type], quickUnlock: true);
         }
         public Vector2 leafOffset = Vector2.Zero;
         public AttackState Attack { get { return (AttackState)NPC.ai[0]; } set { NPC.ai[0] = (float)value; } }
@@ -240,18 +241,18 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
             }
             Player target = FargoSoulsUtil.PlayerExists(NPC.target);
             Vector2 grav = new Vector2(-0.5f, -0.25f);
-            if (target != null)
+            if (target != null && !Main.dedServ)
             {
                 if (target.Center.X < OriginPoint.X) grav.X *= -1;
                 VerletChain = VerletSegment.VerletSimulation(VerletChain, (int)NPC.ai[3], 1, grav);
             }
-            else if (Attack != AttackState.Burrow)
+            else if (target == null && Attack != AttackState.Burrow)
             {
                 AttackTimer = 0;
                 Attack = AttackState.Burrow;
             }
 
-            if (target == null)
+            if (target == null && !Main.dedServ)
             {
                 VerletChain = VerletSegment.VerletSimulation(VerletChain, (int)NPC.ai[3], 1, grav);
             }

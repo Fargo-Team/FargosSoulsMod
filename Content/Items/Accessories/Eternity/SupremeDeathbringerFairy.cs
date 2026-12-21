@@ -98,7 +98,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             .AddIngredient<DeviatingEnergy>(5)
 
             .AddTile(TileID.DemonAltar)
-
             .Register();
         }
 

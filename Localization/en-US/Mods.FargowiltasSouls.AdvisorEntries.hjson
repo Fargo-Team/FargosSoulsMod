@@ -30,7 +30,7 @@ BrainOfCthulhuEntry: {
 
 EaterOfWorldsEntry: {
 	EntryName: "{$NPCName.EaterofWorldsHead}"
-	DeviTip: This worm's segments have suspiciously good coordination, almost like they have a hive mind! Keep an eye out for what formations they make before attacking, otherwise you'll be surprised by cursed flames and vile spit. At least most of it isn't aimed directly at you, so you can get away with moving slowly sometimes.
+	DeviTip: This worm's segments have suspiciously good coordination, almost like they have a hive mind! Bring the fight to the surface, and keep an eye out for what formations they make before attacking, otherwise you'll be surprised by cursed flames and vile spit.
 	SummonMethod: Spawn by destroying 3 Shadow Orbs in the Corruption, or spawn by using [i:70]
 }
 

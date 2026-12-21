@@ -13,6 +13,7 @@ using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
 using System.IO;
+using System.Runtime.CompilerServices;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -177,6 +178,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 npc.rotation = num414;
             }
         }
+        bool syncedLife = false;
         public override bool SafePreAI(NPC npc)
         {
             EModeGlobalNPC.retiBoss = npc.whoAmI;
@@ -205,6 +207,22 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 Resist = true;
 
             NPC spazmatism = FargoSoulsUtil.NPCExists(EModeGlobalNPC.spazBoss, NPCID.Spazmatism);
+
+            if (spazmatism != null)
+            {
+                npc.life = Math.Min(npc.life, spazmatism.life);
+                if (!syncedLife)
+                {
+                    npc.life = npc.lifeMax;
+                    syncedLife = true;
+                    npc.netUpdate = true;
+                }
+                    
+            }
+            else if (syncedLife)
+            {
+                npc.StrikeInstantKill();
+            }
 
             if (!Phase2) //start phase 2
             {
@@ -748,18 +766,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.ModifyIncomingHit(npc, ref modifiers);
         }
 
-        public override void OnKill(NPC npc)
-        {
-            if (FargoSoulsUtil.NPCExists(EModeGlobalNPC.spazBoss, NPCID.Spazmatism) is NPC spaz)
-            {
-                spaz.realLife = -1;
-                spaz.life = 0;
-                // Setting Retinazer active=false now is important so AnyNPCs checks on Spazmatism's checkDead fail, shared death requires this for their loot logic.
-                npc.active = false;
-                spaz.checkDead();
-            }
-        }
-
 
         public float extraneousLightValue;
         public override bool PreDraw(NPC npc, SpriteBatch sb, Vector2 screenPos, Color drawColor)
@@ -933,6 +939,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.OnFirstTick(npc);
         }
+        bool syncedLife = false;
         public override bool SafePreAI(NPC npc)
         {
             EModeGlobalNPC.spazBoss = npc.whoAmI;
@@ -964,9 +971,19 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             if (retinazer != null)
             {
-                npc.realLife = retinazer.whoAmI;
-                npc.life = retinazer.life;
+                npc.life = Math.Min(npc.life, retinazer.life);
                 npc.lifeMax = retinazer.lifeMax;
+                if (!syncedLife)
+                {
+                    syncedLife = true;
+                    npc.life = npc.lifeMax;
+                    npc.netUpdate = true;
+                }
+                    
+            }
+            else if (syncedLife)
+            {
+                npc.StrikeInstantKill();
             }
 
             float modifier = (float)npc.life / npc.lifeMax;

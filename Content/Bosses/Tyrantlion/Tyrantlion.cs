@@ -1262,10 +1262,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         {
             NPC.SetEventFlagCleared(ref WorldSavingSystem.downedTyrantlion, -1);
         }
-        public override void BossLoot(ref int potionType)
-        {
-            potionType = ItemID.HealingPotion;
-        }
+
         public override void HitEffect(NPC.HitInfo hit)
         {
             if (NPC.life <= 0)
@@ -1282,7 +1279,7 @@ namespace FargowiltasSouls.Content.Bosses.Tyrantlion
         {
             npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<TyrantlionMask>(), 7));
 
-            npcLoot.Add(ItemDropRule.Common(ItemID.HealingPotion, 10));
+            npcLoot.Add(ItemDropRule.Common(ItemID.HealingPotion, 1, 10, 10));
             npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<SandsofTime>()));
             npcLoot.Add(ItemDropRule.OneFromOptions(1, ModContent.ItemType<DesertEagle>(), ModContent.ItemType<MantisBlade>()));
 

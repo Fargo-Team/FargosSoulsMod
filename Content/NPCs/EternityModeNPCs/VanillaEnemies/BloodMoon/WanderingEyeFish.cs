@@ -140,46 +140,27 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
         public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             Texture2D shine = FargoTexture.AdditiveTextures.BloomFlare.Asset.Value;
+            float lerp = Utils.Remap(TeleDashTimer, 375, 360, 0f, 1f);
             if (TeleDashTimer >= 360 && TeleDashTimer <= 375)
             {
                 Vector2 position = npc.Center + npc.rotation.ToRotationVector2() * npc.spriteDirection * npc.width * 0.4f;
-                float flarescale = Math.Abs(TeleDashTimer - 375);
-                for (int i = 0; i < 1; i++)
-                {
-                    Main.spriteBatch.Draw(shine, position - Main.screenPosition, null, Color.Lerp(Color.IndianRed, Color.Red, 0.2f) with { A = 0 }, Main.GlobalTimeWrappedHourly * 2f, shine.Size() * 0.5f, flarescale / 60 + 0.05f, 0, 0f);
-                    Main.spriteBatch.Draw(shine, position - Main.screenPosition, null, Color.AliceBlue with { A = 0 }, Main.GlobalTimeWrappedHourly * -2f, shine.Size() * 0.5f, flarescale / 90 + 0.05f, 0, 0f);
-                }
-                Main.spriteBatch.End();
-                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
+                Main.DrawPrettyStarSparkle(lerp * 5, SpriteEffects.None, position - screenPos, Color.PaleVioletRed with { A = 0 }, Color.Lerp(Color.IndianRed, Color.Red, 0.8f), lerp, 0f, 0.15f, 0.85f, 1f, (float)Math.PI * 1f * lerp, new(3f), new(3f));
             }
             if (TeleDashTimer >= 370 && TeleDashTimer <= 400 && Pos1 != Vector2.Zero)
             {
-                for (int i = 0; i < 2; i++)
-                {
-                    Main.spriteBatch.Draw(shine, Pos1 - Main.screenPosition, null, Color.DarkRed with { A = 0 }, Main.GlobalTimeWrappedHourly * 2f, shine.Size() * 0.5f, (float)Math.Abs(TeleDashTimer - 400) / 60 + 0.05f, 0, 0f);
-                }
-                Main.spriteBatch.End();
-                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
+                lerp = Utils.Remap(TeleDashTimer, 400, 370, 0f, 1f);
+                Main.DrawPrettyStarSparkle(lerp * 5, SpriteEffects.None, Pos1 - screenPos, Color.PaleVioletRed with { A = 0 }, Color.Lerp(Color.IndianRed, Color.Red, 0.8f), lerp, 0f, 0.15f, 0.85f, 1f, (float)Math.PI * 1f * lerp, new(3f), new(3f));
             }
             if (TeleDashTimer >= 380 && TeleDashTimer <= 410 && Pos2 != Vector2.Zero)
             {
-                for (int i = 0; i < 2; i++)
-                {
-                    Main.spriteBatch.Draw(shine, Pos2 - Main.screenPosition, null, Color.DarkRed with { A = 0 }, Main.GlobalTimeWrappedHourly * 2f, shine.Size() * 0.5f, (float)Math.Abs(TeleDashTimer - 410) / 60 + 0.05f, 0, 0f);
-                }
-                Main.spriteBatch.End();
-                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
+                lerp = Utils.Remap(TeleDashTimer, 410, 380, 0f, 1f);
+                Main.DrawPrettyStarSparkle(lerp * 5, SpriteEffects.None, Pos2 - screenPos, Color.PaleVioletRed with { A = 0 }, Color.Lerp(Color.IndianRed, Color.Red, 0.8f), lerp, 0f, 0.15f, 0.85f, 1f, (float)Math.PI * 1f * lerp, new(3f), new(3f));
             }
             if (TeleDashTimer >= 390 && TeleDashTimer <= 420 && Pos3 != Vector2.Zero)
             {
-                for (int i = 0; i < 2; i++)
-                {
-                    Main.spriteBatch.Draw(shine, Pos3 - Main.screenPosition, null, Color.DarkRed with { A = 0 }, Main.GlobalTimeWrappedHourly * 2f, shine.Size() * 0.5f, (float)Math.Abs(TeleDashTimer - 420) / 60 + 0.05f, 0, 0f);
-                }
-                Main.spriteBatch.End();
-                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
+                lerp = Utils.Remap(TeleDashTimer, 420, 390, 0f, 1f);
+                Main.DrawPrettyStarSparkle(lerp * 5, SpriteEffects.None, Pos3 - screenPos, Color.PaleVioletRed with { A = 0 }, Color.Lerp(Color.IndianRed, Color.Red, 0.8f), lerp, 0f, 0.15f, 0.85f, 1f, (float)Math.PI * 1f * lerp, new(3f), new(3f));
             }
-            base.PostDraw(npc, spriteBatch, screenPos, drawColor);
         }
     }
 }

@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
         public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.BombSkeletronPrime);
         public static int ExplosionRadius => 120;
         public static int ExplosionTime = 120;
-        public bool Exploding => Timer >= ExplosionTime;
+        public bool Exploding => Timer > ExplosionTime;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = Main.projFrames[ProjectileID.BombSkeletronPrime];
@@ -31,6 +31,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
             Projectile.timeLeft = 60 * 10;
         }
         public ref float Timer => ref Projectile.ai[2];
+        bool canHit = false;
         public override void AI()
         {
             Projectile.rotation += Projectile.velocity.Length() * 0.015f * Math.Sign(Projectile.velocity.X);
@@ -61,22 +62,12 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
                 Projectile.velocity *= 0.94f;
             }
 
-            if (Timer == ExplosionTime)
-            {
-                Projectile.position = Projectile.Center;
-                Projectile.width = Projectile.height = ExplosionRadius * 2;
-                Projectile.Center = Projectile.position;
-                Projectile.Opacity = 0f;
-
-                SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
-                BaronNuke.ExplosionVisual(Projectile.Center, Projectile.width, Projectile.GetSource_FromThis(), 0.33f);
-            }
-            if (Timer >= ExplosionTime + 4)
+            if (Timer >= ExplosionTime)
             {
                 Projectile.Kill();
             }
         }
-        public override bool CanHitPlayer(Player target) => Exploding;
+        public override bool CanHitPlayer(Player target) => canHit;
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) //circular hitbox
         {
             int clampedX = projHitbox.Center.X - targetHitbox.Center.X;
@@ -94,7 +85,15 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern
         }
         public override void OnKill(int timeLeft)
         {
+            canHit = true;
 
+            Projectile.position = Projectile.Center;
+            Projectile.width = Projectile.height = ExplosionRadius * 2;
+            Projectile.Center = Projectile.position;
+            Projectile.Damage();
+
+            SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
+            BaronNuke.ExplosionVisual(Projectile.Center, Projectile.width, Projectile.GetSource_FromThis(), 0.33f);
         }
         public override bool OnTileCollide(Vector2 oldVelocity)
         {

@@ -2,6 +2,7 @@
 using FargowiltasSouls.Common.Graphics.Particles.ParticleTypes;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Core;
+using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -82,27 +83,34 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                
                 bool p2 = (npc.ModNPC as DeviBoss)?.Phase > 1;
 
-                int casts = ModeHandler.MasochistMode ? 9 : 7;
+                int casts = 3;
 
-                int startTime = 30;
+                int startTime = ModeHandler.MasochistMode ? 40 : 50;
 
-                int swingTime = ModeHandler.MasochistMode ? 42 : 54;
+                int swingTime = ModeHandler.MasochistMode ? 22 : 30;
 
                 var maxRot = MathHelper.PiOver2 * 1.7f;
+
+                Vector2[] offsets = [new Vector2(360f, 180f), new Vector2(180f, 360f)];
 
                 if (ItemTime < startTime)
                 {
                     if (ItemTime < 3)
                         LockVector = npc.DirectionTo(p.Center);
                     else
-                        LockVector = LockVector.RotateTowards(npc.DirectionTo(p.Center).ToRotation(), 0.08f);
+                        LockVector = npc.DirectionTo(p.Center);
                     if (Side == 0)
                         Side = LockVector.X.NonZeroSign();
                     ExtraRotation = SmootherStep(0f, -Side * maxRot, ItemTime / startTime);
+
+                    Vector2 dir = p.DirectionTo(npc.Center);
+                    Vector2 targetPos = p.Center + new Vector2(dir.X.NonZeroSign() * 280f, dir.Y.NonZeroSign() * 280f);
+                    npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, targetPos, npc.velocity, 2f, 2f, false);
                 }
                 else if (ItemTime < startTime + swingTime * casts)
                 {
-                    LockVector = LockVector.RotateTowards(npc.DirectionTo(p.Center).ToRotation(), 0.12f);
+                    LockVector = npc.DirectionTo(p.Center);
+                    npc.velocity *= 0.8f;
 
                     float swingTimer = (ItemTime - startTime) % swingTime;
                     float progress = swingTimer / swingTime;
@@ -129,7 +137,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                         SoundEngine.PlaySound(SoundID.Item60, Projectile.Center);
                         if (FargoSoulsUtil.HostCheck)
                         {
-                            Projectile.NewProjectileDirect(npc.GetSource_FromAI(), Projectile.Center, (Projectile.velocity.ToRotation()).ToRotationVector2(), ModContent.ProjectileType<DeviWyvernShockwave>(), Projectile.damage, 1, Main.myPlayer, ai2: npc.whoAmI);
+                            Projectile.NewProjectileDirect(npc.GetSource_FromAI(), Projectile.Center, LockVector, ModContent.ProjectileType<DeviWyvernShockwave>(), Projectile.damage, 1, Main.myPlayer, ai2: npc.whoAmI);
                         }
                     }
 
@@ -142,11 +150,77 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 else
                 {
                     float extraTime = ItemTime - startTime - swingTime * casts;
-                    Projectile.scale -= extraTime / 20f;
-                    if (Projectile.scale <= 0f)
+                    if (!p2)
                     {
-                        Projectile.Kill();
+                        int startTime2 = startTime - 10;
+                        if (extraTime < startTime2)
+                        {
+                            LockVector = npc.DirectionTo(p.Center);
+
+                            Vector2 dir = p.DirectionTo(npc.Center);
+                            Vector2 targetPos = p.Center + new Vector2(dir.X.NonZeroSign() * 360f, dir.Y.NonZeroSign() * 0f);
+                            npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, targetPos, npc.velocity, 2f, 2f, false);
+                        }
+                        else if (extraTime < startTime2 + swingTime)
+                        {
+                            npc.velocity *= 0.8f;
+
+                            float swingTimer = (extraTime - startTime2) % swingTime;
+                            float progress = swingTimer / swingTime;
+
+                            float progressFrac = 0.65f;
+                            float lerper = Utils.GetLerpValue(0.5f - progressFrac / 2, 0.5f + progressFrac / 2, progress, true);
+                            float oldRot = ExtraRotation;
+                            ExtraRotation = SmootherStep(-Side * maxRot, Side * maxRot, lerper);
+
+                            if (lerper > 0.4f && lerper < 0.6f)
+                            {
+                                Vector2 angularVelocity = ((Projectile.velocity.ToRotation() + ExtraRotation).ToRotationVector2() - (Projectile.velocity.ToRotation() + oldRot).ToRotationVector2()) * 7f;
+                                angularVelocity += Projectile.velocity * 3f;
+                                FeatherParticle.Spawn(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Main.rand.NextVector2Circular(1f, 1f) + angularVelocity, Color.White, 1, 44);
+                            }
+
+                            if (lerper < 0.6f)
+                            {
+                                SmokeCloudParticle.EasySpawn(Projectile.Center + Projectile.width * (Projectile.velocity.ToRotation() + ExtraRotation).ToRotationVector2() / 2.1f, npc.velocity + Main.rand.NextVector2Circular(2f, 2f), Color.WhiteSmoke, 25, 0.35f * Projectile.scale, 1f);
+                            }
+
+                            if ((int)swingTimer == (int)(swingTime / 2)) // proj
+                            {
+                                SoundEngine.PlaySound(SoundID.Item60, Projectile.Center);
+                                if (FargoSoulsUtil.HostCheck)
+                                {
+                                    Projectile.NewProjectileDirect(npc.GetSource_FromAI(), Projectile.Center, LockVector * 3, ModContent.ProjectileType<DeviWyvernShockwave>(), Projectile.damage, 1, Main.myPlayer, ai2: npc.whoAmI);
+                                }
+                            }
+
+                            if (swingTimer == swingTime - 1)
+                            {
+                                Side *= -1;
+                                Projectile.netUpdate = true;
+                            }
+                        }
+                        else
+                        {
+                            float extraextraTime = extraTime - startTime2 - swingTime;
+                            Projectile.scale -= extraextraTime / 20f;
+                            if (Projectile.scale <= 0f)
+                            {
+                                Projectile.Kill();
+                            }
+                        }
+
                     }
+                    else
+                    {
+                        
+                        Projectile.scale -= extraTime / 20f;
+                        if (Projectile.scale <= 0f)
+                        {
+                            Projectile.Kill();
+                        }
+                    }
+                    
                 }
             }
             else

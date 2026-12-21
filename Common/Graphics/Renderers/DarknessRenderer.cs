@@ -23,15 +23,6 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
         private static Asset<Texture2D> LightTexture;
         private static List<SpotLight> ActiveSpotlights = [];
 
-        public static void ClearSpotlights()
-        {
-            ActiveSpotlights.Clear();
-        }
-
-        public static void AddSpotlight(SpotLight light)
-        {
-            ActiveSpotlights.Add(light);
-        }
         #endregion
 
         public static bool IsActive
@@ -80,7 +71,7 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
 
         public override void OnWorldUnload()
         {
-            ClearSpotlights();
+            
         }
 
         #region Render Target
@@ -95,37 +86,14 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
             graphicDevice.SetRenderTarget(DarknessTarget);
             graphicDevice.Clear(Color.Transparent);
 
-            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Matrix.Identity);
-
-            foreach (var light in ActiveSpotlights)
-            {
-                DrawSpotLight(spriteBatch, light);
-            }
-
-            spriteBatch.End();
         }
 
-        private void DrawSpotLight(SpriteBatch spriteBatch, SpotLight light)
-        {
-            var texture = LightTexture.Value;
-            spriteBatch.Draw(texture, light.Position - Main.screenPosition, null, Color.White, 0, texture.Size() * 0.5f, light.Scale, SpriteEffects.None, 0);
-        }
         #endregion
 
         public override void PostUpdateEverything()
         {
             if (!IsActive)
                 return;
-
-            ClearSpotlights();
-
-            foreach (var projectile in Main.ActiveProjectiles)
-            {
-                if (projectile.type != ModContent.ProjectileType<DeviRitual>())
-                    continue;
-
-                AddSpotlight(new(projectile.Center, Vector2.One * 7.2f));
-            }
 
             float inc = 0.01f;
             Opacity = float.Clamp(Opacity, 0, 1);

@@ -3,3 +3,4 @@ NEW UPDATE - V {ModVersion}
 - Fixed Master+Eternity not forcing Masochist sometimes
 - Fixed leech emode resprite missing pixels
 - Fixed typo in Red Riding Enchant's tooltip
+- Fixed visual issue with Wandering Eye telegraph

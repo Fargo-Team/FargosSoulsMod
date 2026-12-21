@@ -20,7 +20,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         public override string Texture => FargoTexture.Content.Projectiles.Empty.KEY;
         public float maxTime = ModeHandler.MasochistMode ? 790 : 600;
         public float offset = 0.9f;
-        public bool stall;
         public override void SetDefaults()
         {
             Projectile.width = 50;
@@ -45,28 +44,20 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         {
             if (ModeHandler.MasochistMode)
                 Projectile.scale = 1.3f;
-            stall = false;
 
             NPC npc = FargoSoulsUtil.NPCExists(Projectile.ai[0], ModContent.NPCType<MutantBoss>());
             if (npc != null)
             {
                 Projectile.Center = npc.Center + Vector2.UnitX.RotatedBy(npc.ai[3]) * (npc.ai[0] == -7 ? 100 : 175) * offset;
-                if (npc.ai[0] == -7) //death animation, not actual attack
+                if (npc.ai[0] == -5) //final spark
                 {
-                    maxTime = 255;
-                }
-                else if (npc.ai[0] == -5) //final spark
-                {
-                    if (npc.HasValidTarget && Main.player[npc.target].HasBuff<TimeFrozenBuff>())
-                        stall = true;
-
                     if (npc.localAI[2] > 30) //mutant is forcing a despawn
                     {
                         //so this should disappear too
                         if (Projectile.localAI[0] < maxTime - 90)
                             Projectile.localAI[0] = maxTime - 90;
                     }
-                    else if (stall)
+                    else if (MutantGiantDeathray2.stall)
                     {
                         Projectile.localAI[0] -= 1;
                         Projectile.netUpdate = true;
@@ -82,9 +73,6 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 Projectile.Kill();
                 return;
             }
-
-            //Projectile.localAI[1] += 0.01f;
-            //Projectile.scale = MathF.Max(MinScale, Easing.InOutSine(Projectile.localAI[1]) * 0.8f) * MathF.Pow(1.0001f, Projectile.localAI[1]);
 
             Projectile.localAI[0] += 1f;
             if (Projectile.localAI[0] > maxTime / 1.04)

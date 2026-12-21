@@ -70,12 +70,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             //placing speed up MORE
             player.tileSpeed += 0.5f;
             player.wallSpeed += 0.5f;
-            //toolbox
-            if (player.whoAmI == Main.myPlayer)
-            {
-                Player.tileRangeX += 10;
-                Player.tileRangeY += 10;
-            }
+           
             //presserator
             player.autoActuator = true;
             //hand of creation
@@ -101,7 +96,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             .AddIngredient<ProspectorEnchant>()
             .AddIngredient(ItemID.HandOfCreation)
             .AddIngredient(ItemID.Toolbelt)
-            .AddIngredient(ItemID.Toolbox)
+            //.AddIngredient(ItemID.Toolbox)
             .AddIngredient(ItemID.ActuationAccessory)
             .AddIngredient(ItemID.SpectreGoggles)
             .AddIngredient(ItemID.JimsDroneVisor)
@@ -120,18 +115,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             if (player.whoAmI != Main.myPlayer)
                 return;
             player.FargoSouls().BuilderMode = true;
-
-            //toolbox
-            if (player.HeldItem.createWall == 0) //tiles
-            {
-                Player.tileRangeX += 60;
-                Player.tileRangeY += 60;
-            }
-            else //walls
-            {
-                Player.tileRangeX += 20;
-                Player.tileRangeY += 20;
-            }
         }
     }
     public class DCUEffect : AccessoryEffect

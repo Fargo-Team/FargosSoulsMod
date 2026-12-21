@@ -192,7 +192,6 @@ namespace FargowiltasSouls
                     true,
                     "Assets/Textures/Content/Bosses/DeviBoss/DeviBoss_Still"
                 );
-                float abomValue = calamity ? 22.6f : 20f;
                 Add("Boss",
                     "AbomBoss",
                     [ModContent.NPCType<AbomBoss>()],
@@ -208,7 +207,6 @@ namespace FargowiltasSouls
                     [ModContent.ItemType<AbomsCurse>()],
                     true
                 );
-                float mutantValue = calamity ? 30 : 23;
                 Add("Boss",
                     "MutantBoss",
                     [ModContent.NPCType<MutantBoss>()],

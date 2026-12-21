@@ -30,8 +30,8 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.ignoreWater = true;
             Projectile.tileCollide = false;
         }
-        public int Duration => Devi ? ModeHandler.MasochistMode ? 100 : 110 : 60 * 12;
-        public int InnerDistance => Devi ? ModeHandler.MasochistMode ? 190 : 140 : 80;
+        public int Duration => Devi ? ModeHandler.MasochistMode ? 110 : 110 : 60 * 12;
+        public int InnerDistance => Devi ? ModeHandler.MasochistMode ? 180 : 140 : 80;
         public int OuterDistance => Devi ? 360 : 300;
         public int ExplosionTime => 20;
         public ref float NPCIndex => ref Projectile.ai[0];

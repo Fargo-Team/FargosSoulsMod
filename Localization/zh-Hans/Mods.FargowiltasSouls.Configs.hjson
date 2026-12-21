@@ -74,8 +74,8 @@ ClientConfig: {
 	}
 
 	WikiNotification: {
-		// Label: Wiki Notification
-		// Tooltip: When enabled, a chat notification for the wiki is sent on entering the world
+		Label: 维基通知
+		Tooltip: 进入世界时发送关于维基百科的聊天讯息
 	}
 
 	CooldownBarInformationStyle: {
@@ -88,6 +88,7 @@ ClientConfig: {
 		Tooltip:
 			'''
 			调整世界中同时存在的自定义粒子数量
+			如果您在游玩中遇到了视觉表现的问题，请调整此项
 			[c/FF232C:此数值过低会影响游戏体验，如导致某些敌人攻击难以察觉]
 			'''
 	}
@@ -111,8 +112,8 @@ ClientConfig: {
 	}
 
 	MusicModNotification: {
-		// Label: Music Mod Notification
-		// Tooltip: When enabled, a chat notification for the music mod is sent on entering the world
+		Label: 音乐模组通知
+		Tooltip: 进入世界时发送关于音乐模组的聊天讯息
 	}
 }
 

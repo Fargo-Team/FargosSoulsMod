@@ -483,7 +483,7 @@ MutantTrueEyeS.DisplayName: 突变真眼
 MutantTrueEyeSphere.DisplayName: 幻影球
 MutantTyphoon.DisplayName: 利刃台风
 AccursedSarcophagus.DisplayName: 被诅咒的石棺
-BabyAbom.DisplayName: 憎恶宝宝
+BabyAbom.DisplayName: 迷你憎恶
 BabySilhouette.DisplayName: 黑雾宝宝
 BiteSizeBaron.DisplayName: 小小公爵
 ChibiDevi.DisplayName: 小不点德薇
@@ -910,10 +910,10 @@ AbomMinionStyxGazer.DisplayName: 冥河凝视之魂
 DragonSupportMinion.DisplayName: 鞑靼龙
 DragonSupportFireball.DisplayName: 鞑靼火球
 Eridinis.DisplayName: 厄里达尼斯
-BabyNature.DisplayName: 自然宝宝
-MiniCoffin.DisplayName: 迷你棺材
-MiniTrojanSquirrel.DisplayName: 微型特洛伊松鼠
-BabyEarth.DisplayName: 大地宝宝
+BabyNature.DisplayName: 小九头蛇
+MiniCoffin.DisplayName: 袖珍棺材
+MiniTrojanSquirrel.DisplayName: 特洛伊松鼠
+BabyEarth.DisplayName: 小大地
 ProbeLaserHostile.DisplayName: 死亡激光
 Rambo.DisplayName: Rambo
 TreeChainsawProj.DisplayName: 裂片链锯

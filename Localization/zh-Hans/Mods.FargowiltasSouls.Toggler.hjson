@@ -2,7 +2,7 @@ Disable: 关闭
 Enable: 开启
 DisableAllAttackEffects: 禁用所有额外攻击效果：{0}
 DisableAllMinionEffects: 禁用所有召唤物效果：{0}
-DisableAllExtraJumpEffects: 禁用所有额外跳跃效果的翅膀：{0}
+DisableAllExtraJumpEffects: 装备翅膀时禁用所有额外跳跃：{0}
 OpenTabs: 展开所有效果
 CloseTabs: 折叠所有效果
 DisabledByToggle: 受效果设置禁用
@@ -11,7 +11,7 @@ TimberHeader: "{$Mods.FargowiltasSouls.Items.TimberForce.DisplayName}"
 WoodCompletionEffect: 木 图鉴解锁加快
 BorealEffect: 针叶木 雪球
 MahoganyEffect: 红木 钩爪加成
-EbonwoodEffect: 乌木 凋零
+EbonwoodEffect: 乌木 腐化汲取
 ShadewoodEffect: 阴影木 鲜血喷溅
 PalmwoodEffect: 棕榈木 召唤物
 PearlwoodStarEffect: 珍珠木 星星
@@ -24,7 +24,7 @@ CobaltEffect: 钴蓝 跳跃增强
 AncientCobaltEffect: 远古钴蓝 爆炸跳跃
 AncientCobaltFallEffect: 远古钴蓝 下落速度
 MythrilEffect: 秘银 速度加成
-OrichalcumEffect: 山铜 花瓣
+OrichalcumEffect: 山铜 中毒
 PalladiumHealing: 钯金 生命恢复
 PalladiumEffect: 钯金 伤害珠
 TitaniumEffect: 钛金 碎片
@@ -42,13 +42,13 @@ AshWoodFireballs: 灰烬木 火球
 WillHeader: "{$Mods.FargowiltasSouls.Items.WillForce.DisplayName}"
 GladiatorSpears: 角斗士 长矛雨
 GladiatorBanner: 角斗士 旗帜区域
-GoldEffect: 金 幸运币
-// GoldExplosionEffect: Gold Coin Burst
+GoldEffect: 金 迈达斯
+GoldExplosionEffect: 金 金币爆发
 GoldToPiggy: 金 自动将钱存进储蓄罐
 HuntressEffect: 女猎人 相关效果
 RedRidingEffect: 红色骑术 箭雨
 ValhallaDashEffect: 英灵殿骑士 坐骑冲刺
-SquireMountJump: 侍卫 坐骑跳跃高度
+SquireMountJump: 侍卫 坐骑额外跳跃
 SquireMountSpeed: 侍卫 坐骑速度
 LifeHeader: "{$Mods.FargowiltasSouls.Items.LifeForce.DisplayName}"
 BeeEffect: 蜜蜂 花朵
@@ -67,7 +67,7 @@ RainFeatherfallEffect: 雨云 雨伞羽落效果
 SnowEffect: 冰雪 冰雾
 JungleDashEffect: 丛林 冲刺
 JungleSporesEffect: 丛林 中毒
-MoltenEffect: 熔岩 狱火增益
+MoltenEffect: 熔岩 狱火
 ShroomiteHealEffect: 蘑菇 蘑菇消耗增益
 ShroomiteMushroomPriority: 蘑菇 使用药水优先级
 ShroomiteShroomEffect: 蘑菇 蘑菇云
@@ -89,8 +89,8 @@ ShadowForceDashEffect: 暗影 冲刺
 SpiritHeader: "{$Mods.FargowiltasSouls.Items.SpiritForce.DisplayName}"
 FossilBones: 化石 受击释放骨头
 HallowEffect: 神圣 冲击波
-AncientHallowMinion: 远古神圣 泰拉棱镜
-SpectreOnHitEffect: 幽魂 攻击产生灵魂
+AncientHallowMinion: 远古神圣 魔剑
+SpectreOnHitEffect: 幽魂 受击产生灵魂
 ForbiddenEffect: 禁戒 风暴
 TikiEffect: 提基 鞭打召唤物
 CosmoHeader: "{$Mods.FargowiltasSouls.Items.CosmoForce.DisplayName}"
@@ -115,11 +115,11 @@ MasoGraze: 擦弹
 MasoGrazeRing: 擦弹范围可视化
 DevianttHearts: 追踪红心攻击
 SupremeFairyHeader: "{$Mods.FargowiltasSouls.Items.SupremeDeathbringerFairy.DisplayName}"
-SlimyShieldEffect: 凝胶球
+SlimyShieldEffect: 粘液盾落地冲击
 PlatformFallthroughEffect: 下落直穿平台
 SlimeFallEffect: 提高下落速度
 AgitatingLensInstall: 狂暴负载
-LensDashBoost: 骷髅王旋转冲刺
+LensDashBoost: 提高冲刺速度
 SkeleMinionEffect: 骷髅王手臂
 DeerclawpsEffect: 冲刺留下冰刺
 BionomicHeader: "{$Mods.FargowiltasSouls.Items.BionomicCluster.DisplayName}"
@@ -127,7 +127,7 @@ TimsConcoctionEffect: 蒂姆的秘药
 NymphPerfumeEffect: 攻击生成心
 SqueakEffect: 击中发出吱吱声
 // LithosphericHeader: "{$Mods.FargowiltasSouls.Items.LithosphericLantern.DisplayName}"
-PungentMinion: 眼球召唤物
+PungentMinion: 水晶头骨召唤物
 WretchedPouchEffect: 诅咒暗影焰
 DreadShellEffect: 恐惧螺壳格挡
 WyvernBalls: 飞行光羽
@@ -143,12 +143,12 @@ RottingHeartEaters: 小吞噬怪
 GuttedHeartEffect: 飞眼怪盾
 GelicWingSpikes: 明胶尖刺
 GelicWingJump: 明胶羽翼跳跃
-PungentEyeballCursor: 易伤区域光标
+PungentEyeballCursor: 光标范围内的护甲穿透
 // VerdantHeader: "{$Mods.FargowiltasSouls.Items.VerdantDoomsayerMask.DisplayName}"
-IvyVenomEffect: 世纪之花召唤物
+IvyVenomEffect: 常春藤毒素
 LihzahrdBoulders: 下落坠地火焰
 CelestialRuneAttacks: 天界符文额外攻击
-HeartHeader: "{$Mods.FargowiltasSouls.Items.HeartoftheMasochist.DisplayName}"
+HeartHeader: "{$Mods.FargowiltasSouls.Items.MarkoftheMaster.DisplayName}"
 PrecisionSealHurtbox: 缩小碰撞箱
 PumpkingsCapeEffect: 南瓜王披肩格挡
 UfoMinionEffect: 迷你飞碟召唤物

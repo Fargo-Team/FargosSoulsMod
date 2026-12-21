@@ -9,8 +9,8 @@ AccursedSarcophagusBuff: {
 }
 
 BabyAbomBuff: {
-	DisplayName: 憎恶宝宝
-	Description: 在镰刀上踢翻镰刀
+	DisplayName: 迷你憎恶
+	Description: 手挥镰刀凶恶地飞行
 }
 
 BabySilhouetteBuff: {
@@ -25,7 +25,7 @@ BiteSizeBaronBuff: {
 
 ChibiDeviBuff: {
 	DisplayName: 小不点德薇
-	Description: 她对“你”很感兴趣
+	Description: 一有机会就喋喋不休
 }
 
 MutantSpawnBuff: {
@@ -50,7 +50,7 @@ ObsidianLavaWetBuff: {
 
 TitaniumDRBuff: {
 	DisplayName: 钛金护盾
-	Description: 你获得了额外的伤害减免并免疫大多数减益
+	Description: 降低来自敌怪的伤害，抵御大多数新施加的减益
 }
 
 KingSlimeMinionBuff: {
@@ -160,7 +160,7 @@ MagicalCleanseCDBuff: {
 
 AbomCooldownBuff: {
 	DisplayName: 冥河冷却
-	Description: 还不能承受另一次攻击
+	Description: 还不能再次抵挡致命伤害
 }
 
 AbomRebirthBuff: {
@@ -180,7 +180,7 @@ BerserkedBuff: {
 
 BloodDrinkerBuff: {
 	DisplayName: 饮血者
-	Description: 增加15%伤害
+	Description: 增加25%伤害
 }
 
 BloodthirstyBuff: {
@@ -444,7 +444,11 @@ BabyLifelightBuff: {
 
 ShellSmashBuff: {
 	DisplayName: 破损龟壳
-	Description: 暂时无法缩壳
+	Description:
+		'''
+		暂时无法缩壳，攻击速度提高20%
+		大幅提高跑速上限和加速度
+		'''
 }
 
 FirstStrikeBuff: {
@@ -454,7 +458,7 @@ FirstStrikeBuff: {
 
 FossilReviveCDBuff: {
 	DisplayName: 已复活
-	Description: 你无法再次复活
+	Description: 化石魔石和幽魂魔石的复活效果正在冷却
 }
 
 FrozenBuff: {
@@ -509,12 +513,12 @@ TimeStopCDBuff: {
 
 TitaniumCDBuff: {
 	DisplayName: 钛金护盾冷却
-	Description: 你正在为钛金护盾蓄力
+	Description: 暂时无法生成新的钛金碎片
 }
 
 SuperchargedBuff: {
 	DisplayName: 超级充能
-	Description: 增加20%移动速度和10%攻击速度，你的攻击会造成带电和避雷针
+	Description: 增加20%移动速度和10%攻击速度，你的攻击会使敌怪带电
 }
 
 MoonBowBuff: {
@@ -524,7 +528,7 @@ MoonBowBuff: {
 
 TwinsInstallBuff: {
 	DisplayName: 双子负载
-	Description: 诅咒狱火和灵液的效果
+	Description: 降低5点防御力，缓慢失去生命
 }
 
 JungleMimicSummonBuff: {
@@ -534,12 +538,12 @@ JungleMimicSummonBuff: {
 
 GladiatorBuff: {
 	DisplayName: 角斗士之力
-	Description: 增加伤害和伤害减免，免疫击退，增强长矛雨
+	Description: 增加伤害减免，免疫击退，增强长矛雨
 }
 
 GladiatorSpiritBuff: {
 	DisplayName: 角斗士之力
-	Description: +15%伤害减免，+30%伤害，免疫击退，增强连续攻击的伤害
+	Description: +10%伤害减免，免疫击退，增强连续攻击的伤害
 }
 
 ROBBuff: {
@@ -585,7 +589,7 @@ EarthPoison: {
 }
 
 MushroomPowerBuff: {
-	DisplayName: 蘑菇之力
+	DisplayName: 蘑菇力量
 	Description: 增加伤害和暴击率
 }
 
@@ -611,7 +615,7 @@ StardustBuff: {
 
 AmbrosiaBuff: {
 	DisplayName: 仙馔密酒
-	Description: +30%伤害，+30%近战攻速，+20%伤害减免，+5生命再生
+	Description: +20%伤害，+8%伤害减免，提高生命再生
 }
 
 MutantDesperationBuff: {
@@ -675,23 +679,23 @@ EridinisBuff: {
 }
 
 BabyNatureBuff: {
-	DisplayName: 自然宝宝
-	Description: 自然宝宝在跟着你
+	DisplayName: 小九头蛇在跟着你
+	Description: 小九头蛇在跟着你
 }
 
 MiniCoffinBuff: {
-	DisplayName: 迷你棺材
-	Description: 微型咒缚灵棺正跟着你
+	DisplayName: 袖珍棺材
+	Description: 一口袖珍棺正在尾随着你
 }
 
 MiniTrojanSquirrelBuff: {
-	DisplayName: 微型特洛伊松鼠
-	Description: 微型特洛伊松鼠正跟着你
+	DisplayName: 特洛伊松鼠
+	Description: 一台微型松鼠机甲正跟在你身后
 }
 
 BabyEarthBuff: {
-	DisplayName: 大地宝宝
-	Description: 大地宝宝在跟着你
+	DisplayName: 小大地
+	Description: 小大地在跟着你
 }
 
 DynamiteSquirrelBuff: {

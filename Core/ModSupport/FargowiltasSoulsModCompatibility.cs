@@ -189,7 +189,8 @@ namespace FargowiltasSouls
                         ModContent.ItemType<ChibiHat>(),
                     ],
                     [ModContent.ItemType<DevisCurse>()],
-                    true
+                    true,
+                    "Assets/Textures/Content/Bosses/DeviBoss/DeviBoss_Still"
                 );
                 float abomValue = calamity ? 22.6f : 20f;
                 Add("Boss",

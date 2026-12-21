@@ -42,7 +42,8 @@ AshWoodFireballs: Огненные шары
 // WillHeader: "{$Mods.FargowiltasSouls.Items.WillForce.DisplayName}"
 GladiatorSpears: Дождь из копий
 GladiatorBanner: Знамя и аура
-GoldEffect: Счастливая монета
+GoldEffect: Проклятие Мидаса
+GoldExplosionEffect: Монетный взрыв
 GoldToPiggy: Золото в свинью-копилку
 HuntressEffect: Усиления при попадании
 RedRidingEffect: Дождь из стрел

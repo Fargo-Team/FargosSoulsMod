@@ -43,6 +43,7 @@ WillHeader: "{$Mods.FargowiltasSouls.Items.WillForce.DisplayName}"
 GladiatorSpears: 角斗士 长矛雨
 GladiatorBanner: 角斗士 旗帜区域
 GoldEffect: 金 幸运币
+// GoldExplosionEffect: Gold Coin Burst
 GoldToPiggy: 金 自动将钱存进储蓄罐
 HuntressEffect: 女猎人 相关效果
 RedRidingEffect: 红色骑术 箭雨

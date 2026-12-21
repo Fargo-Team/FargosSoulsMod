@@ -72,7 +72,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             .AddIngredient(ItemID.WormScarf)
             .AddIngredient(ItemID.CharmofMyths)
             .AddIngredient(ItemID.ShinyStone)
-            .AddIngredient(ItemID.HandWarmer)
+            //.AddIngredient(ItemID.HandWarmer) FARGOWILTA. DO NOT UNCOMMENT THIS. I AM  WATCHING  YOU
             .AddTile<LuminiteOmniforgeTile>()
             .Register();
         }

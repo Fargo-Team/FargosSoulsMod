@@ -1,8 +1,5 @@
 NEW UPDATE - V {ModVersion}
-- Rewrote the Squirrel Workshop generation:
-- - Higher priority for generating close to spawn
-- -  Now caches the entire room plan and checks if the planned shape and size is good before generating; if not, tries again
-- -  This means that the workshop always generates a fairly consistent size, not too small or big; and should fix any cases where it failed to generate a path to the final room
-- - Increased odds for the secret Workshop room
-- Slightly reduced snow elemental sound volume
-- Ravens: dash telegraph is more visible, reduced spawn rate outside of forest or evil biome
+- Dragon Snatcher multiplayer fix
+- Fixed Master+Eternity not forcing Masochist sometimes
+- Fixed leech emode resprite missing pixels
+- Fixed typo in Red Riding Enchant's tooltip

@@ -1317,27 +1317,24 @@ namespace FargowiltasSouls.Core.ModPlayers
 
         public override void OnExtraJumpStarted(ExtraJump jump, ref bool playSound)
         {
-            if (Player.HasEffect<CobaltEffect>() && Player.whoAmI == Main.myPlayer)
+            if (Player.HasEffect<CobaltEffect>() && Player.whoAmI == Main.myPlayer && jump is not FlipperJump)
             {
                 Projectile p = FargoSoulsUtil.NewProjectileDirectSafe(Player.GetSource_EffectItem<CobaltEffect>(), Player.Center, Vector2.Zero, ModContent.ProjectileType<CobaltExplosion>(), AncientCobaltEffect.BaseDamage(Player) / 2, 0f, Main.myPlayer);
                 if (p != null)
                     p.FargoSouls().CanSplit = false;
             }
-            if (Player.HasEffect<GelicWingSpikes>())
+            if (Player.HasEffect<GelicWingSpikes>() && Player.whoAmI == Main.myPlayer && jump is UnicornMountJump)
             {
-                if (Player.whoAmI == Main.myPlayer && jump is UnicornMountJump)
+                int dam = 25;
+                for (int j = -1; j <= 1; j += 2)
                 {
-                    int dam = 25;
-                    for (int j = -1; j <= 1; j += 2)
+                    Vector2 baseVel = Vector2.UnitX.RotatedBy(MathHelper.ToRadians(-10 * j));
+                    int max = 4;
+                    int ai2 = Player.FargoSouls().PureHeart ? 1 : 0;
+                    for (int i = 0; i < max; i++)
                     {
-                        Vector2 baseVel = Vector2.UnitX.RotatedBy(MathHelper.ToRadians(-10 * j));
-                        int max = 4;
-                        int ai2 = Player.FargoSouls().PureHeart ? 1 : 0;
-                        for (int i = 0; i < max; i++)
-                        {
-                            Vector2 vel = Main.rand.NextFloat(5f, 10f) * j * baseVel.RotatedBy(-MathHelper.PiOver4 * 0.8f / max * i * j);
-                            Projectile.NewProjectile(Player.GetSource_Accessory(Player.EffectItem<GelicWingSpikes>()), Player.Bottom - Vector2.UnitY * 8, vel, ModContent.ProjectileType<GelicWingSpike>(), FargoSoulsUtil.HighestDamageTypeScaling(Player, dam), 5f, Main.myPlayer, 0, 0, ai2);
-                        }
+                        Vector2 vel = Main.rand.NextFloat(5f, 10f) * j * baseVel.RotatedBy(-MathHelper.PiOver4 * 0.8f / max * i * j);
+                        Projectile.NewProjectile(Player.GetSource_Accessory(Player.EffectItem<GelicWingSpikes>()), Player.Bottom - Vector2.UnitY * 8, vel, ModContent.ProjectileType<GelicWingSpike>(), FargoSoulsUtil.HighestDamageTypeScaling(Player, dam), 5f, Main.myPlayer, 0, 0, ai2);
                     }
                 }
             }

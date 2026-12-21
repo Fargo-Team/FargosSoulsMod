@@ -1,6 +1,34 @@
 NEW UPDATE - V {ModVersion}
-- Dragon Snatcher multiplayer fix
-- Fixed Master+Eternity not forcing Masochist sometimes
-- Fixed leech emode resprite missing pixels
-- Fixed typo in Red Riding Enchant's tooltip
-- Fixed visual issue with Wandering Eye telegraph
+- Deviantt:
+- - Fixed darkness border effect visual often not working correctly
+- - Reworked wind attack
+- - Increased rune wizard attack safezone, slightly increased telegraph time
+- - Slightly increased telegraph time for mimic attack and axe dash attack
+- - Damage 40 -> 38
+- - Fixed axe attacks dealing damage on startup
+- - Fixed boss checklist entrynot using proper still sprite
+- Trojan Squirrel: Reduced height of final phase jump explosions
+- Eternity Mode is now selected by default when generating a world
+- Eternity Mode doesn't highlight on worldgen menu when Masochist Mode is selected
+- Tweaked Regurgitator chargeup visual
+- Biotonic, Lithospheric Lantern, and Pure Heart are no longer unable to be shimmer decrafted
+- Devi Advisor mentions bringing EoW to the surface
+- Removed Hand Warmer from Colossus Soul recipe
+- Removed Toolbox from World Shaper Soul recipe
+- Prospector Enchant counts Ice Blocks as valid stone blocks
+- Sands of Time's fallback position is now the spawn point of the world instead of the top left of the world
+- Bounshroom tile collision improvements
+
+- Fixed Twins not dropping bags in multiplayer
+- Fixed hitbox and visual issue with Undead Miner bombs
+- Fixed cobalt enchantment causing flipper potion jumps to explode
+- Fixed Tyrantlion and Escarghost having a 10% chance to drop one healing potion instead of a 100% chance to drop 10 healing potions
+- Fixed Dragon Snatcher bestiary entry taking more than 1 kill to unlock
+- Fixed Reworked Broadsword swings being visually broken when dashing and rotating at the same time, like when using Deerclawps
+- Fixed living planks dresser not counting as table
+- Fixed netcode issue with several weapons
+- Fixed Sinister Icon effect still being present in SotM despite being removed from recipe
+- Fixed Cactus Mimics sliding forever on platforms
+- Fixed Gold Enchant toggler having incorrect text
+- Fixed Apprentice Enchant tooltip error
+- Fixed several typos

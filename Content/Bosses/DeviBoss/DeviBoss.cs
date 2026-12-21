@@ -1424,7 +1424,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                         //if (State > 0)
                         //State = (float)DevianttAttackTypes.GeyserRain;
                         State = attackQueue[(int)AttackIndex];
-                        State = 3;
 
                         int threshold = attackQueue.Length; //only do super attacks in emode p2
                         if (Phase <= 1 || !ModeHandler.EternityMode)

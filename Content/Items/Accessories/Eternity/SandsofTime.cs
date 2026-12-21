@@ -172,7 +172,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
 
                     if (player.whoAmI == Main.myPlayer)
                     {
-                        Vector2 teleport = player.FargoSouls().SandsOfTimePosition;
+                        Vector2 teleport = player.FargoSouls().SandsOfTimePosition == Vector2.Zero ? new Vector2(Main.spawnTileX, Main.spawnTileY) * 16 : player.FargoSouls().SandsOfTimePosition;
 
                         player.Teleport(teleport, TeleportationStyleID.DebugTeleport);
                         player.velocity = Vector2.Zero;

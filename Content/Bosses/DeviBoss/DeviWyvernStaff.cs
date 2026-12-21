@@ -150,7 +150,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 else
                 {
                     float extraTime = ItemTime - startTime - swingTime * casts;
-                    if (!p2)
+                    if (p2)
                     {
                         int startTime2 = startTime - 10;
                         if (extraTime < startTime2)

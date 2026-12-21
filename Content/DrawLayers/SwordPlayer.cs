@@ -19,7 +19,10 @@ namespace FargowiltasSouls.Content.DrawLayers
         public override Position GetDefaultPosition() => new Between(Terraria.DataStructures.PlayerDrawLayers.SolarShield, Terraria.DataStructures.PlayerDrawLayers.ArmOverItem);
 
         protected override void Draw(ref PlayerDrawSet drawInfo)
-        {       
+        {
+            if (drawInfo.shadow != 0)
+                return;
+
             Item item = drawInfo.heldItem;
             Asset<Texture2D> t = TextureAssets.Item[item.type];
 

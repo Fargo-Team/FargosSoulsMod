@@ -75,6 +75,7 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
                 BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.UndergroundJungle,
                 new FlavorTextBestiaryInfoElement($"Mods.FargowiltasSouls.Bestiary.{Name}")
             ]);
+            bestiaryEntry.UIInfoProvider = new CommonEnemyUICollectionInfoProvider(ContentSamples.NpcBestiaryCreditIdsByNpcNetIds[NPC.type], quickUnlock: true);
         }
         public Vector2 leafOffset = Vector2.Zero;
         public AttackState Attack { get { return (AttackState)NPC.ai[0]; } set { NPC.ai[0] = (float)value; } }

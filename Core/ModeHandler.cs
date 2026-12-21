@@ -482,6 +482,11 @@ namespace FargowiltasSouls.Core
                 return;
             }
 
+            if (FargoSoulsUtil.WorldIsMaster() && EternityMode && !MasochistMode)
+            {
+                HandleModeToggling(ModeType.Masochist, false);
+            }
+
             if (Main.getGoodWorld && EternityMode && !MasochistMode)
                 HandleModeToggling(ModeType.Masochist);
 

@@ -1786,8 +1786,16 @@ namespace FargowiltasSouls.Content.Projectiles
                         {
                             SoundEngine.PlaySound(SoundID.Item56, projectile.position);
 
-                            projectile.velocity.X = -oldVelocity.X;
-                            projectile.netUpdate = true;
+                            if (tile.Slope != SlopeType.Solid)
+                            {
+                                Vector4 PLEASE = Collision.SlopeCollision(projectile.oldPos[1], projectile.velocity, projectile.width, projectile.height);
+                                projectile.velocity = -oldVelocity.RotateTowards(PLEASE.Z, 0.4f);
+                            }
+                            else
+                                projectile.velocity.X = -oldVelocity.X;
+
+                            if (Main.netMode != NetmodeID.SinglePlayer)
+                                projectile.netUpdate = true;
                             if (Main.projPet[projectile.type])
                                 MushroomBounceCD += 50;
                             else
@@ -1814,8 +1822,16 @@ namespace FargowiltasSouls.Content.Projectiles
                         {
                             SoundEngine.PlaySound(SoundID.Item56, projectile.position);
 
-                            projectile.velocity.Y = -oldVelocity.Y;
-                            projectile.netUpdate = true;
+                            if (tile.Slope != SlopeType.Solid)
+                            {
+                                Vector4 PLEASE = Collision.SlopeCollision(projectile.oldPos[1], projectile.velocity, projectile.width, projectile.height);
+                                projectile.velocity = -oldVelocity.RotateTowards(PLEASE.W,0.4f);
+                            }
+                            else
+                                projectile.velocity.Y = -oldVelocity.Y;
+
+                            if (Main.netMode != NetmodeID.SinglePlayer)
+                                projectile.netUpdate = true;
                             if (Main.projPet[projectile.type])
                                 MushroomBounceCD += 50;
                             else

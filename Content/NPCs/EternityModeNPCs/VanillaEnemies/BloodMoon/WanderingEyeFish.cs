@@ -139,7 +139,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoo
 
         public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            Texture2D shine = FargoTexture.AdditiveTextures.BloomFlare.Asset.Value;
             float lerp = Utils.Remap(TeleDashTimer, 375, 360, 0f, 1f);
             if (TeleDashTimer >= 360 && TeleDashTimer <= 375)
             {

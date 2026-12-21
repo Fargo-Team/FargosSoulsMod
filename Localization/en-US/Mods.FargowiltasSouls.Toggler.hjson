@@ -42,7 +42,8 @@ AshWoodFireballs: Ash Fireballs
 WillHeader: "{$Mods.FargowiltasSouls.Items.WillForce.DisplayName}"
 GladiatorSpears: Gladiator Spears
 GladiatorBanner: Gladiator Zone
-GoldEffect: Gold Lucky Coin
+GoldEffect: Gold Midas
+GoldExplosionEffect: Gold Coin Burst
 GoldToPiggy: Gold To Piggy Bank
 HuntressEffect: Huntress Ability
 RedRidingEffect: Red Riding Arrow Rain

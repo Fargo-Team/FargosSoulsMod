@@ -89,7 +89,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         private static void DamageTileWithShovel(Player user, Item item, int x, int y)
         {
             Tile tileSafely = Framing.GetTileSafely(x, y);
-            if (TileID.Sets.CanBeDugByShovel[tileSafely.TileType] || TileID.Sets.Stone[tileSafely.TileType])
+            if (TileID.Sets.CanBeDugByShovel[tileSafely.TileType] || TileID.Sets.Stone[tileSafely.TileType] || TileID.Sets.Ices[tileSafely.TileType])
             {
                 int pickPower = item.pick;
                 if (tileSafely.HasTile && (TileID.Sets.Conversion.Grass[tileSafely.TileType] || TileID.Sets.Conversion.JungleGrass[tileSafely.TileType] || tileSafely.TileType == TileID.MushroomGrass || tileSafely.TileType == TileID.AshGrass))

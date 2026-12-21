@@ -23,7 +23,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
         public override string Texture => FargoTexture.Content.Projectiles.Empty.KEY;
 
         public int dustTimer;
-        public bool stall;
+        public static bool stall;
         public bool BeBrighter => Projectile.ai[0] > 0f;
         public float CountUp = 0;
         public float CountUpIncrement = 0.03f;

@@ -53,6 +53,7 @@ namespace FargowiltasSouls.Core
             IL_UIWorldCreation.MakeInfoMenu += MakeInfoMenu_DoubleDifficultyRegionSize;
 
             On_UIWorldCreation.AddWorldDifficultyOptions += AddWorldDifficultyOptions_ReorgButtons;
+            On_UIWorldCreation.SetDefaultOptions += SetDefaultOptions_EternityDefault;
 
             On_UIWorldCreation.ClickDifficultyOption += ClickDifficultyOption_ClearModDifficulties;
 
@@ -274,9 +275,21 @@ namespace FargowiltasSouls.Core
                 masochistButton.SetSnapPoint(tagGroup, count);
             }
             container.Append(masochistButton);
+        }
 
-            eternityButton.SetCurrentOption(ModeType.None);
-            masochistButton.SetCurrentOption(ModeType.None);
+        private static void SetDefaultOptions_EternityDefault(On_UIWorldCreation.orig_SetDefaultOptions orig, UIWorldCreation self)
+        {
+            orig(self);
+
+            creationUi?._optionDifficulty = WorldDifficultyId.Expert;
+            eternityButton?.SetCurrentOption(ModeType.Eternity);
+            masochistButton?.SetCurrentOption(ModeType.None);
+
+            EternityMode = true;
+            MasochistMode = false;
+
+            creationUi?.UpdatePreviewPlate();
+            creationUi?.UpdateSliders();
         }
 
         private static void ClickDifficultyOption(UIMouseEvent evt, UIElement element)
@@ -303,8 +316,7 @@ namespace FargowiltasSouls.Core
                 {
                     creationUi?._optionDifficulty = WorldDifficultyId.Master;
 
-                    // Have Eternity Mode should still show as enabled (set to ModeType.None if you dislike this.)
-                    eternityButton?.SetCurrentOption(ModeType.Eternity);
+                    eternityButton?.SetCurrentOption(ModeType.None); // Set to Eternity if Eternity Mode should still show as enabled, otherwise None
                     masochistButton?.SetCurrentOption(ModeType.Masochist);
 
                     EternityMode = true;

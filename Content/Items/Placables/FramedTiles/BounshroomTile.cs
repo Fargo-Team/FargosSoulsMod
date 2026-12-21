@@ -1,6 +1,7 @@
 ﻿
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items.Placables.Furniture;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
@@ -178,7 +179,21 @@ namespace FargowiltasSouls.Content.Items.Placables.FramedTiles
             {
                 return false;
             }
-            var tileCoordinates = new Rectangle(i * 16, j * 16, 16, 16);
+            // i heart collision!!
+            Vector2 tilePos = Vector2.Zero;
+            Vector2 tileCentre = tilePos + new Vector2(8, 8);
+            tilePos.X = i * 16;
+            tilePos.Y = j * 16;
+            int rectHeight = 16;
+            int rectWidth = 16;
+
+            if (tile.BlockType == BlockType.HalfBlock)
+            {
+                tilePos.Y += 8f;
+                rectHeight = 8;
+            }
+
+            var tileCoordinates = new Rectangle((int)tilePos.X, (int)tilePos.Y, rectWidth, rectHeight);
             var oldPlayerHitbox = new Rectangle((int)oldPosition.X, (int)oldPosition.Y, width, height);
             var playerHitbox = new Rectangle((int)position.X, (int)position.Y, width, height);
             var nextHitbox = new Rectangle((int)(position.X + entity.velocity.X), (int)(position.Y + entity.velocity.Y), width, height);
@@ -193,7 +208,13 @@ namespace FargowiltasSouls.Content.Items.Placables.FramedTiles
                     return false;
                 if (side && !top)
                 {
-                    entity.velocity.X *= -mult;
+                    if (tile.Slope != SlopeType.Solid)
+                    {
+                        Vector4 PLEASE = Collision.SlopeCollision(oldPosition, entity.velocity, width, height);
+                        entity.velocity *= new Vector2(-mult,0).RotateTowards(PLEASE.Z, 1f);
+                    }
+                    else
+                        entity.velocity.X *= -mult;
                     if (Math.Abs(entity.velocity.X) < 3)
                         entity.velocity.X *= 0;
                     SoundEngine.PlaySound(SoundID.Item56, entity.position);
@@ -232,7 +253,13 @@ namespace FargowiltasSouls.Content.Items.Placables.FramedTiles
                             player.RefreshExtraJumps();
                         }
                     }
-                    entity.velocity.Y *= -mult;
+                    if (tile.Slope != SlopeType.Solid)
+                    {
+                        Vector4 PLEASE = Collision.SlopeCollision(oldPosition, entity.velocity, width, height);
+                        entity.velocity *= new Vector2(0, -mult).RotateTowards(PLEASE.W, 1f);
+                    }
+                    else
+                        entity.velocity.Y *= -mult;
                     if (Math.Abs(entity.velocity.Y) < 3)
                         entity.velocity.Y *= 0;
                     SoundEngine.PlaySound(SoundID.Item56, entity.position);
@@ -261,6 +288,11 @@ namespace FargowiltasSouls.Content.Items.Placables.FramedTiles
                 }
             }
             return false;
+        }
+
+        float InverseLerp(float a, float b, float t)
+        {
+            return MathHelper.Clamp((t - a) / (b - a),0,1);
         }
     }
 }

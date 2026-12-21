@@ -45,9 +45,12 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         public float LockAngle;
         public int SavedDirection;
         public int SwingSide = 1;
-        public override bool? CanDamage() => null;
+        public bool CanHit() => ItemTime >= 120f;
+        public override bool? CanDamage() => CanHit() ? null : false;
         public override bool CanHitPlayer(Player target)
         {
+            if (!CanHit())
+                return false;
             return true;
         }
         public int TransformFrametime => 6;
@@ -58,6 +61,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
             return MathHelper.Lerp(edge0, edge1, x * x * x * (x * (6.0f * x - 15.0f) + 10.0f));
         }
+
         public override bool PreAI()
         {
             int npcIndex = (int)NPCIndex;
@@ -96,7 +100,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 }
                 else
                 {
-                    int windupTime = ModeHandler.MasochistMode ? 80 : 100;
+                    int windupTime = ModeHandler.MasochistMode ? 95 : 110;
                     int dashTime = 160;
                     int endTime = 10;
                     int totDashTime = windupTime + dashTime + endTime;

@@ -124,7 +124,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         {
             NPC.width = 120;
             NPC.height = 120;
-            NPC.damage = 40;
+            NPC.damage = 38;
             NPC.defense = 10;
             NPC.lifeMax = 6250;
             if (ModeHandler.EternityMode)
@@ -663,13 +663,6 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                         Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<DeviWyvernStaff>(), projectileDamage, 0f, Main.myPlayer, NPC.whoAmI, ai1: 0);
                 }
                 Timer++;
-
-                Vector2 newVel = NPC.velocity;
-                newVel.Y = MathHelper.Lerp(newVel.Y, (targetPos.Y - NPC.Center.Y) * 0.08f, 0.08f);
-                float xDiff = targetPos.X - NPC.Center.X;
-                newVel.X += Math.Sign(xDiff) * 0.9f;
-                newVel.X = MathHelper.Clamp(newVel.X, -18, 18);
-                NPC.velocity = Vector2.Lerp(NPC.velocity, newVel, 0.5f);
 
                 if (Timer > 60 && !Main.projectile.Any(p => p.TypeAlive<DeviWyvernStaff>() && p.ai[0] == NPC.whoAmI))
                 {

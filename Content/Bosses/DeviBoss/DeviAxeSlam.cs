@@ -45,9 +45,12 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
         public ref float HitboxOffset => ref Projectile.localAI[0];
         public float LockAngle;
         public int SavedDirection;
-        public override bool? CanDamage() => null;
+        public bool CanHit() => ItemTime >= 60f;
+        public override bool? CanDamage() => CanHit() ? null : false;
         public override bool CanHitPlayer(Player target)
         {
+            if (!CanHit())
+                return false;
             return true;
         }
         public int TransformFrametime => 6;

@@ -79,8 +79,8 @@ namespace FargowiltasSouls.Content.Sky
         }
 
 
-        private static WrapperShaderData<ShaderEffect.Sky.DeviSkyShader.Parameters> Shader;
-        private static WrapperShaderData<ShaderEffect.Sky.DeviSkyShader2.Parameters> Shaderer;
+        private static WrapperShaderData<ShaderEffect.Sky.DeviSkyShader.Parameters>? Shader;
+        private static WrapperShaderData<ShaderEffect.Sky.DeviSkyShader2.Parameters>? Shaderer;
         public override void Draw(SpriteBatch spriteBatch, float minDepth, float maxDepth)
         {
             if (maxDepth < 0 || minDepth >= 0)

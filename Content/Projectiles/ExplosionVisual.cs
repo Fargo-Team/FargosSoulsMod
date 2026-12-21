@@ -43,6 +43,7 @@ namespace FargowiltasSouls.Content.Projectiles
         public override bool PreDraw(ref Color lightColor)
         {
             float progress = Timer / Duration;
+            progress = Math.Max(progress, 0.01f);
             float radius = Radius * MathF.Pow(progress, 0.3f);
 
             Vector2 auraPos = Projectile.Center + new Vector2(0f, Projectile.gfxOffY);

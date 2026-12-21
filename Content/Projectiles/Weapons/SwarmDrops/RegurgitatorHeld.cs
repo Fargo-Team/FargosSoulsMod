@@ -153,7 +153,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                     int chance = (int)Math.Abs(7 - ReleaseHungry) * 5;
                     if (ReleaseHungry > 0 && Main.rand.NextBool(chance))
                     {
-                        ElectricSpark.Spawn(position, velocity / 5 + Main.rand.NextVector2Circular(5, 5), Color.DarkRed, Main.rand.NextFloat(0.75f, 1.5f), Main.rand.Next(35, 55), true, Color.DarkRed);
+                        ElectricSpark.Spawn(position, velocity / 2 + Main.rand.NextVector2Circular(5, 5), Color.DarkRed, Main.rand.NextFloat(0.75f, 1.5f), Main.rand.Next(35, 55), true, Color.DarkRed, Common.Graphics.Layering.DrawLayer.BeforeProjectiles);
                     }
 
                     if (ReleaseHungry == 6 && !Main.gamePaused)
@@ -225,15 +225,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
             {
                 Vector2 velocity = Projectile.velocity * player.HeldItem.shootSpeed;
                 Vector2 position = Projectile.Center + new Vector2(80, player.direction > 0 ? 30 : -34).RotatedBy(Projectile.rotation) + Vector2.Normalize(velocity) * Projectile.width;
-                Texture2D shine = FargoTexture.AdditiveTextures.BloomFlare.Asset.Value;
                 float flarescale = Projectile.localAI[0] / 90;
-                for (int i = 0; i < 4; i++)
+                for (int i = 0; i < 2; i++)
                 {
-                    Main.spriteBatch.Draw(shine, position - Main.screenPosition, null, Color.Red with { A = 0 }, Main.GlobalTimeWrappedHourly * 2f, shine.Size() * 0.5f, flarescale + 0.05f, 0, 0f);
-                    Main.spriteBatch.Draw(shine, position - Main.screenPosition, null, Color.Purple with { A = 0 }, Main.GlobalTimeWrappedHourly * -2f, shine.Size() * 0.4f, flarescale + 0.04f, 0, 0f);
+                    Main.DrawPrettyStarSparkle(flarescale, 0, position - Main.screenPosition, Color.Lerp(Color.Red, Color.White, 0.35f) with { A = 0 }, Color.Red with { A = 0}, flarescale, 0f, 0.1f, 0.8f, 1f, Main.GlobalTimeWrappedHourly * 2f, new(5f), new(5f));
+                    Main.DrawPrettyStarSparkle(flarescale, 0, position + new Vector2(10, 10) - Main.screenPosition, Color.Lerp(Color.Purple, Color.White, 0.35f) with { A = 0 }, Color.Purple with { A = 0}, flarescale, 0f, 0.1f, 0.8f, 1f, Main.GlobalTimeWrappedHourly * -1.8f, new(4f), new(4f));
                 }
-                Main.spriteBatch.End();
-                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.ZoomMatrix);
             }
         }
     }

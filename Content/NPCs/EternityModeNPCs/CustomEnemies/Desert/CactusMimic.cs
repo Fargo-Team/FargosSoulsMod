@@ -192,7 +192,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.CustomEnemies.Desert
                 {
                     NPC.rotation = NPC.rotation.AngleLerp(MathHelper.ToRadians(-90 + rotoffset * NPC.ai[1]), 0.06f);
                 }
-                if (Collision.SolidCollision(NPC.BottomLeft, NPC.width, 6, true))
+                if (Collision.SolidCollision(NPC.BottomLeft, NPC.width, 6, true) || NPC.collideY)
                 {
                     NPC.velocity.X *= 0.8f;
                     if (NPC.ai[3] == 20)

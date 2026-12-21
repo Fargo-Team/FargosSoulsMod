@@ -41,15 +41,14 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.DubiousCircuitry
         {
             target.AddBuff(BuffID.Electrified, 120);
             SoundEngine.PlaySound(SoundID.Item62);
-            if (FargoSoulsUtil.HostCheck)
-                Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<RemoteLightningExplosion>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
+            Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<RemoteLightningExplosion>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
             Projectile.velocity = Vector2.Zero;
             Projectile.netUpdate = true;
         }
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
             SoundEngine.PlaySound(SoundID.Item62);
-            if (FargoSoulsUtil.HostCheck)
+            if (Main.myPlayer == Projectile.owner)
                 Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<RemoteLightningExplosion>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
             return base.OnTileCollide(oldVelocity);
         }

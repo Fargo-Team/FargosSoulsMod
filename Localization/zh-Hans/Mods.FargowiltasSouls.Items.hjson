@@ -653,10 +653,7 @@ SpiderEnchant: {
 
 SpookyEnchant: {
 	DisplayName: 阴森魔石
-	Tooltip:
-		'''
-		“自1902年以来融化的灵魂”
-		'''
+	Tooltip: “自1902年以来融化的灵魂”
 	WizardEffect: 缩短死亡猎镰的冷却时间，增大镰刀并提高其伤害
 }
 

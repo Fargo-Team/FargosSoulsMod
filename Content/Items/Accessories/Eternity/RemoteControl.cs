@@ -150,7 +150,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         {
             if (player.GetCooldown<RemoteLightningEffect>() > 0 || stunned)
                 return;
-            if (Main.myPlayer == player.whoAmI && FargoSoulsUtil.HostCheck)
+            if (Main.myPlayer == player.whoAmI)
             {
                 Vector2 pos = new(Main.MouseWorld.ToTileCoordinates().X * 16 + 8, player.Center.Y - 575);
                 float angle = MathHelper.Pi * 0.7f;

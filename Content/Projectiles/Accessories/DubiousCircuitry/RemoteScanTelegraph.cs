@@ -71,7 +71,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.DubiousCircuitry
 
         public override void OnKill(int timeLeft)
         {
-            if (FargoSoulsUtil.HostCheck)
+            if (Projectile.owner == Main.myPlayer)
             {
                 int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, -Vector2.UnitY * 30, ModContent.ProjectileType<RemoteLightning>(), Projectile.damage, 2f, Projectile.owner, Vector2.UnitY.ToRotation());
                 if (p.IsWithinBounds(Main.maxProjectiles) && sauce is EntitySource_ItemUse parent && parent.Item.type == ModContent.ItemType<Items.Accessories.Eternity.DubiousCircuitry>())

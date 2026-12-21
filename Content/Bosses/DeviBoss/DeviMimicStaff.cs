@@ -81,7 +81,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 return false;
             }
 
-            int telegraphTime = ModeHandler.MasochistMode ? 25 : 30;
+            int telegraphTime = ModeHandler.MasochistMode ? 30 : 35;
             int dashTime = 40;
             int cycle = telegraphTime + dashTime;
             int cycleTimer = (int)(ItemTime % cycle);

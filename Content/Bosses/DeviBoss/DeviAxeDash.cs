@@ -96,7 +96,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
                 }
                 else
                 {
-                    int windupTime = ModeHandler.MasochistMode ? 80 : 100;
+                    int windupTime = ModeHandler.MasochistMode ? 95 : 110;
                     int dashTime = 160;
                     int endTime = 10;
                     int totDashTime = windupTime + dashTime + endTime;

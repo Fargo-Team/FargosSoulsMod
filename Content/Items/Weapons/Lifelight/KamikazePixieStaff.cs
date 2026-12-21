@@ -112,8 +112,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
         public override void ReceiveExtraAI(BinaryReader reader)
         {
             foundTarget = reader.ReadBoolean();
-            timer = reader.Read();
-            HoverPos = reader.Read();
+            timer = reader.ReadSingle();
+            HoverPos = reader.ReadSingle();
             hoverDirection = reader.ReadBoolean();
         }
 

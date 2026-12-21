@@ -65,7 +65,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             realFrameCounter = reader.ReadSingle();
             Latched = reader.ReadBoolean();
             FrameX = reader.ReadInt32();
-            ExplosionTimer = reader.Read();
+            ExplosionTimer = reader.ReadSingle();
         }
         public override bool MinionContactDamage() => (!Latched || CanExplode) || base.MinionContactDamage();
         public override void OnSpawn(IEntitySource source)

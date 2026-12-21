@@ -44,7 +44,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
         }
         public override void ReceiveExtraAI(BinaryReader reader)
         {
-            shakeAmount = reader.Read();
+            shakeAmount = reader.ReadSingle();
             FrameX = reader.ReadInt32();
         }
         public override bool? CanDamage() => false;

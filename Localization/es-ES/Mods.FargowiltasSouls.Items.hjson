@@ -513,7 +513,7 @@ RedRidingEnchant: {
 	/* Tooltip:
 		'''
 		Projectiles shot by weapons deal 5 flat extra damage
-		Landing a shot grant a stack, granting an additional 5 flat damage per stack up to 10 stacks
+		Landing a shot grants a stack, granting an additional 5 flat damage per stack up to 10 stacks
 		Reaching 10 stacks creates an arrow storm to be rained from the sky onto foes
 		Arrow storm takes from your ammo slots, dealing damage based on arrow damage
 		Arrow type defaults to Venom if no arrows are present

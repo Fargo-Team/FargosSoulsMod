@@ -240,18 +240,18 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
             }
             Player target = FargoSoulsUtil.PlayerExists(NPC.target);
             Vector2 grav = new Vector2(-0.5f, -0.25f);
-            if (target != null)
+            if (target != null && !Main.dedServ)
             {
                 if (target.Center.X < OriginPoint.X) grav.X *= -1;
                 VerletChain = VerletSegment.VerletSimulation(VerletChain, (int)NPC.ai[3], 1, grav);
             }
-            else if (Attack != AttackState.Burrow)
+            else if (target == null && Attack != AttackState.Burrow)
             {
                 AttackTimer = 0;
                 Attack = AttackState.Burrow;
             }
 
-            if (target == null)
+            if (target == null && !Main.dedServ)
             {
                 VerletChain = VerletSegment.VerletSimulation(VerletChain, (int)NPC.ai[3], 1, grav);
             }

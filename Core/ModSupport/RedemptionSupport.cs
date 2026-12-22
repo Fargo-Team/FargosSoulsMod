@@ -305,11 +305,11 @@ namespace FargowiltasSouls.Core.ModSupport
                     continue;
                 if (T2.Contains(type)) // t2, lock behind OS
                 {
-                    recipe.AddCondition(new Condition(Language.GetTextValue("FargowiltasSouls.Conditions.MoROmega4thDefeat"), () => (bool)downedOmega4.GetValue(null)));
+                    recipe.AddCondition(new Condition(Language.GetTextValue("Mods.FargowiltasSouls.Conditions.MoROmega4thDefeat"), () => (bool)downedOmega4.GetValue(null)));
                 }
                 else if (T1.Contains(type) || recipe.createItem?.ModItem is BaseForce) // t1, lock behind nebuleus
                 {
-                    recipe.AddCondition(new Condition(Language.GetTextValue("FargowiltasSouls.Conditions.MoRNebuleusDefeat"), () => (bool)downedNebuleus.GetValue(null)));
+                    recipe.AddCondition(new Condition(Language.GetTextValue("Mods.FargowiltasSouls.Conditions.MoRNebuleusDefeat"), () => (bool)downedNebuleus.GetValue(null)));
                 }
             }
         }

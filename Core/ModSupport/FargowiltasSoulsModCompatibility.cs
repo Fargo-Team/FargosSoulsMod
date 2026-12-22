@@ -477,7 +477,7 @@ namespace FargowiltasSouls
                 Add("MiniBoss",
                     "DragonSnatcher",
                     [ModContent.NPCType<DragonSnatcher>()],
-                    () => WorldSavingSystem.downedDragonSnatcher,
+                    () => WorldSavingSystem.DownedDragonSnatcher,
                     () => true,
                     [
                         ModContent.ItemType<BurstingBulb>(),

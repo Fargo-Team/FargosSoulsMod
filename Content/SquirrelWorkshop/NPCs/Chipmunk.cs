@@ -349,6 +349,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                                     if (!Collision.SolidCollision(NPC.position, NPC.width, NPC.height) && CanReach(Main.player[NPC.target].Center, NPC.Center, 6))
                                         break;
                                 }
+                                NPC.netUpdate = true;
                                 Vector2 newPos = NPC.Center;
                                 if (newPos.DistanceSQ(oldPos) > 2000 * 2000)
                                 {

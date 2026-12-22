@@ -49,6 +49,8 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
         {
             SquirrelWorkshopRooms = [];
             FinalRoomRectangle = Rectangle.Empty;
+
+
         }
         public override void SaveWorldData(TagCompound tag)
         {
@@ -65,6 +67,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
             if (tag.TryGet("SquirrelWorkshopFinalRoom", out Rectangle rect))
                 FinalRoomRectangle = rect;
         }
+
         public override void PreWorldGen()
         {
             GeneratedWorkshop = false;
@@ -1214,5 +1217,20 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop
             }
         }
         #endregion
+    }
+
+    public class SquirrelWorkshopPlayer : ModPlayer
+    {
+        public override void OnEnterWorld()
+        {
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                ModPacket packet = Mod.GetPacket();
+
+                packet.Write((byte)FargowiltasSouls.PacketID.RequestSquirrelWorkshopSync);
+                packet.Write((byte)Main.LocalPlayer.whoAmI);
+                packet.Send();
+            }
+        }
     }
 }

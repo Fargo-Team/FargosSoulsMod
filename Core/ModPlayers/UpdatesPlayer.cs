@@ -18,6 +18,7 @@ using FargowiltasSouls.Content.Items.Weapons.Challengers;
 using FargowiltasSouls.Content.Items.Weapons.Lifelight;
 using FargowiltasSouls.Content.Patreon;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
+using FargowiltasSouls.Content.SquirrelWorkshop;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.Systems;
@@ -27,6 +28,7 @@ using System;
 using System.Linq;
 using Terraria;
 using Terraria.Audio;
+using Terraria.Chat;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.Graphics.Shaders;
@@ -41,6 +43,7 @@ namespace FargowiltasSouls.Core.ModPlayers
     {
         public override void PreUpdate()
         {
+            ChatHelper.BroadcastChatMessage(NetworkText.FromLiteral(SquirrelWorkshopGenSystem.SquirrelWorkshopRooms.Count.ToString() + " " + Main.netMode.ToString()), Color.White);
             Toggler.TryLoad();
 
             if (WorldSavingSystem.MatthewCanSpawn && !WorldSavingSystem.DownedMatthew)

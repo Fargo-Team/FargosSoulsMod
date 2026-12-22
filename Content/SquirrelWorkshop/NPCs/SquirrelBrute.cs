@@ -303,6 +303,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
 
                                 NPC.Bottom = FargoSoulsUtil.FindGround(Main.player[NPC.target].Center, true) - Vector2.UnitY * 8;
 
+                                NPC.netUpdate = true;
                                 Vector2 newPos = NPC.Center;
                                 if (newPos.DistanceSQ(oldPos) > 2000 * 2000)
                                 {

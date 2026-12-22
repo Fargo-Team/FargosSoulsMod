@@ -190,6 +190,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
                                 if (done)
                                     break;
                             }
+                            NPC.netUpdate = true;
                             Vector2 newPos = NPC.Center;
                             if (newPos.DistanceSQ(oldPos) > 2000 * 2000)
                             {

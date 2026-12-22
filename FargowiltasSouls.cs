@@ -590,6 +590,9 @@ namespace FargowiltasSouls
             SyncBaseballBatHeavyKnockback,
             IncrementProjectileNumHit,
             SyncShadowMimicInteract,
+
+            RequestSquirrelWorkshopSync,
+            SquirrelWorkshopSync
         }
 
         public override void HandlePacket(BinaryReader reader, int whoAmI)
@@ -1198,6 +1201,58 @@ namespace FargowiltasSouls
                         }
                         break;
 
+                    case PacketID.RequestSquirrelWorkshopSync: // joining client -> server, request rectangles
+                        {
+                            byte playerID = reader.ReadByte();
+                            if (Main.netMode == NetmodeID.Server)
+                            {
+                                ModPacket packet = GetPacket();
+                                packet.Write((byte)PacketID.SquirrelWorkshopSync);
+                                packet.Write(SquirrelWorkshopGenSystem.SquirrelWorkshopRooms.Count);
+
+                                foreach (Rectangle rectangle in SquirrelWorkshopGenSystem.SquirrelWorkshopRooms)
+                                {
+                                    packet.Write(rectangle.X);
+                                    packet.Write(rectangle.Y);
+                                    packet.Write(rectangle.Width);
+                                    packet.Write(rectangle.Height);
+
+                                }
+
+                                Rectangle finalRoom = SquirrelWorkshopGenSystem.FinalRoomRectangle;
+                                packet.Write(finalRoom.X);
+                                packet.Write(finalRoom.Y);
+                                packet.Write(finalRoom.Width);
+                                packet.Write(finalRoom.Height);
+
+                                packet.Send(playerID);
+                            }
+                        }
+                        break;
+                    case PacketID.SquirrelWorkshopSync: // send rectangles from server -> joining client
+                        {
+                            int count = reader.ReadInt32();
+                            SquirrelWorkshopGenSystem.SquirrelWorkshopRooms.Clear();
+
+                            for (int i = 0; i < count; i++)
+                            {
+                                int x = reader.ReadInt32();
+                                int y = reader.ReadInt32();
+                                int width = reader.ReadInt32();
+                                int height = reader.ReadInt32();
+
+                                SquirrelWorkshopGenSystem.SquirrelWorkshopRooms.Add(new Rectangle(x, y, width, height));
+                            }
+
+                            int finalX = reader.ReadInt32();
+                            int finalY = reader.ReadInt32();
+                            int finalWidth = reader.ReadInt32();
+                            int finalHeight = reader.ReadInt32();
+
+                            SquirrelWorkshopGenSystem.FinalRoomRectangle = new Rectangle(finalX, finalY, finalWidth, finalHeight);
+
+                        }
+                        break;
                     default:
                         break;
                 }

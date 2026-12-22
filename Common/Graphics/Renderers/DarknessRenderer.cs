@@ -77,14 +77,14 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
         #region Render Target
         private void PrepareRenderTarget(GameTime gametime)
         {
-            if (!IsActive)
+            /*if (!IsActive)
                 return;
 
             var graphicDevice = Main.instance.GraphicsDevice;
             var spriteBatch = Main.spriteBatch;
 
             graphicDevice.SetRenderTarget(DarknessTarget);
-            graphicDevice.Clear(Color.Transparent);
+            graphicDevice.Clear(Color.Transparent);*/
 
         }
 
@@ -99,6 +99,8 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
             Opacity = float.Clamp(Opacity, 0, 1);
 
             var devi = FargoSoulsUtil.NPCExists(EModeGlobalNPC.deviBoss, ModContent.NPCType<DeviBoss>());
+            if (devi == null)
+                return;
             bool border = devi.ai[0] == 14 || devi.ai[0] == 13 || devi.ai[0] == 12;
 
             Filter filter = Filters.Scene["FargowiltasSouls:Darkness"];

@@ -218,6 +218,9 @@ namespace FargowiltasSouls.Core.Systems
             if (DownedEscarghost)
                 downed.Add("DownedEscarghost");
 
+            if (DownedDragonSnatcher)
+                downed.Add("DownedDragonSnatcher");
+
             if (MatthewCanSpawn)
                 downed.Add("MatthewCanSpawn");
 
@@ -265,6 +268,7 @@ namespace FargowiltasSouls.Core.Systems
             ShiftingSandEvent = downed.Contains("ShiftingSandEvent");
             DownedTyrantlion = downed.Contains("DownedTyrantlion");
             DownedEscarghost = downed.Contains("DownedEscarghost");
+            DownedDragonSnatcher = downed.Contains("DownedDragonSnatcher");
 
             MatthewCanSpawn = downed.Contains("MatthewCanSpawn");
             DownedMatthew = downed.Contains("DownedMatthew");
@@ -301,6 +305,7 @@ namespace FargowiltasSouls.Core.Systems
             VagrantSoulCount = reader.ReadInt32();
             DownedTyrantlion = reader.ReadBoolean();
             DownedEscarghost = reader.ReadBoolean();
+            DownedDragonSnatcher  = reader.ReadBoolean();
             MatthewCanSpawn = reader.ReadBoolean();
             DownedMatthew = reader.ReadBoolean();
             DownedEater = reader.ReadBoolean();
@@ -353,6 +358,7 @@ namespace FargowiltasSouls.Core.Systems
             writer.Write(VagrantSoulCount);
             writer.Write(DownedTyrantlion);
             writer.Write(DownedEscarghost);
+            writer.Write(DownedDragonSnatcher);
             writer.Write(MatthewCanSpawn);
             writer.Write(DownedMatthew);
             writer.Write(DownedEater);

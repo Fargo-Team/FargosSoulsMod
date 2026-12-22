@@ -348,7 +348,7 @@ MinerEnchant: {
 }
 
 MoltenEnchant: {
-	DisplayName: Зачарование литья
+	DisplayName: Зачарование раскаления
 	Tooltip:
 		'''
 		Вы излучаете жар, пока рядом находятся враги

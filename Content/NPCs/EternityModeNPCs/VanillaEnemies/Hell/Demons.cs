@@ -75,7 +75,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
         {
             Angle = binaryReader.ReadSingle();
             Counter = binaryReader.ReadInt32();
-            int demonCount = binaryReader.ReadInt32();
         }
         public override void OnFirstTick(NPC npc)
         {

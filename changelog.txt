@@ -1,19 +1,1 @@
 NEW UPDATE - V {ModVersion}
-- Renamed Living Wood Planks tile set to Workshop tile set
-- Made Razor Container's collision detection more consistent with other forms of projectile collision, and it can now collide with Chainsaws and Drills
-
-- Fixed Squirrel Workshop biome being broken in multiplayer, fixed squirrel teleport sync
-- Fixed new Deviantt border breaking from nonstandard resolution and zoom
-- Deactivated Eridanus black hole shader on old breaking lighting engine (better fix later)
-- Fixed Shadow Chests breaking in multiplayer
-- Fixed multiplayer sync issue with Demons
-- Fixed text issue for MoR support
-- Fixed Angler Enchantment still affecting the fishing bobber sprite when vanity is hidden
-- Fixed(?) Instachamber causing multiple chambers to be placed at every player's cursor in multiplayer
-- Fixed(?) invisible EoW issue
-- Fixed Dragon Snatcher kill flags not saving when leaving the world
-- Fixed Amber Staff bolts not visually turning around in multiplayer
-- Fixed Supreme Deathbringer Fairy occasionally allowing the player to dash through walls
-- Fixed Deviantt causing flickering or lag issues when on Retro or Trippy lighting
-- Fixed Lightning Strike and Lightning Infuse active effects not functioning in multiplayer worlds
-- Fixed typos

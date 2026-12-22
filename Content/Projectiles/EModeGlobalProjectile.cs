@@ -849,6 +849,8 @@ namespace FargowiltasSouls.Content.Projectiles
                     if (PerformSafetyChecks(projectile, ItemID.AmberStaff, out Player player, "AmberStaff") && counter > 30 && counter < 60)
                     {
                         projectile.velocity += projectile.DirectionTo(player.Center) * 0.9f;
+                        if (counter == 40 || counter == 59) //good enough
+                            projectile.netUpdate = true;
                     }
                     break;
                 case ProjectileID.RubyBolt:

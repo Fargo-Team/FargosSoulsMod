@@ -94,7 +94,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
                         if (AttackTimer >= hitCD + 6)
                         {
                             AttackTimer = 0;
-                            Projectile.netUpdate = true;
+                            //Projectile.netUpdate = true;
                         }
 
                         if (Main.myPlayer == Projectile.owner)

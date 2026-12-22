@@ -441,7 +441,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             if (IsInADashState && Player.HasEffect<LensDashBoost>())
             {
                 float dashSpeedBoost = 0.2f * Player.velocity.X;
-                if (!Collision.SolidCollision(Player.position, Player.width, Player.height))
+                if (!Collision.SolidCollision(Player.position + Vector2.UnitX * (dashSpeedBoost), Player.width, Player.height))
                     Player.position.X += dashSpeedBoost;
             }
             if (Toggler_ExtraJumpsDisabled && Player.wingTimeMax > 0)

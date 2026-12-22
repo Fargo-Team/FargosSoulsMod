@@ -86,10 +86,13 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
 
             Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
 
-            float opacity = MathHelper.Lerp(0.25f, 0.75f, Math.Min(Projectile.velocity.Length(), 6f) / 6f) * Projectile.Opacity;
-            Vector2 scale = new(Projectile.width / 60f, Projectile.velocity.Length() / 30f);
-            ParticleSpawnSettings p = new() { SpawnPosition = Projectile.Center, DrawColor = Color.Lerp(Color.Cyan, Color.LightGreen, 0.5f) * opacity, Lifetime = 5, Scale = scale, Rotation = Projectile.rotation };
-            BloomParticleEmitter.SpawnFadingBloom(p, pixelated: false, fadeInRatio: 0.01f, fadeOutRatio: 0.1f);
+            if (Projectile.owner == Main.myPlayer)
+            {
+                float opacity = MathHelper.Lerp(0.25f, 0.75f, Math.Min(Projectile.velocity.Length(), 6f) / 6f) * Projectile.Opacity;
+                Vector2 scale = new(Projectile.width / 60f, Projectile.velocity.Length() / 30f);
+                ParticleSpawnSettings p = new() { SpawnPosition = Projectile.Center, DrawColor = Color.Lerp(Color.Cyan, Color.LightGreen, 0.5f) * opacity, Lifetime = 5, Scale = scale, Rotation = Projectile.rotation };
+                BloomParticleEmitter.SpawnFadingBloom(p, pixelated: false, fadeInRatio: 0.01f, fadeOutRatio: 0.1f);
+            }
         }
 
         public override bool? CanDamage() => Projectile.Opacity >= 0.5f ? base.CanDamage() : false;

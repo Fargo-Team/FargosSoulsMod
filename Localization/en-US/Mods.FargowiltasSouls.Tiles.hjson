@@ -5,11 +5,11 @@ CrackedSandstoneBricks.MapEntry: Cracked Sandstone Bricks
 CursedUrn.MapEntry: Cursed Urn
 CursedUrnTile.MapEntry: Cursed Urn
 BigBounshroomTile.MapEntry: Big Bounshroom
-PlanksDresserTile.MapEntry: Living Wood Planks Dresser
+PlanksDresserTile.MapEntry: Workshop Dresser
 
 PlanksChestTile: {
-	MapEntry0: Living Wood Planks Chest
-	MapEntry1: Living Wood Planks Chest
+	MapEntry0: Workshop Chest
+	MapEntry1: Workshop Chest
 }
 
 MysteriousMonolithTile.MapEntry: Mysterious Monolith

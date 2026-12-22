@@ -3910,7 +3910,7 @@ TungstenSkewer: {
 }
 
 PlanksPlatform: {
-	DisplayName: Living Wood Planks Platform
+	DisplayName: Workshop Platform
 	Tooltip: ""
 }
 
@@ -3957,97 +3957,97 @@ DesertEagle: {
 CycleStyle: Press Up/Down to cycle through styles
 
 PlanksTable: {
-	DisplayName: Living Wood Planks Table
+	DisplayName: Workshop Table
 	Tooltip: "{$CycleStyle}"
 }
 
 PlanksBookcase: {
-	DisplayName: Living Wood Planks Bookcase
+	DisplayName: Workshop Bookcase
 	Tooltip: "{$CycleStyle}"
 }
 
 PlanksChair: {
-	DisplayName: Living Wood Planks Chair
+	DisplayName: Workshop Chair
 	Tooltip: ""
 }
 
 PlanksDresser: {
-	DisplayName: Living Wood Planks Dresser
+	DisplayName: Workshop Dresser
 	Tooltip: ""
 }
 
 PlanksPiano: {
-	DisplayName: Living Wood Planks Piano
+	DisplayName: Workshop Piano
 	Tooltip: ""
 }
 
 PlanksSink: {
-	DisplayName: Living Wood Planks Sink
+	DisplayName: Workshop Sink
 	Tooltip: ""
 }
 
 PlanksSofa: {
-	DisplayName: Living Wood Planks Sofa
+	DisplayName: Workshop Sofa
 	Tooltip: "{$CycleStyle}"
 }
 
 PlanksWorkbench: {
-	DisplayName: Living Wood Planks Work Bench
+	DisplayName: Workshop Work Bench
 	Tooltip: ""
 }
 
 PlanksLamp: {
-	DisplayName: Living Wood Planks Lamp
+	DisplayName: Workshop Lamp
 	Tooltip: ""
 }
 
 PlanksLantern: {
-	DisplayName: Living Wood Planks Lantern
+	DisplayName: Workshop Lantern
 	Tooltip: ""
 }
 
 PlanksBathtub: {
-	DisplayName: Living Wood Planks Bathtub
+	DisplayName: Workshop Bathtub
 	Tooltip: "{$CycleStyle}"
 }
 
 PlanksCandelabra: {
-	DisplayName: Living Wood Planks Candelabra
+	DisplayName: Workshop Candelabra
 	Tooltip: ""
 }
 
 PlanksCandle: {
-	DisplayName: Living Wood Planks Candle
+	DisplayName: Workshop Candle
 	Tooltip: ""
 }
 
 PlanksChest: {
-	DisplayName: Living Wood Planks Chest
+	DisplayName: Workshop Chest
 	Tooltip: ""
 }
 
 PlanksClock: {
-	DisplayName: Living Wood Planks Clock
+	DisplayName: Workshop Clock
 	Tooltip: "{$CycleStyle}"
 }
 
 PlanksDoor: {
-	DisplayName: Living Wood Planks Door
+	DisplayName: Workshop Door
 	Tooltip: ""
 }
 
 PlanksToilet: {
-	DisplayName: Living Wood Planks Toilet
+	DisplayName: Workshop Toilet
 	Tooltip: ""
 }
 
 PlanksBed: {
-	DisplayName: Living Wood Planks Bed
+	DisplayName: Workshop Bed
 	Tooltip: "{$CycleStyle}"
 }
 
 PlanksChandelier: {
-	DisplayName: Living Wood Planks Ceiling Fan
+	DisplayName: Workshop Ceiling Fan
 	Tooltip: ""
 }
 
@@ -4089,7 +4089,7 @@ DeviQuestToggle: {
 }
 
 PlanksPanel: {
-	DisplayName: Living Wood Planks Panel
+	DisplayName: Workshop Panel
 	Tooltip: ""
 }
 
@@ -4143,12 +4143,12 @@ EternalMonolith: {
 }
 
 PlanksPanelWallItem: {
-	DisplayName: Living Wood Planks Panel Wall
+	DisplayName: Workshop Panel Wall
 	Tooltip: ""
 }
 
 Planks: {
-	DisplayName: Living Wood Planks
+	DisplayName: Workshop Planks
 	Tooltip: "'Mass-produced for machine use'"
 }
 
@@ -4168,7 +4168,7 @@ AcornPile: {
 }
 
 PlanksWall: {
-	DisplayName: Living Wood Planks Wall
+	DisplayName: Workshop Planks Wall
 	Tooltip: ""
 }
 
@@ -4213,7 +4213,7 @@ TrojanSquirrelTrophy: {
 }
 
 PlanksFence: {
-	DisplayName: Living Wood Planks Fence
+	DisplayName: Workshop Fence
 	Tooltip: ""
 }
 
@@ -4223,12 +4223,12 @@ FlonxMountItem: {
 }
 
 PlanksPanelFence: {
-	DisplayName: Living Wood Planks Panel Fence
+	DisplayName: Workshop Panel Fence
 	Tooltip: ""
 }
 
 PlanksBeam: {
-	DisplayName: Living Wood Planks Beam
+	DisplayName: Workshop Beam
 	Tooltip: ""
 }
 
@@ -4284,7 +4284,7 @@ VagrantSoulBanner: {
 }
 
 PlanksSwitch: {
-	DisplayName: Living Wood Planks Switch
+	DisplayName: Workshop Switch
 	Tooltip: <right> when placed to signal
 }
 

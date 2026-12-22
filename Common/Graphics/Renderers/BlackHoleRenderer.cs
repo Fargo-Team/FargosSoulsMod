@@ -61,7 +61,7 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
         }
         #endregion
 
-        public static bool IsActive => blackHoles.Count > 0;
+        public static bool IsActive => Lighting.UsingNewLighting && blackHoles.Count > 0;
 
         public static RenderTarget2D BlackHoleTarget;
         public static RenderTarget2D OverHoleTarget;

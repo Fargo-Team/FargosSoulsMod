@@ -964,8 +964,9 @@ namespace FargowiltasSouls
                                             t.ClearTile();
                                         }
                                     }
+                                    Main.chest[Chest.FindChest(i, j)] = null;
                                 }
-                                Main.chest[Chest.FindChest(i, j)] = null;
+                                
                             }
                             else
                             {
@@ -980,8 +981,9 @@ namespace FargowiltasSouls
                                             t.ClearTile();
                                         }
                                     }
+                                    Main.chest[Chest.FindChest(i, j)] = null;
                                 }
-                                Main.chest[Chest.FindChest(i, j)] = null;
+                                
                             }
                         }
                         break;

@@ -228,6 +228,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinIn
         public override void SetStaticDefaults()
         {
             NPCID.Sets.ImmuneToAllBuffs[Type] = true;
+            NPCID.Sets.DoesntDespawnToInactivityAndCountsNPCSlots[Type] = true;
             NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
             base.SetStaticDefaults();
         }

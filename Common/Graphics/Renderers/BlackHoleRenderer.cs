@@ -44,6 +44,8 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
             DrawToTarget(spriteBatch);
 
             spriteBatch.End();
+
+            graphicDevice.SetRenderTarget(null);
         }
 
         private static void DrawToTarget(SpriteBatch spriteBatch)
@@ -137,6 +139,8 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
             if (!IsActive)
                 return;
 
+            
+
             var graphicDevice = Main.instance.GraphicsDevice;
             var spriteBatch = Main.spriteBatch;
 
@@ -146,6 +150,8 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
             spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Opaque, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
             DrawNPCToTarget();
             spriteBatch.End();
+
+            graphicDevice.SetRenderTarget(null);
         }
 
         private void DrawNPCToTarget()
@@ -155,7 +161,8 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
             {
                 if (npc.type != ModContent.NPCType<CosmosChampion>())
                     continue;
-                Color drawColor = Lighting.GetColor(npc.Center.ToTileCoordinates());
+                Point coords = npc.Center.ToTileCoordinates();
+                Color drawColor = Lighting.GetColorClamped(coords.X, coords.Y, Color.White);
                 (npc.ModNPC as CosmosChampion)?.PreDraw(spriteBatch, Main.screenPosition, drawColor);
             }
         }

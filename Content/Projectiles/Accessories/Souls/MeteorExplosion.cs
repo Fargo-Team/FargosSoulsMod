@@ -59,6 +59,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         {
             target.AddBuff(BuffID.OnFire3, 180);
         }
+        public override bool? CanCutTiles() => false;
         public override bool PreDraw(ref Color lightColor)
         {
             FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);

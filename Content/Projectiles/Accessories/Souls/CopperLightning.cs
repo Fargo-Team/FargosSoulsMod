@@ -67,7 +67,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                 d.velocity -= Projectile.velocity / 5;
             }
         }
-
+        public override bool? CanCutTiles() => false;
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             if (Projectile.damage > spawnedDamage / 5)

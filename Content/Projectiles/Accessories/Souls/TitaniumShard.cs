@@ -21,6 +21,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.CloneDefaults(ProjectileID.TitaniumStormShard);
             Projectile.DamageType = DamageClass.Melee;
         }
+        public override bool? CanCutTiles() => false;
 
         public override void AI()
         {

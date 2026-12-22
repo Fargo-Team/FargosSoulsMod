@@ -30,6 +30,8 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.localNPCHitCooldown = -1;
         }
 
+        public override bool? CanCutTiles() => false;
+
         public override void AI()
         {
             if (!Projectile.tileCollide && !Collision.SolidTiles(Projectile.position, Projectile.width, Projectile.height))

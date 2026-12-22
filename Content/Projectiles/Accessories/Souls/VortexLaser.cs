@@ -39,6 +39,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         {
             behindProjectiles.Add(index);
         }
+        public override bool? CanCutTiles() => false;
 
         public override void AI()
         {

@@ -89,6 +89,8 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
 
         public override bool? CanHitNPC(NPC target) => Projectile.ai[2] == 1 ? false : base.CanHitNPC(target);
 
+        public override bool? CanCutTiles() => false;
+
         public override bool PreDraw(ref Color lightColor)
         {
             Vector2 drawpos = Projectile.Center;

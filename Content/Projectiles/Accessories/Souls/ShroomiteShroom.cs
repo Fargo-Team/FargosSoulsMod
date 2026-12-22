@@ -91,5 +91,6 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             return false;
         }
         public override bool? CanDamage() => Projectile.Opacity >= 0.2f ? base.CanDamage() : false;
+        public override bool? CanCutTiles() => false;
     }
 }

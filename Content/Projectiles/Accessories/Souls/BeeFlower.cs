@@ -76,6 +76,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             if (!LifeFlower) BeeSwarm();
             else CactusBomb();
         }
+        public override bool? CanCutTiles() => false;
         public override void OnKill(int timeLeft)
         {
             SoundEngine.PlaySound(SoundID.NPCDeath9, Projectile.Center);

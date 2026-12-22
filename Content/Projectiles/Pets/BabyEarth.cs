@@ -2,7 +2,6 @@
 using Daybreak.Common.Rendering;
 using FargowiltasSouls.Content.Buffs.Pets;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using System;
 using Terraria;
 using Terraria.GameContent;
@@ -15,22 +14,11 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
     {
         public override string Texture => FargoTexture.Content.Projectiles.Pets.BabyEarth.KEY;
 
-        private static Asset<Texture2D> Hands;
-        private static Asset<Texture2D> Glow;
-        private static Asset<Texture2D> HandsGlow;
-
         public override void SetStaticDefaults()
         {
             Main.projPet[Type] = true;
             Main.projFrames[Type] = 4;
             ProjectileID.Sets.CharacterPreviewAnimations[Type] = ProjectileID.Sets.SimpleLoop(0, 4, 5).WithOffset(new(-20, -5)).WithCode(CustomPreviewAnimation);
-
-            if (!Main.dedServ)
-            {
-                Glow = ModContent.Request<Texture2D>(Texture + "_Glow");
-                Hands = ModContent.Request<Texture2D>(Texture + "_Hands");
-                HandsGlow = ModContent.Request<Texture2D>(Texture + "_Hands_Glow");
-            }
         }
 
         private void CustomPreviewAnimation(Projectile proj, bool walking)
@@ -76,19 +64,26 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
             float glowOpacity = 1.25f;
             Color glowColor = Projectile.GetAlpha(Color.White) * glowOpacity;
 
+            var glow = FargoTexture.Content.Projectiles.Pets.BabyEarth_Glow.Asset.Value;
+            var hands = FargoTexture.Content.Projectiles.Pets.BabyEarth_Hands.Asset.Value;
+            var handsGlow = FargoTexture.Content.Projectiles.Pets.BabyEarth_Hands_Glow.Asset.Value;
+
             Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, frame, color, Projectile.rotation, origin, Projectile.scale, effects, 0);
 
-            Vector2 handsOrigin = Hands.Value.Size() / 2;
-            Main.EntitySpriteDraw(Hands.Value, HandsPos - Main.screenPosition, null, color, Projectile.rotation, handsOrigin, Projectile.scale, effects, 0);
+            Vector2 handsOrigin = hands.Size() / 2;
+            Main.EntitySpriteDraw(hands, HandsPos - Main.screenPosition, null, color, Projectile.rotation, handsOrigin, Projectile.scale, effects, 0);
 
-            using (spriteBatch.Scope())
+            if (!Projectile.isAPreviewDummy)
             {
-                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+                using (spriteBatch.Scope())
+                {
+                    spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
 
-                Main.EntitySpriteDraw(Glow.Value, Projectile.Center - Main.screenPosition, frame, glowColor, Projectile.rotation, origin, Projectile.scale, effects, 0);
-                Main.EntitySpriteDraw(HandsGlow.Value, HandsPos - Main.screenPosition, null, glowColor, Projectile.rotation, handsOrigin, Projectile.scale, effects, 0);
+                    Main.EntitySpriteDraw(glow, Projectile.Center - Main.screenPosition, frame, glowColor, Projectile.rotation, origin, Projectile.scale, effects, 0);
+                    Main.EntitySpriteDraw(handsGlow, HandsPos - Main.screenPosition, null, glowColor, Projectile.rotation, handsOrigin, Projectile.scale, effects, 0);
 
-                spriteBatch.End();
+                    spriteBatch.End();
+                }
             }
             return false;
         }

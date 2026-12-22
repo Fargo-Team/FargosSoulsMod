@@ -2,7 +2,6 @@
 using Daybreak.Common.Rendering;
 using FargowiltasSouls.Content.Buffs.Pets;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using System;
 using Terraria;
 using Terraria.GameContent;
@@ -15,18 +14,11 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
     {
         public override string Texture => FargoTexture.Content.Projectiles.Pets.Eridinis.KEY;
 
-        private static Asset<Texture2D> Glow;
-
         public override void SetStaticDefaults()
         {
             Main.projPet[Type] = true;
             Main.projFrames[Type] = 5;
             ProjectileID.Sets.CharacterPreviewAnimations[Type] = ProjectileID.Sets.SimpleLoop(0, 4, 8).WithOffset(new(-20, -4));
-
-            if (!Main.dedServ)
-            {
-                Glow = ModContent.Request<Texture2D>(Texture + "_Glow");
-            }
         }
 
         public override void SetDefaults()
@@ -53,13 +45,17 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
 
             Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, frame, color, Projectile.rotation, origin, Projectile.scale, effects, 0);
 
-            using (spriteBatch.Scope())
+            if (!Projectile.isAPreviewDummy)
             {
-                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+                using (spriteBatch.Scope())
+                {
+                    spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.Transform);
 
-                Main.EntitySpriteDraw(Glow.Value, Projectile.Center - Main.screenPosition, frame, Projectile.GetAlpha(Color.White), Projectile.rotation, origin, Projectile.scale, effects, 0);
+                    var glow = FargoTexture.Content.Projectiles.Pets.Eridinis_Glow.Asset.Value;
+                    Main.EntitySpriteDraw(glow, Projectile.Center - Main.screenPosition, frame, Projectile.GetAlpha(Color.White), Projectile.rotation, origin, Projectile.scale, effects, 0);
 
-                spriteBatch.End();
+                    spriteBatch.End();
+                }
             }
             return false;
         }

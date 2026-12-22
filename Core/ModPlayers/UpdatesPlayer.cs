@@ -43,7 +43,6 @@ namespace FargowiltasSouls.Core.ModPlayers
     {
         public override void PreUpdate()
         {
-            ChatHelper.BroadcastChatMessage(NetworkText.FromLiteral(SquirrelWorkshopGenSystem.SquirrelWorkshopRooms.Count.ToString() + " " + Main.netMode.ToString()), Color.White);
             Toggler.TryLoad();
 
             if (WorldSavingSystem.MatthewCanSpawn && !WorldSavingSystem.DownedMatthew)

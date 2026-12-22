@@ -1,12 +1,12 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles.Emitters;
-using FargowiltasSouls.Common.Utilities;
-using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
-using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
+using FargowiltasSouls.Content.Projectiles.Weapons.ChallengerItems;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -16,9 +16,6 @@ namespace FargowiltasSouls.Content.Patreon.Potato
 {
     public class RazorBlade : ModProjectile
     {
-        private Vector2 mousePos;
-        private int syncTimer;
-
         int MaxDistance = 100;
         public bool Retreating => Projectile.ai[0] == 2 && MathF.Abs(Projectile.velocity.ToRotation() - Projectile.DirectionTo(Main.player[Projectile.owner].Center).ToRotation()) % MathF.Tau < MathF.PI;
         public static readonly SoundStyle RazorContainerTink = new("FargowiltasSouls/Assets/Sounds/Accessories/RazorTink") { PitchVariance = 0.25f };
@@ -32,12 +29,14 @@ namespace FargowiltasSouls.Content.Patreon.Potato
                 ProjectileID.Arkhalis,
                 ProjectileID.Terragrim,
                 ModContent.ProjectileType<SlimeKingSlasherProj>(),
-                ModContent.ProjectileType<EyeleashFlail>()
+                ModContent.ProjectileType<EyeleashFlail>(),
+                ModContent.ProjectileType<TreeChainsawProj>(),
             ];
             CanLaunchByAIStyle = [
                 ProjAIStyleID.Spear,
                 ProjAIStyleID.ShortSword,
-                ProjAIStyleID.Flail
+                ProjAIStyleID.Flail,
+                ProjAIStyleID.Drill
             ];
         }
         public override void SetDefaults()
@@ -48,30 +47,13 @@ namespace FargowiltasSouls.Content.Patreon.Potato
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Melee;
             Projectile.ignoreWater = true;
-            Projectile.timeLeft = 20; //
+            Projectile.timeLeft = 20; 
             Projectile.penetrate = -1;
             Projectile.FargoSouls().CanSplit = false;
             Projectile.tileCollide = true;
 
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 25;
-        }
-
-
-        public override void SendExtraAI(BinaryWriter writer)
-        {
-            writer.Write(mousePos.X);
-            writer.Write(mousePos.Y);
-        }
-        public override void ReceiveExtraAI(BinaryReader reader)
-        {
-            Vector2 buffer;
-            buffer.X = reader.ReadSingle();
-            buffer.Y = reader.ReadSingle();
-            if (Projectile.owner != Main.myPlayer)
-            {
-                mousePos = buffer;
-            }
         }
 
         public override void AI()
@@ -97,7 +79,7 @@ namespace FargowiltasSouls.Content.Patreon.Potato
 
             foreach (Projectile p in Main.ActiveProjectiles)
             {
-                if (p.Distance(Projectile.Center) < 100 && (CanLaunchByType.Contains(p.type) || CanLaunchByAIStyle.Contains(p.aiStyle)))
+                if (p.Colliding(p.Hitbox, Projectile.Hitbox) && (CanLaunchByType.Contains(p.type) || CanLaunchByAIStyle.Contains(p.aiStyle)))
                 {
                     Launch(player, Projectile);
                 }
@@ -115,19 +97,8 @@ namespace FargowiltasSouls.Content.Patreon.Potato
                     if (Projectile.Distance(player.Center) > MaxDistance * 1.5f)
                         Projectile.ai[0] = 2;
 
-                    if (player.whoAmI == Main.myPlayer)
-                    {
-                        mousePos = Main.MouseWorld;
-
-                        if (++syncTimer > 20)
-                        {
-                            syncTimer = 0;
-                            Projectile.netUpdate = true;
-                        }
-                    }
-
-                    float distance = MathF.Min(MaxDistance, player.Distance(mousePos));
-                    Vector2 angle = Vector2.Normalize(mousePos - player.Center);
+                    float distance = MathF.Min(MaxDistance, player.Distance(player.FargoSouls().GetLocalMousePosition()));
+                    Vector2 angle = Vector2.Normalize(player.FargoSouls().GetLocalMousePosition() - player.Center);
                     Vector2 desiredPos = player.Center + (angle * distance);
                     Vector2 desiredVel = (desiredPos - Projectile.Center);
                     Projectile.velocity = Vector2.Lerp(Projectile.velocity, desiredVel, 0.08f);

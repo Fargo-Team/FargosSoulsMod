@@ -118,7 +118,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
                     Mod mod = FargowiltasSouls.Instance;
                     CoffinArena.StructureSize = StructureHelper.API.Generator.GetStructureDimensions(arenaPath, mod);
                 }
-                Vector2 mouse = Main.MouseWorld;
+                Vector2 mouse = player.FargoSouls().GetLocalMousePosition();
                 mouse.Y = MathF.Floor(mouse.Y / 16) * 16;
                 InstaVisual.DrawOrigin drawOrigin = InstaVisual.DrawOrigin.Top;
                 InstaVisual.DrawInstaVisual(player, mouse, CoffinArena.StructureSize.ToVector2(), drawOrigin);
@@ -126,7 +126,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
         }
         public override bool? UseItem(Player player)
         {
-            Point topCenter = Main.MouseWorld.ToTileCoordinates();
+            Point topCenter = player.FargoSouls().GetLocalMousePosition().ToTileCoordinates();
             CoffinArena.Place(topCenter);
             CoffinArena.PlaceOpening(topCenter);
             return true;

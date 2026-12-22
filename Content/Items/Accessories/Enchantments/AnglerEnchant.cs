@@ -43,6 +43,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
             //glowing fishing bobber
             player.accFishingBobber = true;
+            if (!hideVisual)
+                player.overrideFishingBobber = 987;
+        }
+
+        public override void UpdateVanity(Player player)
+        {
             player.overrideFishingBobber = 987;
         }
 

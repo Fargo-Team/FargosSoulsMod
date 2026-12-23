@@ -53,7 +53,17 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
 
             //glowing fishing bobber
             player.accFishingBobber = true;
-            player.overrideFishingBobber = 987;
+            if (!hideVisual)
+            {
+                player.overrideFishingBobber = 987; //still makes it glow
+                player.FargoSouls().OverrideFishingBobber = ModContent.ItemType<AnglerEnchant>();
+            }
+        }
+
+        public override void UpdateVanity(Player player)
+        {
+            player.overrideFishingBobber = 987; //still makes it glow
+            player.FargoSouls().OverrideFishingBobber = ModContent.ItemType<AnglerEnchant>();
         }
 
         public override void AddRecipes()

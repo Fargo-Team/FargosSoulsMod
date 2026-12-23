@@ -44,9 +44,9 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
             Timer += 1; //TODO: refactor timer and shoot conditionals so that this can work with attack speed
 
             //weird vanilla thing used by cbc which allows it to turn in place
-            Vector2 directionToMouse = Main.screenPosition + player.FargoSouls().GetLocalMousePosition() - pcenter;
+            Vector2 directionToMouse = player.FargoSouls().GetLocalMousePosition() - pcenter;
             if (player.gravDir == -1f)
-                directionToMouse.Y = Main.screenHeight - player.FargoSouls().GetLocalMousePosition().Y + Main.screenPosition.Y - pcenter.Y;
+                directionToMouse.Y = player.FargoSouls().GetLocalMousePosition().Y - pcenter.Y;
             directionToMouse.Normalize();
             if (float.IsNaN(directionToMouse.X) || float.IsNaN(directionToMouse.Y))
                 directionToMouse = -Vector2.UnitY;

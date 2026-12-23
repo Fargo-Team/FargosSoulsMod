@@ -14,7 +14,6 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Crimson
         private int hitcooldown = 0;
         public override void AI(NPC npc)
         {
-            base.AI(npc);
             if (npc.HasPlayerTarget)
                 SpitTimer--;
             if (hitcooldown > 0)

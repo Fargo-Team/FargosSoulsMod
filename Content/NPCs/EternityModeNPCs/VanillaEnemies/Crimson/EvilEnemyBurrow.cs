@@ -48,12 +48,14 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Crimson
         {
             binaryWriter.Write(Burrow);
             binaryWriter.Write(Timer);
+            binaryWriter.Write(npc.dontTakeDamage);
             base.SendExtraAI(npc, bitWriter, binaryWriter);
         }
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
         {
             Burrow = binaryReader.ReadBoolean();
             Timer = binaryReader.ReadInt32();
+            npc.dontTakeDamage = binaryReader.ReadBoolean();
             base.ReceiveExtraAI(npc, bitReader, binaryReader);
         }
         private static ParticlePool<EvilGibParticle> particlePool = new(25, () => new EvilGibParticle());
@@ -170,9 +172,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Crimson
                         npc.damage = npc.defDamage;
                         npc.Opacity = 1;
                         Timer = 0;
-                        npc.netUpdate = true;
                         Burrow = false;
                         npc.dontTakeDamage = false;
+                        npc.netUpdate = true;
                     }
                     else
                     {

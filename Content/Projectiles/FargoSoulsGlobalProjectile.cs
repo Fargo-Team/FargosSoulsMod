@@ -1086,7 +1086,7 @@ namespace FargowiltasSouls.Content.Projectiles
                     int bobby = Main.player[projectile.owner].FargoSouls().OverrideFishingBobber;
                     if ((bobby > 0 || projectile.FargoSouls().LivingBobber) && !(projectile.ai[0] == 1 && projectile.ai[1] > 0))
                     {
-                        Texture2D texture = bobby == ModContent.ItemType<TrawlerSoul>() ? FargoTexture.Content.Items.Accessories.Souls.TrawlerSoulBobber.Asset.Value : bobby == ModContent.ItemType<AnglerEnchant>() ? FargoTexture.Content.Items.Accessories.Enchantments.AnglerBobber.Asset.Value : TextureAssets.Projectile[projectile.type].Value;
+                        Texture2D texture = bobby == ModContent.ItemType<TrawlerSoul>() ? FargoTexture.Content.Items.Accessories.Souls.TrawlerSoulBobber.Asset.Value : bobby == ModContent.ItemType<CaptainEnchant>() ? FargoTexture.Content.Items.Accessories.Enchantments.CaptainBobber.Asset.Value :  bobby == ModContent.ItemType<AnglerEnchant>() ? FargoTexture.Content.Items.Accessories.Enchantments.AnglerBobber.Asset.Value : TextureAssets.Projectile[projectile.type].Value;
                         if (projectile.FargoSouls().LivingBobber) 
                             texture = FargoTexture.Content.SquirrelWorkshop.Items.LivingWoodBobber.Asset.Value;
                         FargoSoulsUtil.GenericProjectileDraw(projectile, lightColor, texture, projectile.Center + new Vector2(texture.Width / 2, texture.Height / 6));

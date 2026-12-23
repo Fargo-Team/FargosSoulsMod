@@ -56,14 +56,14 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             if (!hideVisual)
             {
                 player.overrideFishingBobber = 987; //still makes it glow
-                player.FargoSouls().OverrideFishingBobber = ModContent.ItemType<AnglerEnchant>();
+                player.FargoSouls().OverrideFishingBobber = ModContent.ItemType<CaptainEnchant>();
             }
         }
 
         public override void UpdateVanity(Player player)
         {
             player.overrideFishingBobber = 987; //still makes it glow
-            player.FargoSouls().OverrideFishingBobber = ModContent.ItemType<AnglerEnchant>();
+            player.FargoSouls().OverrideFishingBobber = ModContent.ItemType<CaptainEnchant>();
         }
 
         public override void AddRecipes()

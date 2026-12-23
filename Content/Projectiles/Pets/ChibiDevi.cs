@@ -164,50 +164,50 @@ namespace FargowiltasSouls.Content.Projectiles.Pets
                     Movement(effectiveTarget, accel, 16f + Main.player[Projectile.owner].velocity.Length() / 2f);
                 }
 
-                if (oldMouse == effectiveTarget)
-                {
-                    Projectile.ai[1]++;
-                    if (Projectile.ai[1] > 600)
-                    {
-                        bool okToRest = !Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height);
+                //if (oldMouse == effectiveTarget)
+                //{
+                //    Projectile.ai[1]++;
+                //    if (Projectile.ai[1] > 600)
+                //    {
+                //        bool okToRest = !Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height);
 
-                        if (okToRest)
-                        {
-                            okToRest = false;
+                //        if (okToRest)
+                //        {
+                //            okToRest = false;
 
-                            Vector2 targetPos = new(Projectile.Center.X, Projectile.position.Y + Projectile.height);
-                            for (int i = 0; i < 10; i++) //collision check below self
-                            {
-                                targetPos.Y += 16;
-                                Tile tile = Framing.GetTileSafely(targetPos); //if solid, ok
-                                if (tile.HasUnactuatedTile && Main.tileSolid[tile.TileType])
-                                {
-                                    okToRest = true;
-                                    break;
-                                }
-                            }
-                        }
+                //            Vector2 targetPos = new(Projectile.Center.X, Projectile.position.Y + Projectile.height);
+                //            for (int i = 0; i < 10; i++) //collision check below self
+                //            {
+                //                targetPos.Y += 16;
+                //                Tile tile = Framing.GetTileSafely(targetPos); //if solid, ok
+                //                if (tile.HasUnactuatedTile && Main.tileSolid[tile.TileType])
+                //                {
+                //                    okToRest = true;
+                //                    break;
+                //                }
+                //            }
+                //        }
 
-                        if (okToRest) //not in solid tiles, but found tiles within a short distance below
-                        {
-                            Projectile.ai[0] = 1;
-                            Projectile.ai[1] = 0;
+                //        if (okToRest) //not in solid tiles, but found tiles within a short distance below
+                //        {
+                //            Projectile.ai[0] = 1;
+                //            Projectile.ai[1] = 0;
 
-                            TryTalkWithCD(TalkType.Sleep, ShortCD);
+                //            TryTalkWithCD(TalkType.Sleep, ShortCD);
 
-                            Projectile.netUpdate = true;
-                        }
-                        else //try again in a bit
-                        {
-                            Projectile.ai[1] = 540;
-                        }
-                    }
-                }
-                else
-                {
-                    Projectile.ai[1] = 0;
-                    oldMouse = target;
-                }
+                //            Projectile.netUpdate = true;
+                //        }
+                //        else //try again in a bit
+                //        {
+                //            Projectile.ai[1] = 540;
+                //        }
+                //    }
+                //}
+                //else
+                //{
+                //    Projectile.ai[1] = 0;
+                //    oldMouse = target;
+                //}
 
                 if (++Projectile.frameCounter > 8)
                 {

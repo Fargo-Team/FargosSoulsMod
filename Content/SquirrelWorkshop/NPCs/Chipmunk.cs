@@ -75,7 +75,7 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.NPCs
             if (SquirrelWorkshopBiome.InBiome(spawnInfo.Player) || SquirrelWorkshopBiome.NPCInBiome(spawnPosition))
                 return 0.34f;
 
-            List<int> walls = [WallID.LivingWoodUnsafe, WallID.LivingWood];
+            List<int> walls = [WallID.LivingWoodUnsafe];
             int playerWall = Main.tile[spawnInfo.PlayerFloorX, spawnInfo.PlayerFloorY - 1].WallType;
             int spawnWall = Main.tile[spawnInfo.SpawnTileX, spawnInfo.SpawnTileY - 1].WallType;
             if (walls.Contains(playerWall) || walls.Contains(spawnWall))

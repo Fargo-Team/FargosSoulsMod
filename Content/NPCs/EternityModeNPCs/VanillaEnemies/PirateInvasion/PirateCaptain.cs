@@ -11,6 +11,7 @@ using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
@@ -105,8 +106,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
             if (npc.ai[0] == 0)
             {
                 npc.active = false;
-            } else
-            NPC.NewNPC(npc.GetSource_FromAI(), (int)npc.Center.X, (int)npc.Center.Y, NPCID.Parrot, ai0:npc.whoAmI, ai1:1);
+            }
+            else
+                NPC.NewNPC(npc.GetSource_FromAI(), (int)npc.Center.X, (int)npc.Center.Y, NPCID.Parrot, ai0:npc.whoAmI, ai1:1);
             npc.ai[0] = 0;
             npc.netUpdate = true;
             base.OnSpawn(npc, source);

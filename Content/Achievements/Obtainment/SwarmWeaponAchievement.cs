@@ -35,6 +35,7 @@ namespace FargowiltasSouls.Content.Achievements.Obtainment
                 ModContent.ItemType<TheBigSting>(),
                 ModContent.ItemType<TheDestroyer>(),
                 ModContent.ItemType<UmbraRegalia>(),
+                ModContent.ItemType<TwilightTome>()
                 ]);
         }
 

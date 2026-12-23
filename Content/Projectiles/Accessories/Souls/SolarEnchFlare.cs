@@ -18,6 +18,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         public override string Texture => FargoSoulsUtil.EmptyTexture;
 
         public override Color? GetAlpha(Color lightColor) => lightColor * Projectile.Opacity;
+        public override bool? CanCutTiles() => false;
 
         ref float Timer => ref Projectile.ai[0];
 

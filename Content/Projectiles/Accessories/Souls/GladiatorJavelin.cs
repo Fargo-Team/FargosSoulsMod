@@ -32,6 +32,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         {
             Projectile.ArmorPenetration += 5;
         }
+        public override bool? CanCutTiles() => false;
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D texture2D13 = TextureAssets.Projectile[Projectile.type].Value;

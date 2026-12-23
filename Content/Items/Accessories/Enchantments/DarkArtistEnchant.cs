@@ -27,9 +27,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 foreach (int force in localSoulsPlayer.ApprenticeForceList)
                 {
                     ModItem forceItem = ContentSamples.ItemsByType[force].ModItem;
-                    if (forceItem is SpiritForce) //different tooltip for changed homing behavior
-                        tooltips.Add(new TooltipLine(forceItem.Mod, "apprenticeforce", $"[i:{forceItem.Item.type}]: {Language.GetTextValue($"Mods.FargowiltasSouls.Items.{forceItem.Name}.DarkArtistEffect")}"));
-                    else tooltips.Add(new TooltipLine(forceItem.Mod, "apprenticeforce", $"[i:{forceItem.Item.type}]: {Language.GetTextValue($"Mods.FargowiltasSouls.Items.{forceItem.Name}.ApprenticeEffect")}"));
+                    if (forceItem != null)
+                    {
+                        if (forceItem is SpiritForce) //different tooltip for changed homing behavior
+                            tooltips.Add(new TooltipLine(forceItem.Mod, "apprenticeforce", $"[i:{forceItem.Item.type}]: {Language.GetTextValue($"Mods.FargowiltasSouls.Items.{forceItem.Name}.DarkArtistEffect")}"));
+                        else tooltips.Add(new TooltipLine(forceItem.Mod, "apprenticeforce", $"[i:{forceItem.Item.type}]: {Language.GetTextValue($"Mods.FargowiltasSouls.Items.{forceItem.Name}.ApprenticeEffect")}"));
+                    }
                 }
             }
         }

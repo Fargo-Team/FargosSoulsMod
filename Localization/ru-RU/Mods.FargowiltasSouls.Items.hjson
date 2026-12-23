@@ -3945,7 +3945,7 @@ TungstenSkewer: {
 }
 
 PlanksPlatform: {
-	DisplayName: Платформа из живых досок
+	DisplayName: Платформа из мастерских досок
 	Tooltip: ""
 }
 
@@ -3992,97 +3992,97 @@ DesertEagle: {
 CycleStyle: Нажмите Вверх/Вниз, чтобы переключить стиль размещения
 
 PlanksTable: {
-	DisplayName: Стол из живых досок
+	DisplayName: Стол из мастерских досок
 	Tooltip: "{$CycleStyle}"
 }
 
 PlanksBookcase: {
-	DisplayName: Книжный шкаф из живых досок
+	DisplayName: Книжный шкаф из мастерских досок
 	Tooltip: "{$CycleStyle}"
 }
 
 PlanksChair: {
-	DisplayName: Стул из живых досок
+	DisplayName: Стул из мастерских досок
 	Tooltip: ""
 }
 
 PlanksDresser: {
-	DisplayName: Комод из живых досок
+	DisplayName: Комод из мастерских досок
 	Tooltip: ""
 }
 
 PlanksPiano: {
-	DisplayName: Пианино из живых досок
+	DisplayName: Пианино из мастерских досок
 	Tooltip: ""
 }
 
 PlanksSink: {
-	DisplayName: Раковина из живых досок
+	DisplayName: Раковина из мастерских досок
 	Tooltip: ""
 }
 
 PlanksSofa: {
-	DisplayName: Диван из живых досок
+	DisplayName: Диван из мастерских досок
 	Tooltip: "{$CycleStyle}"
 }
 
 PlanksWorkbench: {
-	DisplayName: Верстак из живых досок
+	DisplayName: Верстак из мастерских досок
 	Tooltip: ""
 }
 
 PlanksLamp: {
-	DisplayName: Лампа из живых досок
+	DisplayName: Лампа из мастерских досок
 	Tooltip: ""
 }
 
 PlanksLantern: {
-	DisplayName: Светильник из живых досок
+	DisplayName: Светильник из мастерских досок
 	Tooltip: ""
 }
 
 PlanksBathtub: {
-	DisplayName: Ванна из живых досок
+	DisplayName: Ванна из мастерских досок
 	Tooltip: "{$CycleStyle}"
 }
 
 PlanksCandelabra: {
-	DisplayName: Канделябр из живых досок
+	DisplayName: Канделябр из мастерских досок
 	Tooltip: ""
 }
 
 PlanksCandle: {
-	DisplayName: Свеча из живых досок
+	DisplayName: Свеча из мастерских досок
 	Tooltip: ""
 }
 
 PlanksChest: {
-	DisplayName: Сундук из живых досок
+	DisplayName: Сундук из мастерских досок
 	Tooltip: ""
 }
 
 PlanksClock: {
-	DisplayName: Напольные часы из живых досок
+	DisplayName: Напольные часы из мастерских досок
 	Tooltip: "{$CycleStyle}"
 }
 
 PlanksDoor: {
-	DisplayName: Дверь из живых досок
+	DisplayName: Дверь из мастерских досок
 	Tooltip: ""
 }
 
 PlanksToilet: {
-	DisplayName: Унитаз из живых досок
+	DisplayName: Унитаз из мастерских досок
 	Tooltip: ""
 }
 
 PlanksBed: {
-	DisplayName: Кровать из живых досок
+	DisplayName: Кровать из мастерских досок
 	Tooltip: "{$CycleStyle}"
 }
 
 PlanksChandelier: {
-	DisplayName: Потолочный вентилятор из живых досок
+	DisplayName: Потолочный вентилятор из мастерских досок
 	Tooltip: ""
 }
 
@@ -4124,7 +4124,7 @@ DeviQuestToggle: {
 }
 
 PlanksPanel: {
-	DisplayName: Панель из живых досок
+	DisplayName: Панель из мастерских досок
 	Tooltip: ""
 }
 
@@ -4178,12 +4178,12 @@ EternalMonolith: {
 }
 
 PlanksPanelWallItem: {
-	DisplayName: Панельная стена из живых досок
+	DisplayName: Панельная стена из мастерских досок
 	Tooltip: ""
 }
 
 Planks: {
-	DisplayName: Живые доски
+	DisplayName: Мастерские доски
 	Tooltip: «Массово изготавливаются для машинного производства»
 }
 
@@ -4203,7 +4203,7 @@ AcornPile: {
 }
 
 PlanksWall: {
-	DisplayName: Стена из живых досок
+	DisplayName: Стена из мастерских досок
 	Tooltip: ""
 }
 
@@ -4248,7 +4248,7 @@ TrojanSquirrelTrophy: {
 }
 
 PlanksFence: {
-	DisplayName: Забор из живых досок
+	DisplayName: Забор из мастерских досок
 	Tooltip: ""
 }
 
@@ -4258,12 +4258,12 @@ FlonxMountItem: {
 }
 
 PlanksPanelFence: {
-	DisplayName: Панельный забор из живых досок
+	DisplayName: Панельный забор из мастерских досок
 	Tooltip: ""
 }
 
 PlanksBeam: {
-	DisplayName: Балка из живых досок
+	DisplayName: Балка из мастерских досок
 	Tooltip: ""
 }
 
@@ -4319,7 +4319,7 @@ VagrantSoulBanner: {
 }
 
 PlanksSwitch: {
-	DisplayName: Выключатель из живых досок
+	DisplayName: Выключатель из мастерских досок
 	Tooltip: Нажмите <right> по установленному, чтобы подать сигнал
 }
 

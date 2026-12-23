@@ -158,7 +158,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.ReceiveExtraAI(npc, bitReader, binaryReader);
 
-            VulnerabilityState = (ClassState)binaryReader.ReadInt32();
+            VulnerabilityState = (ClassState)binaryReader.ReadByte();
             AttackMemory = binaryReader.ReadInt32();
             VulnerabilityTimer = binaryReader.ReadSingle();
             AttackTimer = binaryReader.ReadSingle();

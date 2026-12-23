@@ -71,7 +71,7 @@ namespace FargowiltasSouls.Content.Items.Misc
                         if (cap++ > 6)
                             break;
                         SoundEngine.PlaySound(SoundID.DD2_LightningAuraZap, Projectile.Center);
-                        if (FargoSoulsUtil.HostCheck)
+                        if (Main.myPlayer == Projectile.owner)
                         {
                             int dmg = (int)(22 * player.ActualClassDamage(DamageClass.Generic));
                             Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.DirectionTo(n.Center) * 20, ModContent.ProjectileType<HoneyLightning>(), dmg, 20, Projectile.owner, n.whoAmI);
@@ -83,7 +83,7 @@ namespace FargowiltasSouls.Content.Items.Misc
                     else SoundEngine.PlaySound(SoundID.Item86, Projectile.Center);
                 }
 
-                if (FargoSoulsUtil.HostCheck && ShockTimer < 0)
+                if (Main.myPlayer == Projectile.owner && ShockTimer < 0)
                     player.AddBuff(BuffID.Honey, 241);
             }
         }

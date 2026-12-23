@@ -66,21 +66,18 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
                 Projectile.Kill();
             Vector2 pcenter = player.RotatedRelativePoint(player.MountedCenter, true);
 
-            if (Main.myPlayer == Projectile.owner)
-            {
-                Projectile.direction = player.DirectionTo(Main.MouseWorld).X.NonZeroSign();
-                Projectile.velocity = pcenter.DirectionTo(Main.MouseWorld);
-                Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.Pi;
-                Vector2 position = Projectile.Center + new Vector2(80, player.direction > 0 ? 34 : -34).RotatedBy(Projectile.rotation);
-                Projectile.velocity = position.DirectionTo(Main.MouseWorld);
-                player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, Projectile.velocity.ToRotation() - MathHelper.PiOver2);
-            }
+            Projectile.direction = player.DirectionTo(player.FargoSouls().GetLocalMousePosition()).X.NonZeroSign();
+            Projectile.velocity = pcenter.DirectionTo(player.FargoSouls().GetLocalMousePosition());
+            Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.Pi;
+            Vector2 position = Projectile.Center + new Vector2(80, player.direction > 0 ? 34 : -34).RotatedBy(Projectile.rotation);
+            Projectile.velocity = position.DirectionTo(player.FargoSouls().GetLocalMousePosition());
+            player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, Projectile.velocity.ToRotation() - MathHelper.PiOver2);
 
             if (!player.CannotUseItems())
             {
                 player.ChangeDir(Projectile.direction);
                 Vector2 velocity = Projectile.velocity * player.HeldItem.shootSpeed;
-                Vector2 position = Projectile.Center + new Vector2(80, player.direction > 0 ? 34 : -34).RotatedBy(Projectile.rotation) + Vector2.Normalize(velocity) * Projectile.width;
+                position = Projectile.Center + new Vector2(80, player.direction > 0 ? 34 : -34).RotatedBy(Projectile.rotation) + Vector2.Normalize(velocity) * Projectile.width;
 
                 if (ReleaseState) //happens regardless of mouse click
                 {

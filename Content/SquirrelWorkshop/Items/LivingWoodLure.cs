@@ -21,7 +21,6 @@ namespace FargowiltasSouls.Content.SquirrelWorkshop.Items
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             player.FargoSouls().LivingWoodLure = true;
-            player.FargoSouls().LivingWoodBobber = true;
         }
 
     }

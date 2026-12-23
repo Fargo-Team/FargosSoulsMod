@@ -36,7 +36,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
             player.buffImmune[BuffID.CursedInferno] = true;
             player.buffImmune[BuffID.Ichor] = true;
 
-            player.AddEffect<FusedLensInstall>(Item);
+            //if (!player.FargoSouls().DubiousCircuitry)
+                player.AddEffect<FusedLensInstall>(Item);
             player.AddEffect<FusedLensStats>(Item);
         }
     }
@@ -76,7 +77,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
         public override int ToggleItemType => ModContent.ItemType<FusedLens>();
         public override void ActiveSkillJustPressed(Player player, bool stunned)
         {
-            if (stunned)
+            if (stunned || player.FargoSouls().Supercharged)
                 return;
 
             int buffType = ModContent.BuffType<TwinsInstallBuff>();

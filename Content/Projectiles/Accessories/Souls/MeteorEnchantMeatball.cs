@@ -122,6 +122,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
         {
             target.AddBuff(BuffID.OnFire3, 180);
         }
+        public override bool? CanCutTiles() => false;
         public static readonly Color OrangeColor = Color.Lerp(Color.OrangeRed, Color.Orange, 0.4f);
         public float WidthFunction(float completionRatio)
         {

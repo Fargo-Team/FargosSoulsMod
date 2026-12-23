@@ -677,7 +677,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 {
                     AttackTimer = 1;
                     NPC.netUpdate = true;
-                    SoundEngine.PlaySound(SoundID.ForceRoarPitched, NPC.Center);
+                    SoundEngine.PlaySound(SoundID.NPCDeath40 with { Pitch = -0.5f}, NPC.Center);
                 }
 
             }

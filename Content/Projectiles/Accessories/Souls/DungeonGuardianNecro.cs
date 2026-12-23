@@ -60,6 +60,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             modifiers.SourceDamage = new();
             modifiers.DisableCrit();
         }
+        public override bool? CanCutTiles() => false;
 
         public override void OnKill(int timeLeft)
         {

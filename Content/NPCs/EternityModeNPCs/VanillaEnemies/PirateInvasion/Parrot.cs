@@ -51,8 +51,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PirateIn
             NPC owner = FargoSoulsUtil.NPCExists(npc.ai[0], NPCID.PirateCaptain);
             if (owner == null)
             {
-                npc.StrikeInstantKill();
-                return false;
+                npc.dontTakeDamage = false;
+                return true;
             }
             npc.damage = 0;
             npc.dontTakeDamage = true;

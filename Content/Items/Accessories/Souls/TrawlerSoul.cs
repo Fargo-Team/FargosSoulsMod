@@ -43,6 +43,13 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             //extra lures
             modPlayer.TrawlerSoul = true;
 
+            //bobber vanity
+            if (!hideVisual)
+            {
+                player.overrideFishingBobber = 989; //still makes it glow
+                modPlayer.OverrideFishingBobber = ModContent.ItemType<TrawlerSoul>();
+            }
+
             //tackle bag
             Player.fishingSkill += 60;
             Player.sonarPotion = true;
@@ -112,6 +119,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Souls
             player.extraFall += 10;
             if (player.AddEffect<SupersonicClimbing>(item))
                 player.spikedBoots = 2;
+        }
+
+        public override void UpdateVanity(Player player)
+        {
+            player.overrideFishingBobber = 989; //still makes it glow
+            player.FargoSouls().OverrideFishingBobber = ModContent.ItemType<TrawlerSoul>();
         }
 
         public override void AddRecipes()

@@ -244,13 +244,9 @@ namespace FargowiltasSouls.Core.Reworks
                     arcMult += 0.4f * (player.itemAnimationMax - 20) / 30;
                 }
                 arcMult = MathHelper.Clamp(arcMult, 1f, 1.3f);
-                float arcStart = -110 * arcMult;
-                float arcEnd = 90 * arcMult;
+                float arcStart = -110 * arcMult * player.gravDir;
+                float arcEnd = 90 * arcMult * player.gravDir;
                 player.itemRotation = mplayer.useRotation + MathHelper.ToRadians(mplayer.useDirection == 1 ? 45 : 135) + MathHelper.ToRadians(MathHelper.Lerp(arcStart, arcEnd, mplayer.swingDirection == 1 ? lerp : 1 - lerp) * mplayer.useDirection);
-                if (player.gravDir == -1f)
-                {
-                    player.itemRotation = -player.itemRotation;
-                }
 
                 bool shooter = mplayer.shouldShoot && !EModeGlobalProjectile.FancySwings.Contains(item.shoot);
                 if (player.itemAnimation == player.itemAnimationMax && mplayer.shouldShoot && EModeGlobalProjectile.FancySwings.Contains(item.shoot)) shooter = true;
@@ -268,9 +264,16 @@ namespace FargowiltasSouls.Core.Reworks
                     SoundEngine.PlaySound(SwingSound, player.Center);
                 }
 
-                player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, player.itemRotation + MathHelper.ToRadians(-135 * mplayer.useDirection));
-                player.SetCompositeArmBack(true, Player.CompositeArmStretchAmount.Full, player.itemRotation + MathHelper.ToRadians(-135 * mplayer.useDirection));
-                player.itemLocation = player.GetFrontHandPosition(Player.CompositeArmStretchAmount.Full, player.itemRotation + MathHelper.ToRadians(-135 * mplayer.useDirection)) + new Vector2(0, player.gfxOffY);
+                player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, (player.itemRotation * player.gravDir) 
+                    + MathHelper.ToRadians(-135 * mplayer.useDirection * player.gravDir) 
+                    + MathHelper.ToRadians(player.gravDir == -1 ? 180 : 0));
+                player.SetCompositeArmBack(true, Player.CompositeArmStretchAmount.Full, (player.itemRotation * player.gravDir) 
+                    + MathHelper.ToRadians(-135 * mplayer.useDirection * player.gravDir)
+                    + MathHelper.ToRadians(player.gravDir == -1 ? 180 : 0));
+                player.itemLocation = player.GetFrontHandPosition(Player.CompositeArmStretchAmount.Full, player.itemRotation 
+                    + MathHelper.ToRadians(-135 * mplayer.useDirection * player.gravDir) 
+                    + MathHelper.ToRadians(player.gravDir == -1? mplayer.useDirection == 1 ? 45 : -45 : 0))
+                    + new Vector2(0, player.gfxOffY);
             }
             else
                 oldHitbox = null;

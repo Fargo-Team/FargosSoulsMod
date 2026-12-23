@@ -1976,8 +1976,7 @@ EridanusBattleplate: {
 		'''
 		增加5%伤害
 		增加10%暴击率
-		所受伤害减少10%
-		增加生命恢复速度
+		所受伤害减少4%
 		'''
 }
 
@@ -1987,7 +1986,7 @@ EridanusHat: {
 		'''
 		增加10%伤害
 		增加5%暴击率
-		Increases max mana by 30
+		增加30最大魔力值
 		增加1个召唤栏位
 		增加1个哨兵栏位
 		'''
@@ -2007,9 +2006,9 @@ GaiaGreaves: {
 	DisplayName: 盖亚护胫
 	Tooltip:
 		'''
-		增加10%伤害
-		增加5%暴击率
-		增加10%移动速度
+		增加10%手持武器职业伤害
+		增加6%暴击率
+		增加15%移动速度、近战和鞭子速度
 		'''
 }
 
@@ -2017,9 +2016,9 @@ GaiaHelmet: {
 	DisplayName: 盖亚头盔
 	Tooltip:
 		'''
-		增加10%伤害
-		增加5%暴击率
-		增加1个召唤栏位
+		增加10%手持武器职业伤害
+		增加6%暴击率
+		减少10%魔力和弹药消耗，增加50最大魔力值
 		'''
 }
 
@@ -2027,10 +2026,10 @@ GaiaPlate: {
 	DisplayName: 盖亚护板
 	Tooltip:
 		'''
-		增加10%伤害
-		增加5%暴击率
-		所受伤害减少10%
-		增加生命恢复速度
+		增加10%手持武器职业伤害
+		增加6%暴击率
+		增加2个召唤栏位
+		所受伤害减少4%
 		'''
 }
 
@@ -2076,11 +2075,7 @@ NekomiHood: {
 
 NekomiHoodie: {
 	DisplayName: 猫猫睡衣连衣裙
-	Tooltip:
-		'''
-		小幅增加生命恢复速度
-		所受伤害减少5%
-		'''
+	Tooltip: 所受伤害减少4%
 }
 
 StyxChestplate: {
@@ -2089,8 +2084,7 @@ StyxChestplate: {
 		'''
 		增加15%伤害
 		增加10%暴击率
-		所受伤害减少10%
-		增加你的生命恢复速度
+		所受伤害减少4%
 		'''
 }
 
@@ -3941,7 +3935,7 @@ TungstenSkewer: {
 }
 
 PlanksPlatform: {
-	DisplayName: 生命木板平台
+	DisplayName: 工坊平台
 	// Tooltip: ""
 }
 
@@ -3988,97 +3982,97 @@ DesertEagle: {
 CycleStyle: 按“上”或“下”以切换类型
 
 PlanksTable: {
-	DisplayName: 生命木板桌子
+	DisplayName: 工坊桌子
 	// Tooltip: "{$CycleStyle}"
 }
 
 PlanksBookcase: {
-	DisplayName: 生命木板书架
+	DisplayName: 工坊书架
 	// Tooltip: "{$CycleStyle}"
 }
 
 PlanksChair: {
-	DisplayName: 生命木板椅子
+	DisplayName: 工坊椅子
 	// Tooltip: ""
 }
 
 PlanksDresser: {
-	DisplayName: 生命木板梳妆台
+	DisplayName: 工坊梳妆台
 	// Tooltip: ""
 }
 
 PlanksPiano: {
-	DisplayName: 生命木板钢琴
+	DisplayName: 工坊钢琴
 	// Tooltip: ""
 }
 
 PlanksSink: {
-	DisplayName: 生命木板水槽
+	DisplayName: 工坊水槽
 	// Tooltip: ""
 }
 
 PlanksSofa: {
-	DisplayName: 生命木板沙发
+	DisplayName: 工坊沙发
 	// Tooltip: "{$CycleStyle}"
 }
 
 PlanksWorkbench: {
-	DisplayName: 生命木板工作台
+	DisplayName: 工坊工作台
 	// Tooltip: ""
 }
 
 PlanksLamp: {
-	DisplayName: 生命木板灯
+	DisplayName: 工坊灯
 	// Tooltip: ""
 }
 
 PlanksLantern: {
-	DisplayName: 生命木板灯笼
+	DisplayName: 工坊灯笼
 	// Tooltip: ""
 }
 
 PlanksBathtub: {
-	DisplayName: 生命木板浴缸
+	DisplayName: 工坊浴缸
 	// Tooltip: "{$CycleStyle}"
 }
 
 PlanksCandelabra: {
-	DisplayName: 生命木板烛台
+	DisplayName: 工坊烛台
 	// Tooltip: ""
 }
 
 PlanksCandle: {
-	DisplayName: 生命木板蜡烛
+	DisplayName: 工坊蜡烛
 	// Tooltip: ""
 }
 
 PlanksChest: {
-	DisplayName: 生命木板宝箱
+	DisplayName: 工坊宝箱
 	// Tooltip: ""
 }
 
 PlanksClock: {
-	DisplayName: 生命木板钟
+	DisplayName: 工坊钟
 	// Tooltip: "{$CycleStyle}"
 }
 
 PlanksDoor: {
-	DisplayName: 生命木板门
+	DisplayName: 工坊门
 	// Tooltip: ""
 }
 
 PlanksToilet: {
-	DisplayName: 生命木板马桶
+	DisplayName: 工坊马桶
 	// Tooltip: ""
 }
 
 PlanksBed: {
-	DisplayName: 生命木板床
+	DisplayName: 工坊床
 	// Tooltip: "{$CycleStyle}"
 }
 
 PlanksChandelier: {
-	DisplayName: 生命木板吊扇
+	DisplayName: 工坊吊扇
 	// Tooltip: ""
 }
 
@@ -4116,7 +4110,7 @@ DeviQuestToggle: {
 }
 
 PlanksPanel: {
-	DisplayName: 生命木嵌板
+	DisplayName: 工坊嵌板
 	// Tooltip: ""
 }
 
@@ -4170,12 +4164,12 @@ EternalMonolith: {
 }
 
 PlanksPanelWallItem: {
-	DisplayName: 生命木嵌板墙
+	DisplayName: 工坊嵌板墙
 	// Tooltip: ""
 }
 
 Planks: {
-	DisplayName: 生命木板
+	DisplayName: 工坊木板
 	Tooltip: “批量生产，供机器使用”
 }
 
@@ -4195,7 +4189,7 @@ AcornPile: {
 }
 
 PlanksWall: {
-	DisplayName: 生命木板墙
+	DisplayName: 工坊木板墙
 	// Tooltip: ""
 }
 
@@ -4240,7 +4234,7 @@ TrojanSquirrelTrophy: {
 }
 
 PlanksFence: {
-	DisplayName: 生命木板栅栏
+	DisplayName: 工坊栅栏
 	// Tooltip: ""
 }
 
@@ -4250,12 +4244,12 @@ FlonxMountItem: {
 }
 
 PlanksPanelFence: {
-	DisplayName: 生命木嵌板围栏
+	DisplayName: 工坊嵌板围栏
 	// Tooltip: ""
 }
 
 PlanksBeam: {
-	DisplayName: 生命木板梁
+	DisplayName: 工坊木梁
 	// Tooltip: ""
 }
 
@@ -4311,7 +4305,7 @@ VagrantSoulBanner: {
 }
 
 PlanksSwitch: {
-	DisplayName: 生命木板开关
+	DisplayName: 工坊开关
 	Tooltip: 放置状态下按<right>发出信号
 }
 

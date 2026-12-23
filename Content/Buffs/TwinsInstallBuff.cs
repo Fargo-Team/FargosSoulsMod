@@ -1,5 +1,6 @@
  
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Buffs
@@ -25,7 +26,7 @@ namespace FargowiltasSouls.Content.Buffs
             player.lifeRegen -= player.FargoSouls().DubiousCircuitry ? 12 : 6;
             player.statDefense -= 5;
 
-            if (!player.FargoSouls().DubiousCircuitry)
+            if (!player.HasBuff<SuperchargedBuff>())
             {
                 if (player.buffTime[buffIndex] < 2)
                     player.buffTime[buffIndex] = 2;

@@ -8,8 +8,8 @@ BigBounshroomTile.MapEntry: Большой прыгогриб
 PlanksDresserTile.MapEntry: Комод из живых досок
 
 PlanksChestTile: {
-	MapEntry0: Сундук из живых досок
-	MapEntry1: Сундук из живых досок
+	MapEntry0: Сундук из мастерских досок
+	MapEntry1: Сундук из мастерских досок
 }
 
 MysteriousMonolithTile.MapEntry: Загадочный монолит

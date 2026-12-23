@@ -115,7 +115,7 @@ MasoGraze: Graze
 MasoGrazeRing: Graze Radius Visual
 DevianttHearts: Homing Hearts On Hit
 SupremeFairyHeader: "{$Mods.FargowiltasSouls.Items.SupremeDeathbringerFairy.DisplayName}"
-SlimyShieldEffect: Slimy Balls
+SlimyShieldEffect: Slimy Burst
 PlatformFallthroughEffect: Fall Through Platforms
 SlimeFallEffect: Increased Fall Speed
 AgitatingLensInstall: Berserker Install

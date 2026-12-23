@@ -68,6 +68,8 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
             {
                 Position = new Vector2(0, 30),
             });
+
+            ItemID.Sets.KillsToBanner[BannerItem] = 50;
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -287,6 +289,7 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.SummoningMethod
                         if (FargoSoulsUtil.HostCheck)
                         {
                             Main.BestiaryTracker.Kills.RegisterKill(NPC);
+                            NPC.CountKillForBannersAndDropThem();
                         }
                         NPC.active = false;
                         return;

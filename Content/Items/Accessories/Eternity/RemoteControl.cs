@@ -95,8 +95,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                 int duration = 1200; // 20 seconds
                 if (player.FargoSouls().DubiousCircuitry)
                 {
-                    duration = 600; // 10 seconds
-                    player.AddBuff(ModContent.BuffType<TwinsInstallBuff>(), duration);
+                    if (!player.HasEffect<RemoteLightningEffect>())
+                        duration = 600; // 10 seconds
+                    //only give twins install if: lightning is from remote control and not dubious circuitry, player is not already super charged or lightning is from dubious circuitry
+                    //allows you to use remote control with no downsides with dubious equiped, prevents the lightning explosion from immediately applying twins install anyway, prevents you from refreshing supercharged with dubious lightning without getting twins install
+                    if (!(proj.type == ModContent.ProjectileType<RemoteLightning>() && proj.ai[2] == 0) && (!player.FargoSouls().Supercharged || (proj.type == ModContent.ProjectileType<RemoteLightning>() && proj.ai[2] == 1)))
+                        player.AddBuff(ModContent.BuffType<TwinsInstallBuff>(), 600);
                 }
                     
                 player.AddBuff(ModContent.BuffType<SuperchargedBuff>(), duration);

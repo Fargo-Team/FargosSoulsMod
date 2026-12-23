@@ -1395,7 +1395,7 @@ namespace FargowiltasSouls.Content.Projectiles
                             if (projectile.localAI[0] == 0 && projectile.velocity.Length() > 11) //only do this once
                             {
                                 projectile.localAI[0] = 1;
-                                projectile.velocity.Normalize();
+                                //projectile.velocity.Normalize(); why was this here?
                                 projectile.netUpdate = true;
                             }
                             if (projectile.localAI[0] != 0 && projectile.velocity.Length() > 9)
@@ -1445,6 +1445,8 @@ namespace FargowiltasSouls.Content.Projectiles
         }
         public static void MoonLordTrail(Projectile projectile, int width = 32)
         {
+            if (Main.dedServ)
+                return;
             float opacity = MathHelper.Lerp(0.5f, 0.75f, Math.Min(projectile.velocity.Length(), 6f) / 6f);
             Vector2 scale = new(width / 150f, projectile.velocity.Length() / width);
             float rot = projectile.type != ProjectileID.PhantasmalSphere ? projectile.velocity.ToRotation() + MathHelper.PiOver2 : (projectile.oldPosition - projectile.position).ToRotation();

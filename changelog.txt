@@ -5,6 +5,7 @@ NEW UPDATE - V {ModVersion}
 - - Reduced the frequency that Mushroom Rings are thrown out at
 - - Tweaked some projectile sound effects
 
+- Increased Crimson Ench buildup towards heal cap 6.5x (5.5x wiz) -> 8x (6.5x wiz) (this is a nerf)
 - Added custom Livingwood Lure, Angler and Captain Enchant bobber sprites
 - Chipmunk: Removed spawn from non-unsafe living wood walls
 - Changed Eater of Worlds dashing sound effect

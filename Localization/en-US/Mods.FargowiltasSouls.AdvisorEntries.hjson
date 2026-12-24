@@ -18,7 +18,7 @@ EyeOfCthulhuEntry: {
 
 CursedCoffinEntry: {
 	EntryName: "{$Mods.FargowiltasSouls.NPCs.CursedCoffin.DisplayName}"
-	DeviTip: Forbidden artifact this, Cursed Coffin that, they all try to give you the heebee-jeebies and it all falls flat when you realize you can touch and walk past them without a scratch! I will warn you stagehand, the chamber looks very shoddy; this coffer's slams could send rubble right down on that 'noggin of yours.
+	DeviTip: Forbidden artifact this, Cursed Coffin that, they all try to give you the heebee-jeebies! I will warn you stagehand, the chamber looks very shoddy; this coffer's slams could send rubble right down on that 'noggin of yours.
 	SummonMethod: ""
 }
 

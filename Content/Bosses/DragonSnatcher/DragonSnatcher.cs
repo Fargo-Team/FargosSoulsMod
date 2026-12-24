@@ -298,6 +298,7 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
                     if (target.Distance(NPC.Center) < 200 || NPC.life < NPC.lifeMax*0.95f)
                     {
                         Attack = AttackState.Launching;
+                        AttackTimer = -1; //fixes a despawn bug dont ask
                         NPC.ShowNameOnHover = true;
                     }
                     break;

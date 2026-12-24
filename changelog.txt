@@ -1,1 +1,28 @@
 NEW UPDATE - V {ModVersion}
+
+- Plantera:
+- - Reduced vanilla seed firerate, and further nerfed seed firerate while spikevines are active
+- - Reduced the frequency that Mushroom Rings are thrown out at
+- - Tweaked some projectile sound effects
+
+- Increased Crimson Ench buildup towards heal cap 6.5x (5.5x wiz) -> 8x (6.5x wiz) (this is a nerf)
+- Added custom Livingwood Lure, Angler and Captain Enchant bobber sprites
+- Chipmunk: Removed spawn from non-unsafe living wood walls
+- Changed Eater of Worlds dashing sound effect
+- Squirrel Coat of Arms is no longer immune to Shimmer decrafting
+- Multiple Enchantment projectiles are no longer able to deal damage to grass or Queen Bee larvae
+- Fixed Moon Lord being desynced in multiplayer
+- Fixed Vagrant Soul Banner being unobtainable, requires 10 kills
+- Allow parrot banner and bestiary completion by returning to vanilla ai on captain death
+- Fixed Goblin Flag occasionally despawning it's aura effect when off screen
+- Fixed Beel not spawning lightning or granting the Honey buff in multiplayer
+- Fixed broadswork rework visuals with flipped gravity
+- Fixed Living Wood Lure's additional bobber not spawning when Trawler Soul or Captain Enchantment are equipped.
+- Fixed Pumpkin Enchant pumpkins not working with modded tiles
+- Fixed Deviantt pet breaking when resting
+- Fused Lens install now works when Dubious Crcuitry is equipped
+- Remote control + Dubious Circuitry interaction fix: both active skills will inflict 20 seconds of supercharged, remote's wont inflict twins install
+- Fixed Twilight Compendium not counting as an Energizer weapon for the Test Your Might achievement
+- Fixed main menu player draw issues with certain pets
+- Tweaked big bounshroom sfx
+- Fixed typos

@@ -28,14 +28,14 @@ public class EvilGibParticle : BaseParticle
         if (Crimson)
         {
             int gore = Main.rand.Next([-1, 224, 225, 226, 352, 355]);
-            if (gore >= 0) Main.instance.LoadGore(gore);
+            if (gore.IsWithinBounds(TextureAssets.Gore.Length)) Main.instance.LoadGore(gore);
             Texture = gore >= 0 ? TextureAssets.Gore[gore] : TextureAssets.Item[ItemID.Vertebrae];
             
         }
         else
         {
             int gore = Main.rand.Next([-1, 20, 19, 110, 108, 115]);
-            if (gore >= 0) Main.instance.LoadGore(gore);
+            if (gore.IsWithinBounds(TextureAssets.Gore.Length)) Main.instance.LoadGore(gore);
             Texture = gore >= 0 ? TextureAssets.Gore[gore] : TextureAssets.Item[ItemID.RottenChunk];
         }
     }

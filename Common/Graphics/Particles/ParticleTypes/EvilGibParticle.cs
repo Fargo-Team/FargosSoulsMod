@@ -27,16 +27,18 @@ public class EvilGibParticle : BaseParticle
         Rotation = MathHelper.ToRadians(Main.rand.NextFloat(0, 180));
         if (Crimson)
         {
-            int gore = Main.rand.Next([-1, 224, 225, 226, 352, 355]);
-            if (gore.IsWithinBounds(TextureAssets.Gore.Length)) Main.instance.LoadGore(gore);
-            Texture = gore >= 0 ? TextureAssets.Gore[gore] : TextureAssets.Item[ItemID.Vertebrae];
-            
+            //int gore = Main.rand.Next([-1, 224, 225, 226, 352, 355]);
+            //if (gore.IsWithinBounds(TextureAssets.Gore.Length)) Main.instance.LoadGore(gore);
+            //Texture = gore >= 0 ? TextureAssets.Gore[gore] : TextureAssets.Item[ItemID.Vertebrae];
+            Texture = TextureAssets.Item[ItemID.Vertebrae];
+
         }
         else
         {
-            int gore = Main.rand.Next([-1, 20, 19, 110, 108, 115]);
-            if (gore.IsWithinBounds(TextureAssets.Gore.Length)) Main.instance.LoadGore(gore);
-            Texture = gore >= 0 ? TextureAssets.Gore[gore] : TextureAssets.Item[ItemID.RottenChunk];
+            //int gore = Main.rand.Next([-1, 20, 19, 110, 108, 115]);
+            //if (gore.IsWithinBounds(TextureAssets.Gore.Length)) Main.instance.LoadGore(gore);
+            //Texture = gore >= 0 ? TextureAssets.Gore[gore] : TextureAssets.Item[ItemID.RottenChunk];
+            Texture = TextureAssets.Item[ItemID.RottenChunk];
         }
     }
     

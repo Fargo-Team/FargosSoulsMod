@@ -9,6 +9,8 @@ NEW UPDATE - V {ModVersion}
 - Added custom Livingwood Lure, Angler and Captain Enchant bobber sprites
 - Chipmunk: Removed spawn from non-unsafe living wood walls
 - Changed Eater of Worlds dashing sound effect
+- Improved the performance of Storm Diver projectile particles
+- 
 - Squirrel Coat of Arms is no longer immune to Shimmer decrafting
 - Multiple Enchantment projectiles are no longer able to deal damage to grass or Queen Bee larvae
 - Fixed Moon Lord being desynced in multiplayer
@@ -17,6 +19,7 @@ NEW UPDATE - V {ModVersion}
 - Fixed Goblin Flag occasionally despawning it's aura effect when off screen
 - Fixed Beel not spawning lightning or granting the Honey buff in multiplayer
 - Fixed broadswork rework visuals with flipped gravity
+- Fixed Evil enemy unburrows sometimes crashing (uses simpler visual for now)
 - Fixed Living Wood Lure's additional bobber not spawning when Trawler Soul or Captain Enchantment are equipped.
 - Fixed Pumpkin Enchant pumpkins not working with modded tiles
 - Fixed Deviantt pet breaking when resting

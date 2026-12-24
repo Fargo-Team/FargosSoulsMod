@@ -583,7 +583,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 {
                     if (splitCount > 0)
                         SplitProj(projectile, splitCount, MathHelper.Pi / 3, 1);
-                    if (modPlayer.LivingWoodLure)
+                    if (modPlayer.LivingWoodBobber)
                         SpawnLivingBobber(projectile, MathHelper.Pi / 6);
                 }
             }

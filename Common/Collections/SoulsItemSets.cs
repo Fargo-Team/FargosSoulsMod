@@ -9,13 +9,11 @@ namespace FargowiltasSouls.Common.Collections
     [ReinitializeDuringResizeArrays]
     public static class SoulsItemSets
     {
-        public static SetFactory ItemFactory = new SetFactory(ItemLoader.ItemCount, "FargowiltasSouls/ItemID", Search);
-        public static IdDictionary Search = IdDictionary.Create<ItemID, int>();
         /// <summary>
         /// If <see langword="true" /> for a given item type (<see cref="F:Terraria.Item.type" />), 
         /// then that item has a passive inventory effect and can be contained in a Box of Gizmos
         /// </summary>
-        public static bool[] HasPassiveInventoryEffects = ItemFactory.CreateBoolSet(false, [
+        public static bool[] HasPassiveInventoryEffects = ItemID.Sets.Factory.CreateBoolSet(false, [
             ItemID.CopperWatch,
             ItemID.TinWatch,
             ItemID.SilverWatch,
@@ -61,9 +59,9 @@ namespace FargowiltasSouls.Common.Collections
             ItemID.LucyTheAxe
         ]);
 
-        public static bool[] BroadswordUsesBroadswordRework = ItemFactory.CreateBoolSet(false, []);
+        public static bool[] UsesBroadswordRework = ItemID.Sets.Factory.CreateNamedSet("UsesBroadSwordRework").RegisterBoolSet();
 
-        public static bool[] AllowedSoulItemExceptions = ItemFactory.CreateBoolSet(false, [
+        public static bool[] AllowedSoulItemExceptions = ItemID.Sets.Factory.CreateBoolSet(false, [
             ModContent.ItemType<ParadoxWolfSoul>(),
                 ItemID.RareEnchantment,
                 ItemID.SoulofLight,
@@ -79,6 +77,6 @@ namespace FargowiltasSouls.Common.Collections
                 ItemID.SoulBottleNight,
                 ItemID.SoulBottleSight
         ]);
-        public static List<int>[] MaterialOfImportantItem = ItemFactory.CreateCustomSet<List<int>>(null);
+        public static List<int>[] MaterialOfImportantItem = ItemID.Sets.Factory.CreateCustomSet<List<int>>(null);
     }
 }

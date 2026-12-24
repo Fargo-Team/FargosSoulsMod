@@ -181,7 +181,7 @@ namespace FargowiltasSouls.Core.Reworks
             {
                 return false;
             }
-            if (item.type >= ItemID.Count && SoulsItemSets.BroadswordUsesBroadswordRework[item.type] == false)
+            if (item.type >= ItemID.Count && SoulsItemSets.UsesBroadswordRework[item.type] == false)
             {
                 return false;
             }

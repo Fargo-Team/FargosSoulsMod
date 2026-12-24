@@ -26,7 +26,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
         {
             ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
             ItemID.Sets.GamepadWholeScreenUseRange[Type] = true;
-            SoulsItemSets.BroadswordUsesBroadswordRework[Type] = true;
+            SoulsItemSets.UsesBroadswordRework[Type] = true;
         }
 
         public override void SetDefaults()

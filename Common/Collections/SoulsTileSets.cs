@@ -7,15 +7,12 @@ namespace FargowiltasSouls.Common.Collections
     [ReinitializeDuringResizeArrays]
     public static class SoulsTileSets
     {
-        public static SetFactory TileFactory = new SetFactory(TileLoader.TileCount, "FargowiltasSouls/TileID", Search);
-        public static IdDictionary Search = IdDictionary.Create<TileID, int>();
-
-        public static bool[] CommonTiles = TileFactory.CreateBoolSet(false,
+        public static bool[] CommonTiles = TileID.Sets.Factory.CreateBoolSet(false,
                 TileID.Marble,
                 TileID.Granite
             );
 
-        public static bool[] AllowedTilesForCoffinBrickfall = TileFactory.CreateBoolSet(false,
+        public static bool[] AllowedTilesForCoffinBrickfall = TileID.Sets.Factory.CreateBoolSet(false,
                 TileID.SmoothSandstone,
                 TileID.GoldBrick,
                 TileID.SandstoneBrick,

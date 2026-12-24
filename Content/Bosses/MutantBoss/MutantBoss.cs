@@ -614,7 +614,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                     attackHistory.Dequeue();
             }
 
-            //NPC.ai[2] = 43; // debug. set this to force an attack to repeat.
+            //NPC.ai[2] = 19; // debug. set this to force an attack to repeat.
             endTimeVariance = ModeHandler.MasochistMode ? Main.rand.NextFloat(-0.5f, 1f) : 0;
         }
 
@@ -1920,13 +1920,12 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             int endTime = 240 + pillarAttackDelay * 4;
             if (ModeHandler.MasochistMode)
             {
-                //endTime += pillarAttackDelay;
+                endTime += pillarAttackDelay;
                 if (Main.getGoodWorld)
                     endTime += pillarAttackDelay; // 210;
             }
 
-            NPC.localAI[0] = endTime - NPC.ai[1]; //for pillars to know remaining duration
-            NPC.localAI[0] += 60f + 60f * (1f - NPC.ai[1] / endTime); //staggered despawn
+            NPC.localAI[0] = endTime - NPC.ai[1] + 15f; //for pillars to know remaining duration
 
             if (++NPC.ai[1] > endTime)
             {

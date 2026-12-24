@@ -1,10 +1,10 @@
-﻿using Daybreak.Common.Rendering;
+﻿using System;
+using System.Collections.Generic;
+using Daybreak.Common.Rendering;
 using Fargowiltas.Content.Items.Tiles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
@@ -122,6 +122,10 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 float growth = 1f + 0.05f * MathF.Sin(MathHelper.TwoPi * (timeSinceBoost / 360f));
                 Color color = Color.White with { A = 120 };
                 float opac = 0.7f * MathHelper.Clamp((timeSinceBoost - timeToFog) / timeToEnch, 0, 1);
+                if (item.ModItem is BaseEnchant ench)
+                {
+                    scale *= ench.DrawScaleMultiplier;
+                }
                 Main.DrawItemIcon(spriteBatch, item, drawPos, color * opac, frame.Width * scale * 0.5f * growth * 1.3f);
                 Main.DrawItemIcon(spriteBatch, item, drawPos, color * opac, frame.Width * scale * 0.5f * growth * 1.15f);
                 Main.DrawItemIcon(spriteBatch, item, drawPos, color * opac, frame.Width * scale * 0.5f * growth);

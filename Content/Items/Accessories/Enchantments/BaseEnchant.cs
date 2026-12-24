@@ -1,10 +1,11 @@
-using FargowiltasSouls.Content.Items.Accessories.Forces;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using FargowiltasSouls.Content.Items.Accessories.Forces;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -103,7 +104,8 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                 }
             }
             drawTimer++;
-            return base.PreDrawInInventory(spriteBatch, position, frame, drawColor, itemColor, origin, scale * DrawScaleMultiplier);
+            spriteBatch.Draw(TextureAssets.Item[Type].Value, position, frame, drawColor, 0, origin, scale * DrawScaleMultiplier, SpriteEffects.None, 0);
+            return false;
         }
         public sealed override void UpdateEquip(Player player)
         {

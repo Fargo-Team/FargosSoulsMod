@@ -46,6 +46,13 @@ namespace FargowiltasSouls.Content.Items
 
             if (item.type == ItemID.RottenChunk)
                 item.ammo = ItemID.RottenChunk;
+
+            if (item.type == ItemID.Cannonball)
+                item.ammo = ItemID.Cannonball;
+
+            if (item.type == ItemID.ExplosiveBunny)
+                item.ammo = ItemID.ExplosiveBunny;
+
         }
         public override void UpdateAccessory(Item item, Player player, bool hideVisual)
         {

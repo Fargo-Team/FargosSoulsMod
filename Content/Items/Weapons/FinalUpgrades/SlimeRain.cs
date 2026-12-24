@@ -20,6 +20,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
         public override void SetStaticDefaults()
         {
             SoulsItemSets.UsesBroadswordRework[Type] = true;
+            SpiritReforgedSets.IsSword[Type] = true;
         }
 
         public override void SetDefaults()

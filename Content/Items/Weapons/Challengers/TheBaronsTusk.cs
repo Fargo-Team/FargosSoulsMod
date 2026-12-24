@@ -23,6 +23,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         {
             ItemID.Sets.BonusAttackSpeedMultiplier[Type] = 0.25f;
             SoulsItemSets.UsesBroadswordRework[Type] = true;
+
+            SpiritReforgedSets.IsSword[Type] = true;
         }
 
         public override void SetDefaults()

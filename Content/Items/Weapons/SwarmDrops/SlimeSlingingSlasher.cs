@@ -1,6 +1,6 @@
 ﻿using Fargowiltas.Content.Items.Summons.SwarmSummons.Energizers;
 using Fargowiltas.Content.Items.Tiles;
- 
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Items.Weapons.BossDrops;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
 using FargowiltasSouls.Content.Rarities;
@@ -13,6 +13,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
     public class SlimeSlingingSlasher : SoulsItem
     {
         public override string Texture => FargoTexture.Content.Items.Weapons.SwarmDrops.SlimeSlingingSlasher.KEY;
+
+        public override void SetStaticDefaults() => SpiritReforgedSets.IsSword[Type] = true;
 
         public override void SetDefaults()
         {

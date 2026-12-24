@@ -1,4 +1,5 @@
-﻿ 
+﻿
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using Terraria;
 using Terraria.ID;
@@ -9,6 +10,8 @@ namespace FargowiltasSouls.Content.Items.Weapons.BossDrops
     public class SlimeKingsSlasher : SoulsItem
     {
         public override string Texture => FargoTexture.Content.Items.Weapons.BossDrops.SlimeKingsSlasher.KEY;
+
+        public override void SetStaticDefaults() => SpiritReforgedSets.IsSword[Type] = true;
 
         public override void SetDefaults()
         {

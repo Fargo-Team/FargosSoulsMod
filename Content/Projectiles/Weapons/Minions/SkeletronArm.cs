@@ -1,7 +1,8 @@
- 
+
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
+using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -35,7 +36,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             Projectile.ignoreWater = true;
 
             Projectile.usesLocalNPCImmunity = true;
-            Projectile.localNPCHitCooldown = 10;
+            Projectile.localNPCHitCooldown = 50;
             Projectile.FargoSouls().DeletionImmuneRank = 1;
         }
 
@@ -140,6 +141,12 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
             if (player.FargoSouls().SupremeDeathbringerFairy)
             {
                 target.AddBuff(BuffID.Slimed, 120);
+            }
+
+            int head = target.realLife >= 0 ? target.realLife : target.whoAmI;
+            foreach (NPC npc in Main.npc.Where(npc => npc.active && (npc.whoAmI == head || npc.realLife == head || (target.type is NPCID.EaterofWorldsHead or NPCID.EaterofWorldsBody or NPCID.EaterofWorldsTail) && (npc.type is NPCID.EaterofWorldsHead or NPCID.EaterofWorldsBody or NPCID.EaterofWorldsTail))))
+            {
+                Projectile.localNPCImmunity[npc.whoAmI] = Projectile.localNPCHitCooldown;
             }
         }
 

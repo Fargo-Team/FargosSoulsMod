@@ -145,7 +145,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             Player player = Main.player[npc.target];
 
             const float innerRingDistance = 130f;
-            const int delayForRingToss = 360 + 120;
+            int delayForRingToss = 480 + 160;
 
             void EnsureInnerRingSpawned()
             {
@@ -204,7 +204,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 RingTossTimer = delayForRingToss;
                 EnsureInnerRingSpawned();
             }
-            else if (RingTossTimer == 120)
+            else if (RingTossTimer == 160)
             {
 
                 //if (ModeHandler.MasochistMode)
@@ -249,7 +249,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             if (!InPhase2) // redirect attack
             {
-                if (RingTossTimer == 120 && CrystalRedirectTimer == 1)
+                if (npc.life < (int)(npc.lifeMax * 0.7f))
+                    npc.localAI[1] -= ModeHandler.MasochistMode ? 0.5f : 1f; // Nerf seed fire rate in general
+
+                if (RingTossTimer == 160 && CrystalRedirectTimer == 1)
                 {
                     Vineburst();
                 }
@@ -258,13 +261,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     if (projectile.Alive() && projectile.type == ModContent.ProjectileType<PlanteraSpikevine>())
                     {
                         npc.velocity *= 0f;
-                        if (npc.life < (int)(npc.lifeMax * 0.7f) && !ModeHandler.MasochistMode) // Slightly nerfs seed fire rate during spikevines
-                            npc.localAI[1] -= 1f;
+                        if (npc.life < (int)(npc.lifeMax * 0.7f)) // Nerf seed fire rate more during spikevines
+                            npc.localAI[1] -= ModeHandler.MasochistMode ? 1f : 2f;
                         break;
                     }
        
                 }
-                if (RingTossTimer == 360 + 60)
+                if (RingTossTimer == 480 + 60)
                 {
                     if (CrystalRedirectTimer >= 2) // every 3 throws, redirect instead of throwing
                     {
@@ -290,7 +293,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     }
 
                 }
-                if (RingTossTimer.IsWithinBounds(360 - 60, 360 + 60) && CrystalRedirectTimer == 0 && !EnteredPhase2) // For 2 seconds after doing redirect
+                if (RingTossTimer.IsWithinBounds(480 - 60, 480 + 60) && CrystalRedirectTimer == 0 && !EnteredPhase2) // For 2 seconds after doing redirect
                 {
                     npc.velocity *= 0.96f;
                     npc.localAI[1] = 0; // Don't fire vanilla projectiles
@@ -388,8 +391,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                 if (DicerTimer > delayForDicers || DicerTimer < 0)
                 {
-                    if (RingTossTimer > 120) //to still respawn the leaf ring if it's missing but disable throwing it
-                        RingTossTimer = 120;
+                    if (RingTossTimer > 160) //to still respawn the leaf ring if it's missing but disable throwing it
+                        RingTossTimer = 160;
                 }
                 else if (DicerTimer < delayForDicers)
                 {
@@ -400,7 +403,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 }
                 else if (DicerTimer == delayForDicers)
                 {
-                    RingTossTimer = 121; //activate it immediately as the mines fade
+                    RingTossTimer = 161; //activate it immediately as the mines fade
                 }
 
                 IsVenomEnraged = npc.HasPlayerTarget && Main.player[npc.target].venom;

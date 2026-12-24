@@ -38,7 +38,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
             if (Projectile.localAI[0] == 0) //spawn surrounding crystals
             {
                 Projectile.localAI[0] = 1;
-                SoundEngine.PlaySound(SoundID.Item84, Projectile.Center);
+                SoundEngine.PlaySound(SoundID.Item84 with { Volume = 0.8f, Pitch = 0.3f}, Projectile.Center);
             }
 
             if (--Projectile.ai[0] == 0)
@@ -51,7 +51,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss
                 Projectile.netUpdate = true;
                 Player target = Main.player[Player.FindClosest(Projectile.position, Projectile.width, Projectile.height)];
                 Projectile.velocity = Projectile.SafeDirectionTo(target.Center) * 15;
-                SoundEngine.PlaySound(SoundID.Item84, Projectile.Center);
+                SoundEngine.PlaySound(SoundID.Item84 with { Volume = 0.8f, Pitch = 0.3f}, Projectile.Center);
             }
         }
 

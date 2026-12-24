@@ -169,23 +169,24 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                     Projectile.localAI[0] = 0;
                     Projectile.netUpdate = true;
 
-                    SoundEngine.PlaySound(SoundID.Item14, Projectile.Center); //spray
 
-                    if (FargoSoulsUtil.HostCheck)
+                    bool planteraAlive = NPC.plantBoss > -1 && NPC.plantBoss < Main.maxNPCs && Main.npc[NPC.plantBoss].active && Main.npc[NPC.plantBoss].type == NPCID.Plantera;
+                    //die after this many explosions, plantera is dead, or if i have no decent line of sight to plantera
+                    if (!planteraAlive || !Collision.CanHitLine(Projectile.Center, 0, 0, Main.npc[NPC.plantBoss].Center + (Projectile.Center - Main.npc[NPC.plantBoss].Center) / 2, 0, 0))
                     {
-                        bool planteraAlive = NPC.plantBoss > -1 && NPC.plantBoss < Main.maxNPCs && Main.npc[NPC.plantBoss].active && Main.npc[NPC.plantBoss].type == NPCID.Plantera;
-                        //die after this many explosions, plantera is dead, or if i have no decent line of sight to plantera
-                        if (!planteraAlive || !Collision.CanHitLine(Projectile.Center, 0, 0, Main.npc[NPC.plantBoss].Center + (Projectile.Center - Main.npc[NPC.plantBoss].Center) / 2, 0, 0))
+                        forceKill = true;
+                        reverseFrame = true;
+                        return;
+                    }
+                    else //do the actual attack
+                    {
+                        SoundEngine.PlaySound(SoundID.Item79 with { MaxInstances = 1, SoundLimitBehavior = SoundLimitBehavior.ReplaceOldest }, Projectile.Center); //spray
+                        SoundEngine.PlaySound(SoundID.Item74 with { Volume = 0.8f, Pitch = 0.5f, MaxInstances = 1, SoundLimitBehavior = SoundLimitBehavior.ReplaceOldest }, Projectile.Center);
+                        const float time = 16f;
+                        const float max = 16f;
+                        float rotation = Main.rand.NextFloat(MathHelper.TwoPi);
+                        if (FargoSoulsUtil.HostCheck)
                         {
-                            forceKill = true;
-                            reverseFrame = true;
-                            return;
-                        }
-                        else //do the actual attack
-                        {
-                            const float time = 16f;
-                            const float max = 16f;
-                            float rotation = Main.rand.NextFloat(MathHelper.TwoPi);
                             for (int i = 0; i < max; i++)
                             {
                                 int type = ModContent.ProjectileType<DicerPlanteraSeed>();
@@ -194,13 +195,13 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera
                                 if (p != Main.maxProjectiles)
                                     Main.projectile[p].timeLeft = (int)time;
                             }
-                            reverseFrame = true;
                         }
-
-
-                        if (Projectile.localAI[1]-- < -3)
-                            forceKill = true;
+                        reverseFrame = true;
                     }
+
+
+                    if (Projectile.localAI[1]-- < -3)
+                        forceKill = true;
                 }
             }
         }

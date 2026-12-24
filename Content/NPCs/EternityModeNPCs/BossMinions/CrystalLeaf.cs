@@ -123,7 +123,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions
             }
 
 
-            if (!phase3 && plantera.GetGlobalNPC<Plantera>().RingTossTimer > 120 && plantera.GetGlobalNPC<Plantera>().RingTossTimer < 120 + 45 && NPC.ai[1] == 130) //pause before shooting
+            if (!phase3 && plantera.GetGlobalNPC<Plantera>().RingTossTimer > 160 && plantera.GetGlobalNPC<Plantera>().RingTossTimer < 160 + 45 && NPC.ai[1] == 130) //pause before shooting
             {
                 NPC.localAI[3] = 1;
                 NPC.scale *= 1.3f;

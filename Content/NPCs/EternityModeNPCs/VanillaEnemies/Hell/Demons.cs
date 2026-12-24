@@ -370,7 +370,8 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
                 if (EyeGlintIntensity > 0.06f)
                 {
                     Color eyeGlintCoreColor = Color.Lerp(Color.Orange, Color.White, 0.8f);
-                    Vector2 eyeGlintDrawPosition = drawPosition + new Vector2(12f * npc.spriteDirection, -11f).RotatedBy(npc.rotation);
+                    //Vector2 glintOffset = new Vector2(12f * npc.spriteDirection, -11f).RotatedBy(npc.rotation);
+                    Vector2 eyeGlintDrawPosition = drawPosition + new Vector2(12f * npc.spriteDirection, npc.type == NPCID.VoodooDemon ? -24f : -11f).RotatedBy(npc.rotation);
                     float eyeGlintPulse = MathHelper.Lerp(0.8f, 1.12f, MathF.Sin((float)((Main.timeForVisualEffects + npc.whoAmI) / 60f)) * 0.5f + 0.5f);
 
                     spriteBatch.End();

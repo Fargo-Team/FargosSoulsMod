@@ -1,5 +1,7 @@
 using Daybreak.Common.Mathematics;
 using FargowiltasSouls.Common.Graphics.Particles;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Microsoft.Xna.Framework;
@@ -184,7 +186,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
 								Projectile.NewProjectile(npc.GetSource_FromThis(), projectilePos - Vector2.UnitX * npc.direction * 60, vel, ModContent.ProjectileType<StormDiverChargedShot>(), dmg, 1f, Main.myPlayer);
 							}
 
-                            int dusts = 300;
+                            Vector2 direction = Vector2.UnitX * npc.direction;
+                            EdgeRingParticle.Spawn(projectilePos, Vector2.Zero, glowColor, 15, new(0.7f, 2.5f), direction.ToRotation(), 1.06f);
+                            /*int dusts = 300;
                             for (int i = 0; i < dusts; i++)
                             {
                                 Vector2 direction = Vector2.UnitX * npc.direction;
@@ -198,7 +202,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                                 vel *= 5.5f;
 
                                 ScorchParticle.Spawn(projectilePos + vel * 5, vel, glowColor, 15, 0.5f, false);
-                            }
+                            }*/
 
                             npc.velocity.X -= npc.direction * 12;
 						}
@@ -272,7 +276,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
                             armOffset += new Vector2(npc.direction * -14, 5 + offset) * npc.scale;
 
                             var glowColor = Color.Lerp(Color.Cyan, Color.Lime, 0.35f);
-                            int parts = 32;
+                            int parts = 2;
                             for (int i = 0; i < parts; i++)
                             {
                                 float partLerper = (float)i / parts;
@@ -284,8 +288,11 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
 
                                 Vector2 armPos = center + armOffset;
 
-                                Vector2 pos = armPos + dir.ToRotationVector2() * SwordLength * 0.92f * npc.direction;
-                                ScorchParticle.Spawn(pos, Vector2.Zero, glowColor, 4, 2f, false);
+                                Vector2 pos = armPos + dir.ToRotationVector2() * SwordLength * 0.88f * npc.direction;
+                                float rot = pos.AngleTo(oldPos) + MathHelper.PiOver2;
+                                ParticleSpawnSettings p = new() { SpawnPosition = pos, Velocity = rot.ToRotationVector2() * 0.001f, Rotation = rot, Lifetime = 4, DrawColor = Color.Lerp(glowColor, Color.DarkBlue, 0.5f), Scale = new(0.4f, 1.2f) };
+                                SparkParticleEmitter.SpawnSpark(p);
+                                //ScorchParticle.Spawn(pos, Vector2.Zero, glowColor, 4, 2f, false);
                             }
 
                             Vector2 laserStart = npc.Center + armOffset;

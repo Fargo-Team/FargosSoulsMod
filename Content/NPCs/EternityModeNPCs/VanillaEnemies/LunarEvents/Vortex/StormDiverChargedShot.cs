@@ -1,12 +1,13 @@
-﻿using FargowiltasSouls.Common.Graphics.Particles;
+﻿using System;
+using FargowiltasSouls.Common.Graphics.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using static Daybreak.Common.Mathematics.Angle;
 
 namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEvents.Vortex
 {
@@ -45,23 +46,9 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEve
             Timer++;
             if (Timer % 5 == 0)
             {
-                int dusts = 128;
-                for (int i = 0; i < dusts; i++)
-                {
-                    Vector2 direction = Projectile.velocity.SafeNormalize(Vector2.UnitX);
-                    Vector2 perpendicular = direction.RotatedBy(MathHelper.PiOver2);
-
-                    float angle = i * MathHelper.TwoPi / dusts;
-
-                    Vector2 vel = direction * MathF.Cos(angle) * 0.35f
-                                + perpendicular * MathF.Sin(angle);
-
-                    vel *= 2.5f;
-
-                    var spawnPos = Projectile.Center - direction * 30;
-                    ScorchParticle.Spawn(spawnPos + vel * 7, vel, GlowColor, 30, 0.5f, false);
-                }
-                
+                Vector2 direction = Projectile.velocity.SafeNormalize(Vector2.UnitX);
+                var spawnPos = Projectile.Center - direction * 30;
+                EdgeRingParticle.Spawn(spawnPos, direction * 2.5f, GlowColor, 30, new(0.5f, 2), direction.ToRotation(), 1.05f);
             }
         }
 

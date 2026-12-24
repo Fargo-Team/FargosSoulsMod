@@ -14,7 +14,7 @@ namespace FargowiltasSouls.Content.Bosses.DeviBoss
 
     public class HeartilleryHat : ModProjectile
     {
-        public override string Texture => FargoTexture.Content.Bosses.DeviBoss.HeartilleryHat.KEY;
+        public override string Texture => FargoTexture.Content.Bosses.Matthew.Matthew_Bosses.KEY;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 9;

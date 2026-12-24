@@ -18,6 +18,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Bosses.Matthew
 {
+    [AutoloadBossHead]
     public partial class Matthew : ModNPC
     {
         private static Asset<Texture2D> SmallSparkleTexture => AssetReferences.Common.Graphics.Particles.ParticleTextures.SmallSparkle.Asset;
@@ -70,7 +71,7 @@ namespace FargowiltasSouls.Content.Bosses.Matthew
         public ref float AttackCounter => ref NPC.ai[3];
         #endregion
 
-        public override string Texture => FargoTexture.Content.Bosses.DeviBoss.HeartilleryHat.KEY;
+        public override string Texture => FargoTexture.Content.Bosses.Matthew.Matthew_Bosses.KEY;
 
         public override void SetStaticDefaults()
         {
@@ -118,6 +119,7 @@ namespace FargowiltasSouls.Content.Bosses.Matthew
             NPC.lavaImmune = true;
             NPC.noGravity = false;
             NPC.noTileCollide = false;
+            NPC.BossBar = Main.BigBossProgressBar.NeverValid;
 
             NPC.HitSound = SoundID.NPCHit15;
             NPC.DeathSound = SoundID.NPCDeath3;
@@ -130,6 +132,13 @@ namespace FargowiltasSouls.Content.Bosses.Matthew
                     continue;
                 AttackWeightMultipliers.Add(state, 1f);
             }
+        }
+
+        public override void BossHeadSlot(ref int index)
+        {
+            // hide boss icon while hiding.
+            if (AIState == (int)BehaviorStates.SpawnAnimation || AIState == (int)BehaviorStates.DeathAnimation)
+                index = -1;
         }
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)

@@ -812,8 +812,8 @@ BoxofGizmos: {
 		其中的物品也视为在物品栏中
 		左键或<right>打开
 		'''
-	// Contains: "[c/00FFFF:Contains:]"
-	// Storable: "[c/AAAAAA:Can be stored in Box of Gizmos]"
+	Contains: "[c/00FFFF:内含：]"
+	Storable: "[c/AAAAAA:可存入小零件箱]"
 }
 
 UniverseCore: {

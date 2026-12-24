@@ -218,7 +218,14 @@ namespace FargowiltasSouls.Core.Systems
             {
                 if (Main.bloodMoon)
                 {
-                    if (!HaveForcedAbomFromGoblins && (!DownedAnyBoss || Main.LocalPlayer.statLifeMax < 200) //pre boss, disable some events
+                    int lifeToCheck = 100;
+                    foreach (Player p in Main.ActivePlayers)
+                    {
+                        if (p.statLifeMax > lifeToCheck)
+                            lifeToCheck = p.statLifeMax; //find the player with highest life
+                    }
+
+                    if (!HaveForcedAbomFromGoblins && (!DownedAnyBoss || lifeToCheck < 200) //pre boss, disable some events
                         && !NPC.AnyNPCs(ModContent.NPCType<Abominationn>()))
                     {
                         FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.BloodMoonCancel", new Color(175, 75, 255));

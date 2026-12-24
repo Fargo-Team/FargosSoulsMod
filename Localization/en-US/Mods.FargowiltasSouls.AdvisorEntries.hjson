@@ -36,7 +36,7 @@ EaterOfWorldsEntry: {
 
 QueenBeeEntry: {
 	EntryName: "{$NPCName.QueenBee}"
-	DeviTip: Poisoned? Swim around in the honey pools with your mouth open to counteract it, most giant beehives are full of the stuff, even if you have to coax it out with explosives. As for the monarch herself, she’s fragile but nightmarishly evasive. Either lead your shots, or try to slap her with a sword while she’s dashing by!
+	DeviTip: Poisoned? Swim around in the honey pools with your mouth open to counteract it! Most giant beehives are full of the stuff, even if you have to coax it out with explosives. As for the monarch herself, she’s fragile but nightmarishly evasive. Either lead your shots, or try to slap her with a sword while she’s dashing by!
 	SummonMethod: Spawn by destroying a larva in the underground Jungle, or spawn by using [i:1133]
 }
 

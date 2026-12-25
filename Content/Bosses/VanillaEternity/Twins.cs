@@ -221,7 +221,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             else if (syncedLife)
             {
-                npc.StrikeInstantKill();
+                //npc.StrikeInstantKill();
             }
 
             if (!Phase2) //start phase 2
@@ -838,7 +838,13 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             return false;
         }
-
+        public override bool SpecialOnKill(NPC npc)
+        {
+            NPC spazmatism = FargoSoulsUtil.NPCExists(EModeGlobalNPC.spazBoss, NPCID.Spazmatism);
+            if (spazmatism != null)
+                spazmatism.StrikeInstantKill();
+            return base.SpecialOnKill(npc);
+        }
         private static WrapperShaderData<ShaderEffect.Auras.TwinsAuraShader.Parameters> TwinsAuraShader;
         public void DrawAura(NPC npc, SpriteBatch spriteBatch, Vector2 position)
         {
@@ -983,7 +989,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             }
             else if (syncedLife)
             {
-                npc.StrikeInstantKill();
+                //npc.StrikeInstantKill();
             }
 
             float modifier = (float)npc.life / npc.lifeMax;
@@ -1479,7 +1485,14 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             base.ModifyIncomingHit(npc, ref modifiers);
         }
-
+        
+        public override bool SpecialOnKill(NPC npc)
+        {
+            NPC retinazer = FargoSoulsUtil.NPCExists(EModeGlobalNPC.retiBoss, NPCID.Retinazer);
+            if (retinazer != null)
+                retinazer.StrikeInstantKill();
+            return base.SpecialOnKill(npc);
+        }
         public override bool CanHitPlayer(NPC npc, Player target, ref int CooldownSlot)
         {
             return !(npc.ai[1] == 0f && FlameWheelSpreadTimer < 30) && CircularHitbox(npc, target.position, target.Size);

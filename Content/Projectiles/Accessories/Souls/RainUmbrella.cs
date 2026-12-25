@@ -1,10 +1,10 @@
-﻿
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using System;
-using System.Linq;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -23,10 +23,10 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             Projectile.timeLeft = 900;
             Projectile.aiStyle = -1;
             Projectile.friendly = true;
-            //Projectile.minion = true;
             Projectile.penetrate = -1;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
+            Projectile.hide = true;
         }
 
         private bool firstTick = true;
@@ -116,7 +116,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             }
 
             if (player.whoAmI == Main.myPlayer)
-                CooldownBarManager.Activate("RainUmbrellaHealth", FargoTexture.Content.Items.Accessories.Enchantments.RainEnchant.Asset.Value, Color.Yellow, () => (float)reflectHP / getReflectHP(Main.LocalPlayer), default, true, 0, () => Projectile.Alive());
+                CooldownBarManager.Activate("RainUmbrellaHealth", FargoTexture.Content.Items.Accessories.Enchantments.RainEnchant.Asset.Value, Color.Yellow, () => (float)reflectHP / getReflectHP(Main.LocalPlayer), default, true, 0, () => Projectile.Alive() && Main.LocalPlayer.HasEffect<RainUmbrellaEffect>());
 
             Main.projectile.Where(x => x.active && x.hostile && x.damage > 0 && Vector2.Distance(x.Center, Projectile.Center) <= focusRadius + Math.Min(x.width, x.height) / 2 && ProjectileLoader.CanDamage(x) != false && ProjectileLoader.CanHitPlayer(x, player) && FargoSoulsUtil.CanDeleteProjectile(x)).ToList().ForEach(x =>
             {
@@ -194,6 +194,11 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             return base.GetAlpha(lightColor);
         }
 
+        public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
+        {
+            overPlayers.Add(index);
+        }
+
         public override void OnKill(int timeLeft)
         {
             const int num226 = 12;
@@ -211,6 +216,12 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
             //do this timer to stop that
             if (Projectile.ai[0] > 1)
                 Main.player[Projectile.owner].AddBuff(ModContent.BuffType<RainCDBuff>(), 900);
+        }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor);
+            return false;
         }
     }
 }

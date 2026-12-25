@@ -51,7 +51,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
         public override void UpdateVanity(Player player)
         {
             player.AddEffect<LightningImmunity>(Item);
-            player.hasFloatingTube = true;
+            player.hasFloatingTube = true; //this only affects vanity
         }
         public override void UpdateInventory(Player player)
         {

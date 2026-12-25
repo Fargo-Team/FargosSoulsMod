@@ -497,15 +497,15 @@ RainEnchant: {
 	DisplayName: Rain Enchantment
 	Tooltip:
 		'''
-		Spawns an umbrella that reflects projectiles from above and grants a strong featherfall effect
-		It will break after blocking 200 damage
-		Grants immunity to Wet and all attacks inflict Wet
+		Spawns an umbrella that deflects projectiles from above and grants a strong featherfall effect
+		The umbrella will break after deflecting 200 damage
+		Grants immunity to Wet and your attacks inflict Wet
 		Grants immunity to lightning strikes in Eternity Mode (works from inventory or vanity slots)
 		[i:FloatingTube] Grants the ability to float in water
 		'Come again some other day'
 		'''
 	VanityTooltip: Grants immunity to lightning strikes in Eternity Mode
-	WizardEffect: Umbrella can block up to 400 damage and reflected damage is tripled
+	WizardEffect: Umbrella can deflect up to 400 damage, deflected damage is tripled
 }
 
 RedRidingEnchant: {

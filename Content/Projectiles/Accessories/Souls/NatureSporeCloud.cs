@@ -222,10 +222,11 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
                     target.AddBuff(moltenDebuff, 20);
             }
 
-            if (player.HasEffect<CrimsonEffect>() && !player.HasBuff(BuffID.PotionSickness))
+            if (player.HasEffect<CrimsonEffect>() && !player.HasBuff(BuffID.PotionSickness) && hit.Damage > 2)
             {
                 int heal = 3;
                 player.FargoSouls().HealPlayer(heal);
+                player.lifeSteal -= heal;
                 HealCooldown = 20;
             }
 

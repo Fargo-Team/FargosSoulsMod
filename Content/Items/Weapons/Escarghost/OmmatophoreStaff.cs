@@ -16,6 +16,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Escarghost
         public override void SetStaticDefaults()
         {
             ItemID.Sets.GamepadWholeScreenUseRange[Type] = true;
+            ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<OrganPile>();
         }
         public override void SetDefaults()
         {

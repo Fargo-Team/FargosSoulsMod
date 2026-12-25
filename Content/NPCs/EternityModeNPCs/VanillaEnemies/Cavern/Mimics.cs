@@ -125,11 +125,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         {
             if (npc.type != NPCID.Mimic && npc.type != NPCID.PresentMimic && npc.type != NPCID.IceMimic)
             {
-                return true;
-            }
-            if (!npc.HasValidTarget)
-            {
-                npc.TargetClosest(true);
+                return base.PreAI(npc);
             }
             Player player = Main.player[npc.target];
 

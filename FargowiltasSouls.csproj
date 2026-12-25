@@ -1,4 +1,4 @@
-﻿<Project Sdk="Tomat.Terraria.ModLoader.Sdk/2.2.0">
+﻿<Project Sdk="Tomat.Terraria.ModLoader.Sdk/2.2.1">
 
 	<PropertyGroup>
 		<AssemblyName>FargowiltasSouls</AssemblyName>

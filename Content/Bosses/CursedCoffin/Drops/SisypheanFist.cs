@@ -17,13 +17,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.Drops
     {
         public override string Texture => FargoTexture.Content.Bosses.CursedCoffin.Drops.SisypheanFist.KEY;
 
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-            
-            FargoItemSets.SacrificeCountDefault[Type] = 1;
-        }
-
         public override void SetDefaults()
         {
             Item.damage = 70;

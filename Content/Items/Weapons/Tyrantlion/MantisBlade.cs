@@ -13,6 +13,11 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
     {
         public override string Texture => FargoTexture.Content.Items.Weapons.Tyrantlion.MantisBlade.KEY;
 
+        public override void SetStaticDefaults()
+        {
+            ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<DesertEagle>();
+        }
+
         public override void SetDefaults()
         {
             Item.damage = 45;

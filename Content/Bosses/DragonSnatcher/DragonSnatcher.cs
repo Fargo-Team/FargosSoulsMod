@@ -266,11 +266,11 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
             {
                 targetLength = (int)(NPC.Distance(OriginPoint) / NPC.ai[3]);
             }
-            if (AttackTimer == 0 && NPC.GetLifePercent() <= 0.7f && !DidSeedAttack)
+            if (AttackTimer == 0 && NPC.GetLifePercent() <= 0.7f && !DidSeedAttack && Attack != AttackState.Hiding && Attack != AttackState.Burrow && Attack != AttackState.UnBurrow)
             {
                 Attack = AttackState.Seeds;
             }
-            if (AttackTimer == 0 && NPC.GetLifePercent() <= 0.3f && !DidSeedAttack2)
+            if (AttackTimer == 0 && NPC.GetLifePercent() <= 0.3f && !DidSeedAttack2 && Attack != AttackState.Hiding && Attack != AttackState.Burrow && Attack != AttackState.UnBurrow)
             {
                 Attack = AttackState.Seeds;
             }
@@ -298,6 +298,7 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher
                     if (target.Distance(NPC.Center) < 200 || NPC.life < NPC.lifeMax*0.95f)
                     {
                         Attack = AttackState.Launching;
+                        AttackTimer = -1; //fixes a despawn bug dont ask
                         NPC.ShowNameOnHover = true;
                     }
                     break;

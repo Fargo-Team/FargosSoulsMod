@@ -1,12 +1,9 @@
 ﻿using Fargowiltas.Content.Items.Tiles;
-
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.UI.Elements;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework.Graphics;
 using Terraria;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -15,7 +12,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
     public class BeetleEnchant : BaseEnchant
     {
         public override Color nameColor => new(109, 92, 133);
-
+        public override float DrawScaleMultiplier => 1.2f;
         public override void SetDefaults()
         {
             base.SetDefaults();
@@ -56,12 +53,6 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             tooltipColor = null;
             scaling = null;
             return (int)(BeetleEffect.BaseDamage * Main.LocalPlayer.ActualClassDamage(DamageClass.Melee));
-        }
-
-        public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
-        {
-            spriteBatch.Draw(TextureAssets.Item[Type].Value, position, frame, drawColor, 0, origin, scale * 1.2f, SpriteEffects.None, 0);
-            return false;
         }
     }
 

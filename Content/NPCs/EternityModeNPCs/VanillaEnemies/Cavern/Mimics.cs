@@ -125,11 +125,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
         {
             if (npc.type != NPCID.Mimic && npc.type != NPCID.PresentMimic && npc.type != NPCID.IceMimic)
             {
-                return true;
-            }
-            if (!npc.HasValidTarget)
-            {
-                npc.TargetClosest(true);
+                return base.PreAI(npc);
             }
             Player player = Main.player[npc.target];
 
@@ -195,6 +191,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
 
                                         npc.noGravity = true;
                                         Movement(npc, desiredPos, 2f, 12);
+                                        npc.spriteDirection = npc.direction = npc.DirectionTo(desiredPos).X.NonZeroSign();
 
                                         if (npc.Distance(desiredPos) < 40 && Math.Abs(npc.Center.X - desiredPos.X) < 15)
                                         {
@@ -244,8 +241,7 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                                                 if (FargoSoulsUtil.HostCheck)
                                                 {
                                                     for (int i = -1; i <= 1; i += 2)
-                                                        Projectile.NewProjectile(npc.GetSource_FromThis(), new(npc.position.X + Main.rand.Next(npc.width), npc.position.Y),
-                                                            (-Vector2.UnitY).RotatedBy(MathHelper.PiOver2 * i * Main.rand.NextFloat(0.85f, 1f)) * Main.rand.NextFloat(7, 13), ModContent.ProjectileType<FakeHeart>(), Main.hardMode ? 80 : 40, 0f, Main.myPlayer);
+                                                        Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, (-Vector2.UnitY).RotatedBy(MathHelper.PiOver2 * i) * 8, ModContent.ProjectileType<FakeHeart>(), Main.hardMode ? 80 : 40, 0f, Main.myPlayer);
                                                 }
                                             }
                                             AttackTimer++;

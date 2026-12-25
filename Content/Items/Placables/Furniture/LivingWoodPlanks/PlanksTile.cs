@@ -25,8 +25,8 @@ namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
             Main.tileMerge[TileID.Dirt][Type] = true;
             Main.tileMerge[Type][TileID.Dirt] = true;
 
-            Main.tileMerge[TileID.Grass][Type] = true;
-            Main.tileMerge[Type][TileID.Grass] = true;
+            //Main.tileMerge[TileID.Grass][Type] = true;
+            //Main.tileMerge[Type][TileID.Grass] = true;
             Main.tileBlockLight[Type] = true;
 
             DustType = DustID.WoodFurniture;

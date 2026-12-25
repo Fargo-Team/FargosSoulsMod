@@ -309,6 +309,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
     public class ImmunitySystem : ModSystem
     {
         public static uint[,] PerIDStaticNPCImmunity = new uint[ProjectileLoader.ProjectileCount, Main.maxNPCs];
-        public static bool[] ExemptTypes = SoulsProjectileSets.ProjectileFactory.CreateBoolSet(false, ProjectileID.ExplosiveBullet);
+        public static bool[] ExemptTypes = ProjectileID.Sets.Factory.CreateBoolSet(false, ProjectileID.ExplosiveBullet);
     }
 }

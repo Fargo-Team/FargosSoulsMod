@@ -12,10 +12,13 @@ namespace FargowiltasSouls.Content.Items.Weapons.Tyrantlion
     public class DesertEagle : SoulsItem
     {
         public override string Texture => FargoTexture.Content.Items.Weapons.Tyrantlion.DesertEagle.KEY;
+
         public override void SetStaticDefaults()
         {
             ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
+            ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<MantisBlade>();
         }
+
         public override void SetDefaults()
         {
             Item.damage = 25;

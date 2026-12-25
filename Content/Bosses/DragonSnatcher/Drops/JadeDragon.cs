@@ -15,6 +15,10 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher.Drops
     {
         public override string Texture => FargoTexture.Content.Bosses.DragonSnatcher.Drops.JadeDragon.KEY;
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(Item.ArmorPenetration);
+        public override void SetStaticDefaults()
+        {
+            ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<BurstingBulb>();
+        }
         public override void SetDefaults()
         {
             Item.damage = 12;

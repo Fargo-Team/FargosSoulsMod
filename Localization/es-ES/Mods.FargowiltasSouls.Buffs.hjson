@@ -720,7 +720,7 @@ DeerSinewBuff: {
 		Allows the ability to dash without a dash accessory
 		Double tap a direction
 		Taking damage briefly Slows you
-		Your damage is reduced to 0.9x
+		Your damage is reduced to 0.95x
 		All effects negated if toggled off or another dash is already in use
 		''' */
 }

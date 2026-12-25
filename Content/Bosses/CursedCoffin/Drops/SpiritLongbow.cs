@@ -21,12 +21,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.Drops
         public static readonly SoundStyle PullSound = new SoundStyle($"FargowiltasSouls/Assets/Sounds/Weapons/BowPull") with { Volume = 1f };
         public static readonly SoundStyle ReleaseSound = new SoundStyle($"FargowiltasSouls/Assets/Sounds/Weapons/BowRelease") with { Volume = 1f };
 
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-            FargoItemSets.SacrificeCountDefault[Type] = 1;
-        }
-
         public override void SetDefaults()
         {
             Item.damage = 45;

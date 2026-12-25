@@ -21,14 +21,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
         const int ReqShots = 40;
         int ShotType = ModContent.ProjectileType<LightslingerShot>();
 
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-
-            FargoItemSets.HardmodeSacrifice[Type] = true;
-            FargoItemSets.SacrificeCountDefault[Type] = 1;
-        }
-
         public override void SetDefaults()
         {
             Item.damage = 22;

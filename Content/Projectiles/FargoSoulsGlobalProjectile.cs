@@ -583,7 +583,7 @@ namespace FargowiltasSouls.Content.Projectiles
                 {
                     if (splitCount > 0)
                         SplitProj(projectile, splitCount, MathHelper.Pi / 3, 1);
-                    if (modPlayer.LivingWoodLure)
+                    if (modPlayer.LivingWoodBobber)
                         SpawnLivingBobber(projectile, MathHelper.Pi / 6);
                 }
             }
@@ -1568,14 +1568,6 @@ namespace FargowiltasSouls.Content.Projectiles
             {
                 modifiers.FinalDamage *= TikiTagged == 2 ? 1.25f : 1.15f;
                 TikiTagged = 0;
-            }
-
-            if (projectile.type == ProjectileID.MythrilHalberd)
-            {
-                if (Main.player[projectile.owner].Eternity().MythrilHalberdTimer >= 120)
-                {
-                    modifiers.SourceDamage *= 8 * modPlayer.CachedAttackSpeed;
-                }
             }
 
             if (noInteractionWithNPCImmunityFrames)

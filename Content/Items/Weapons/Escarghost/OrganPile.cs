@@ -15,6 +15,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.Escarghost
         {
             ItemID.Sets.GamepadWholeScreenUseRange[Type] = true;
             ItemID.Sets.StaffMinionSlotsRequired[Item.type] = 1;
+            ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<OmmatophoreStaff>();
         }
 
         public override void SetDefaults()

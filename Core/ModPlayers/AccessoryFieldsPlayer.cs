@@ -409,6 +409,7 @@ namespace FargowiltasSouls.Core.ModPlayers
         public int WoodlandCharmMode;
 
         public bool LivingWoodLure;
+        public bool LivingWoodBobber;
         public int OverrideFishingBobber;
         #endregion
 

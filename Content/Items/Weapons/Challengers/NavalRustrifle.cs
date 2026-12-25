@@ -16,14 +16,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
     {
         public override string Texture => FargoTexture.Content.Items.Weapons.Challengers.NavalRustrifle.KEY;
         public static readonly SoundStyle PowerShotSound = new("FargowiltasSouls/Assets/Sounds/Weapons/Rustrifle_Powershot");
-
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-
-            FargoItemSets.HardmodeSacrifice[Type] = true;
-            FargoItemSets.SacrificeCountDefault[Type] = 1;
-        }
         public override void SetDefaults()
         {
             Item.damage = 116;

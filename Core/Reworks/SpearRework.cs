@@ -1,12 +1,12 @@
-﻿using FargowiltasSouls.Common.Utilities;
+﻿using System;
+using System.Collections.Generic;
+using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
 using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -29,6 +29,8 @@ namespace FargowiltasSouls.Core.Reworks
         public Vector2 Velocity = Vector2.Zero;
         public bool HasRanSpearAI;
 
+        public static float DamageIncrease => 1.5f; // damage multiplier to account for how spears can no longer multihit.
+
         public static List<int> ReworkedSpears =
         [
                 ProjectileID.Spear,
@@ -50,6 +52,27 @@ namespace FargowiltasSouls.Core.Reworks
                 ProjectileID.NorthPoleWeapon,
                 ModContent.ProjectileType<PrismaRegaliaProj>(),
                 ModContent.ProjectileType<UmbraRegaliaProj>()
+        ];
+
+        public static List<int> ReworkedSpearItems =
+        [
+                ItemID.Spear,
+                ItemID.AdamantiteGlaive,
+                ItemID.CobaltNaginata,
+                ItemID.MythrilHalberd,
+                ItemID.OrichalcumHalberd,
+                ItemID.PalladiumPike,
+                ItemID.TitaniumTrident,
+                ItemID.Trident,
+                ItemID.TheRottedFork,
+                ItemID.ObsidianSwordfish,
+                ItemID.Swordfish,
+                ItemID.ChlorophytePartisan,
+                ItemID.MushroomSpear,
+                ItemID.ThunderSpear,
+                ItemID.Gungnir,
+                ItemID.DarkLance,
+                ItemID.NorthPole //no regalias as this list is only for tooltip damage multipliers
         ];
 
         public static List<int> WorksOutsideEmode =
@@ -138,6 +161,13 @@ namespace FargowiltasSouls.Core.Reworks
                 projectile.rotation -= (float)Math.PI / 2f;
             }
             #endregion
+        }
+        public override void SetStaticDefaults()
+        {
+            foreach (int id in ReworkedSpearItems)
+            {
+                ItemID.Sets.ToolTipDamageMultiplier[id] = ItemID.Sets.ToolTipDamageMultiplier[id] * 1.5f;
+            }
         }
         public static bool Reworked(int spearType) => spearType > 0 && (ModeHandler.EternityMode || WorksOutsideEmode.Contains(spearType)) && SoulConfig.Instance.WeaponReworks && ReworkedSpears.Contains(spearType);
         public override bool PreAI(Projectile projectile)
@@ -338,6 +368,23 @@ namespace FargowiltasSouls.Core.Reworks
 
         //    hitbox = Rectangle.Union(r1, r2);
         //}
+
+        public override void ModifyHitNPC(Projectile projectile, NPC target, ref NPC.HitModifiers modifiers)
+        {
+            if (!Reworked(projectile.type))
+                return;
+
+            modifiers.SourceDamage *= 1.5f;
+        }
+
+        public override void ModifyHitPlayer(Projectile projectile, Player target, ref Player.HurtModifiers modifiers)
+        {
+            if (!Reworked(projectile.type))
+                return;
+
+            modifiers.SourceDamage *= 1.5f;
+        }
+
         public override bool? Colliding(Projectile projectile, Rectangle projHitbox, Rectangle targetHitbox)
         {
             if (!Reworked(projectile.type))

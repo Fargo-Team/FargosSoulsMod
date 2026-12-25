@@ -87,19 +87,22 @@ namespace FargowiltasSouls.Content.Items.Accessories.Forces
             int adamTime = 300;
             float adamSpeed = 0.3f;
 
-            if (!attacking && farg.EarthTimer < EarthMaxCharge)
+            if (player.HasEffect<MythrilEffect>())
             {
-                if (farg.MythrilDelay > 0)
-                    farg.MythrilDelay--;
-                else
-                    farg.EarthTimer += 2;
-            }
-            else if (attacking && farg.EarthTimer > 0)
-            {
-                farg.EarthTimer--;
-                farg.MythrilDelay = 20;
-                if (farg.EarthAdamantiteCharge < adamTime)
-                    farg.EarthAdamantiteCharge++;
+                if (!attacking && farg.EarthTimer < EarthMaxCharge)
+                {
+                    if (farg.MythrilDelay > 0)
+                        farg.MythrilDelay--;
+                    else
+                        farg.EarthTimer += 2;
+                }
+                else if (attacking && farg.EarthTimer > 0)
+                {
+                    farg.EarthTimer--;
+                    farg.MythrilDelay = 20;
+                    if (farg.EarthAdamantiteCharge < adamTime)
+                        farg.EarthAdamantiteCharge++;
+                }
             }
             if (farg.EarthTimer < EarthMaxCharge / 2)
                 farg.MythrilDelay = 0;

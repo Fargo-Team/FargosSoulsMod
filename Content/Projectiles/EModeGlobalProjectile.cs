@@ -140,6 +140,8 @@ namespace FargowiltasSouls.Content.Projectiles
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.BombSkeletronPrime] = true;
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.SandnadoHostile] = true;
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.NebulaSphere] = true;
+            A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.DeerclopsIceSpike] = true;
+            A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.QueenBeeStinger] = true;
 
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.RainNimbus] = true;
             A_SourceNPCGlobalProjectile.SourceNPCSync[ProjectileID.FrostBeam] = true;

@@ -481,6 +481,7 @@ namespace FargowiltasSouls.Core.ModPlayers
             //other
             WoodlandCharmEquipped = false;
             LivingWoodLure = false;
+            LivingWoodBobber = false;
 
             OverrideFishingBobber = 0;
 

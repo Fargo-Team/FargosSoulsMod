@@ -21,6 +21,7 @@ namespace FargowiltasSouls.Content.UI.Elements
         float progress;
         int scrollCD;
         private bool scrollDown = true;
+        private bool manuallyScrolled;
 
         string text;
         private TextSnippet[]? wrappedText;
@@ -52,6 +53,9 @@ namespace FargowiltasSouls.Content.UI.Elements
 
         public void SetProgress(float progress)
         {
+            if (manuallyScrolled)
+                return;
+
             this.progress = progress;
             ResetScroll(progress <= 0.5f);
         }
@@ -67,10 +71,12 @@ namespace FargowiltasSouls.Content.UI.Elements
                 {
                     progress -= scrollSpeed * (PlayerInput.ScrollWheelDelta / 8f) / scrollDelay;
                     progress = MathHelper.Clamp(progress, 0, 1);
-                    scrollCD = scrollDelay / 2;
-                    scrollDown = PlayerInput.ScrollWheelDeltaForUI < 0;
+                    manuallyScrolled = true;
                 }
             }
+
+            if (manuallyScrolled)
+                return;
 
             if (scrollCD > 0)
             {
@@ -78,7 +84,7 @@ namespace FargowiltasSouls.Content.UI.Elements
                 return;
             }
 
-            float step = scrollSpeed / scrollDelay;
+            float step = 0.6f * scrollSpeed / scrollDelay;
             progress = MathHelper.Clamp(progress + (scrollDown ? step : -step), 0, 1);
 
             if (progress == 0 || progress == 1)

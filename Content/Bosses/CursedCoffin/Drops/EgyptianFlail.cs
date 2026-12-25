@@ -18,11 +18,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.Drops
     {
         public override string Texture => FargoTexture.Content.Bosses.CursedCoffin.Drops.EgyptianFlail.KEY;
 
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-            FargoItemSets.SacrificeCountDefault[Type] = 1;
-        }
         public override void SetDefaults()
         {
             Item.DefaultToWhip(ModContent.ProjectileType<EgyptianFlailProjectile>(), 10, 2, 4, 40);

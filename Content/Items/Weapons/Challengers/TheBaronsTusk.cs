@@ -22,9 +22,9 @@ namespace FargowiltasSouls.Content.Items.Weapons.Challengers
         public override void SetStaticDefaults()
         {
             ItemID.Sets.BonusAttackSpeedMultiplier[Type] = 0.25f;
-            SoulsItemSets.BroadswordUsesBroadswordRework[Type] = true;
-            FargoItemSets.HardmodeSacrifice[Type] = true;
-            FargoItemSets.SacrificeCountDefault[Type] = 1;
+            SoulsItemSets.UsesBroadswordRework[Type] = true;
+
+            SpiritReforgedSets.IsSword[Type] = true;
         }
 
         public override void SetDefaults()

@@ -27,7 +27,6 @@ namespace FargowiltasSouls.Content.Bosses.CursedCoffin.Drops
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
             Item.staff[Type] = true;
             ItemID.Sets.GamepadWholeScreenUseRange[Type] = true;
-            FargoItemSets.SacrificeCountDefault[Type] = 1;
         }
 
         public override void SetDefaults()

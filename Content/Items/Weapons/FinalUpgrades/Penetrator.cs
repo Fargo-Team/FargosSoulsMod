@@ -1,6 +1,7 @@
 ﻿using System;
 using Daybreak.Common.Features.Rarities;
 using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Content.Projectiles.Weapons.FinalUpgrades;
@@ -28,6 +29,7 @@ namespace FargowiltasSouls.Content.Items.Weapons.FinalUpgrades
             ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
 
             PrefixLegacy.ItemSets.ItemsThatCanHaveLegendary2[Type] = true;
+            //SpiritReforgedSets.IsSword[Type] = true;
         }
 
         public override void SetDefaults()

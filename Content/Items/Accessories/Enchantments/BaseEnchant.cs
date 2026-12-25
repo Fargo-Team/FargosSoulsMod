@@ -1,10 +1,11 @@
-using FargowiltasSouls.Content.Items.Accessories.Forces;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using FargowiltasSouls.Content.Items.Accessories.Forces;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -15,6 +16,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
     {
         public override string Texture => $"{Mod.Name}/Assets/Textures/Content/Items/Accessories/Enchantments/{Name}";
         public abstract Color nameColor { get; }
+        public virtual float DrawScaleMultiplier => 1f;
         public bool IsAccessory = false;
         public string wizardEffect()
         {
@@ -98,11 +100,12 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
                     Color glowColor = Color.Lerp(Color.Blue with { A = 0 }, Color.Silver with { A = 0 }, modifier) * 0.8f;
 
                     Texture2D texture = Terraria.GameContent.TextureAssets.Item[Item.type].Value;
-                    spriteBatch.Draw(texture, position + afterimageOffset, null, glowColor, 0, origin, scale, SpriteEffects.None, 0f);
+                    spriteBatch.Draw(texture, position + afterimageOffset, null, glowColor, 0, origin, scale * DrawScaleMultiplier, SpriteEffects.None, 0f);
                 }
             }
             drawTimer++;
-            return base.PreDrawInInventory(spriteBatch, position, frame, drawColor, itemColor, origin, scale);
+            spriteBatch.Draw(TextureAssets.Item[Type].Value, position, frame, drawColor, 0, origin, scale * DrawScaleMultiplier, SpriteEffects.None, 0);
+            return false;
         }
         public sealed override void UpdateEquip(Player player)
         {

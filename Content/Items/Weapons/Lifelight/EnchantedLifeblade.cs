@@ -30,8 +30,6 @@ namespace FargowiltasSouls.Content.Items.Weapons.Lifelight
             ItemID.Sets.AnimatesAsSoul[Item.type] = true;
             ItemID.Sets.BonusAttackSpeedMultiplier[Item.type] = 0.25f;
             ItemID.Sets.GamepadWholeScreenUseRange[Type] = true;
-            FargoItemSets.HardmodeSacrifice[Type] = true;
-            FargoItemSets.SacrificeCountDefault[Type] = 1;
         }
         public override void SetDefaults()
         {

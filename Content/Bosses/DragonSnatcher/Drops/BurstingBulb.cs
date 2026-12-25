@@ -17,6 +17,12 @@ namespace FargowiltasSouls.Content.Bosses.DragonSnatcher.Drops
     public class BurstingBulb : SoulsItem
     {
         public override string Texture => FargoTexture.Content.Bosses.DragonSnatcher.Drops.BurstingBulb.KEY;
+
+        public override void SetStaticDefaults()
+        {
+            ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<JadeDragon>();
+        }
+
         public override void SetDefaults()
         {
             

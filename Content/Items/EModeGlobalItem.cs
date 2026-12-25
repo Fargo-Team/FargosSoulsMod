@@ -1,6 +1,13 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
 using Fargowiltas.Content.Items.Summons.Abom;
 using Fargowiltas.Content.Items.Summons.Mutant;
 using Fargowiltas.Content.Items.Summons.VanillaCopy;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
@@ -8,10 +15,6 @@ using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Reworks;
 using FargowiltasSouls.Core.Systems;
 using Microsoft.Xna.Framework;
-using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -247,9 +250,16 @@ namespace FargowiltasSouls.Content.Items
                     ePlayer.MythrilHalberdTimer = 0;
                 }
 
-                if (ePlayer.MythrilHalberdTimer == 120 && player.whoAmI == Main.myPlayer)
+                if (ePlayer.MythrilHalberdTimer == 120 && !Main.dedServ)
                 {
-                    SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Accessories/MythrilCharged") with { Volume = 0.6f }, player.Center);
+                    SoundEngine.PlaySound(SoundID.MaxMana, player.Center);
+                    for (int i = 0; i < 6; i++)
+                    {
+                        Vector2 velocity = 4 * Vector2.UnitY.RotatedBy(MathHelper.TwoPi / 6 * i);
+                        ParticleSpawnSettings p = new() { SpawnPosition = player.Center + velocity, Velocity = velocity, DrawColor = MythrilEnchant.NameColor, AdjustToLightColor = false, Scale = new(0.5f, 1.5f), Lifetime = 10 };
+                        SparkParticleEmitter.SpawnSpark(p);
+                    }
+                    //SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Accessories/MythrilCharged") with { Volume = 0.6f }, player.Center);
                 }
             }
             else

@@ -41,12 +41,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public int limbTimer = 0; //1.4.4 used npc.ai[3] for managing mechdusa whoAmI, so this has to be moved to own variable
 
-        public bool Spinning;
-        public bool SpecialAttack;
-        public int AttackTimer = 0;
-
+        /*
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
+
             base.SendExtraAI(npc, bitWriter, binaryWriter);
 
             binaryWriter.Write(MemorizedTarget);
@@ -54,10 +52,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             bitWriter.WriteBit(FullySpawnedLimbs);
             bitWriter.WriteBit(HaveShotGuardians);
             bitWriter.WriteBit(EndSpin);
-
-            bitWriter.WriteBit(Spinning);
-            bitWriter.WriteBit(SpecialAttack);
-            binaryWriter.Write(AttackTimer);
         }
 
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
@@ -69,12 +63,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             FullySpawnedLimbs = bitReader.ReadBit();
             HaveShotGuardians = bitReader.ReadBit();
             EndSpin = bitReader.ReadBit();
-
-            Spinning = bitReader.ReadBit();
-            SpecialAttack = bitReader.ReadBit();
-            AttackTimer = binaryReader.ReadInt32();
         }
-
+        */
         public override void SetDefaults(NPC npc)
         {
             base.SetDefaults(npc);
@@ -93,53 +83,16 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
             EModeGlobalNPC.primeBoss = npc.whoAmI;
 
+            if (Main.netMode != NetmodeID.SinglePlayer)
+            {
+                EModeUtils.DropSummon(npc, ItemID.MechanicalSkull, NPC.downedMechBoss3, ref DroppedSummon, Main.hardMode);
+                return true;
+            }
+
             if (npc.ai[1] == 3) //despawn faster
             {
                 if (npc.timeLeft > 60)
                     npc.timeLeft = 60;
-            }
-
-            bool spinning = npc.ai[1] == 1f && npc.ai[2] > 2;
-            bool dgPhase = npc.ai[1] == 2f;
-
-            if (spinning)
-                Spinning = true;
-
-            if (!spinning & !dgPhase && Spinning)
-            {
-                Spinning = false;
-                SpecialAttack = true;
-            }
-
-            if (SpecialAttack && !dgPhase) // special dash
-            {
-                AttackTimer++;
-                Player player = Main.player[npc.target];
-                if (AttackTimer == 5)
-                    SoundEngine.PlaySound(FargosSoundRegistry.PrimeInhale, npc.Center);
-                if (AttackTimer < 60)
-                {
-                    npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, player.Center + player.DirectionTo(npc.Center) * 450, npc.velocity, 1f, 1f);
-                }
-                if (AttackTimer > 60 && AttackTimer < 90)
-                {
-                    if (AttackTimer == 70)
-                        SoundEngine.PlaySound(FargosSoundRegistry.GenericDash, npc.Center);
-
-                    npc.velocity += npc.DirectionTo(player.Center) * 0.8f;
-                }
-                if (AttackTimer > 90)
-                {
-                    npc.velocity *= 0.95f;
-                }
-                if (AttackTimer > 120)
-                {
-                    AttackTimer = 0;
-                    SpecialAttack = false;
-                }
-                npc.rotation = npc.velocity.X / 15f;
-
-                return false;
             }
 
             if (npc.ai[1] == 0f)
@@ -148,6 +101,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                 if (npc.ai[2] == 600 - 90) //telegraph spin
                 {
+                    npc.netUpdate = true;
                     if (FargoSoulsUtil.HostCheck)
                         Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<TargetingReticle>(), 0, 0f, Main.myPlayer, npc.whoAmI, npc.type);
                 }
@@ -162,7 +116,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 if (MemorizedTarget > -1 && MemorizedTarget < Main.maxPlayers)
                 {
                     npc.target = MemorizedTarget;
-                    npc.netUpdate = true;
+                    //npc.netUpdate = true;
                     MemorizedTarget = -1;
                     if (!npc.HasValidTarget)
                         npc.TargetClosest(false);
@@ -386,6 +340,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         }
         public override void SafePostAI(NPC npc)
         {
+            if (Main.netMode != NetmodeID.SinglePlayer)
+                return;
             // this is here because if you go phase 2 before AI on first frame, his hands won't spawn lol
             // it's also kept for structural reasons, and since phase 1 still exists in masomode
             if (npc.ai[0] != 2f) //go phase 2 instantly
@@ -443,9 +399,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         public bool CardinalSwipe;
 
         public int DontActWhenSpawnedTimer = 180;
-
-        public float dir = 0;
-
+        /*
         public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
             base.SendExtraAI(npc, bitWriter, binaryWriter);
@@ -460,6 +414,11 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             bitWriter.WriteBit(InSpinningMode);
             bitWriter.WriteBit(ModeReset);
             bitWriter.WriteBit(CardinalSwipe);
+
+            binaryWriter.Write(npc.localAI[0]);
+            binaryWriter.Write(npc.localAI[1]);
+            binaryWriter.Write(npc.localAI[2]);
+            binaryWriter.Write(npc.localAI[3]);
         }
 
         public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
@@ -476,11 +435,19 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             InSpinningMode = bitReader.ReadBit();
             ModeReset = bitReader.ReadBit();
             CardinalSwipe = bitReader.ReadBit();
+
+            npc.localAI[0] = binaryReader.ReadSingle();
+            npc.localAI[1] = binaryReader.ReadSingle();
+            npc.localAI[2] = binaryReader.ReadSingle();
+            npc.localAI[3] = binaryReader.ReadSingle();
         }
+        */
 
         public override void SetDefaults(NPC npc)
         {
             base.SetDefaults(npc);
+            if (Main.netMode != NetmodeID.SinglePlayer)
+                return;
 
             npc.damage = (int)(npc.damage * 1.2f);
             if (ModeHandler.MasochistMode)
@@ -494,6 +461,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public override bool SafePreAI(NPC npc)
         {
+            if (Main.netMode != NetmodeID.SinglePlayer)
+                return true;
             if (NoContactDamageTimer > 0)
                 NoContactDamageTimer--;
 
@@ -521,55 +490,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 return true;
 
             var headEmode = head.GetGlobalNPC<SkeletronPrime>();
-            if (headEmode.SpecialAttack && !IsSwipeLimb)
-            {
-                if (headEmode.AttackTimer < 40)
-                {
-                    if (head.HasPlayerTarget)
-                        dir = head.DirectionTo(Main.player[head.target].Center).ToRotation();
-                }
-                else if (headEmode.AttackTimer < 90)
-                {
-                    if (head.HasPlayerTarget)
-                        dir = dir.ToRotationVector2().RotateTowards(head.DirectionTo(Main.player[head.target].Center).ToRotation(), 0.05f).ToRotation();
-                }
-                float offset = npc.type switch
-                {
-                    NPCID.PrimeCannon => -2,
-                    NPCID.PrimeLaser => -1,
-                    NPCID.PrimeSaw => 1,
-                    NPCID.PrimeVice => 2,
-                    _ => 0
-                };
-                float rot = dir + offset * MathHelper.PiOver2 * 0.2f;
-                Vector2 desiredPos = head.Center - rot.ToRotationVector2() * 340;
-                if (headEmode.AttackTimer == 1)
-                {
-                    if (FargoSoulsUtil.HostCheck)
-                        Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<PrimeTrail>(), 0, 0f, Main.myPlayer, npc.whoAmI, 3, 90);
-                }
-                if (headEmode.AttackTimer < 60)
-                    npc.velocity = FargoSoulsUtil.SmartAccel(npc.Center, desiredPos, npc.velocity, 1f, 1f);
-                else if (head.HasPlayerTarget)
-                {
-                    Vector2 toPlayer = npc.DirectionTo(Main.player[head.target].Center);
-                    if (headEmode.AttackTimer == 60)
-                    {
-                        npc.velocity = toPlayer * 3;
-                    }
-
-                    if (headEmode.AttackTimer == 75)
-                        SoundEngine.PlaySound(SoundID.Item18, npc.Center);
-                    if (headEmode.AttackTimer < 90)
-                        npc.velocity += toPlayer * 2f;
-                    else
-                        npc.velocity *= 0.95f;
-                    NoContactDamageTimer = 0;
-                }
-
-                return false;
-            }
-
+            
             if (head.ai[0] != 2f) //head in phase 1
             {
                 if (DontActWhenSpawnedTimer > 0)
@@ -1032,13 +953,6 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     }
                 }
 
-                if (npc.netUpdate)
-                {
-                    npc.netUpdate = false;
-                    if (Main.netMode == NetmodeID.Server)
-                        NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npc.whoAmI);
-                    NetSync(npc);
-                }
                 return useNormalAi;
             }
             return true;
@@ -1070,6 +984,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
         public override bool CheckDead(NPC npc)
         {
+            if (Main.netMode != NetmodeID.SinglePlayer)
+                return base.CheckDead(npc);
             NPC head = FargoSoulsUtil.NPCExists(npc.ai[1], NPCID.SkeletronPrime);
             if (head != null && head.ai[1] != 2)
             {

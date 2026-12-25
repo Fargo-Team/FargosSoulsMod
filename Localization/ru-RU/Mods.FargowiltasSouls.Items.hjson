@@ -3391,6 +3391,7 @@ Extra: {
 	SpaceBreathImmunity: Даёт иммунитет к удушью в космосе в режиме Вечность
 	ConsumeBossSummon: Не расходуется до победы над боссом
 	ChlorophyteJoe: "[c/32CD32:Хлоро-фит]"
+	// SkelePrimeMultiplayer: "[c/FF0000: This boss currently does not work in multiplayer, so it uses Vanilla behavior instead! The boss will be reworked soon!]"
 }
 
 GravityTestItem: {

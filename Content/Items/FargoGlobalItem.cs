@@ -463,6 +463,9 @@ namespace FargowiltasSouls.Content.Items
             if (item.type == ItemID.PiercingStarlight)
                 tooltips.Add(new TooltipLine(Mod, "StarlightTungsten", Language.GetTextValue("Mods.FargowiltasSouls.Items.Extra.StarlightTungsten")));
 
+            if (item.type == ItemID.MechanicalSkull && ModeHandler.EternityMode && Main.netMode != NetmodeID.SinglePlayer)
+                tooltips.Add(new TooltipLine(Mod, "SkelePrimeMultiplayer", Language.GetTextValue("Mods.FargowiltasSouls.Items.Extra.SkelePrimeMultiplayer")));
+
             if (item.type is ItemID.ChlorophyteHeadgear or ItemID.ChlorophyteHelmet or ItemID.ChlorophyteMask && player.armor[1]?.type == ItemID.ChlorophytePlateMail && player.armor[2]?.type == ItemID.ChlorophyteGreaves)
             {
                 var modPlayer = player.FargoSouls();

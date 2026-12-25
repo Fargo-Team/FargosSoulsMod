@@ -7,6 +7,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Common.Graphics.Renderers
 {
+    [Autoload(Side = ModSide.Client)]
     public class ShockwaveRenderer : ModSystem
     {
         #region Shockwave
@@ -36,11 +37,11 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
         public static RenderTarget2D ShockwaveTarget;
 
         public static int MaxShockwaves => 300;
-        public static bool CanSpawn => true; // just in case...
+        public static bool CanSpawn => Lighting.NotRetro && Lighting.Mode != Terraria.Graphics.Light.LightMode.White;
 
         public static void Spawn(Shockwave shockwave)
         {
-            if (activeShockwaves.Count > MaxShockwaves || !CanSpawn)
+            if (activeShockwaves.Count > MaxShockwaves)
                 return;
 
             activeShockwaves.Add(shockwave);
@@ -66,11 +67,12 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
 
         private void PrepareRenderTarget(Microsoft.Xna.Framework.GameTime obj)
         {
-            if (activeShockwaves.Count == 0)
+            if (activeShockwaves.Count == 0 || !CanSpawn)
                 return;
 
             var spriteBatch = Main.spriteBatch;
             var graphicDevice = Main.instance.GraphicsDevice;
+            var oldTargets = graphicDevice.GetRenderTargets();
 
             graphicDevice.SetRenderTarget(ShockwaveTarget);
             graphicDevice.Clear(Color.Transparent);
@@ -78,6 +80,8 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
             spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
             DrawShockwaves(spriteBatch);
             spriteBatch.End();
+
+            graphicDevice.SetRenderTargets(oldTargets);
         }
 
         private void DrawShockwaves(SpriteBatch spriteBatch)
@@ -94,29 +98,26 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
 
         public override void Load()
         {
-            if (!Main.dedServ)
+            var gd = Main.graphics.GraphicsDevice;
+            Main.QueueMainThreadAction(() =>
             {
-                var gd = Main.graphics.GraphicsDevice;
-                Main.QueueMainThreadAction(() =>
-                {
-                    FargoSoulsUtil.ResizeRenderTarget(ref ShockwaveTarget, Main.ScreenSize.ToVector2(), false);
-                    Main.OnPreDraw += PrepareRenderTarget;
-                });
-                Main.OnResolutionChanged += resolution => FargoSoulsUtil.ResizeRenderTarget(ref ShockwaveTarget, resolution);
-            }
+                FargoSoulsUtil.ResizeRenderTarget(ref ShockwaveTarget, Main.ScreenSize.ToVector2(), false);
+            });
+
+            Main.OnPreDraw += PrepareRenderTarget;
+            Main.OnResolutionChanged += resolution => FargoSoulsUtil.ResizeRenderTarget(ref ShockwaveTarget, resolution);
+            On_Main.DrawDust += DrawRetroShockwaves;
         }
 
         public override void Unload()
         {
-            if (!Main.dedServ)
+            var gd = Main.graphics.GraphicsDevice;
+            Main.QueueMainThreadAction(() =>
             {
-                var gd = Main.graphics.GraphicsDevice;
-                Main.QueueMainThreadAction(() =>
-                {
-                    ShockwaveTarget.Dispose();
-                    Main.OnPreDraw -= PrepareRenderTarget;
-                });
-            }
+                ShockwaveTarget.Dispose();
+            });
+
+            Main.OnPreDraw -= PrepareRenderTarget;
         }
 
         public static bool IsActive;
@@ -127,10 +128,9 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
         {
             UpdateShockwaves();
 
-            if (Main.netMode == NetmodeID.Server)
-            {
+            if (!CanSpawn)
                 return;
-            }
+
             float inc = 0.1f;
             Opacity = float.Clamp(Opacity, 0, 1);
 
@@ -149,6 +149,19 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
             SetFilter();
 
             IsActive = false;
+        }
+
+        private void DrawRetroShockwaves(On_Main.orig_DrawDust orig, Main self)
+        {
+            orig(self);
+
+            if (activeShockwaves.Count == 0 || CanSpawn)
+                return;
+
+            var spriteBatch = Main.spriteBatch;
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+            DrawShockwaves(spriteBatch);
+            spriteBatch.End();
         }
 
         #region Helper methods

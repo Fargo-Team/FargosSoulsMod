@@ -34,6 +34,7 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
                 return;
 
             var graphicDevice = Main.instance.GraphicsDevice;
+            var oldTargets = graphicDevice.GetRenderTargets();
             var spriteBatch = Main.spriteBatch;
 
             graphicDevice.SetRenderTarget(BlackHoleTarget);
@@ -45,7 +46,7 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
 
             spriteBatch.End();
 
-            graphicDevice.SetRenderTarget(null);
+            graphicDevice.SetRenderTargets(oldTargets);
         }
 
         private static void DrawToTarget(SpriteBatch spriteBatch)
@@ -74,9 +75,10 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
             {
                 FargoSoulsUtil.ResizeRenderTarget(ref BlackHoleTarget, Main.ScreenSize.ToVector2(), false);
                 FargoSoulsUtil.ResizeRenderTarget(ref OverHoleTarget, Main.ScreenSize.ToVector2(), false);
-                Main.OnPreDraw += PrepareBlackHoleTarget;
-                Main.OnPreDraw += PrepareOverHoleTarget;
             });
+
+            Main.OnPreDraw += PrepareBlackHoleTarget;
+            Main.OnPreDraw += PrepareOverHoleTarget;
             Main.OnResolutionChanged += (resolution) =>
             {
                 FargoSoulsUtil.ResizeRenderTarget(ref BlackHoleTarget, resolution);
@@ -127,7 +129,6 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
             shader.UseImage(OverHoleTarget, 2, SamplerState.LinearWrap);
             shader.Shader.Parameters["opacity"].SetValue(filter.Opacity);
 
-
             if (!filter.IsActive())
             {
                 Filters.Scene.Activate(name);
@@ -139,9 +140,8 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
             if (!IsActive)
                 return;
 
-            
-
             var graphicDevice = Main.instance.GraphicsDevice;
+            var oldTargets = graphicDevice.GetRenderTargets();
             var spriteBatch = Main.spriteBatch;
 
             graphicDevice.SetRenderTarget(OverHoleTarget);
@@ -151,7 +151,7 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
             DrawNPCToTarget();
             spriteBatch.End();
 
-            graphicDevice.SetRenderTarget(null);
+            graphicDevice.SetRenderTargets(oldTargets);
         }
 
         private void DrawNPCToTarget()

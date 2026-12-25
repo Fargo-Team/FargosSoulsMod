@@ -1570,14 +1570,6 @@ namespace FargowiltasSouls.Content.Projectiles
                 TikiTagged = 0;
             }
 
-            if (projectile.type == ProjectileID.MythrilHalberd)
-            {
-                if (Main.player[projectile.owner].Eternity().MythrilHalberdTimer >= 120)
-                {
-                    modifiers.SourceDamage *= 8 * modPlayer.CachedAttackSpeed;
-                }
-            }
-
             if (noInteractionWithNPCImmunityFrames)
                 tempIframe = target.immune[projectile.owner];
 

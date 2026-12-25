@@ -6,47 +6,46 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace FargowiltasSouls.Content.SquirrelWorkshop.Tiles
-{
-    public class TapedAcorn : SoulsItem
-    {
-        public override string Texture => FargoTexture.Content.SquirrelWorkshop.Tiles.TapedAcorn.KEY;
-        public override void SetDefaults()
-        {
-            Item.DefaultToPlaceableTile(ModContent.TileType<TapedAcornTile>());
-            Item.value = Item.sellPrice(0, 0, 10);
-        }
+namespace FargowiltasSouls.Content.SquirrelWorkshop.Tiles;
 
-        public override void AddRecipes()
-        {
-            CreateRecipe()
-                .AddIngredient(ModContent.ItemType<Planks>(), 4)
-                .AddIngredient(ItemID.Silk, 6)
-                .AddIngredient(ItemID.Acorn)
-                .AddTile(TileID.Sawmill)
-                .Register();
-        }
+public class TapedAcorn : SoulsItem
+{
+    public override string Texture => FargoTexture.Content.SquirrelWorkshop.Tiles.TapedAcorn.KEY;
+    public override void SetDefaults()
+    {
+        Item.DefaultToPlaceableTile(ModContent.TileType<TapedAcornTile>());
+        Item.value = Item.sellPrice(0, 0, 10);
     }
 
-    public class TapedAcornTile : ModTile
+    public override void AddRecipes()
     {
-        public override string Texture => FargoTexture.Content.SquirrelWorkshop.Tiles.TapedAcornTile.KEY;
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<Planks>(), 4)
+            .AddIngredient(ItemID.Silk, 6)
+            .AddIngredient(ItemID.Acorn)
+            .AddTile(TileID.Sawmill)
+            .Register();
+    }
+}
 
-        public override void SetStaticDefaults()
-        {
-            Main.tileFrameImportant[Type] = true;
-            Main.tileLavaDeath[Type] = true;
+public class TapedAcornTile : ModTile
+{
+    public override string Texture => FargoTexture.Content.SquirrelWorkshop.Tiles.TapedAcornTile.KEY;
 
-            TileID.Sets.DisableSmartCursor[Type] = true;
+    public override void SetStaticDefaults()
+    {
+        Main.tileFrameImportant[Type] = true;
+        Main.tileLavaDeath[Type] = true;
 
-            TileObjectData.newTile.CopyFrom(TileObjectData.Style3x3Wall);
-            TileObjectData.newTile.CoordinateHeights = [16, 16, 16];
-            TileObjectData.newTile.StyleHorizontal = true;
-            TileObjectData.newTile.StyleWrapLimit = 36;
-            TileObjectData.addTile(Type);
+        TileID.Sets.DisableSmartCursor[Type] = true;
 
-            DustType = DustID.WoodFurniture;
-            AddMapEntry(new Color(99, 50, 30), Language.GetText("MapObject.Painting"));
-        }
+        TileObjectData.newTile.CopyFrom(TileObjectData.Style3x3Wall);
+        TileObjectData.newTile.CoordinateHeights = [16, 16, 16];
+        TileObjectData.newTile.StyleHorizontal = true;
+        TileObjectData.newTile.StyleWrapLimit = 36;
+        TileObjectData.addTile(Type);
+
+        DustType = DustID.WoodFurniture;
+        AddMapEntry(new Color(99, 50, 30), Language.GetText("MapObject.Painting"));
     }
 }

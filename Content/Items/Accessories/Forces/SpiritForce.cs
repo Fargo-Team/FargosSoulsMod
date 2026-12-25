@@ -12,119 +12,118 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Accessories.Forces
+namespace FargowiltasSouls.Content.Items.Accessories.Forces;
+
+public class SpiritForce : BaseForce
 {
-    public class SpiritForce : BaseForce
+    public override float DrawScaleMultiplier => 1.3f;
+    public override List<AccessoryEffect> ActiveSkillTooltips =>
+        [AccessoryEffectLoader.GetEffect<SpiritTornadoEffect>()];
+    public override void SetStaticDefaults()
     {
-        public override float DrawScaleMultiplier => 1.3f;
-        public override List<AccessoryEffect> ActiveSkillTooltips =>
-            [AccessoryEffectLoader.GetEffect<SpiritTornadoEffect>()];
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-            Enchants[Type] =
-            [
-                ModContent.ItemType<ForbiddenEnchant>(),
-                ModContent.ItemType<HallowEnchant>(),
-                ModContent.ItemType<AncientHallowEnchant>(),
-                ModContent.ItemType<TikiEnchant>(),
-                ModContent.ItemType<SpectreEnchant>()
-            ];
+        base.SetStaticDefaults();
+        Enchants[Type] =
+        [
+            ModContent.ItemType<ForbiddenEnchant>(),
+            ModContent.ItemType<HallowEnchant>(),
+            ModContent.ItemType<AncientHallowEnchant>(),
+            ModContent.ItemType<TikiEnchant>(),
+            ModContent.ItemType<SpectreEnchant>()
+        ];
 
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(5, 6, 9, 52));
-            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
-        }
+        Main.RegisterItemAnimation(Item.type, new DrawAnimationRectangularV(5, 6, 9, 52));
+        ItemID.Sets.AnimatesAsSoul[Item.type] = true;
+    }
 
-        public override void UpdateAccessory(Player player, bool hideVisual)
-        {
-            SetActive(player);
-            player.AddEffect<SpiritTornadoEffect>(Item);
-            // forbidden
-            // hallow
-            player.AddEffect<HallowOverheal>(Item);
-            player.AddEffect<HallowHealMultiplier>(Item);
-            // ahallow
-            if (!player.HasEffect<SpiritTornadoEffect>())
-                AncientHallowEnchant.AddEffects(player, Item);
-            // tiki
-            TikiEnchant.AddEffects(player, Item);
-            // spectre
-            player.AddEffect<SpectreEffect>(Item);
-            if (!player.HasEffect<SpiritTornadoEffect>())
-                player.AddEffect<SpectreOnHitEffect>(Item);
-        }
+    public override void UpdateAccessory(Player player, bool hideVisual)
+    {
+        SetActive(player);
+        player.AddEffect<SpiritTornadoEffect>(Item);
+        // forbidden
+        // hallow
+        player.AddEffect<HallowOverheal>(Item);
+        player.AddEffect<HallowHealMultiplier>(Item);
+        // ahallow
+        if (!player.HasEffect<SpiritTornadoEffect>())
+            AncientHallowEnchant.AddEffects(player, Item);
+        // tiki
+        TikiEnchant.AddEffects(player, Item);
+        // spectre
+        player.AddEffect<SpectreEffect>(Item);
+        if (!player.HasEffect<SpiritTornadoEffect>())
+            player.AddEffect<SpectreOnHitEffect>(Item);
+    }
 
-        public override void AddRecipes()
+    public override void AddRecipes()
+    {
+        Recipe recipe = CreateRecipe();
+        foreach (int ench in Enchants[Type])
+            recipe.AddIngredient(ench);
+        recipe.AddTile<LuminiteOmniforgeTile>();
+        recipe.Register();
+    }
+    public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
+    {
+        damageClass = DamageClass.MagicSummonHybrid;
+        tooltipColor = Color.Lerp(Color.Lerp(new(204, 45, 239), new(0, 80, 224), 0.5f), Color.LightGray, 0.3f);
+        scaling = null;
+        return SpiritTornadoEffect.BaseDamage(Main.LocalPlayer) * 2; //returns empowered storm damage
+    }
+}
+public class SpiritTornadoEffect : AccessoryEffect
+{
+    public override Header ToggleHeader => null;
+    public override int ToggleItemType => ModContent.ItemType<ForbiddenEnchant>();
+    public override bool ActiveSkill => true;
+    public static int BaseDamage(Player player) => (int)(220f * (1f + player.GetDamage(DamageClass.Magic).Additive + player.GetDamage(DamageClass.Summon).Additive - 2f));
+    public override void PostUpdateEquips(Player player)
+    {
+        FargoSoulsPlayer modPlayer = player.FargoSouls();
+        if (!player.HasEffectEnchant<ForbiddenEffect>() && player.IncrementCooldownTowards<ForbiddenEffect>(-1, 0))
         {
-            Recipe recipe = CreateRecipe();
-            foreach (int ench in Enchants[Type])
-                recipe.AddIngredient(ench);
-            recipe.AddTile<LuminiteOmniforgeTile>();
-            recipe.Register();
-        }
-        public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
-        {
-            damageClass = DamageClass.MagicSummonHybrid;
-            tooltipColor = Color.Lerp(Color.Lerp(new(204, 45, 239), new(0, 80, 224), 0.5f), Color.LightGray, 0.3f);
-            scaling = null;
-            return SpiritTornadoEffect.BaseDamage(Main.LocalPlayer) * 2; //returns empowered storm damage
+            if (player.GetCooldown<ForbiddenEffect>() == 1)
+            {
+                SoundEngine.PlaySound(FargosSoundRegistry.CoffinHandCharge with { Volume = 0.6f }, player.Center);
+
+                for (int i = -14; i <= 14; i++)
+                {
+                    Vector2 vel = new(Main.rand.NextFloat(4f, 8f) * Math.Sign(i), Main.rand.NextFloat(0, -6f));
+                    Dust d = Dust.NewDustPerfect(player.Bottom + player.velocity + vel, DustID.Sandnado, vel, 100, Scale: 2.5f);
+                    d.noGravity = true;
+                    d.SetDustTexture(DustID.FoodPiece);
+                }
+            }
+
+            if (Main.myPlayer == player.whoAmI)
+                CooldownBarManager.Activate("ForbiddenTornadoCD", FargoTexture.Content.Items.Accessories.Enchantments.ForbiddenEnchant.Asset.Value, Color.LightGray,
+                    () => Main.LocalPlayer.GetCooldown<ForbiddenEffect>() / (60 * 16), activeFunction: Main.LocalPlayer.HasEffect<SpiritTornadoEffect>, displayAtFull: false);
         }
     }
-    public class SpiritTornadoEffect : AccessoryEffect
+    public override void ActiveSkillJustPressed(Player player, bool stunned)
     {
-        public override Header ToggleHeader => null;
-        public override int ToggleItemType => ModContent.ItemType<ForbiddenEnchant>();
-        public override bool ActiveSkill => true;
-        public static int BaseDamage(Player player) => (int)(220f * (1f + player.GetDamage(DamageClass.Magic).Additive + player.GetDamage(DamageClass.Summon).Additive - 2f));
-        public override void PostUpdateEquips(Player player)
+        if (!stunned)
+            ActivateSpiritStorm(player);
+    }
+    public static void ActivateSpiritStorm(Player player)
+    {
+        if (player.HasEffect<SpiritTornadoEffect>())
         {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (!player.HasEffectEnchant<ForbiddenEffect>() && player.IncrementCooldownTowards<ForbiddenEffect>(-1, 0))
+            CommandSpiritStorm(player);
+        }
+    }
+    public static void CommandSpiritStorm(Player Player)
+    {
+        if (Player.GetCooldown<ForbiddenEffect>() > 0)
+            return;
+        for (int i = 0; i < Main.maxProjectiles; i++)
+        {
+            Projectile projectile = Main.projectile[i];
+            if (projectile.active && projectile.type == ModContent.ProjectileType<SpiritTornado>() && projectile.owner == Player.whoAmI)
             {
-                if (player.GetCooldown<ForbiddenEffect>() == 1)
-                {
-                    SoundEngine.PlaySound(FargosSoundRegistry.CoffinHandCharge with { Volume = 0.6f }, player.Center);
-
-                    for (int i = -14; i <= 14; i++)
-                    {
-                        Vector2 vel = new(Main.rand.NextFloat(4f, 8f) * Math.Sign(i), Main.rand.NextFloat(0, -6f));
-                        Dust d = Dust.NewDustPerfect(player.Bottom + player.velocity + vel, DustID.Sandnado, vel, 100, Scale: 2.5f);
-                        d.noGravity = true;
-                        d.SetDustTexture(DustID.FoodPiece);
-                    }
-                }
-
-                if (Main.myPlayer == player.whoAmI)
-                    CooldownBarManager.Activate("ForbiddenTornadoCD", FargoTexture.Content.Items.Accessories.Enchantments.ForbiddenEnchant.Asset.Value, Color.LightGray,
-                        () => Main.LocalPlayer.GetCooldown<ForbiddenEffect>() / (60 * 16), activeFunction: Main.LocalPlayer.HasEffect<SpiritTornadoEffect>, displayAtFull: false);
-            }
-        }
-        public override void ActiveSkillJustPressed(Player player, bool stunned)
-        {
-            if (!stunned)
-                ActivateSpiritStorm(player);
-        }
-        public static void ActivateSpiritStorm(Player player)
-        {
-            if (player.HasEffect<SpiritTornadoEffect>())
-            {
-                CommandSpiritStorm(player);
-            }
-        }
-        public static void CommandSpiritStorm(Player Player)
-        {
-            if (Player.GetCooldown<ForbiddenEffect>() > 0)
+                (projectile.ModProjectile as SpiritTornado)?.Unleash();
                 return;
-            for (int i = 0; i < Main.maxProjectiles; i++)
-            {
-                Projectile projectile = Main.projectile[i];
-                if (projectile.active && projectile.type == ModContent.ProjectileType<SpiritTornado>() && projectile.owner == Player.whoAmI)
-                {
-                    (projectile.ModProjectile as SpiritTornado)?.Unleash();
-                    return;
-                }
             }
-            Projectile.NewProjectile(Player.GetSource_EffectItem<SpiritTornadoEffect>(), Player.Center, Vector2.Zero, ModContent.ProjectileType<SpiritTornado>(), BaseDamage(Player), 0f, Main.myPlayer, 0f, 0f);
         }
+        Projectile.NewProjectile(Player.GetSource_EffectItem<SpiritTornadoEffect>(), Player.Center, Vector2.Zero, ModContent.ProjectileType<SpiritTornado>(), BaseDamage(Player), 0f, Main.myPlayer, 0f, 0f);
     }
 }

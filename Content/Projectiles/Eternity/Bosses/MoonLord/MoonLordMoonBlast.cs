@@ -6,31 +6,30 @@ using FargowiltasSouls.Core.Globals;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord
+namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
+
+public class MoonLordMoonBlast : MoonLordSunBlast
 {
-    public class MoonLordMoonBlast : MoonLordSunBlast
+    public override string Texture => "Terraria/Images/Projectile_645";
+
+    public override void SetStaticDefaults()
     {
-        public override string Texture => "Terraria/Images/Projectile_645";
+        base.SetStaticDefaults();
+    }
 
-        public override void SetStaticDefaults()
+    public override void OnHitPlayer(Player target, Player.HurtInfo info)
+    {
+        target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 360);
+        if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()))
         {
-            base.SetStaticDefaults();
+            target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
         }
+    }
 
-        public override void OnHitPlayer(Player target, Player.HurtInfo info)
-        {
-            target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 360);
-            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()))
-            {
-                target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
-            }
-        }
-
-        public override void OnKill(int timeLeft)
-        {
-            //overrides EarthChainBlast OnKill
-            MutantDust.ExplosionDust(5, Projectile.position, Projectile.width, Projectile.height, 1.5f, secondLoop: false);
-        }
+    public override void OnKill(int timeLeft)
+    {
+        //overrides EarthChainBlast OnKill
+        MutantDust.ExplosionDust(5, Projectile.position, Projectile.width, Projectile.height, 1.5f, secondLoop: false);
     }
 }
 

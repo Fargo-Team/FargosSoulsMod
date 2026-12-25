@@ -4,57 +4,56 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
-{
-    public class PlanksBookcase : SoulsItem
-    {
-        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksBookcase.KEY;
-        public override void SetDefaults()
-        {
-            Item.DefaultToPlaceableTile(ModContent.TileType<PlanksBookcaseTile>(), Item.placeStyle);
-        }
-        public override void HoldItem(Player player)
-        {
-            Item.placeStyle = Player.FlexibleWandCycleOffset.ModulusPositive(2);
-        }
+namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
 
-        public override void AddRecipes()
-        {
-            CreateRecipe()
-                .AddIngredient<Materials.Planks>(20)
-                .AddIngredient(ItemID.Book, 10)
-                .AddTile(TileID.Sawmill)
-                .Register();
-        }
+public class PlanksBookcase : SoulsItem
+{
+    public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksBookcase.KEY;
+    public override void SetDefaults()
+    {
+        Item.DefaultToPlaceableTile(ModContent.TileType<PlanksBookcaseTile>(), Item.placeStyle);
+    }
+    public override void HoldItem(Player player)
+    {
+        Item.placeStyle = Player.FlexibleWandCycleOffset.ModulusPositive(2);
     }
 
-    public class PlanksBookcaseTile : ModTile
+    public override void AddRecipes()
     {
-        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksBookcaseTile.KEY;
+        CreateRecipe()
+            .AddIngredient<Materials.Planks>(20)
+            .AddIngredient(ItemID.Book, 10)
+            .AddTile(TileID.Sawmill)
+            .Register();
+    }
+}
 
-        public override void SetStaticDefaults()
-        {
-            Main.tileSolidTop[Type] = true;
-            Main.tileNoAttach[Type] = true;
-            Main.tileLavaDeath[Type] = true;
-            Main.tileFrameImportant[Type] = true;
+public class PlanksBookcaseTile : ModTile
+{
+    public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksBookcaseTile.KEY;
 
-            TileID.Sets.DisableSmartCursor[Type] = true;
-            TileID.Sets.IgnoredByNpcStepUp[Type] = true;
+    public override void SetStaticDefaults()
+    {
+        Main.tileSolidTop[Type] = true;
+        Main.tileNoAttach[Type] = true;
+        Main.tileLavaDeath[Type] = true;
+        Main.tileFrameImportant[Type] = true;
 
-            DustType = DustID.WoodFurniture;
-            AdjTiles = [TileID.Bookcases];
+        TileID.Sets.DisableSmartCursor[Type] = true;
+        TileID.Sets.IgnoredByNpcStepUp[Type] = true;
 
-            TileObjectData.newTile.CopyFrom(TileObjectData.Style3x4);
-            TileObjectData.newTile.StyleHorizontal = true;
-            TileObjectData.newTile.CoordinateHeights = [16, 16, 16, 16];
+        DustType = DustID.WoodFurniture;
+        AdjTiles = [TileID.Bookcases];
 
-            TileObjectData.newAlternate.CopyFrom(TileObjectData.newTile);
-            TileObjectData.addAlternate(1);
-            TileObjectData.addTile(Type);
+        TileObjectData.newTile.CopyFrom(TileObjectData.Style3x4);
+        TileObjectData.newTile.StyleHorizontal = true;
+        TileObjectData.newTile.CoordinateHeights = [16, 16, 16, 16];
 
-            RegisterItemDrop(ModContent.ItemType<PlanksBookcase>());
-            AddMapEntry(new Color(191, 142, 111), Language.GetText("ItemName.Bookcase"));
-        }
+        TileObjectData.newAlternate.CopyFrom(TileObjectData.newTile);
+        TileObjectData.addAlternate(1);
+        TileObjectData.addTile(Type);
+
+        RegisterItemDrop(ModContent.ItemType<PlanksBookcase>());
+        AddMapEntry(new Color(191, 142, 111), Language.GetText("ItemName.Bookcase"));
     }
 }

@@ -3,35 +3,34 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
-{
-    public class PlanksPanelWallItem : SoulsItem
-    {
-        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksPanelWallItem.KEY;
-        public override void SetDefaults()
-        {
-            Item.DefaultToPlaceableWall(ModContent.WallType<PlanksPanelWall>());
-        }
+namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
 
-        public override void AddRecipes()
-        {
-            CreateRecipe(4)
-                .AddIngredient<PlanksPanel>()
-                .AddTile(TileID.WorkBenches)
-                .Register();
-        }
+public class PlanksPanelWallItem : SoulsItem
+{
+    public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksPanelWallItem.KEY;
+    public override void SetDefaults()
+    {
+        Item.DefaultToPlaceableWall(ModContent.WallType<PlanksPanelWall>());
     }
 
-    public class PlanksPanelWall : ModWall
+    public override void AddRecipes()
     {
-        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksPanelWall.KEY;
-        public override void SetStaticDefaults()
-        {
-            Main.wallHouse[Type] = true;
+        CreateRecipe(4)
+            .AddIngredient<PlanksPanel>()
+            .AddTile(TileID.WorkBenches)
+            .Register();
+    }
+}
 
-            DustType = DustID.WoodFurniture;
+public class PlanksPanelWall : ModWall
+{
+    public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksPanelWall.KEY;
+    public override void SetStaticDefaults()
+    {
+        Main.wallHouse[Type] = true;
 
-            AddMapEntry(new Microsoft.Xna.Framework.Color(63, 46, 33));
-        }
+        DustType = DustID.WoodFurniture;
+
+        AddMapEntry(new Microsoft.Xna.Framework.Color(63, 46, 33));
     }
 }

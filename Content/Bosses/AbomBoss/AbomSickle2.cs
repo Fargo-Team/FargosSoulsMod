@@ -6,60 +6,59 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Bosses.AbomBoss
+namespace FargowiltasSouls.Content.Bosses.AbomBoss;
+
+public class AbomSickle2 : ModProjectile
 {
-    public class AbomSickle2 : ModProjectile
+    public override string Texture => "FargowiltasSouls/Content/Bosses/AbomBoss/AbomSickle";
+
+    public override void SetDefaults()
     {
-        public override string Texture => "FargowiltasSouls/Content/Bosses/AbomBoss/AbomSickle";
+        Projectile.width = 40;
+        Projectile.height = 40;
+        Projectile.alpha = 100;
+        Projectile.hostile = true;
+        Projectile.timeLeft = 240;
+        Projectile.tileCollide = false;
+        Projectile.ignoreWater = true;
+        Projectile.aiStyle = -1;
+        Projectile.penetrate = -1;
+        CooldownSlot = ImmunityCooldownID.Bosses;
+    }
 
-        public override void SetDefaults()
+    public override void AI()
+    {
+        if (Projectile.localAI[0] == 0)
         {
-            Projectile.width = 40;
-            Projectile.height = 40;
-            Projectile.alpha = 100;
-            Projectile.hostile = true;
-            Projectile.timeLeft = 240;
-            Projectile.tileCollide = false;
-            Projectile.ignoreWater = true;
-            Projectile.aiStyle = -1;
-            Projectile.penetrate = -1;
-            CooldownSlot = ImmunityCooldownID.Bosses;
+            Projectile.localAI[0] = 1;
+            SoundEngine.PlaySound(SoundID.Item8, Projectile.Center);
         }
+        Projectile.rotation += 0.8f;
+        if (++Projectile.localAI[1] > 30 && Projectile.localAI[1] < 100)
+            Projectile.velocity *= 1.06f;
+    }
 
-        public override void AI()
-        {
-            if (Projectile.localAI[0] == 0)
-            {
-                Projectile.localAI[0] = 1;
-                SoundEngine.PlaySound(SoundID.Item8, Projectile.Center);
-            }
-            Projectile.rotation += 0.8f;
-            if (++Projectile.localAI[1] > 30 && Projectile.localAI[1] < 100)
-                Projectile.velocity *= 1.06f;
-        }
+    public override Color? GetAlpha(Color lightColor)
+    {
+        return Color.White;
+    }
 
-        public override Color? GetAlpha(Color lightColor)
-        {
-            return Color.White;
-        }
+    public override bool PreDraw(ref Color lightColor)
+    {
+        Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
+        int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
+        int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
+        Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
+        Vector2 origin2 = rectangle.Size() / 2f;
 
-        public override bool PreDraw(ref Color lightColor)
-        {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
+        Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
+        return false;
+    }
 
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
-            return false;
-        }
-
-        public override void OnHitPlayer(Player target, Player.HurtInfo info)
-        {
-            target.AddBuff(BuffID.Bleeding, 240);
-            if (ModeHandler.EternityMode)
-                target.AddBuff(ModContent.BuffType<AbomFangBuff>(), 240);
-        }
+    public override void OnHitPlayer(Player target, Player.HurtInfo info)
+    {
+        target.AddBuff(BuffID.Bleeding, 240);
+        if (ModeHandler.EternityMode)
+            target.AddBuff(ModContent.BuffType<AbomFangBuff>(), 240);
     }
 }

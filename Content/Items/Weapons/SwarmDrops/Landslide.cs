@@ -10,47 +10,46 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
+namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
+
+[LegacyName("GolemTome2")]
+public class Landslide : SoulsItem
 {
-    [LegacyName("GolemTome2")]
-    public class Landslide : SoulsItem
+    public override string Texture => FargoTexture.Content.Items.Weapons.SwarmDrops.Landslide.KEY;
+
+    public override void SetDefaults()
     {
-        public override string Texture => FargoTexture.Content.Items.Weapons.SwarmDrops.Landslide.KEY;
+        Item.damage = 420;
+        Item.DamageType = DamageClass.Magic;
+        Item.width = 38;
+        Item.height = 46;
+        Item.useTime = 60;
+        Item.useAnimation = 60;
+        Item.useStyle = ItemUseStyleID.Shoot;
+        Item.noMelee = true;
+        Item.knockBack = 2;
+        Item.value = Item.sellPrice(0, 50);
+        Item.rare = ModContent.RarityType<AbominableRarity>();
+        Item.mana = 24;
+        Item.UseSound = SoundID.Item69;
+        Item.autoReuse = true;
+        Item.shoot = ModContent.ProjectileType<GolemHeadProj>();
+        Item.shootSpeed = 10f;
+    }
 
-        public override void SetDefaults()
-        {
-            Item.damage = 420;
-            Item.DamageType = DamageClass.Magic;
-            Item.width = 38;
-            Item.height = 46;
-            Item.useTime = 60;
-            Item.useAnimation = 60;
-            Item.useStyle = ItemUseStyleID.Shoot;
-            Item.noMelee = true;
-            Item.knockBack = 2;
-            Item.value = Item.sellPrice(0, 50);
-            Item.rare = ModContent.RarityType<AbominableRarity>();
-            Item.mana = 24;
-            Item.UseSound = SoundID.Item69;
-            Item.autoReuse = true;
-            Item.shoot = ModContent.ProjectileType<GolemHeadProj>();
-            Item.shootSpeed = 10f;
-        }
+    public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
+    {
+        velocity = velocity.RotatedByRandom(MathHelper.ToRadians(15));
+    }
 
-        public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
-        {
-            velocity = velocity.RotatedByRandom(MathHelper.ToRadians(15));
-        }
+    public override void AddRecipes()
+    {
+        CreateRecipe()
+        .AddIngredient<RockSlide>()
+        .AddIngredient<EnergizerGolem>()
+        .AddIngredient<AbomEnergy>(10)
+        .AddTile<CrucibleCosmosSheet>()
 
-        public override void AddRecipes()
-        {
-            CreateRecipe()
-            .AddIngredient<RockSlide>()
-            .AddIngredient<EnergizerGolem>()
-            .AddIngredient<AbomEnergy>(10)
-            .AddTile<CrucibleCosmosSheet>()
-
-            .Register();
-        }
+        .Register();
     }
 }

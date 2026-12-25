@@ -8,44 +8,43 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
+namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
+
+public class Blender : SoulsItem
 {
-    public class Blender : SoulsItem
+    public override string Texture => FargoTexture.Content.Items.Weapons.SwarmDrops.Blender.KEY;
+    public override void SetStaticDefaults()
     {
-        public override string Texture => FargoTexture.Content.Items.Weapons.SwarmDrops.Blender.KEY;
-        public override void SetStaticDefaults()
-        {
-            ItemID.Sets.Yoyo[Type] = true;
-        }
-        public override void SetDefaults()
-        {
-            Item.useStyle = ItemUseStyleID.Shoot;
-            Item.width = 24;
-            Item.height = 24;
-            Item.noUseGraphic = true;
-            Item.UseSound = SoundID.Item1;
-            Item.DamageType = DamageClass.Melee;
-            Item.channel = true;
-            Item.noMelee = true;
-            Item.shoot = ModContent.ProjectileType<BlenderYoyoProj>();
-            Item.useAnimation = 25;
-            Item.useTime = 25;
-            Item.shootSpeed = 16f;
-            Item.knockBack = 2.5f;
-            Item.damage = 198;
+        ItemID.Sets.Yoyo[Type] = true;
+    }
+    public override void SetDefaults()
+    {
+        Item.useStyle = ItemUseStyleID.Shoot;
+        Item.width = 24;
+        Item.height = 24;
+        Item.noUseGraphic = true;
+        Item.UseSound = SoundID.Item1;
+        Item.DamageType = DamageClass.Melee;
+        Item.channel = true;
+        Item.noMelee = true;
+        Item.shoot = ModContent.ProjectileType<BlenderYoyoProj>();
+        Item.useAnimation = 25;
+        Item.useTime = 25;
+        Item.shootSpeed = 16f;
+        Item.knockBack = 2.5f;
+        Item.damage = 198;
 
-            Item.value = Item.sellPrice(0, 50);
-            Item.rare = ModContent.RarityType<AbominableRarity>();
-        }
+        Item.value = Item.sellPrice(0, 50);
+        Item.rare = ModContent.RarityType<AbominableRarity>();
+    }
 
-        public override void AddRecipes()
-        {
-            CreateRecipe()
-            .AddIngredient<Dicer>()
-            .AddIngredient<EnergizerPlant>()
-            .AddIngredient<AbomEnergy>(10)
-            .AddTile<CrucibleCosmosSheet>()
-            .Register();
-        }
+    public override void AddRecipes()
+    {
+        CreateRecipe()
+        .AddIngredient<Dicer>()
+        .AddIngredient<EnergizerPlant>()
+        .AddIngredient<AbomEnergy>(10)
+        .AddTile<CrucibleCosmosSheet>()
+        .Register();
     }
 }

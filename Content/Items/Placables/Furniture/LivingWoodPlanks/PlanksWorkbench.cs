@@ -5,49 +5,48 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
-{
-    public class PlanksWorkbench : SoulsItem
-    {
-        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksWorkbench.KEY;
-        public override void SetDefaults()
-        {
-            Item.DefaultToPlaceableTile(ModContent.TileType<PlanksWorkbenchTile>());
-        }
+namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
 
-        public override void AddRecipes()
-        {
-            CreateRecipe()
-                .AddIngredient(ModContent.ItemType<Materials.Planks>(), 10)
-                .Register();
-        }
+public class PlanksWorkbench : SoulsItem
+{
+    public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksWorkbench.KEY;
+    public override void SetDefaults()
+    {
+        Item.DefaultToPlaceableTile(ModContent.TileType<PlanksWorkbenchTile>());
     }
 
-    public class PlanksWorkbenchTile : ModTile
+    public override void AddRecipes()
     {
-        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksWorkbenchTile.KEY;
-        public override void SetStaticDefaults()
-        {
-            Main.tileTable[Type] = true;
-            Main.tileSolidTop[Type] = true;
-            Main.tileNoAttach[Type] = true;
-            Main.tileLavaDeath[Type] = true;
-            Main.tileWaterDeath[Type] = false;
-            Main.tileFrameImportant[Type] = true;
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<Materials.Planks>(), 10)
+            .Register();
+    }
+}
 
-            TileID.Sets.DisableSmartCursor[Type] = true;
-            TileID.Sets.IgnoredByNpcStepUp[Type] = true;
+public class PlanksWorkbenchTile : ModTile
+{
+    public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksWorkbenchTile.KEY;
+    public override void SetStaticDefaults()
+    {
+        Main.tileTable[Type] = true;
+        Main.tileSolidTop[Type] = true;
+        Main.tileNoAttach[Type] = true;
+        Main.tileLavaDeath[Type] = true;
+        Main.tileWaterDeath[Type] = false;
+        Main.tileFrameImportant[Type] = true;
 
-            DustType = DustID.WoodFurniture;
-            AdjTiles = [TileID.WorkBenches];
-            VanillaFallbackOnModDeletion = TileID.WorkBenches;
+        TileID.Sets.DisableSmartCursor[Type] = true;
+        TileID.Sets.IgnoredByNpcStepUp[Type] = true;
 
-            TileObjectData.newTile.CopyFrom(TileObjectData.Style2x1);
-            TileObjectData.newTile.CoordinateHeights = [18];
-            TileObjectData.addTile(Type);
+        DustType = DustID.WoodFurniture;
+        AdjTiles = [TileID.WorkBenches];
+        VanillaFallbackOnModDeletion = TileID.WorkBenches;
 
-            AddToArray(ref TileID.Sets.RoomNeeds.CountsAsTable);
-            AddMapEntry(new Microsoft.Xna.Framework.Color(191, 142, 111), Language.GetText("ItemName.WorkBench"));
-        }
+        TileObjectData.newTile.CopyFrom(TileObjectData.Style2x1);
+        TileObjectData.newTile.CoordinateHeights = [18];
+        TileObjectData.addTile(Type);
+
+        AddToArray(ref TileID.Sets.RoomNeeds.CountsAsTable);
+        AddMapEntry(new Microsoft.Xna.Framework.Color(191, 142, 111), Language.GetText("ItemName.WorkBench"));
     }
 }

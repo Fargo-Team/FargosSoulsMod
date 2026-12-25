@@ -10,492 +10,491 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Core.ModPlayers
+namespace FargowiltasSouls.Core.ModPlayers;
+
+public partial class EModePlayer : ModPlayer
 {
-    public partial class EModePlayer : ModPlayer
+    public int MasomodeFreezeTimer;
+    public int MasomodeSpaceBreathTimer;
+    public int LightningCounter;
+    public int LightLevelCounter;
+    public int HallowFlipCheckTimer;
+
+
+    public override void PreUpdate()
     {
-        public int MasomodeFreezeTimer;
-        public int MasomodeSpaceBreathTimer;
-        public int LightningCounter;
-        public int LightLevelCounter;
-        public int HallowFlipCheckTimer;
-
-
-        public override void PreUpdate()
-        {
-            if (!ModeHandler.EternityMode)
-                return;
-
-            if (!Player.Alive())
-                return;
-
-            if (FargoUtils.AnyBossAlive())
-                return;
-
-            FargoSoulsPlayer fargoSoulsPlayer = Player.FargoSouls();
-
-            Tile currentTile = getPlayerTile();
-
-            if (!NPC.downedBoss3 && Player.ZoneDungeon && !NPC.AnyNPCs(NPCID.DungeonGuardian) && !Main.drunkWorld)
-            {
-                NPC.SpawnOnPlayer(Player.whoAmI, NPCID.DungeonGuardian);
-            }
-
-            if (WorldUpdatingSystem.CorruptWaterTimer > 0 && WorldUpdatingSystem.CorruptWaterTimer % 5 == 0) //dust interval
-            {
-                EvilWaterDust(DustID.CursedTorch);
-            }
-
-            if (WorldUpdatingSystem.CrimsonWaterTimer > 0 && WorldUpdatingSystem.CrimsonWaterTimer % 5 == 0) //dust interval
-            {
-                EvilWaterDust(DustID.IchorTorch);
-            }
-
-            //water biome effects
-            if (WaterWet)
-            {
-                //make ichor proj do this?
-                if (Player.ZoneCrimson && WorldUpdatingSystem.CrimsonWaterTimer > 0)
-                {
-                    FargoSoulsUtil.AddDebuffFixedDuration(Player, BuffID.Ichor, 300);
-                }
-
-                //make eater fireballs do this
-                if (Player.ZoneCorrupt && WorldUpdatingSystem.CorruptWaterTimer > 0)
-                {
-                    FargoSoulsUtil.AddDebuffFixedDuration(Player, BuffID.CursedInferno, 60);
-                }
-            }
-
-            // Pure Heart-affected biome effects
-            if (Player.ZoneSnow && (Player.ZoneDirtLayerHeight || Player.ZoneRockLayerHeight))
-            {
-                SpawnIcicles(); //pheart makes deal no dmg
-            }
-
-            if (Player.ZoneJungle && !fargoSoulsPlayer.PureHeart)
-            {
-                JungleStorming();
-
-                //reduce max storm
-                //while storming ... spawn rates up
-                //certain enemies go crazy
-            }
-
-            if (Player.ZoneHallow)
-            {
-                HallowedIlluminated(); //pheart prevents dr reduction
-            }
-
-            if (Player.Center.ToTileCoordinates().Y <= (Main.worldSurface * 0.25) && !fargoSoulsPlayer.PureHeart)
-            {
-                SpaceBreathMeter();
-            }
-
-            if (Main.raining)
-            {
-                RainLightning(currentTile); //pheart makes deal no dmg
-            }
-
-            //other stuff not prevent by pure heart
-            if (Player.ZoneMeteor)
-            {
-                MeteorFallenStars();
-            }
-        }
-
-        private void EvilWaterDust(int dustId)
-        {
+        if (!ModeHandler.EternityMode)
             return;
-            //search around player for water, add dust
+
+        if (!Player.Alive())
+            return;
+
+        if (FargoUtils.AnyBossAlive())
+            return;
+
+        FargoSoulsPlayer fargoSoulsPlayer = Player.FargoSouls();
+
+        Tile currentTile = getPlayerTile();
+
+        if (!NPC.downedBoss3 && Player.ZoneDungeon && !NPC.AnyNPCs(NPCID.DungeonGuardian) && !Main.drunkWorld)
+        {
+            NPC.SpawnOnPlayer(Player.whoAmI, NPCID.DungeonGuardian);
+        }
+
+        if (WorldUpdatingSystem.CorruptWaterTimer > 0 && WorldUpdatingSystem.CorruptWaterTimer % 5 == 0) //dust interval
+        {
+            EvilWaterDust(DustID.CursedTorch);
+        }
+
+        if (WorldUpdatingSystem.CrimsonWaterTimer > 0 && WorldUpdatingSystem.CrimsonWaterTimer % 5 == 0) //dust interval
+        {
+            EvilWaterDust(DustID.IchorTorch);
+        }
+
+        //water biome effects
+        if (WaterWet)
+        {
+            //make ichor proj do this?
+            if (Player.ZoneCrimson && WorldUpdatingSystem.CrimsonWaterTimer > 0)
+            {
+                FargoSoulsUtil.AddDebuffFixedDuration(Player, BuffID.Ichor, 300);
+            }
+
+            //make eater fireballs do this
+            if (Player.ZoneCorrupt && WorldUpdatingSystem.CorruptWaterTimer > 0)
+            {
+                FargoSoulsUtil.AddDebuffFixedDuration(Player, BuffID.CursedInferno, 60);
+            }
+        }
+
+        // Pure Heart-affected biome effects
+        if (Player.ZoneSnow && (Player.ZoneDirtLayerHeight || Player.ZoneRockLayerHeight))
+        {
+            SpawnIcicles(); //pheart makes deal no dmg
+        }
+
+        if (Player.ZoneJungle && !fargoSoulsPlayer.PureHeart)
+        {
+            JungleStorming();
+
+            //reduce max storm
+            //while storming ... spawn rates up
+            //certain enemies go crazy
+        }
+
+        if (Player.ZoneHallow)
+        {
+            HallowedIlluminated(); //pheart prevents dr reduction
+        }
+
+        if (Player.Center.ToTileCoordinates().Y <= (Main.worldSurface * 0.25) && !fargoSoulsPlayer.PureHeart)
+        {
+            SpaceBreathMeter();
+        }
+
+        if (Main.raining)
+        {
+            RainLightning(currentTile); //pheart makes deal no dmg
+        }
+
+        //other stuff not prevent by pure heart
+        if (Player.ZoneMeteor)
+        {
+            MeteorFallenStars();
+        }
+    }
+
+    private void EvilWaterDust(int dustId)
+    {
+        return;
+        //search around player for water, add dust
+        Vector2 playerPos = Player.Center;
+        int radius = 1000;
+
+        for (int x = -radius; x <= radius; x += 2)
+        {
+            for (int y = -radius; y <= radius; y += 2)
+            {
+                int xPosition = (int)(x + playerPos.X / 16.0f);
+                int yPosition = (int)(y + playerPos.Y / 16.0f);
+
+                if (xPosition < 0 || xPosition >= Main.maxTilesX || yPosition < 0 || yPosition >= Main.maxTilesY)
+                    continue;
+
+                Tile tile = Main.tile[xPosition, yPosition];
+
+                // Circle
+                if (x * x + y * y <= radius)
+                {
+                    if (tile.LiquidAmount > 0 && tile.LiquidType == LiquidID.Water)
+                    {
+                        Vector2 dustPos = new Vector2(xPosition, yPosition).ToWorldCoordinates();
+
+                        Dust.NewDust(dustPos, 22, 22, dustId, 0.0f, 0.0f, 120);
+                    }
+                }
+            }
+        }
+    }
+
+    private void SpawnIcicles()
+    {
+        if (!FargoSoulsUtil.HostCheck)
+            return;
+
+        if (Player.townNPCs >= 2f)
+            return;
+
+        int maxIcicles = 25;
+        int spawningRange = 60;
+        int airNeeded = 5;
+        int icicleDamage = 12;
+
+        int projectileCount = 0;
+        foreach (var p in Main.ActiveProjectiles)
+        {
+            if (p.Alive() && p.type == ModContent.ProjectileType<FallingIcicle>())
+            {
+                projectileCount++;
+            }
+        }
+
+        //icicle spawning 
+        if (Main.rand.NextBool(30) && projectileCount < maxIcicles)
+        {
+
             Vector2 playerPos = Player.Center;
-            int radius = 1000;
-
-            for (int x = -radius; x <= radius; x += 2)
+            bool icicleSpawned = false;
+            int attempts = 300;
+            while (!icicleSpawned && attempts > 0)
             {
-                for (int y = -radius; y <= radius; y += 2)
+                attempts--;
+                int x = Main.rand.Next(4, spawningRange) * (Main.rand.NextBool() ? 1 : -1);
+                int y = Main.rand.Next(4, spawningRange) * (Main.rand.NextBool() ? 1 : -1);
+
+                int xPosition = (int)(x + playerPos.X / 16.0f);
+                int yPosition = (int)(y + playerPos.Y / 16.0f);
+
+                if (xPosition < 0 || xPosition >= Main.maxTilesX || yPosition < 0 || yPosition >= Main.maxTilesY)
+                    continue;
+
+                Tile tile = Main.tile[xPosition, yPosition];
+
+                if (tile == null)
+                    continue;
+
+                if ((tile.TileType == TileID.IceBlock || tile.TileType == TileID.BreakableIce || tile.TileType == TileID.SnowBlock) && tile.BlockType == BlockType.Solid)
                 {
-                    int xPosition = (int)(x + playerPos.X / 16.0f);
-                    int yPosition = (int)(y + playerPos.Y / 16.0f);
+                    //check if tile has open air beneath it 
+                    bool fail = false;
 
-                    if (xPosition < 0 || xPosition >= Main.maxTilesX || yPosition < 0 || yPosition >= Main.maxTilesY)
-                        continue;
-
-                    Tile tile = Main.tile[xPosition, yPosition];
-
-                    // Circle
-                    if (x * x + y * y <= radius)
+                    for (int i = 1; i <= airNeeded; i++)
                     {
-                        if (tile.LiquidAmount > 0 && tile.LiquidType == LiquidID.Water)
-                        {
-                            Vector2 dustPos = new Vector2(xPosition, yPosition).ToWorldCoordinates();
+                        int yPosition2 = (int)(y + i + playerPos.Y / 16.0f);
+                        Tile tile2 = Main.tile[xPosition, yPosition2];
 
-                            Dust.NewDust(dustPos, 22, 22, dustId, 0.0f, 0.0f, 120);
+                        if (tile2.TileType != TileID.Dirt)
+                        {
+                            fail = true;
+                            break;
                         }
+                    }
+
+                    if (fail)
+                    {
+                        continue; ;
+                    }
+
+                    //spawn the icicle
+                    yPosition = (int)(y + 1 + playerPos.Y / 16.0f);
+                    Vector2 spawnPos = new Vector2(xPosition, yPosition).ToWorldCoordinates();
+                    //fiddle to line up to tile
+                    spawnPos.X -= 0f;
+                    spawnPos.Y += 5f;
+
+                    bool icicleNearby = false;
+                    foreach (Projectile p in Main.ActiveProjectiles)
+                    {
+                        if (p.type == ModContent.ProjectileType<FallingIcicle>() && p.position.Distance(spawnPos) < 16 * 3)
+                        {
+                            icicleNearby = true;
+                            break;
+                        }
+                    }
+
+                    if (!icicleNearby)
+                    {
+                        Projectile icicle = FargoSoulsUtil.NewProjectileDirectSafe(Player.GetSource_NaturalSpawn(), spawnPos, Vector2.Zero, ModContent.ProjectileType<FallingIcicle>(), icicleDamage, 1, Main.myPlayer);
+                        icicleSpawned = true;
                     }
                 }
             }
         }
+    }
 
-        private void SpawnIcicles()
+    private void FallDamageDebuff()
+    {
+        //falling gives you dazed. wings save you
+        /*if (Player.velocity.Y == 0f && Player.wingsLogic == 0 && !Player.noFallDmg && !Player.ghost && !Player.dead)
         {
-            if (!FargoSoulsUtil.HostCheck)
-                return;
-
-            if (Player.townNPCs >= 2f)
-                return;
-
-            int maxIcicles = 25;
-            int spawningRange = 60;
-            int airNeeded = 5;
-            int icicleDamage = 12;
-
-            int projectileCount = 0;
-            foreach (var p in Main.ActiveProjectiles)
+            int num21 = 25;
+            num21 += Player.extraFall;
+            int num22 = (int)(Player.position.Y / 16f) - Player.fallStart;
+            if (Player.mount.CanFly)
             {
-                if (p.Alive() && p.type == ModContent.ProjectileType<FallingIcicle>())
+                num22 = 0;
+            }
+            if (Player.mount.Cart && Minecart.OnTrack(Player.position, Player.width, Player.height))
+            {
+                num22 = 0;
+            }
+            if (Player.mount.Type == 1)
+            {
+                num22 = 0;
+            }
+            Player.mount.FatigueRecovery();
+
+            if (((Player.gravDir == 1f && num22 > num21) || (Player.gravDir == -1f && num22 < -num21)))
+            {
+                Player.immune = false;
+                int dmg = (int)(num22 * Player.gravDir - num21) * 10;
+                if (Player.mount.Active)
+                    dmg = (int)(dmg * Player.mount.FallDamage);
+
+                Player.Hurt(PlayerDeathReason.ByOther(0), dmg, 0);
+                Player.AddBuff(BuffID.Dazed, 120);
+            }
+            Player.fallStart = (int)(Player.position.Y / 16f);
+        }*/
+    }
+
+    private void JungleStorming()
+    {
+        if (Main.netMode == NetmodeID.SinglePlayer && Player.ZoneOverworldHeight)
+        {
+            int day = 86400;
+            int hour = day / 24;
+
+            //rain increases if alredy raining
+            if (Main.IsItRaining)
+            {
+                if (Main.maxRaining < 0.9f && Main.windSpeedCurrent < 0.8f && Main.rand.NextBool(600))
                 {
-                    projectileCount++;
+                    //rain
+                    Main.raining = true;
+                    Main.maxRaining = Main.cloudAlpha = Math.Min(Main.maxRaining + 0.02f, 0.9f);
+                    //wind
+                    Main.windSpeedTarget = Main.windSpeedCurrent = Math.Min(Main.windSpeedCurrent + 0.02f, 0.8f);
+
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        NetMessage.SendData(MessageID.WorldData);
+                        Main.SyncRain();
+                    }
+
+                    //Main.NewText("storm increased.." + Main.maxRaining);
+                }
+            }
+            //rain increased chnce to start
+            else if (WorldUpdatingSystem.rainCD == 0)
+            {
+                if (Main.rand.NextBool(7200))
+                {
+                    //rain
+                    Main.rainTime = hour * 4;
+                    Main.raining = true;
+                    Main.maxRaining = Main.cloudAlpha = 0.02f;
+
+                    //Main.NewText("rain started");
+
+                    WorldUpdatingSystem.rainCD = 43200;// 1/2 day cooldown
                 }
             }
 
-            //icicle spawning 
-            if (Main.rand.NextBool(30) && projectileCount < maxIcicles)
+            if (Main.maxRaining == 0.9f)
             {
+                //rain full power
+            }
+        }
+    }
 
-                Vector2 playerPos = Player.Center;
-                bool icicleSpawned = false;
-                int attempts = 300;
-                while (!icicleSpawned && attempts > 0)
+    private void MeteorFallenStars()
+    {
+        //manually spawn day stars during day
+        if (Main.dayTime && FargoSoulsUtil.HostCheck)
+        {
+            int starProj = ModContent.ProjectileType<FallenStarDay>();
+
+            for (int m = 0; m < Main.dayRate; m++)
+            {
+                double num7 = (double)Main.maxTilesX / 4200.0;
+                num7 *= (double)Star.starfallBoost;
+                if (!((double)Main.rand.Next(8000) < num7 * 3))
                 {
-                    attempts--;
-                    int x = Main.rand.Next(4, spawningRange) * (Main.rand.NextBool() ? 1 : -1);
-                    int y = Main.rand.Next(4, spawningRange) * (Main.rand.NextBool() ? 1 : -1);
+                    continue;
+                }
+                int num8 = 12;
 
-                    int xPosition = (int)(x + playerPos.X / 16.0f);
-                    int yPosition = (int)(y + playerPos.Y / 16.0f);
+                int randDist = Main.rand.Next(1, 200);
+                float posX = Player.position.X + (float)Main.rand.Next(-randDist, randDist + 1);
+                float posY = Main.rand.Next((int)((double)Main.maxTilesY * 0.05));
+                posY *= 16;
+                Vector2 position = new Vector2(posX, posY);
+                int num11 = -1;//whether or not star travels towards the player
 
-                    if (xPosition < 0 || xPosition >= Main.maxTilesX || yPosition < 0 || yPosition >= Main.maxTilesY)
-                        continue;
-
-                    Tile tile = Main.tile[xPosition, yPosition];
-
-                    if (tile == null)
-                        continue;
-
-                    if ((tile.TileType == TileID.IceBlock || tile.TileType == TileID.BreakableIce || tile.TileType == TileID.SnowBlock) && tile.BlockType == BlockType.Solid)
-                    {
-                        //check if tile has open air beneath it 
-                        bool fail = false;
-
-                        for (int i = 1; i <= airNeeded; i++)
-                        {
-                            int yPosition2 = (int)(y + i + playerPos.Y / 16.0f);
-                            Tile tile2 = Main.tile[xPosition, yPosition2];
-
-                            if (tile2.TileType != TileID.Dirt)
-                            {
-                                fail = true;
-                                break;
-                            }
-                        }
-
-                        if (fail)
-                        {
-                            continue; ;
-                        }
-
-                        //spawn the icicle
-                        yPosition = (int)(y + 1 + playerPos.Y / 16.0f);
-                        Vector2 spawnPos = new Vector2(xPosition, yPosition).ToWorldCoordinates();
-                        //fiddle to line up to tile
-                        spawnPos.X -= 0f;
-                        spawnPos.Y += 5f;
-
-                        bool icicleNearby = false;
-                        foreach (Projectile p in Main.ActiveProjectiles)
-                        {
-                            if (p.type == ModContent.ProjectileType<FallingIcicle>() && p.position.Distance(spawnPos) < 16 * 3)
-                            {
-                                icicleNearby = true;
-                                break;
-                            }
-                        }
-
-                        if (!icicleNearby)
-                        {
-                            Projectile icicle = FargoSoulsUtil.NewProjectileDirectSafe(Player.GetSource_NaturalSpawn(), spawnPos, Vector2.Zero, ModContent.ProjectileType<FallingIcicle>(), icicleDamage, 1, Main.myPlayer);
-                            icicleSpawned = true;
-                        }
-                    }
+                if (!Collision.SolidCollision(position, 16, 16))
+                {
+                    float speedX = Main.rand.Next(-100, 101);
+                    float speedY = Main.rand.Next(200) + 100;
+                    float num16 = (float)Math.Sqrt(speedX * speedX + speedY * speedY);
+                    num16 = (float)num8 / num16;
+                    speedX *= num16;
+                    speedY *= num16;
+                    Projectile.NewProjectile(Terraria.Entity.GetSource_NaturalSpawn(), position.X, position.Y, speedX, speedY, starProj, 100, 0f, Main.myPlayer, 0f, num11);
                 }
             }
         }
+    }
 
-        private void FallDamageDebuff()
+    private void HallowedIlluminated()
+    {
+        if (Player.ZoneRockLayerHeight)
         {
-            //falling gives you dazed. wings save you
-            /*if (Player.velocity.Y == 0f && Player.wingsLogic == 0 && !Player.noFallDmg && !Player.ghost && !Player.dead)
+            if (++HallowFlipCheckTimer > 6) //reduce computation
             {
-                int num21 = 25;
-                num21 += Player.extraFall;
-                int num22 = (int)(Player.position.Y / 16f) - Player.fallStart;
-                if (Player.mount.CanFly)
-                {
-                    num22 = 0;
-                }
-                if (Player.mount.Cart && Minecart.OnTrack(Player.position, Player.width, Player.height))
-                {
-                    num22 = 0;
-                }
-                if (Player.mount.Type == 1)
-                {
-                    num22 = 0;
-                }
-                Player.mount.FatigueRecovery();
+                HallowFlipCheckTimer = 0;
 
-                if (((Player.gravDir == 1f && num22 > num21) || (Player.gravDir == -1f && num22 < -num21)))
+                float playerAbove = Player.Center.Y - 16 * 50;
+                float playerBelow = Player.Center.Y + 16 * 50;
+                if (playerAbove / 16 < Main.maxTilesY && playerBelow / 16 < Main.maxTilesY
+                    && !Collision.CanHitLine(new Vector2(Player.Left.X, playerAbove), 0, 0, new Vector2(Player.Left.X, playerBelow), 0, 0)
+                    && !Collision.CanHitLine(new Vector2(Player.Right.X, playerAbove), 0, 0, new Vector2(Player.Right.X, playerBelow), 0, 0))
                 {
-                    Player.immune = false;
-                    int dmg = (int)(num22 * Player.gravDir - num21) * 10;
-                    if (Player.mount.Active)
-                        dmg = (int)(dmg * Player.mount.FallDamage);
-
-                    Player.Hurt(PlayerDeathReason.ByOther(0), dmg, 0);
-                    Player.AddBuff(BuffID.Dazed, 120);
-                }
-                Player.fallStart = (int)(Player.position.Y / 16f);
-            }*/
-        }
-
-        private void JungleStorming()
-        {
-            if (Main.netMode == NetmodeID.SinglePlayer && Player.ZoneOverworldHeight)
-            {
-                int day = 86400;
-                int hour = day / 24;
-
-                //rain increases if alredy raining
-                if (Main.IsItRaining)
-                {
-                    if (Main.maxRaining < 0.9f && Main.windSpeedCurrent < 0.8f && Main.rand.NextBool(600))
+                    if (!Main.wallHouse[Framing.GetTileSafely(Player.Center).WallType]
+                        && !Main.wallHouse[Framing.GetTileSafely(Player.TopLeft).WallType]
+                        && !Main.wallHouse[Framing.GetTileSafely(Player.TopRight).WallType]
+                        && !Main.wallHouse[Framing.GetTileSafely(Player.BottomLeft).WallType]
+                        && !Main.wallHouse[Framing.GetTileSafely(Player.BottomRight).WallType])
                     {
-                        //rain
-                        Main.raining = true;
-                        Main.maxRaining = Main.cloudAlpha = Math.Min(Main.maxRaining + 0.02f, 0.9f);
-                        //wind
-                        Main.windSpeedTarget = Main.windSpeedCurrent = Math.Min(Main.windSpeedCurrent + 0.02f, 0.8f);
-
-                        if (Main.netMode == NetmodeID.Server)
-                        {
-                            NetMessage.SendData(MessageID.WorldData);
-                            Main.SyncRain();
-                        }
-
-                        //Main.NewText("storm increased.." + Main.maxRaining);
-                    }
-                }
-                //rain increased chnce to start
-                else if (WorldUpdatingSystem.rainCD == 0)
-                {
-                    if (Main.rand.NextBool(7200))
-                    {
-                        //rain
-                        Main.rainTime = hour * 4;
-                        Main.raining = true;
-                        Main.maxRaining = Main.cloudAlpha = 0.02f;
-
-                        //Main.NewText("rain started");
-
-                        WorldUpdatingSystem.rainCD = 43200;// 1/2 day cooldown
-                    }
-                }
-
-                if (Main.maxRaining == 0.9f)
-                {
-                    //rain full power
-                }
-            }
-        }
-
-        private void MeteorFallenStars()
-        {
-            //manually spawn day stars during day
-            if (Main.dayTime && FargoSoulsUtil.HostCheck)
-            {
-                int starProj = ModContent.ProjectileType<FallenStarDay>();
-
-                for (int m = 0; m < Main.dayRate; m++)
-                {
-                    double num7 = (double)Main.maxTilesX / 4200.0;
-                    num7 *= (double)Star.starfallBoost;
-                    if (!((double)Main.rand.Next(8000) < num7 * 3))
-                    {
-                        continue;
-                    }
-                    int num8 = 12;
-
-                    int randDist = Main.rand.Next(1, 200);
-                    float posX = Player.position.X + (float)Main.rand.Next(-randDist, randDist + 1);
-                    float posY = Main.rand.Next((int)((double)Main.maxTilesY * 0.05));
-                    posY *= 16;
-                    Vector2 position = new Vector2(posX, posY);
-                    int num11 = -1;//whether or not star travels towards the player
-
-                    if (!Collision.SolidCollision(position, 16, 16))
-                    {
-                        float speedX = Main.rand.Next(-100, 101);
-                        float speedY = Main.rand.Next(200) + 100;
-                        float num16 = (float)Math.Sqrt(speedX * speedX + speedY * speedY);
-                        num16 = (float)num8 / num16;
-                        speedX *= num16;
-                        speedY *= num16;
-                        Projectile.NewProjectile(Terraria.Entity.GetSource_NaturalSpawn(), position.X, position.Y, speedX, speedY, starProj, 100, 0f, Main.myPlayer, 0f, num11);
+                        Player.AddBuff(ModContent.BuffType<HallowIlluminatedBuff>(), 90);
                     }
                 }
             }
         }
+    }
 
-        private void HallowedIlluminated()
+    private void RainLightning(Tile currentTile)
+    {
+        if (!FargoSoulsUtil.HostCheck)
+            return;
+
+        if (Player.ZoneOverworldHeight
+            && !hasUmbrella() && currentTile.WallType == WallID.None)
         {
-            if (Player.ZoneRockLayerHeight)
-            {
-                if (++HallowFlipCheckTimer > 6) //reduce computation
-                {
-                    HallowFlipCheckTimer = 0;
+            Player.AddBuff(BuffID.Wet, 2);
 
-                    float playerAbove = Player.Center.Y - 16 * 50;
-                    float playerBelow = Player.Center.Y + 16 * 50;
-                    if (playerAbove / 16 < Main.maxTilesY && playerBelow / 16 < Main.maxTilesY
-                        && !Collision.CanHitLine(new Vector2(Player.Left.X, playerAbove), 0, 0, new Vector2(Player.Left.X, playerBelow), 0, 0)
-                        && !Collision.CanHitLine(new Vector2(Player.Right.X, playerAbove), 0, 0, new Vector2(Player.Right.X, playerBelow), 0, 0))
+            if (Main.IsItStorming && !Player.ZoneSnow && !Player.ZoneSandstorm)
+                LightningCounter++;
+
+            int lighntningMinSeconds = ModeHandler.MasochistMode ? 10 : 17;
+            if (LightningCounter >= FargoSoulsUtil.SecondsToFrames(lighntningMinSeconds))
+            {
+                Point tileCoordinates = Player.Top.ToTileCoordinates();
+
+                tileCoordinates.X += Main.rand.Next(-25, 25);
+                tileCoordinates.Y -= Main.rand.Next(4, 8);
+
+
+                bool foundMetal = false;
+                if (ModeHandler.MasochistMode)
+                    foundMetal = true;
+
+                /* TODO: make this work
+                for (int x = -5; x < 5; x++)
+                {
+                    for (int y = -5; y < 5; y++)
                     {
-                        if (!Main.wallHouse[Framing.GetTileSafely(Player.Center).WallType]
-                            && !Main.wallHouse[Framing.GetTileSafely(Player.TopLeft).WallType]
-                            && !Main.wallHouse[Framing.GetTileSafely(Player.TopRight).WallType]
-                            && !Main.wallHouse[Framing.GetTileSafely(Player.BottomLeft).WallType]
-                            && !Main.wallHouse[Framing.GetTileSafely(Player.BottomRight).WallType])
+                        int testX = tileCoordinates.X + x;
+                        int testY = tileCoordinates.Y + y;
+                        Tile tile = Main.tile[testX, testY];
+                        if (IronTiles.Contains(tile.TileType) ||IronTiles.Contains(tile.WallType))
                         {
-                            Player.AddBuff(ModContent.BuffType<HallowIlluminatedBuff>(), 90);
+                            foundMetal = true;
+                            tileCoordinates.X = testX;
+                            tileCoordinates.Y = testY;
+                            Main.NewText("found metal");
+                            break;
                         }
                     }
                 }
-            }
-        }
+                */
 
-        private void RainLightning(Tile currentTile)
-        {
-            if (!FargoSoulsUtil.HostCheck)
-                return;
-
-            if (Player.ZoneOverworldHeight
-                && !hasUmbrella() && currentTile.WallType == WallID.None)
-            {
-                Player.AddBuff(BuffID.Wet, 2);
-
-                if (Main.IsItStorming && !Player.ZoneSnow && !Player.ZoneSandstorm)
-                    LightningCounter++;
-
-                int lighntningMinSeconds = ModeHandler.MasochistMode ? 10 : 17;
-                if (LightningCounter >= FargoSoulsUtil.SecondsToFrames(lighntningMinSeconds))
+                if (FargoUtils.AnyBossAlive() && !ModeHandler.MasochistMode)
                 {
-                    Point tileCoordinates = Player.Top.ToTileCoordinates();
-
-                    tileCoordinates.X += Main.rand.Next(-25, 25);
-                    tileCoordinates.Y -= Main.rand.Next(4, 8);
-
-
-                    bool foundMetal = false;
-                    if (ModeHandler.MasochistMode)
-                        foundMetal = true;
-
-                    /* TODO: make this work
-                    for (int x = -5; x < 5; x++)
-                    {
-                        for (int y = -5; y < 5; y++)
-                        {
-                            int testX = tileCoordinates.X + x;
-                            int testY = tileCoordinates.Y + y;
-                            Tile tile = Main.tile[testX, testY];
-                            if (IronTiles.Contains(tile.TileType) ||IronTiles.Contains(tile.WallType))
-                            {
-                                foundMetal = true;
-                                tileCoordinates.X = testX;
-                                tileCoordinates.Y = testY;
-                                Main.NewText("found metal");
-                                break;
-                            }
-                        }
-                    }
-                    */
-
-                    if (FargoUtils.AnyBossAlive() && !ModeHandler.MasochistMode)
-                    {
-                        LightningCounter = 0;
-                    }
-                    else if (Main.rand.NextBool(300) || foundMetal)
-                    {
-                        //tends to spawn in ceilings if the Player goes indoors/underground
+                    LightningCounter = 0;
+                }
+                else if (Main.rand.NextBool(300) || foundMetal)
+                {
+                    //tends to spawn in ceilings if the Player goes indoors/underground
 
 
-                        //for (int index = 0; index < 10 && !WorldGen.SolidTile(tileCoordinates.X, tileCoordinates.Y) && tileCoordinates.Y > 10; ++index) 
-                        //    tileCoordinates.Y -= 1;
+                    //for (int index = 0; index < 10 && !WorldGen.SolidTile(tileCoordinates.X, tileCoordinates.Y) && tileCoordinates.Y > 10; ++index) 
+                    //    tileCoordinates.Y -= 1;
 
-                        float ai1 = Player.Center.Y;
-                        LightningCounter = 0;
-                        int projType = ModContent.ProjectileType<RainLightning>();
-                        Vector2 pos = new(tileCoordinates.X * 16 + 8, tileCoordinates.Y * 16 + 17 - 900);
+                    float ai1 = Player.Center.Y;
+                    LightningCounter = 0;
+                    int projType = ModContent.ProjectileType<RainLightning>();
+                    Vector2 pos = new(tileCoordinates.X * 16 + 8, tileCoordinates.Y * 16 + 17 - 900);
 
-                        int damage = (Main.hardMode ? 120 : 60) / 4;
-                        Projectile.NewProjectile(Terraria.Entity.GetSource_NaturalSpawn(), pos, Vector2.Zero, projType, damage, 2f, Main.myPlayer, Vector2.UnitY.ToRotation(), ai1);
-                    }
+                    int damage = (Main.hardMode ? 120 : 60) / 4;
+                    Projectile.NewProjectile(Terraria.Entity.GetSource_NaturalSpawn(), pos, Vector2.Zero, projType, damage, 2f, Main.myPlayer, Vector2.UnitY.ToRotation(), ai1);
                 }
             }
         }
+    }
 
-        private Tile getPlayerTile()
+    private Tile getPlayerTile()
+    {
+        Vector2 tileCenter = Player.Center;
+        tileCenter.X /= 16;
+        tileCenter.Y /= 16;
+        Tile currentTile = Framing.GetTileSafely((int)tileCenter.X, (int)tileCenter.Y);
+
+        return currentTile;
+    }
+
+    private void SpaceBreathMeter()
+    {
+        Item helm = Player.armor[0];
+        bool SpaceBreathImmune = helm.type == ItemID.FishBowl || helm.type == ItemID.GoldGoldfishBowl || Player.accDivingHelm || Player.spaceGun || Player.buffImmune[BuffID.Suffocation];
+        if (!SpaceBreathImmune && Player.whoAmI == Main.myPlayer)
         {
-            Vector2 tileCenter = Player.Center;
-            tileCenter.X /= 16;
-            tileCenter.Y /= 16;
-            Tile currentTile = Framing.GetTileSafely((int)tileCenter.X, (int)tileCenter.Y);
-
-            return currentTile;
-        }
-
-        private void SpaceBreathMeter()
-        {
-            Item helm = Player.armor[0];
-            bool SpaceBreathImmune = helm.type == ItemID.FishBowl || helm.type == ItemID.GoldGoldfishBowl || Player.accDivingHelm || Player.spaceGun || Player.buffImmune[BuffID.Suffocation];
-            if (!SpaceBreathImmune && Player.whoAmI == Main.myPlayer)
+            bool inLiquid = Collision.DrownCollision(Player.position, Player.width, Player.height, Player.gravDir);
+            if (!inLiquid)
             {
-                bool inLiquid = Collision.DrownCollision(Player.position, Player.width, Player.height, Player.gravDir);
-                if (!inLiquid)
+                Player.breath -= 3;
+                if (++MasomodeSpaceBreathTimer > 20)
                 {
-                    Player.breath -= 3;
-                    if (++MasomodeSpaceBreathTimer > 20)
-                    {
-                        MasomodeSpaceBreathTimer = 0;
-                        Player.breath--;
-                    }
-                    if (Player.breath == 0)
-                        SoundEngine.PlaySound(SoundID.Drown);
-                    if (Player.breath <= 0)
-                        Player.AddBuff(BuffID.Suffocation, 2);
+                    MasomodeSpaceBreathTimer = 0;
+                    Player.breath--;
+                }
+                if (Player.breath == 0)
+                    SoundEngine.PlaySound(SoundID.Drown);
+                if (Player.breath <= 0)
+                    Player.AddBuff(BuffID.Suffocation, 2);
 
-                    if (Player.breath < -10) //don't stack far into negatives
-                    {
-                        Player.breath = -10;
-                    }
+                if (Player.breath < -10) //don't stack far into negatives
+                {
+                    Player.breath = -10;
                 }
             }
         }
+    }
 
-        private bool hasUmbrella()
-        {
-            return Player.HeldItem.type == ItemID.Umbrella || Player.HeldItem.type == ItemID.TragicUmbrella
-                || Player.armor[0].type == ItemID.UmbrellaHat || Player.armor[0].type == ItemID.Eyebrella
-                || Player.HasEffect<RainUmbrellaEffect>();
-        }
+    private bool hasUmbrella()
+    {
+        return Player.HeldItem.type == ItemID.Umbrella || Player.HeldItem.type == ItemID.TragicUmbrella
+            || Player.armor[0].type == ItemID.UmbrellaHat || Player.armor[0].type == ItemID.Eyebrella
+            || Player.HasEffect<RainUmbrellaEffect>();
     }
 }

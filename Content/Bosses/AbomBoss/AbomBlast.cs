@@ -5,18 +5,17 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Bosses.AbomBoss
-{
-    public class AbomBlast : PhantasmalBlast
-    {
-        public override string Texture => "FargowiltasSouls/Content/Bosses/AbomBoss/AbomBlast";
+namespace FargowiltasSouls.Content.Bosses.AbomBoss;
 
-        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-        {
-            target.AddBuff(BuffID.Bleeding, 240);
-            if (ModeHandler.EternityMode)
-                target.AddBuff(ModContent.BuffType<AbomFangBuff>(), 240);
-        }
+public class AbomBlast : PhantasmalBlast
+{
+    public override string Texture => "FargowiltasSouls/Content/Bosses/AbomBoss/AbomBlast";
+
+    public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+    {
+        target.AddBuff(BuffID.Bleeding, 240);
+        if (ModeHandler.EternityMode)
+            target.AddBuff(ModContent.BuffType<AbomFangBuff>(), 240);
     }
 }
 

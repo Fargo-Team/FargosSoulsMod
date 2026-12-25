@@ -20,126 +20,125 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Patreon
+namespace FargowiltasSouls.Content.Patreon;
+
+public class PatreonGlobalNPC : GlobalNPC
 {
-    public class PatreonGlobalNPC : GlobalNPC
+    public bool FirstFrame;
+    public override bool InstancePerEntity => true;
+    public override void ModifyShop(NPCShop shop)
     {
-        public bool FirstFrame;
-        public override bool InstancePerEntity => true;
-        public override void ModifyShop(NPCShop shop)
+        if (shop.NpcType == NPCID.Steampunker)
+            shop.Add(new Item(ModContent.ItemType<RoombaPet>()) { shopCustomPrice = Item.buyPrice(copper: 50000) }, new Condition("Mods.FargowiltasSouls.Conditions.RoombaPetSold", () => SoulConfig.Instance.PatreonRoomba));
+    }
+    public override void SetDefaults(NPC npc)
+    {
+        if (FirstFrame)
         {
-            if (shop.NpcType == NPCID.Steampunker)
-                shop.Add(new Item(ModContent.ItemType<RoombaPet>()) { shopCustomPrice = Item.buyPrice(copper: 50000) }, new Condition("Mods.FargowiltasSouls.Conditions.RoombaPetSold", () => SoulConfig.Instance.PatreonRoomba));
-        }
-        public override void SetDefaults(NPC npc)
-        {
-            if (FirstFrame)
+            FirstFrame = false;
+            if ((npc.boss || npc.type == NPCID.EaterofWorldsHead || npc.type == NPCID.EaterofWorldsBody || npc.type == NPCID.EaterofWorldsTail) &&
+                Main.player.Any(p => p.active && p.Patreon().Lumina))
             {
-                FirstFrame = false;
-                if ((npc.boss || npc.type == NPCID.EaterofWorldsHead || npc.type == NPCID.EaterofWorldsBody || npc.type == NPCID.EaterofWorldsTail) &&
-                    Main.player.Any(p => p.active && p.Patreon().Lumina))
-                {
-                    float lifeFraction = npc.GetLifePercent();
-                    float scale = 1.5f;
-                    npc.lifeMax = (int)Math.Round(npc.lifeMax * scale);
-                    npc.life = (int)Math.Round(npc.lifeMax * lifeFraction);
-                }
+                float lifeFraction = npc.GetLifePercent();
+                float scale = 1.5f;
+                npc.lifeMax = (int)Math.Round(npc.lifeMax * scale);
+                npc.life = (int)Math.Round(npc.lifeMax * lifeFraction);
             }
-
         }
 
-        // Used to prevent them from firing projectiles with Deni's passive enemy effect
-        public override bool PreAI(NPC npc)
+    }
+
+    // Used to prevent them from firing projectiles with Deni's passive enemy effect
+    public override bool PreAI(NPC npc)
+    {
+        if ((npc.type == NPCID.Demon || npc.type == NPCID.VoodooDemon) && Main.player[npc.target].npcTypeNoAggro[npc.type])
+            npc.ai[0] = 0f;
+        return base.PreAI(npc);
+    }
+
+    public override void ModifyNPCLoot(NPC npc, NPCLoot npcLoot)
+    {
+        base.ModifyNPCLoot(npc, npcLoot);
+
+        void AddPatreonDrop(Func<bool> condition, int item, int chanceDenominator = 1, string extraKey = default)
         {
-            if ((npc.type == NPCID.Demon || npc.type == NPCID.VoodooDemon) && Main.player[npc.target].npcTypeNoAggro[npc.type])
-                npc.ai[0] = 0f;
-            return base.PreAI(npc);
+            string description = Language.GetTextValue("Mods.FargowiltasSouls.Conditions.Patreon");
+            if (extraKey != default)
+                description = Language.GetTextValue($"Mods.FargowiltasSouls.Conditions.{extraKey}");
+            RuntimeDropCondition dropCondition = new(condition, description);
+            npcLoot.Add(ItemDropRule.ByCondition(dropCondition, item, chanceDenominator));
         }
-
-        public override void ModifyNPCLoot(NPC npc, NPCLoot npcLoot)
+        switch (npc.type)
         {
-            base.ModifyNPCLoot(npc, npcLoot);
-
-            void AddPatreonDrop(Func<bool> condition, int item, int chanceDenominator = 1, string extraKey = default)
-            {
-                string description = Language.GetTextValue("Mods.FargowiltasSouls.Conditions.Patreon");
-                if (extraKey != default)
-                    description = Language.GetTextValue($"Mods.FargowiltasSouls.Conditions.{extraKey}");
-                RuntimeDropCondition dropCondition = new(condition, description);
-                npcLoot.Add(ItemDropRule.ByCondition(dropCondition, item, chanceDenominator));
-            }
-            switch (npc.type)
-            {
-                case NPCID.BrainofCthulhu:
-                    AddPatreonDrop(
-                        () => SoulConfig.Instance.PatreonCrimetroid,
-                        ModContent.ItemType<CrimetroidEgg>(),
-                        25);
-                    break;
-
-                case NPCID.Golem:
-                    AddPatreonDrop(
-                        () => SoulConfig.Instance.PatreonOrb,
-                        ModContent.ItemType<ComputationOrb>(),
-                        10);
-                    break;
-
-                case NPCID.Squid:
-                    AddPatreonDrop(
-                        () => SoulConfig.Instance.PatreonDoor,
-                        ModContent.ItemType<SquidwardDoor>(),
-                        50);
-                    break;
-
-                case NPCID.KingSlime:
-                    AddPatreonDrop(
-                        () => SoulConfig.Instance.PatreonKingSlime && ModeHandler.EternityMode,
-                        ModContent.ItemType<MedallionoftheFallenKing>(),
-                        10,
-                        "PatreonEMode");
-                    break;
-
-                case NPCID.Dryad:
-                    npcLoot.Add(ItemDropRule.ByCondition(
-                        new PatreonPlantDropCondition(Language.GetTextValue("Mods.FargowiltasSouls.Conditions.PatreonPlant")),
-                        ModContent.ItemType<PiranhaPlantVoodooDoll>()));
-                    break;
-
-                case NPCID.MoonLordCore:
-                    AddPatreonDrop(
-                        () => SoulConfig.Instance.PatreonDevious && ModeHandler.EternityMode,
-                        ModContent.ItemType<DeviousAestheticus>(),
-                        10,
-                        "PatreonEMode");
-                    break;
-
-                case NPCID.SkeletronPrime:
-                    AddPatreonDrop(
-                        () => SoulConfig.Instance.PatreonPrime && ModeHandler.EternityMode,
-                        ModContent.ItemType<PrimeStaff>(),
-                        5,
-                        "PatreonEMode");
-                    break;
-
-                default:
-                    break;
-
-            }
-            if (npc.type == ModContent.NPCType<AbomBoss>())
-            {
+            case NPCID.BrainofCthulhu:
                 AddPatreonDrop(
-                        () => SoulConfig.Instance.PatreonFishron,
-                        ModContent.ItemType<StaffOfUnleashedOcean>(),
-                        12);
-            }
-            if (npc.type == ModContent.NPCType<MutantBoss>())
-            {
+                    () => SoulConfig.Instance.PatreonCrimetroid,
+                    ModContent.ItemType<CrimetroidEgg>(),
+                    25);
+                break;
+
+            case NPCID.Golem:
                 AddPatreonDrop(
-                    () => SoulConfig.Instance.PatreonDogs && !(npc?.ModNPC as MutantBoss).playerInvulTriggered && Main.getGoodWorld && Main.masterMode && ModeHandler.MasochistMode,
-                    ModContent.ItemType<TigerFood>(),
-                    1,
+                    () => SoulConfig.Instance.PatreonOrb,
+                    ModContent.ItemType<ComputationOrb>(),
+                    10);
+                break;
+
+            case NPCID.Squid:
+                AddPatreonDrop(
+                    () => SoulConfig.Instance.PatreonDoor,
+                    ModContent.ItemType<SquidwardDoor>(),
+                    50);
+                break;
+
+            case NPCID.KingSlime:
+                AddPatreonDrop(
+                    () => SoulConfig.Instance.PatreonKingSlime && ModeHandler.EternityMode,
+                    ModContent.ItemType<MedallionoftheFallenKing>(),
+                    10,
                     "PatreonEMode");
-            }
+                break;
+
+            case NPCID.Dryad:
+                npcLoot.Add(ItemDropRule.ByCondition(
+                    new PatreonPlantDropCondition(Language.GetTextValue("Mods.FargowiltasSouls.Conditions.PatreonPlant")),
+                    ModContent.ItemType<PiranhaPlantVoodooDoll>()));
+                break;
+
+            case NPCID.MoonLordCore:
+                AddPatreonDrop(
+                    () => SoulConfig.Instance.PatreonDevious && ModeHandler.EternityMode,
+                    ModContent.ItemType<DeviousAestheticus>(),
+                    10,
+                    "PatreonEMode");
+                break;
+
+            case NPCID.SkeletronPrime:
+                AddPatreonDrop(
+                    () => SoulConfig.Instance.PatreonPrime && ModeHandler.EternityMode,
+                    ModContent.ItemType<PrimeStaff>(),
+                    5,
+                    "PatreonEMode");
+                break;
+
+            default:
+                break;
+
+        }
+        if (npc.type == ModContent.NPCType<AbomBoss>())
+        {
+            AddPatreonDrop(
+                    () => SoulConfig.Instance.PatreonFishron,
+                    ModContent.ItemType<StaffOfUnleashedOcean>(),
+                    12);
+        }
+        if (npc.type == ModContent.NPCType<MutantBoss>())
+        {
+            AddPatreonDrop(
+                () => SoulConfig.Instance.PatreonDogs && !(npc?.ModNPC as MutantBoss).playerInvulTriggered && Main.getGoodWorld && Main.masterMode && ModeHandler.MasochistMode,
+                ModContent.ItemType<TigerFood>(),
+                1,
+                "PatreonEMode");
         }
     }
 }

@@ -52,1586 +52,1585 @@ using Terraria.ModLoader.Default;
 using Terraria.ModLoader.IO;
 using static FargowiltasSouls.Core.Systems.DashManager;
 
-namespace FargowiltasSouls.Core.ModPlayers
+namespace FargowiltasSouls.Core.ModPlayers;
+
+public partial class FargoSoulsPlayer : ModPlayer
 {
-    public partial class FargoSoulsPlayer : ModPlayer
+    public SoulToggleBackend Toggler = new();
+
+    public Dictionary<AccessoryEffect, bool> TogglesToSync = [];
+
+    public Dictionary<int, AccessoryEffect> SkillsToSync = [];
+
+    public List<AccessoryEffect> disabledToggles = [];
+
+    public List<BaseEnchant> EquippedEnchants = [];
+
+    public bool HasEquippedSkill;
+
+    public Vector2 SandsOfTimePosition;
+    public int SandsOfTimeChannel;
+    public int SandsOfTimeMapFrame;
+
+    public bool IsStandingStill;
+    public float AttackSpeed;
+    /// <summary>
+    /// Caches the attack speed every frame. Ensures that attack speed is properly calculated for any given place during the update loop, by retrieving the last frame's speed otherwise.
+    /// </summary>
+    public float CachedAttackSpeed;
+    public float UseTimeDebt;
+    public float WingTimeModifier = 1f;
+
+    public bool FreeEaterSummon = true;
+    public int MushroomBounceCD;
+
+    public bool RustRifleReloading = false;
+    public float RustRifleReloadZonePos;
+    public float RustRifleTimer;
+    public bool BrambleArmor;
+    public int BrambleCooldown;
+
+    public bool AdeptArmor;
+
+    public int LeashHit;
+
+    public int EgyptianFlailCD;
+    public int SKSCancelTimer;
+    public int CaptainCannonballCounter;
+    public float CanonAnimationTimer;
+    public int SisypheanFistCooldown = 0;
+
+    public int The22Incident;
+
+    public bool SpawnedCoffinGhost = false;
+    public bool IsGrabbedBySpirit = false;
+    public int BandageFrameCounter;
+    public int BandageFrame;
+    public bool Grappled = false;
+
+    public float LockedMana;
+
+    public bool shouldShoot;
+    public int useDirection = -1;
+    public float useRotation;
+    public int swingDirection = -1;
+
+    public static Item? ApprenticeSupportItem;
+
+    public List<int>? ApprenticeForceList = new List<int>();
+
+    public bool FossilQuickswap;
+    public bool SpectreQuickswap;
+    public bool GoldQuickswap;
+    public bool StardustQuickswap;
+    public bool GuttedQuickswap;
+
+    public bool IsActuallyMining;
+
+
+    public Dictionary<int, bool> KnownBuffsToPurify = [];
+
+    public bool Toggler_OpenAllTabs = false;
+    public bool Toggler_ExtraAttacksDisabled = false;
+    public bool Toggler_MinionsDisabled = false;
+    public bool Toggler_ExtraJumpsDisabled = false;
+    public int ToggleRebuildCooldown;
+    public int EmodeToggleCooldown;
+    public TogglerSettingState Toggler_HoveredState = TogglerSettingState.None;
+    public bool Toggler_HoverBuffer = false;
+
+    public bool UsingAnkh => Player.HeldItem.type == ModContent.ItemType<AccursedAnkh>() && Player.ItemAnimationActive;
+    public bool ImmuneToDamage =>
+        BetsyDashing ||
+        Player.GetCooldown<SpectreEffect>() > 0;
+
+    public bool IsStillHoldingInSameDirectionAsMovement
+        => (Player.velocity.X > 0 && Player.controlRight)
+        || (Player.velocity.X < 0 && Player.controlLeft)
+        || Player.dashDelay < 0
+        || IsDashingTimer > 0;
+
+    //grapple check needed because grapple state extends dash state forever
+    public bool IsInADashState
+        => (Player.dashDelay == -1 || IsDashingTimer > 0 || ValhallaVerticalDashing > 0) && Player.grapCount <= 0;
+
+    public bool BossAliveLastFrame = false;
+
+    /// <summary>
+    /// The mouse position of the local player. Automatically synced to other multiplayer clients every 20 frames, but it can also be synced manually by calling <see cref="SyncLocalMousePosition"/>, for when a projectile is shot for example. <br/>
+    /// Range is automatically clamped within a 1920x1080 screen to prevent things like the multiple monitor Zenith bug. <br/>
+    /// <paramref name="minDistance"/> is the minimum distance away from the player center the position must be. You'll want to set this for holdouts if they constantly rotate when the mouse is near the player.
+    /// </summary>
+    public Vector2 GetLocalMousePosition(int minDistance = 0)
     {
-        public SoulToggleBackend Toggler = new();
+        if (LocalMousePosition.Distance(Player.Center) < minDistance)
+            return Player.Center + new Vector2(minDistance, 0).RotatedBy(Player.SafeDirectionTo(LocalMousePosition).ToRotation());
+        return LocalMousePosition;
+    }
 
-        public Dictionary<AccessoryEffect, bool> TogglesToSync = [];
+    public Vector2 LocalMousePosition;
+    public int MouseSyncTimer;
+    public float FlatSummonCrit;
 
-        public Dictionary<int, AccessoryEffect> SkillsToSync = [];
+    public DamageClass StrongestClass = DamageClass.Generic;
+    // TODO maybe add a compatibility list for damage classes appropriate for updating strongest class?
 
-        public List<AccessoryEffect> disabledToggles = [];
+    public AccessoryEffect[] ActiveSkills = new AccessoryEffect[4];
+    public override void SaveData(TagCompound tag)
+    {
+        var playerData = new List<string>();
+        if (MutantsPactSlot) playerData.Add("MutantsPactSlot");
+        if (MutantsDiscountCard) playerData.Add("MutantsDiscountCard");
+        if (MutantsCreditCard) playerData.Add("MutantsCreditCard");
+        if (ReceivedMasoGift) playerData.Add("ReceivedMasoGift");
+        if (RabiesVaccine) playerData.Add("RabiesVaccine");
+        if (DeerSinew) playerData.Add("DeerSinew");
+        if (OrdinaryCarrot) playerData.Add("OrdinaryCarrot");
+        if (ConcentratedRainbowMatter) playerData.Add("ConcentratedRainbowMatter");
+        if (Toggler_ExtraAttacksDisabled) playerData.Add("Toggler_ExtraAttacksDisabled");
+        if (Toggler_MinionsDisabled) playerData.Add("Toggler_MinionsDisabled");
+        if (Toggler_ExtraJumpsDisabled) playerData.Add("Toggler_ExtraJumpsDisabled");
+        if (HasEquippedSkill) playerData.Add("HasEquippedSkill");
 
-        public List<BaseEnchant> EquippedEnchants = [];
+        tag.Add($"{Mod.Name}.{Player.name}.Data", playerData);
 
-        public bool HasEquippedSkill;
-
-        public Vector2 SandsOfTimePosition;
-        public int SandsOfTimeChannel;
-        public int SandsOfTimeMapFrame;
-
-        public bool IsStandingStill;
-        public float AttackSpeed;
-        /// <summary>
-        /// Caches the attack speed every frame. Ensures that attack speed is properly calculated for any given place during the update loop, by retrieving the last frame's speed otherwise.
-        /// </summary>
-        public float CachedAttackSpeed;
-        public float UseTimeDebt;
-        public float WingTimeModifier = 1f;
-
-        public bool FreeEaterSummon = true;
-        public int MushroomBounceCD;
-
-        public bool RustRifleReloading = false;
-        public float RustRifleReloadZonePos;
-        public float RustRifleTimer;
-        public bool BrambleArmor;
-        public int BrambleCooldown;
-
-        public bool AdeptArmor;
-
-        public int LeashHit;
-
-        public int EgyptianFlailCD;
-        public int SKSCancelTimer;
-        public int CaptainCannonballCounter;
-        public float CanonAnimationTimer;
-        public int SisypheanFistCooldown = 0;
-
-        public int The22Incident;
-
-        public bool SpawnedCoffinGhost = false;
-        public bool IsGrabbedBySpirit = false;
-        public int BandageFrameCounter;
-        public int BandageFrame;
-        public bool Grappled = false;
-
-        public float LockedMana;
-
-        public bool shouldShoot;
-        public int useDirection = -1;
-        public float useRotation;
-        public int swingDirection = -1;
-
-        public static Item? ApprenticeSupportItem;
-
-        public List<int>? ApprenticeForceList = new List<int>();
-
-        public bool FossilQuickswap;
-        public bool SpectreQuickswap;
-        public bool GoldQuickswap;
-        public bool StardustQuickswap;
-        public bool GuttedQuickswap;
-
-        public bool IsActuallyMining;
-
-
-        public Dictionary<int, bool> KnownBuffsToPurify = [];
-
-        public bool Toggler_OpenAllTabs = false;
-        public bool Toggler_ExtraAttacksDisabled = false;
-        public bool Toggler_MinionsDisabled = false;
-        public bool Toggler_ExtraJumpsDisabled = false;
-        public int ToggleRebuildCooldown;
-        public int EmodeToggleCooldown;
-        public TogglerSettingState Toggler_HoveredState = TogglerSettingState.None;
-        public bool Toggler_HoverBuffer = false;
-
-        public bool UsingAnkh => Player.HeldItem.type == ModContent.ItemType<AccursedAnkh>() && Player.ItemAnimationActive;
-        public bool ImmuneToDamage =>
-            BetsyDashing ||
-            Player.GetCooldown<SpectreEffect>() > 0;
-
-        public bool IsStillHoldingInSameDirectionAsMovement
-            => (Player.velocity.X > 0 && Player.controlRight)
-            || (Player.velocity.X < 0 && Player.controlLeft)
-            || Player.dashDelay < 0
-            || IsDashingTimer > 0;
-
-        //grapple check needed because grapple state extends dash state forever
-        public bool IsInADashState
-            => (Player.dashDelay == -1 || IsDashingTimer > 0 || ValhallaVerticalDashing > 0) && Player.grapCount <= 0;
-
-        public bool BossAliveLastFrame = false;
-
-        /// <summary>
-        /// The mouse position of the local player. Automatically synced to other multiplayer clients every 20 frames, but it can also be synced manually by calling <see cref="SyncLocalMousePosition"/>, for when a projectile is shot for example. <br/>
-        /// Range is automatically clamped within a 1920x1080 screen to prevent things like the multiple monitor Zenith bug. <br/>
-        /// <paramref name="minDistance"/> is the minimum distance away from the player center the position must be. You'll want to set this for holdouts if they constantly rotate when the mouse is near the player.
-        /// </summary>
-        public Vector2 GetLocalMousePosition(int minDistance = 0)
+        var togglesOff = new List<string>();
+        if (Toggler != null && Toggler.Toggles != null)
         {
-            if (LocalMousePosition.Distance(Player.Center) < minDistance)
-                return Player.Center + new Vector2(minDistance, 0).RotatedBy(Player.SafeDirectionTo(LocalMousePosition).ToRotation());
-            return LocalMousePosition;
+            foreach (KeyValuePair<AccessoryEffect, Toggle> entry in Toggler.Toggles)
+            {
+                if (!Toggler.Toggles[entry.Key].ToggleBool)
+                    togglesOff.Add(entry.Key.Name);
+            }
+        }
+        tag.Add($"{Mod.Name}.{Player.name}.TogglesOff", togglesOff);
+
+        var activeSkills = new List<string>();
+        foreach (var slot in ActiveSkills)
+        {
+            if (slot == null)
+                activeSkills.Add("Empty");
+            else
+                activeSkills.Add(slot.Name);
+        }
+        tag.Add($"{Mod.Name}.{Player.name}.ActiveSkills", activeSkills);
+
+        tag.Add("SquirrelCharmMode", WoodlandCharmMode);
+
+        Toggler.Save();
+    }
+
+    public override void LoadData(TagCompound tag)
+    {
+        FargoUIManager.Close<ActiveSkillUI>();
+
+        var playerData = tag.GetList<string>($"{Mod.Name}.{Player.name}.Data");
+        MutantsPactSlot = playerData.Contains("MutantsPactSlot");
+        MutantsDiscountCard = playerData.Contains("MutantsDiscountCard");
+        MutantsCreditCard = playerData.Contains("MutantsCreditCard");
+        ReceivedMasoGift = playerData.Contains("ReceivedMasoGift");
+        RabiesVaccine = playerData.Contains("RabiesVaccine");
+        DeerSinew = playerData.Contains("DeerSinew");
+        OrdinaryCarrot = playerData.Contains("OrdinaryCarrot");
+        ConcentratedRainbowMatter = playerData.Contains("ConcentratedRainbowMatter");
+        Toggler_ExtraAttacksDisabled = playerData.Contains("Toggler_ExtraAttacksDisabled");
+        Toggler_MinionsDisabled = playerData.Contains("Toggler_MinionsDisabled");
+        Toggler_ExtraJumpsDisabled = playerData.Contains("Toggler_ExtraJumpsDisabled");
+        HasEquippedSkill = playerData.Contains("HasEquippedSkill");
+
+        List<string> disabledToggleNames = tag.GetList<string>($"{Mod.Name}.{Player.name}.TogglesOff").ToList();
+        disabledToggles = ToggleLoader.LoadedToggles.Keys.Where(x => disabledToggleNames.Contains(x.Name)).ToList();
+
+        List<string> savedSkills = tag.GetList<string>($"{Mod.Name}.{Player.name}.ActiveSkills").ToList();
+        for (int i = 0; i < ActiveSkills.Length; i++)
+        {
+            if (savedSkills.Count <= i)
+                break;
+            ActiveSkills[i] = savedSkills[i] == "Empty" ? null : AccessoryEffectLoader.AccessoryEffects.Find(x => x.Name == savedSkills[i]);
         }
 
-        public Vector2 LocalMousePosition;
-        public int MouseSyncTimer;
-        public float FlatSummonCrit;
+        WoodlandCharmMode = tag.ContainsKey("SquirrelCharmMode") ? tag.GetAsInt("SquirrelCharmMode") : 0;
+    }
+    public override void OnEnterWorld()
+    {
+        Toggler.TryLoad();
+        Toggler.LoadPlayerToggles(Player);
+        disabledToggles.Clear();
+        CooldownBarManager.Instance.RemoveAllChildren();
 
-        public DamageClass StrongestClass = DamageClass.Generic;
-        // TODO maybe add a compatibility list for damage classes appropriate for updating strongest class?
-
-        public AccessoryEffect[] ActiveSkills = new AccessoryEffect[4];
-        public override void SaveData(TagCompound tag)
+        /*
+        if (WorldSavingSystem.QueueEnableEternityMode)
         {
-            var playerData = new List<string>();
-            if (MutantsPactSlot) playerData.Add("MutantsPactSlot");
-            if (MutantsDiscountCard) playerData.Add("MutantsDiscountCard");
-            if (MutantsCreditCard) playerData.Add("MutantsCreditCard");
-            if (ReceivedMasoGift) playerData.Add("ReceivedMasoGift");
-            if (RabiesVaccine) playerData.Add("RabiesVaccine");
-            if (DeerSinew) playerData.Add("DeerSinew");
-            if (OrdinaryCarrot) playerData.Add("OrdinaryCarrot");
-            if (ConcentratedRainbowMatter) playerData.Add("ConcentratedRainbowMatter");
-            if (Toggler_ExtraAttacksDisabled) playerData.Add("Toggler_ExtraAttacksDisabled");
-            if (Toggler_MinionsDisabled) playerData.Add("Toggler_MinionsDisabled");
-            if (Toggler_ExtraJumpsDisabled) playerData.Add("Toggler_ExtraJumpsDisabled");
-            if (HasEquippedSkill) playerData.Add("HasEquippedSkill");
-
-            tag.Add($"{Mod.Name}.{Player.name}.Data", playerData);
-
-            var togglesOff = new List<string>();
-            if (Toggler != null && Toggler.Toggles != null)
-            {
-                foreach (KeyValuePair<AccessoryEffect, Toggle> entry in Toggler.Toggles)
-                {
-                    if (!Toggler.Toggles[entry.Key].ToggleBool)
-                        togglesOff.Add(entry.Key.Name);
-                }
-            }
-            tag.Add($"{Mod.Name}.{Player.name}.TogglesOff", togglesOff);
-
-            var activeSkills = new List<string>();
-            foreach (var slot in ActiveSkills)
-            {
-                if (slot == null)
-                    activeSkills.Add("Empty");
-                else
-                    activeSkills.Add(slot.Name);
-            }
-            tag.Add($"{Mod.Name}.{Player.name}.ActiveSkills", activeSkills);
-
-            tag.Add("SquirrelCharmMode", WoodlandCharmMode);
-
-            Toggler.Save();
+            WorldSavingSystem.QueueEnableEternityMode = false;
+            if (Main.masterMode)
+                MasoDifficultyOption.EnableMasochist();
+            else
+                EternityDifficultyOption.EnableEternity();
         }
+        */
 
-        public override void LoadData(TagCompound tag)
+        if (FargowiltasSouls.SoulsDLC == null)
         {
-            FargoUIManager.Close<ActiveSkillUI>();
-
-            var playerData = tag.GetList<string>($"{Mod.Name}.{Player.name}.Data");
-            MutantsPactSlot = playerData.Contains("MutantsPactSlot");
-            MutantsDiscountCard = playerData.Contains("MutantsDiscountCard");
-            MutantsCreditCard = playerData.Contains("MutantsCreditCard");
-            ReceivedMasoGift = playerData.Contains("ReceivedMasoGift");
-            RabiesVaccine = playerData.Contains("RabiesVaccine");
-            DeerSinew = playerData.Contains("DeerSinew");
-            OrdinaryCarrot = playerData.Contains("OrdinaryCarrot");
-            ConcentratedRainbowMatter = playerData.Contains("ConcentratedRainbowMatter");
-            Toggler_ExtraAttacksDisabled = playerData.Contains("Toggler_ExtraAttacksDisabled");
-            Toggler_MinionsDisabled = playerData.Contains("Toggler_MinionsDisabled");
-            Toggler_ExtraJumpsDisabled = playerData.Contains("Toggler_ExtraJumpsDisabled");
-            HasEquippedSkill = playerData.Contains("HasEquippedSkill");
-
-            List<string> disabledToggleNames = tag.GetList<string>($"{Mod.Name}.{Player.name}.TogglesOff").ToList();
-            disabledToggles = ToggleLoader.LoadedToggles.Keys.Where(x => disabledToggleNames.Contains(x.Name)).ToList();
-
-            List<string> savedSkills = tag.GetList<string>($"{Mod.Name}.{Player.name}.ActiveSkills").ToList();
-            for (int i = 0; i < ActiveSkills.Length; i++)
+            List<string> supportedMods = [];
+            if (Fargowiltas.Fargowiltas.CalamityMod is Mod calamity)
             {
-                if (savedSkills.Count <= i)
-                    break;
-                ActiveSkills[i] = savedSkills[i] == "Empty" ? null : AccessoryEffectLoader.AccessoryEffects.Find(x => x.Name == savedSkills[i]);
+                supportedMods.Add(calamity.DisplayName);
             }
-
-            WoodlandCharmMode = tag.ContainsKey("SquirrelCharmMode") ? tag.GetAsInt("SquirrelCharmMode") : 0;
-        }
-        public override void OnEnterWorld()
-        {
-            Toggler.TryLoad();
-            Toggler.LoadPlayerToggles(Player);
-            disabledToggles.Clear();
-            CooldownBarManager.Instance.RemoveAllChildren();
-
-            /*
-            if (WorldSavingSystem.QueueEnableEternityMode)
+            if (Fargowiltas.Fargowiltas.WoTG is Mod wotg)
             {
-                WorldSavingSystem.QueueEnableEternityMode = false;
-                if (Main.masterMode)
-                    MasoDifficultyOption.EnableMasochist();
-                else
-                    EternityDifficultyOption.EnableEternity();
+                supportedMods.Add(wotg.DisplayName);
             }
-            */
-
-            if (FargowiltasSouls.SoulsDLC == null)
+            if (supportedMods.Count > 0)
             {
-                List<string> supportedMods = [];
-                if (Fargowiltas.Fargowiltas.CalamityMod is Mod calamity)
+                string modsString = "";
+                for (int i = 0; i < supportedMods.Count; i++)
                 {
-                    supportedMods.Add(calamity.DisplayName);
-                }
-                if (Fargowiltas.Fargowiltas.WoTG is Mod wotg)
-                {
-                    supportedMods.Add(wotg.DisplayName);
-                }
-                if (supportedMods.Count > 0)
-                {
-                    string modsString = "";
-                    for (int i = 0; i < supportedMods.Count; i++)
+                    modsString += supportedMods[i];
+                    if (i + 2 < supportedMods.Count)
                     {
-                        modsString += supportedMods[i];
-                        if (i + 2 < supportedMods.Count)
-                        {
-                            modsString += ", ";
-                        }
-                        else if (i + 1 < supportedMods.Count)
-                        {
-                            modsString += " and ";
-                        }
+                        modsString += ", ";
                     }
-                    Main.NewText(Language.GetTextValue($"Mods.{Mod.Name}.Message.NoDLC1", modsString), Color.Green);
-                    Main.NewText(Language.GetTextValue($"Mods.{Mod.Name}.Message.NoDLC2"), Color.Green);
-                }
-            }
-
-            if (ClientConfig.Instance.WikiNotification)
-                Main.NewText(Language.GetTextValue($"Mods.{Mod.Name}.Message.Wiki"), Color.Lime);
-
-            PalladiumDisable = 5;
-        }
-        public override void ResetEffects()
-        {
-            FargoDash = DashType.None;
-
-            AttackSpeed = 1f;
-
-            if (NoUsingItems > 0)
-                NoUsingItems--;
-
-            SupersonicDodge = false;
-            ZephyrusBootEffects = false;
-            AeolusBootEffects = false;
-
-            WingTimeModifier = 1f;
-
-            if (Player.Alive())
-                SpawnedCoffinGhost = false;
-
-            IsGrabbedBySpirit = false;
-
-            QueenStingerItem = null;
-            EridanusSet = false;
-            BrambleArmor = false;
-            AdeptArmor = false;
-
-            SquirrelMinion = false;
-            SoulMinion = false;
-            BrainMinion = false;
-            EaterMinion = false;
-            PixieMinion = false;
-            BigBrainMinion = false;
-            DukeFishron = false;
-
-            SquirrelMount = false;
-
-            SeekerOfAncientTreasures = false;
-            AccursedSarcophagus = false;
-            BabyLifelight = false;
-            BabySilhouette = false;
-            BiteSizeBaron = false;
-            Nibble = false;
-            ChibiDevi = false;
-            MutantSpawn = false;
-            BabyAbom = false;
-            Eridinis = false;
-            BabyNature = false;
-            MiniCoffin = false;
-            MiniTrojanSquirrel = false;
-            BabyEarth = false;
-            BabyBaron = false;
-
-            PetsActive = true;
-            LifeForceActive = false;
-            CosmosForce = false;
-            FirstStrike = false;
-            ShellHide = false;
-            LavaWet = false;
-
-            WoodEnchantDiscount = false;
-            ApprenticeEnchantActive = false;
-            DarkArtistEnchantActive = false;
-            CrystalEnchantActive = false;
-            ChlorophyteEnchantActive = false;
-
-            ChlorophyteJoe[0] = ChlorophyteJoe[1] = ChlorophyteJoe[2] = false;
-
-            VerdantMask = false;
-            ApprenticeForceList = new List<int>();
-            ApprenticeBuffActive = false;
-            MonkEnchantActive = false;
-            ShinobiEnchantActive = false;
-            PlatinumEffect = null;
-            PlatinumVisual = false;
-            CobaltEnchantActive = false;
-            SquireEnchantItem = null;
-            ValhallaEnchantActive = false;
-            TitaniumDR = false;
-            TitaniumCD = false;
-            CrystalAssassinDiagonal = false;
-            MoltenAmplified = false;
-            FlatSummonCrit = 0;
-            MiningImmunity = false;
-
-            //souls
-            MeleeSoul = false;
-            MagicSoul = false;
-            RangedSoul = false;
-            SummonSoul = false;
-            ColossusSoul = false;
-            WorldShaperSoul = false;
-            FlightMasterySoul = false;
-            BuilderMode = false;
-            DimensionSoul = false;
-            if (!UniverseSoulBuffer)
-            {
-                UniverseSoul = false;
-            }
-            UniverseSoulBuffer = false;
-            UniverseCore = false;
-            AnglerEnchant = false;
-            CaptainEnchant = false;
-            TrawlerSoul = false;
-            TerrariaSoul = false;
-            VoidSoul = false;
-            Eternity = false;
-
-            MinionSlotsNonstack = 0;
-            SentrySlotsNonstack = 0;
-
-            DeactivatedMinionEffectCount = 0;
-            if (!GalacticMinionsDeactivatedBuffer)
-            {
-                GalacticMinionsDeactivated = false;
-            }
-            GalacticMinionsDeactivatedBuffer = false;
-
-            ForceEffects?.Clear();
-
-            //maso
-            RottingHeartItem = null;
-            NecromanticBrewItem = null;
-            DeerSinewNerf = false;
-            PureHeart = false;
-            PungentEyeballMinion = false;
-            CrystalSkullMinion = false;
-            FusedLensCursed = false;
-            FusedLensIchor = false;
-            TwinsInstall = false;
-            if (!DubiousCircuitryBuffer)
-                DubiousCircuitry = false;
-            DubiousCircuitryBuffer = false;
-            Supercharged = false;
-            Probes = false;
-            PlanterasChild = false;
-            CrystalSkull = false;
-            PungentEyeball = false;
-            LanternGuarding = false;
-            LihzahrdTreasureBoxItem = null;
-            BetsysHeartItem = null;
-            BetsyDashing = false;
-            MutantAntibodies = false;
-            ChaliceofTheMoonItem = null;
-            LunarCultist = false;
-            AnabasisCellItem = null;
-            SoulofTheMaster = false;
-            HeartofTheMaster = false;
-            SandsofTime = false;
-            SecurityWallet = false;
-            NymphsPerfume = false;
-            RainbowSlime = false;
-            SkeletronArms = false;
-            MiniSaucer = false;
-            TrueEye = false;
-            SupremeDeathbringerFairy = false;
-            MutantSetBonusItem = null;
-            AbomMinion = false;
-            PhantasmalRing = false;
-            OmniscienceMinion = false;
-            JungleKeyMinion = false;
-            TimsConcoction = false;
-            DeviGraze = false;
-            Graze = false;
-            GrazeRadius = 100f;
-            DevianttHeartItem = null;
-            BurningDesire = false;
-            MutantEyeItem = null;
-            MutantEyeVisual = false;
-            AbomRebirth = false;
-            WasHurtBySomething = false;
-            if (!Player.dead)
-                PrecisionSeal = false;
-            GelicWingsItem = null;
-
-            //other
-            WoodlandCharmEquipped = false;
-            LivingWoodLure = false;
-            LivingWoodBobber = false;
-
-            OverrideFishingBobber = 0;
-
-            Ambrosia = false;
-            SpecialDash = false;
-
-            //debuffs
-            Hexed = false;
-            Unstable = false;
-            Fused = false;
-            if (!Fused)
-                FusedSpawnedBomb = false;
-            Shadowflame = false;
-            Daybroken = false;
-            Oiled = false;
-            Slimed = false;
-            noDodge = false;
-            Bloodthirsty = false;
-            DisruptedFocus = false;
-            BaronsBurden = false;
-            BleedingOut = false;
-
-            Smite = false;
-            Anticoagulation = false;
-            BloodDrinker = false;
-            FlamesoftheCosmos = false;
-            IvyVenom = false;
-            Asocial = false;
-            BoneFracture = false;
-            Defenseless = false;
-            Rotting = false;
-            SqueakyToy = false;
-            Atrophied = false;
-            Jammed = false;
-            ReverseManaFlow = false;
-            CurseoftheMoon = false;
-            OceanicMaul = false;
-            DeathMarked = false;
-            Midas = false;
-            if (!MutantPresenceBuffer)
-            {
-                if (MutantPresence == false)
-                    PresenceTogglerTimer = 0;
-                MutantPresence = MutantPresence && Player.HasBuff(ModContent.BuffType<MutantPresenceBuff>());
-            }
-            MutantPresenceBuffer = false;
-            HadMutantPresence = MutantPresence;
-            MutantDesperation = false;
-            MutantFang = false;
-            Swarming = false;
-            LowGround = false;
-            Illuminated = false;
-            WendidogSkull = false;
-            //LihzahrdBlessing = false;
-            Berserked = false;
-            Stunned = false;
-            HasJungleRose = false;
-            Quicksanding = false;
-            HaveCheckedAttackSpeed = false;
-            OxygenTank = false;
-            //IronEnchantShield = false;
-            WizardedItem = null;
-            WizardBuffItem = null;
-
-
-
-            EquippedEnchants.Clear();
-
-            WizardTooltips = false;
-
-            if (WizardEnchantActive)
-            {
-                WizardEnchantActive = false;
-                List<Item> accessories = [];
-                for (int i = 3; i < 10; i++)
-                    if (Player.IsItemSlotUnlockedAndUsable(i))
-                        accessories.Add(Player.armor[i]);
-                AccessorySlotLoader loader = LoaderManager.Get<AccessorySlotLoader>();
-                ModAccessorySlotPlayer modSlotPlayer = Player.GetModPlayer<ModAccessorySlotPlayer>();
-                for (int i = 0; i < modSlotPlayer.SlotCount; i++)
-                    if (loader.ModdedIsItemSlotUnlockedAndUsable(i, Player))
-                        accessories.Add(loader.Get(i, Player).FunctionalItem);
-                for (int i = 0; i < accessories.Count - 1; i++)
-                {
-                    if (!accessories[i].IsAir && (accessories[i].type == ModContent.ItemType<WizardEnchant>() || accessories[i].type == ModContent.ItemType<CosmoForce>()))
+                    else if (i + 1 < supportedMods.Count)
                     {
-                        WizardEnchantActive = true;
-                        Item ench = accessories[i + 1];
-                        if (ench != null && !ench.IsAir && ench.ModItem != null && ench.ModItem is BaseEnchant)
-                        {
-                            WizardedItem = ench;
-                            WizardBuffItem = accessories[i];
-                        }
-                        break;
+                        modsString += " and ";
                     }
                 }
-            }
-
-            if (!Mash && MashCounter > 0)
-                MashCounter--;
-            Mash = false;
-            GrabDamage = false;
-
-            if (Player.grapCount <= 0)
-                Grappled = false;
-
-            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()) && !EModeGlobalNPC.mutantBoss.IsWithinBounds(Main.maxNPCs))
-                The22Incident = 0;
-
-            if (Main.myPlayer == Player.whoAmI)
-            {
-                LocalMousePosition = Main.MouseWorld;
-                Player.LimitPointToPlayerReachableArea(ref LocalMousePosition);
-
-                if (++MouseSyncTimer >= 20)
-                {
-                    SyncLocalMousePosition(-1, Main.myPlayer);
-                    MouseSyncTimer = 0; //set to 0 in the packet but just in case
-                }
-            }
-
-            GelatinMinions = new(0);
-
-            if (CanonAnimationTimer > 0 && (Player.itemTime == 0 || Player.HeldItem.type != ModContent.ItemType<PirateCanon>()))
-            {
-                CanonAnimationTimer--;
+                Main.NewText(Language.GetTextValue($"Mods.{Mod.Name}.Message.NoDLC1", modsString), Color.Green);
+                Main.NewText(Language.GetTextValue($"Mods.{Mod.Name}.Message.NoDLC2"), Color.Green);
             }
         }
-        public override void OnRespawn()
+
+        if (ClientConfig.Instance.WikiNotification)
+            Main.NewText(Language.GetTextValue($"Mods.{Mod.Name}.Message.Wiki"), Color.Lime);
+
+        PalladiumDisable = 5;
+    }
+    public override void ResetEffects()
+    {
+        FargoDash = DashType.None;
+
+        AttackSpeed = 1f;
+
+        if (NoUsingItems > 0)
+            NoUsingItems--;
+
+        SupersonicDodge = false;
+        ZephyrusBootEffects = false;
+        AeolusBootEffects = false;
+
+        WingTimeModifier = 1f;
+
+        if (Player.Alive())
+            SpawnedCoffinGhost = false;
+
+        IsGrabbedBySpirit = false;
+
+        QueenStingerItem = null;
+        EridanusSet = false;
+        BrambleArmor = false;
+        AdeptArmor = false;
+
+        SquirrelMinion = false;
+        SoulMinion = false;
+        BrainMinion = false;
+        EaterMinion = false;
+        PixieMinion = false;
+        BigBrainMinion = false;
+        DukeFishron = false;
+
+        SquirrelMount = false;
+
+        SeekerOfAncientTreasures = false;
+        AccursedSarcophagus = false;
+        BabyLifelight = false;
+        BabySilhouette = false;
+        BiteSizeBaron = false;
+        Nibble = false;
+        ChibiDevi = false;
+        MutantSpawn = false;
+        BabyAbom = false;
+        Eridinis = false;
+        BabyNature = false;
+        MiniCoffin = false;
+        MiniTrojanSquirrel = false;
+        BabyEarth = false;
+        BabyBaron = false;
+
+        PetsActive = true;
+        LifeForceActive = false;
+        CosmosForce = false;
+        FirstStrike = false;
+        ShellHide = false;
+        LavaWet = false;
+
+        WoodEnchantDiscount = false;
+        ApprenticeEnchantActive = false;
+        DarkArtistEnchantActive = false;
+        CrystalEnchantActive = false;
+        ChlorophyteEnchantActive = false;
+
+        ChlorophyteJoe[0] = ChlorophyteJoe[1] = ChlorophyteJoe[2] = false;
+
+        VerdantMask = false;
+        ApprenticeForceList = new List<int>();
+        ApprenticeBuffActive = false;
+        MonkEnchantActive = false;
+        ShinobiEnchantActive = false;
+        PlatinumEffect = null;
+        PlatinumVisual = false;
+        CobaltEnchantActive = false;
+        SquireEnchantItem = null;
+        ValhallaEnchantActive = false;
+        TitaniumDR = false;
+        TitaniumCD = false;
+        CrystalAssassinDiagonal = false;
+        MoltenAmplified = false;
+        FlatSummonCrit = 0;
+        MiningImmunity = false;
+
+        //souls
+        MeleeSoul = false;
+        MagicSoul = false;
+        RangedSoul = false;
+        SummonSoul = false;
+        ColossusSoul = false;
+        WorldShaperSoul = false;
+        FlightMasterySoul = false;
+        BuilderMode = false;
+        DimensionSoul = false;
+        if (!UniverseSoulBuffer)
         {
-            if (ModeHandler.EternityMode)
-                NymphsPerfumeRestoreLife = 6;
+            UniverseSoul = false;
         }
-        public override void ModifyScreenPosition()
+        UniverseSoulBuffer = false;
+        UniverseCore = false;
+        AnglerEnchant = false;
+        CaptainEnchant = false;
+        TrawlerSoul = false;
+        TerrariaSoul = false;
+        VoidSoul = false;
+        Eternity = false;
+
+        MinionSlotsNonstack = 0;
+        SentrySlotsNonstack = 0;
+
+        DeactivatedMinionEffectCount = 0;
+        if (!GalacticMinionsDeactivatedBuffer)
         {
-            Projectile ghost = Main.projectile.FirstOrDefault(p => p.TypeAlive<CoffinPlayerSoul>() && p.owner == Player.whoAmI);
-            if (ghost != null && ghost.Alive())
-            {
-                Main.screenPosition = ghost.Center - (new Vector2(Main.screenWidth, Main.screenHeight) / 2);
-            }
+            GalacticMinionsDeactivated = false;
         }
-        public override void UpdateDead()
+        GalacticMinionsDeactivatedBuffer = false;
+
+        ForceEffects?.Clear();
+
+        //maso
+        RottingHeartItem = null;
+        NecromanticBrewItem = null;
+        DeerSinewNerf = false;
+        PureHeart = false;
+        PungentEyeballMinion = false;
+        CrystalSkullMinion = false;
+        FusedLensCursed = false;
+        FusedLensIchor = false;
+        TwinsInstall = false;
+        if (!DubiousCircuitryBuffer)
+            DubiousCircuitry = false;
+        DubiousCircuitryBuffer = false;
+        Supercharged = false;
+        Probes = false;
+        PlanterasChild = false;
+        CrystalSkull = false;
+        PungentEyeball = false;
+        LanternGuarding = false;
+        LihzahrdTreasureBoxItem = null;
+        BetsysHeartItem = null;
+        BetsyDashing = false;
+        MutantAntibodies = false;
+        ChaliceofTheMoonItem = null;
+        LunarCultist = false;
+        AnabasisCellItem = null;
+        SoulofTheMaster = false;
+        HeartofTheMaster = false;
+        SandsofTime = false;
+        SecurityWallet = false;
+        NymphsPerfume = false;
+        RainbowSlime = false;
+        SkeletronArms = false;
+        MiniSaucer = false;
+        TrueEye = false;
+        SupremeDeathbringerFairy = false;
+        MutantSetBonusItem = null;
+        AbomMinion = false;
+        PhantasmalRing = false;
+        OmniscienceMinion = false;
+        JungleKeyMinion = false;
+        TimsConcoction = false;
+        DeviGraze = false;
+        Graze = false;
+        GrazeRadius = 100f;
+        DevianttHeartItem = null;
+        BurningDesire = false;
+        MutantEyeItem = null;
+        MutantEyeVisual = false;
+        AbomRebirth = false;
+        WasHurtBySomething = false;
+        if (!Player.dead)
+            PrecisionSeal = false;
+        GelicWingsItem = null;
+
+        //other
+        WoodlandCharmEquipped = false;
+        LivingWoodLure = false;
+        LivingWoodBobber = false;
+
+        OverrideFishingBobber = 0;
+
+        Ambrosia = false;
+        SpecialDash = false;
+
+        //debuffs
+        Hexed = false;
+        Unstable = false;
+        Fused = false;
+        if (!Fused)
+            FusedSpawnedBomb = false;
+        Shadowflame = false;
+        Daybroken = false;
+        Oiled = false;
+        Slimed = false;
+        noDodge = false;
+        Bloodthirsty = false;
+        DisruptedFocus = false;
+        BaronsBurden = false;
+        BleedingOut = false;
+
+        Smite = false;
+        Anticoagulation = false;
+        BloodDrinker = false;
+        FlamesoftheCosmos = false;
+        IvyVenom = false;
+        Asocial = false;
+        BoneFracture = false;
+        Defenseless = false;
+        Rotting = false;
+        SqueakyToy = false;
+        Atrophied = false;
+        Jammed = false;
+        ReverseManaFlow = false;
+        CurseoftheMoon = false;
+        OceanicMaul = false;
+        DeathMarked = false;
+        Midas = false;
+        if (!MutantPresenceBuffer)
         {
-            bool wasSandsOfTime = SandsofTime;
-
-            ResetEffects();
-
-            SandsofTime = wasSandsOfTime;
-
-            if (!SpawnedCoffinGhost && Main.IsNPCActiveAndOneOfTypes(WorldUpdatingSystem.ActiveCursedCoffin, ModContent.NPCType<CursedCoffin>()))
-            {
-                SpawnedCoffinGhost = true;
-                Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, Vector2.Zero, ModContent.ProjectileType<CoffinPlayerSoul>(), 0, 0, Player.whoAmI);
-            }
-
-            if (SandsofTime && !FargoUtils.AnyBossAlive() && Player.respawnTimer > 10)
-                Player.respawnTimer--;
-
-            PalladiumDisable = 5;
-
-            ReallyAwfulDebuffCooldown = 0;
-            WingTimeModifier = 1f;
-            FreeEaterSummon = true;
-
-            AnabasisCellRevived = false;
-
-            EridanusTimer = 0;
-
-            //debuffs
-            unstableCD = 0;
-            lightningRodTimer = 0;
-
-            BuilderMode = false;
-            NoUsingItems = 0;
-
-            FreezeTime = false;
-            freezeLength = 0;
-
-            Falling = false;
-            IsDashingTimer = 0;
-            GroundPound = 0;
-            Player.SetCooldown<NymphPerfumeEffect>(30);
-            Player.SetCooldown<WretchedPouchEffect>(0);
+            if (MutantPresence == false)
+                PresenceTogglerTimer = 0;
+            MutantPresence = MutantPresence && Player.HasBuff(ModContent.BuffType<MutantPresenceBuff>());
+        }
+        MutantPresenceBuffer = false;
+        HadMutantPresence = MutantPresence;
+        MutantDesperation = false;
+        MutantFang = false;
+        Swarming = false;
+        LowGround = false;
+        Illuminated = false;
+        WendidogSkull = false;
+        //LihzahrdBlessing = false;
+        Berserked = false;
+        Stunned = false;
+        HasJungleRose = false;
+        Quicksanding = false;
+        HaveCheckedAttackSpeed = false;
+        OxygenTank = false;
+        //IronEnchantShield = false;
+        WizardedItem = null;
+        WizardBuffItem = null;
 
 
-            DeviGrazeBonus = 0;
-            Player.SetCooldown<BombKeyEffect>(60);
 
-            MythrilTimer = 0;
-            MythrilDelay = 20;
+        EquippedEnchants.Clear();
 
-            Mash = false;
-            GrabDamage = false;
+        WizardTooltips = false;
+
+        if (WizardEnchantActive)
+        {
             WizardEnchantActive = false;
-            MashCounter = 0;
+            List<Item> accessories = [];
+            for (int i = 3; i < 10; i++)
+                if (Player.IsItemSlotUnlockedAndUsable(i))
+                    accessories.Add(Player.armor[i]);
+            AccessorySlotLoader loader = LoaderManager.Get<AccessorySlotLoader>();
+            ModAccessorySlotPlayer modSlotPlayer = Player.GetModPlayer<ModAccessorySlotPlayer>();
+            for (int i = 0; i < modSlotPlayer.SlotCount; i++)
+                if (loader.ModdedIsItemSlotUnlockedAndUsable(i, Player))
+                    accessories.Add(loader.Get(i, Player).FunctionalItem);
+            for (int i = 0; i < accessories.Count - 1; i++)
+            {
+                if (!accessories[i].IsAir && (accessories[i].type == ModContent.ItemType<WizardEnchant>() || accessories[i].type == ModContent.ItemType<CosmoForce>()))
+                {
+                    WizardEnchantActive = true;
+                    Item ench = accessories[i + 1];
+                    if (ench != null && !ench.IsAir && ench.ModItem != null && ench.ModItem is BaseEnchant)
+                    {
+                        WizardedItem = ench;
+                        WizardBuffItem = accessories[i];
+                    }
+                    break;
+                }
+            }
+        }
 
+        if (!Mash && MashCounter > 0)
+            MashCounter--;
+        Mash = false;
+        GrabDamage = false;
+
+        if (Player.grapCount <= 0)
+            Grappled = false;
+
+        if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()) && !EModeGlobalNPC.mutantBoss.IsWithinBounds(Main.maxNPCs))
             The22Incident = 0;
 
-            DefenselessLostDefense = 0;
-            DefenseRecoveryTimer = 0;
-        }
-
-
-
-        public override void ModifyLuck(ref float luck)
+        if (Main.myPlayer == Player.whoAmI)
         {
-            if (Unlucky)
-                luck -= 1.0f;
+            LocalMousePosition = Main.MouseWorld;
+            Player.LimitPointToPlayerReachableArea(ref LocalMousePosition);
 
-            Unlucky = false;
-
-            if (PlatinumEffect?.type == ModContent.ItemType<PlatinumEnchant>())
-                luck += ForceEffect(PlatinumEffect.type) ? 0.4f : 0.2f;
-        }
-
-        internal List<int> prevDyes = null;
-        public override void ModifyShootStats(Item item, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
-        {
-
-        }
-        public override void ModifyWeaponCrit(Item item, ref float crit)
-        {
-
-        }
-        public override float UseSpeedMultiplier(Item item)
-        {
-            int useTime = item.useTime;
-            int useAnimate = item.useAnimation;
-
-            if (useTime <= 0 || useAnimate <= 0 || item.damage <= 0)
-                return base.UseSpeedMultiplier(item);
-
-            if (!HaveCheckedAttackSpeed)
+            if (++MouseSyncTimer >= 20)
             {
-                HaveCheckedAttackSpeed = true;
-
-                AttackSpeed += Player.AccessoryEffects().ModifyUseSpeed(item);
-
-                if (Berserked)
-                {
-                    AttackSpeed += .1f;
-                }
-
-                if (Player.HasEffect<MythrilEffect>())
-                {
-                    MythrilEffect.CalcMythrilAttackSpeed(this, item);
-                }
-
-                if (Player.HasEffect<AdamantiteEffect>())
-                {
-                    AdamantiteEffect.CalcAdamantiteAttackSpeed(Player, item);
-                }
-
-                float originalAttackSpeed = AttackSpeed;
-                float originalUseTime = useTime / AttackSpeed;
-                if (UseTimeDebt > 1f)
-                {
-                    //when accummulated enough debt, pay it off. use time will round down this tick.
-                    UseTimeDebt -= 1f;
-                }
-                else //normally, force use time to round up
-                {
-                    //modify attack speed so it rounds up
-                    int useTimeRoundUp = (int)Math.Round(useTime / AttackSpeed, MidpointRounding.ToPositiveInfinity);
-                    //Main.NewText($"pre {useTime / AttackSpeed}, target {useTimeRoundUp}");
-                    while (useTime / AttackSpeed < useTimeRoundUp)
-                        AttackSpeed -= .01f; //small increments to avoid skipping past any integers
-                    //Main.NewText($"result {useTime / AttackSpeed}");
-
-                    float newUseTime = useTime / AttackSpeed;
-                    UseTimeDebt += newUseTime - originalUseTime; //track the sub-1 unit "debt" of shorter useTime
-                }
-                //Main.NewText($"oldASpd: {originalAttackSpeed}, newASpd: {AttackSpeed}, oldUT: {originalUseTime}, newUT: {(useTime / AttackSpeed)}, debt: {UseTimeDebt}");
-
-                //checks so weapons dont break
-                while (useTime / AttackSpeed < 1)
-                {
-                    AttackSpeed -= .01f;
-                }
-
-                while (useAnimate / AttackSpeed < 3)
-                {
-                    AttackSpeed -= .01f;
-                }
-
-                if (AttackSpeed < .1f)
-                    AttackSpeed = .1f;
-            }
-
-            if (item.shoot >= ProjectileID.None && ProjectileID.Sets.IsAWhip[item.shoot] && AttackSpeed > 1)
-            {
-                Player.GetAttackSpeed(DamageClass.SummonMeleeSpeed) += AttackSpeed - 1f;
-                return 1f;
-            }
-            CachedAttackSpeed = AttackSpeed;
-            return AttackSpeed;
-        }
-        public override void OnConsumeMana(Item item, int manaConsumed)
-        {
-            if (ReverseManaFlow)
-            {
-                LockedMana += manaConsumed;
+                SyncLocalMousePosition(-1, Main.myPlayer);
+                MouseSyncTimer = 0; //set to 0 in the packet but just in case
             }
         }
 
-        public override void DrawEffects(PlayerDrawSet drawInfo, ref float r, ref float g, ref float b, ref float a, ref bool fullBright)
+        GelatinMinions = new(0);
+
+        if (CanonAnimationTimer > 0 && (Player.itemTime == 0 || Player.HeldItem.type != ModContent.ItemType<PirateCanon>()))
         {
-            Vector2 screenCenter = Main.screenPosition + Vector2.UnitX * Main.screenWidth / 2 + Vector2.UnitY * Main.screenHeight / 2;
-            if (SandsOfTimePosition != Vector2.Zero && drawInfo.shadow == 0f && screenCenter.Distance(SandsOfTimePosition) < 2000)
-            {
-                for (int i = 0; i < 4; i++)
-                {
-                    Rectangle pos = new((int)SandsOfTimePosition.X, (int)SandsOfTimePosition.Y, drawInfo.drawPlayer.width, drawInfo.drawPlayer.height);
-                    Dust d = Dust.NewDustPerfect(Main.rand.NextVector2FromRectangle(pos), DustID.SandstormInABottle, Alpha: 150, Scale: 1.5f);
-                    d.noGravity = true;
-                }
-            }
+            CanonAnimationTimer--;
+        }
+    }
+    public override void OnRespawn()
+    {
+        if (ModeHandler.EternityMode)
+            NymphsPerfumeRestoreLife = 6;
+    }
+    public override void ModifyScreenPosition()
+    {
+        Projectile ghost = Main.projectile.FirstOrDefault(p => p.TypeAlive<CoffinPlayerSoul>() && p.owner == Player.whoAmI);
+        if (ghost != null && ghost.Alive())
+        {
+            Main.screenPosition = ghost.Center - (new Vector2(Main.screenWidth, Main.screenHeight) / 2);
+        }
+    }
+    public override void UpdateDead()
+    {
+        bool wasSandsOfTime = SandsofTime;
 
-            if (Shadowflame)
-            {
-                if (Main.rand.Next(5) < 4 && drawInfo.shadow == 0f)
-                {
-                    Dust d = Dust.NewDustDirect(new Vector2(Player.position.X - 2f, Player.position.Y - 2f), Player.width + 4, Player.height + 4, DustID.Shadowflame, Player.velocity.X * 0.4f, Player.velocity.Y * 0.4f, 180, Scale: 1.95f);
-                    d.noGravity = true;
-                    d.velocity *= 0.75f;
-                    d.velocity.X *= 0.75f;
-                    d.velocity.Y -= 1f;
-                    if (Main.rand.NextBool(4))
-                    {
-                        d.noGravity = false;
-                        d.scale *= 0.5f;
-                    }
-                    drawInfo.DustCache.Add(d.dustIndex);
-                }
-                fullBright = true;
-            }
+        ResetEffects();
 
-            if (Daybroken)
-            {
-                bool prup = FargoSoulsUtil.EModeRespritesActive && EModeGlobalNPC.betsyBoss != -1;
-                if (!Main.rand.NextBool(4) && drawInfo.shadow == 0f)
-                {
-                    Dust d = Dust.NewDustDirect(new Vector2(Player.position.X - 2f, Player.position.Y - 2f), Player.width + 4, Player.height + 4, prup ? DustID.CorruptTorch : DustID.OrangeTorch, Player.velocity.X * 0.4f, Player.velocity.Y * 0.4f, 100, Scale: 3.5f);
-                    d.noGravity = true;
-                    d.velocity *= 2.8f;
-                    d.velocity.Y -= 0.5f;
-                    if (Main.rand.NextBool(4))
-                    {
-                        d.noGravity = false;
-                        d.scale *= 0.5f;
-                    }
-                    drawInfo.DustCache.Add(d.dustIndex);
-                }
-                if (prup)
-                    Lighting.AddLight(Player.Center, 0.6f, 0.1f, 0.6f);
-                else Lighting.AddLight(Player.Center, 1f, 0.3f, 0.1f);
-                fullBright = true;
-            }
+        SandsofTime = wasSandsOfTime;
 
-            if (Midas)
-            {
-                r *= 0.85f;
-                b *= 0.3f;
-            }
+        if (!SpawnedCoffinGhost && Main.IsNPCActiveAndOneOfTypes(WorldUpdatingSystem.ActiveCursedCoffin, ModContent.NPCType<CursedCoffin>()))
+        {
+            SpawnedCoffinGhost = true;
+            Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, Vector2.Zero, ModContent.ProjectileType<CoffinPlayerSoul>(), 0, 0, Player.whoAmI);
+        }
 
-            if (Oiled)
-            {
-                if (Main.rand.NextBool() && drawInfo.shadow == 0f)
-                {
-                    Dust d = Dust.NewDustDirect(new Vector2(Player.position.X - 2f, Player.position.Y - 2f), Player.width + 4, Player.height + 2, DustID.TintableDust, Alpha: 175, newColor: new(0, 0, 0, 250), Scale: 1.4f);
-                    if (Main.rand.NextBool())
-                        d.alpha += Main.rand.NextBool() ? 50 : 25;
-                    d.velocity *= 0.2f;
-                    d.velocity.Y += 0.2f;
-                    d.customData = Player;
-                }
-                r *= 0.4f;
-                g *= 0.4f;
-                b *= 0.4f;
-            }
+        if (SandsofTime && !FargoUtils.AnyBossAlive() && Player.respawnTimer > 10)
+            Player.respawnTimer--;
 
-            if (Rotting)
-            {
-                if (drawInfo.shadow == 0f && Main.rand.NextBool(2))
-                {
-                    int type = Main.rand.NextBool(60) ? DustID.PoisonStaff : Main.rand.NextBool(3) ? DustID.Blood : DustID.BrownMoss;
-                    int dust = Dust.NewDust(Player.position + Player.velocity, Player.width, Player.height / 2, type, Player.velocity.X * 0.1f, Player.velocity.Y * 0.1f, 0, default, 1f);
-                    Main.dust[dust].noGravity = !Main.rand.NextBool(4);
-                    Main.dust[dust].velocity.X *= 0.3f;
-                    Main.dust[dust].velocity.Y -= 0.5f;
-                    drawInfo.DustCache.Add(dust);
-                }
-            }
+        PalladiumDisable = 5;
+
+        ReallyAwfulDebuffCooldown = 0;
+        WingTimeModifier = 1f;
+        FreeEaterSummon = true;
+
+        AnabasisCellRevived = false;
+
+        EridanusTimer = 0;
+
+        //debuffs
+        unstableCD = 0;
+        lightningRodTimer = 0;
+
+        BuilderMode = false;
+        NoUsingItems = 0;
+
+        FreezeTime = false;
+        freezeLength = 0;
+
+        Falling = false;
+        IsDashingTimer = 0;
+        GroundPound = 0;
+        Player.SetCooldown<NymphPerfumeEffect>(30);
+        Player.SetCooldown<WretchedPouchEffect>(0);
+
+
+        DeviGrazeBonus = 0;
+        Player.SetCooldown<BombKeyEffect>(60);
+
+        MythrilTimer = 0;
+        MythrilDelay = 20;
+
+        Mash = false;
+        GrabDamage = false;
+        WizardEnchantActive = false;
+        MashCounter = 0;
+
+        The22Incident = 0;
+
+        DefenselessLostDefense = 0;
+        DefenseRecoveryTimer = 0;
+    }
+
+
+
+    public override void ModifyLuck(ref float luck)
+    {
+        if (Unlucky)
+            luck -= 1.0f;
+
+        Unlucky = false;
+
+        if (PlatinumEffect?.type == ModContent.ItemType<PlatinumEnchant>())
+            luck += ForceEffect(PlatinumEffect.type) ? 0.4f : 0.2f;
+    }
+
+    internal List<int> prevDyes = null;
+    public override void ModifyShootStats(Item item, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
+    {
+
+    }
+    public override void ModifyWeaponCrit(Item item, ref float crit)
+    {
+
+    }
+    public override float UseSpeedMultiplier(Item item)
+    {
+        int useTime = item.useTime;
+        int useAnimate = item.useAnimation;
+
+        if (useTime <= 0 || useAnimate <= 0 || item.damage <= 0)
+            return base.UseSpeedMultiplier(item);
+
+        if (!HaveCheckedAttackSpeed)
+        {
+            HaveCheckedAttackSpeed = true;
+
+            AttackSpeed += Player.AccessoryEffects().ModifyUseSpeed(item);
 
             if (Berserked)
             {
-                if (drawInfo.shadow == 0f && Main.rand.NextBool(5))
-                {
-                    Vector2 pos = Main.rand.NextVector2FromRectangle(Player.Hitbox with { Height = Player.height / 2 });
-                    Vector2 vel = new(Main.rand.NextFloat(-3, 3), Main.rand.NextFloat(4, 6) * -Player.gravDir);
-                    Color c = FargoSoulsUtil.EModeRespritesActive && EModeGlobalNPC.eyeBoss != -1 ? Color.Lerp(Color.Teal, Color.White, 0.2f) : Color.DarkRed;
-                    ParticleSpawnSettings p = new() { SpawnPosition = pos, Velocity = vel, DrawColor = c, Lifetime = 45, Scale = new(0.15f, 0.4f), AdjustToLightColor = false };
-                    FadeInOutParticle particle = GlobalParticlePools.FadeInOutParticlePool.RequestParticle();
-                    particle.SetBasicInfo(SparkParticleEmitter.SparkParticleTexture);
-                    particle.MapSpawnSettings(p);
-                    particle.ShouldDrawAdditively = true;
-                    particle.NormalizedFadeInTime = 0.1f;
-                    particle.NormalizedFadeOutTime = 0.5f;
-                    particle.VelocityMultiplier = new Vector2(0.95f);
-                    particle.ScaleMultiplier = new Vector2(0.95f);
-                    particle.RotateTowardsVelocity = true;
-                    particle.RotationOffset = MathHelper.PiOver2;
-                    particle.VelocityRotationIncrement = -vel.X * 0.015f;
-                    GlobalParticleSystem.AddParticleToSystem(particle, DrawLayer.AfterDusts);
-                }
+                AttackSpeed += .1f;
             }
 
-            if (BoneFracture)
+            if (Player.HasEffect<MythrilEffect>())
             {
-                if (drawInfo.shadow == 0f && Main.rand.NextBool(16))
+                MythrilEffect.CalcMythrilAttackSpeed(this, item);
+            }
+
+            if (Player.HasEffect<AdamantiteEffect>())
+            {
+                AdamantiteEffect.CalcAdamantiteAttackSpeed(Player, item);
+            }
+
+            float originalAttackSpeed = AttackSpeed;
+            float originalUseTime = useTime / AttackSpeed;
+            if (UseTimeDebt > 1f)
+            {
+                //when accummulated enough debt, pay it off. use time will round down this tick.
+                UseTimeDebt -= 1f;
+            }
+            else //normally, force use time to round up
+            {
+                //modify attack speed so it rounds up
+                int useTimeRoundUp = (int)Math.Round(useTime / AttackSpeed, MidpointRounding.ToPositiveInfinity);
+                //Main.NewText($"pre {useTime / AttackSpeed}, target {useTimeRoundUp}");
+                while (useTime / AttackSpeed < useTimeRoundUp)
+                    AttackSpeed -= .01f; //small increments to avoid skipping past any integers
+                //Main.NewText($"result {useTime / AttackSpeed}");
+
+                float newUseTime = useTime / AttackSpeed;
+                UseTimeDebt += newUseTime - originalUseTime; //track the sub-1 unit "debt" of shorter useTime
+            }
+            //Main.NewText($"oldASpd: {originalAttackSpeed}, newASpd: {AttackSpeed}, oldUT: {originalUseTime}, newUT: {(useTime / AttackSpeed)}, debt: {UseTimeDebt}");
+
+            //checks so weapons dont break
+            while (useTime / AttackSpeed < 1)
+            {
+                AttackSpeed -= .01f;
+            }
+
+            while (useAnimate / AttackSpeed < 3)
+            {
+                AttackSpeed -= .01f;
+            }
+
+            if (AttackSpeed < .1f)
+                AttackSpeed = .1f;
+        }
+
+        if (item.shoot >= ProjectileID.None && ProjectileID.Sets.IsAWhip[item.shoot] && AttackSpeed > 1)
+        {
+            Player.GetAttackSpeed(DamageClass.SummonMeleeSpeed) += AttackSpeed - 1f;
+            return 1f;
+        }
+        CachedAttackSpeed = AttackSpeed;
+        return AttackSpeed;
+    }
+    public override void OnConsumeMana(Item item, int manaConsumed)
+    {
+        if (ReverseManaFlow)
+        {
+            LockedMana += manaConsumed;
+        }
+    }
+
+    public override void DrawEffects(PlayerDrawSet drawInfo, ref float r, ref float g, ref float b, ref float a, ref bool fullBright)
+    {
+        Vector2 screenCenter = Main.screenPosition + Vector2.UnitX * Main.screenWidth / 2 + Vector2.UnitY * Main.screenHeight / 2;
+        if (SandsOfTimePosition != Vector2.Zero && drawInfo.shadow == 0f && screenCenter.Distance(SandsOfTimePosition) < 2000)
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                Rectangle pos = new((int)SandsOfTimePosition.X, (int)SandsOfTimePosition.Y, drawInfo.drawPlayer.width, drawInfo.drawPlayer.height);
+                Dust d = Dust.NewDustPerfect(Main.rand.NextVector2FromRectangle(pos), DustID.SandstormInABottle, Alpha: 150, Scale: 1.5f);
+                d.noGravity = true;
+            }
+        }
+
+        if (Shadowflame)
+        {
+            if (Main.rand.Next(5) < 4 && drawInfo.shadow == 0f)
+            {
+                Dust d = Dust.NewDustDirect(new Vector2(Player.position.X - 2f, Player.position.Y - 2f), Player.width + 4, Player.height + 4, DustID.Shadowflame, Player.velocity.X * 0.4f, Player.velocity.Y * 0.4f, 180, Scale: 1.95f);
+                d.noGravity = true;
+                d.velocity *= 0.75f;
+                d.velocity.X *= 0.75f;
+                d.velocity.Y -= 1f;
+                if (Main.rand.NextBool(4))
                 {
-                    Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.Bone, Alpha: 100);
+                    d.noGravity = false;
+                    d.scale *= 0.5f;
+                }
+                drawInfo.DustCache.Add(d.dustIndex);
+            }
+            fullBright = true;
+        }
+
+        if (Daybroken)
+        {
+            bool prup = FargoSoulsUtil.EModeRespritesActive && EModeGlobalNPC.betsyBoss != -1;
+            if (!Main.rand.NextBool(4) && drawInfo.shadow == 0f)
+            {
+                Dust d = Dust.NewDustDirect(new Vector2(Player.position.X - 2f, Player.position.Y - 2f), Player.width + 4, Player.height + 4, prup ? DustID.CorruptTorch : DustID.OrangeTorch, Player.velocity.X * 0.4f, Player.velocity.Y * 0.4f, 100, Scale: 3.5f);
+                d.noGravity = true;
+                d.velocity *= 2.8f;
+                d.velocity.Y -= 0.5f;
+                if (Main.rand.NextBool(4))
+                {
+                    d.noGravity = false;
+                    d.scale *= 0.5f;
+                }
+                drawInfo.DustCache.Add(d.dustIndex);
+            }
+            if (prup)
+                Lighting.AddLight(Player.Center, 0.6f, 0.1f, 0.6f);
+            else Lighting.AddLight(Player.Center, 1f, 0.3f, 0.1f);
+            fullBright = true;
+        }
+
+        if (Midas)
+        {
+            r *= 0.85f;
+            b *= 0.3f;
+        }
+
+        if (Oiled)
+        {
+            if (Main.rand.NextBool() && drawInfo.shadow == 0f)
+            {
+                Dust d = Dust.NewDustDirect(new Vector2(Player.position.X - 2f, Player.position.Y - 2f), Player.width + 4, Player.height + 2, DustID.TintableDust, Alpha: 175, newColor: new(0, 0, 0, 250), Scale: 1.4f);
+                if (Main.rand.NextBool())
+                    d.alpha += Main.rand.NextBool() ? 50 : 25;
+                d.velocity *= 0.2f;
+                d.velocity.Y += 0.2f;
+                d.customData = Player;
+            }
+            r *= 0.4f;
+            g *= 0.4f;
+            b *= 0.4f;
+        }
+
+        if (Rotting)
+        {
+            if (drawInfo.shadow == 0f && Main.rand.NextBool(2))
+            {
+                int type = Main.rand.NextBool(60) ? DustID.PoisonStaff : Main.rand.NextBool(3) ? DustID.Blood : DustID.BrownMoss;
+                int dust = Dust.NewDust(Player.position + Player.velocity, Player.width, Player.height / 2, type, Player.velocity.X * 0.1f, Player.velocity.Y * 0.1f, 0, default, 1f);
+                Main.dust[dust].noGravity = !Main.rand.NextBool(4);
+                Main.dust[dust].velocity.X *= 0.3f;
+                Main.dust[dust].velocity.Y -= 0.5f;
+                drawInfo.DustCache.Add(dust);
+            }
+        }
+
+        if (Berserked)
+        {
+            if (drawInfo.shadow == 0f && Main.rand.NextBool(5))
+            {
+                Vector2 pos = Main.rand.NextVector2FromRectangle(Player.Hitbox with { Height = Player.height / 2 });
+                Vector2 vel = new(Main.rand.NextFloat(-3, 3), Main.rand.NextFloat(4, 6) * -Player.gravDir);
+                Color c = FargoSoulsUtil.EModeRespritesActive && EModeGlobalNPC.eyeBoss != -1 ? Color.Lerp(Color.Teal, Color.White, 0.2f) : Color.DarkRed;
+                ParticleSpawnSettings p = new() { SpawnPosition = pos, Velocity = vel, DrawColor = c, Lifetime = 45, Scale = new(0.15f, 0.4f), AdjustToLightColor = false };
+                FadeInOutParticle particle = GlobalParticlePools.FadeInOutParticlePool.RequestParticle();
+                particle.SetBasicInfo(SparkParticleEmitter.SparkParticleTexture);
+                particle.MapSpawnSettings(p);
+                particle.ShouldDrawAdditively = true;
+                particle.NormalizedFadeInTime = 0.1f;
+                particle.NormalizedFadeOutTime = 0.5f;
+                particle.VelocityMultiplier = new Vector2(0.95f);
+                particle.ScaleMultiplier = new Vector2(0.95f);
+                particle.RotateTowardsVelocity = true;
+                particle.RotationOffset = MathHelper.PiOver2;
+                particle.VelocityRotationIncrement = -vel.X * 0.015f;
+                GlobalParticleSystem.AddParticleToSystem(particle, DrawLayer.AfterDusts);
+            }
+        }
+
+        if (BoneFracture)
+        {
+            if (drawInfo.shadow == 0f && Main.rand.NextBool(16))
+            {
+                Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.Bone, Alpha: 100);
+                drawInfo.DustCache.Add(d.dustIndex);
+            }
+        }
+
+        if (Smite)
+        {
+            if (Player.miscCounter % 8 == 0 && drawInfo.shadow == 0f)
+            {
+                Vector2 pos = Main.rand.NextVector2FromRectangle(Player.Hitbox) + Player.velocity;
+                Color c = FargoSoulsUtil.EModeRespritesActive && EModeGlobalNPC.wallBoss != -1 ? Color.Teal : Color.Lerp(Color.Pink, Color.Yellow, Main.rand.NextFloat());
+                if (FargoSoulsUtil.EModeRespritesActive && EModeGlobalNPC.empressBoss != -1)
+                {
+                    float amount4 = (float)Math.Cos(Main.rand.NextFloat() * ((float)Math.PI * 2f)) * 0.5f + 0.5f;
+                    c = Main.hslToRgb(0f, 1f, MathHelper.Lerp(0f, 0.9f, amount4));
+                }
+                ParticleSpawnSettings p = new() { SpawnPosition = pos, Velocity = (Vector2.UnitY * Main.rand.NextFloat(-2, 2)).RotatedByRandom(MathHelper.Pi / 12f), DrawColor = c, Lifetime = 30, Scale = new(0.75f, 1.5f) };
+                SparkParticleEmitter.SpawnSparkWithBloom(p, bloomScale: new(0.375f, 0.75f));
+            }
+            fullBright = true;
+            Lighting.AddLight(Player.Center, TorchID.Ichor);
+        }
+
+        if (Anticoagulation || BloodDrinker)
+        {
+            if (drawInfo.shadow == 0f && (!BloodDrinker || Main.rand.NextBool(3)))
+            {
+                int d = Dust.NewDust(Player.position + Player.velocity, Player.width, Player.height, DustID.VampireHeal, Scale: Main.rand.NextFloat(1.5f, 2f));
+                Main.dust[d].noGravity = true;
+                Main.dust[d].velocity *= 0.5f;
+                Main.dust[d].velocity.Y -= 5;
+                Main.dust[d].fadeIn = 2f;
+                drawInfo.DustCache.Add(d);
+            }
+            Lighting.AddLight(Player.Center, TorchID.Crimson);
+        }
+
+        if (Hexed)
+        {
+            if (Main.rand.NextBool(3) && drawInfo.shadow == 0f)
+            {
+                Color c = Color.Lerp(Color.DarkRed, Color.Red, Main.rand.NextFloat());
+                Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.HealingPlus, newColor: c, Scale: 1.6f);
+                d.velocity.X /= 2f;
+                d.noGravity = true;
+                d.position.Y += 4f;
+                drawInfo.DustCache.Add(d.dustIndex);
+            }
+            fullBright = true;
+        }
+
+        if (IvyVenom)
+        {
+            bool mush = FargoSoulsUtil.EModeRespritesActive && NPC.plantBoss != -1;
+            int index = Player.FindBuffIndex(ModContent.BuffType<IvyVenomBuff>());
+            if (index != -1)
+            {
+                float timemult = MathHelper.Lerp(1, 5, (float)Player.buffTime[index] / (20 * 60));
+                int frequency = (int)Math.Abs(timemult * 2 - 13);
+                if (Main.rand.NextBool(frequency) && drawInfo.shadow == 0f)
+                {
+                    Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, mush ? DustID.GlowingMushroom : DustID.JungleSpore, Alpha: 100, Scale: 0.5f);
+                    d.noGravity = true;
+                    d.fadeIn = 1.5f;
+                    d.velocity *= 2;
                     drawInfo.DustCache.Add(d.dustIndex);
+
+                    if (Main.rand.NextBool(3) && !Main.dedServ)
+                    {
+                        Gore l = Gore.NewGoreDirect(Player.GetSource_FromThis(), Main.rand.NextVector2FromRectangle(Player.Hitbox), -Player.velocity, mush ? GoreID.TreeLeaf_Mushroom : GoreID.TreeLeaf_Jungle);
+                        l.timeLeft = 1;
+                        l.alpha = 50;
+                        l.scale = 1.3f;
+                    }
                 }
             }
-
-            if (Smite)
+            if (mush)
             {
-                if (Player.miscCounter % 8 == 0 && drawInfo.shadow == 0f)
+                r *= 0.5f;
+                g *= 0.4f;
+            }
+            else
+            {
+                r *= 0.5f;
+                b *= 0.4f;
+            }
+        }
+
+        if (FlamesoftheCosmos)
+        {
+            if (!Main.gamePaused && drawInfo.shadow == 0)
+            {
+                if (Main.rand.NextBool(5))
+                {
+                    Vector2 pos = Main.rand.NextVector2FromRectangle(Player.Hitbox);
+                    FlameParticle.Spawn(pos, Main.rand.NextVector2Circular(1, 1), Main.DiscoColor, 0.8f, 30);
+                }
+
+                if (Main.rand.NextBool(5))
                 {
                     Vector2 pos = Main.rand.NextVector2FromRectangle(Player.Hitbox) + Player.velocity;
-                    Color c = FargoSoulsUtil.EModeRespritesActive && EModeGlobalNPC.wallBoss != -1 ? Color.Teal : Color.Lerp(Color.Pink, Color.Yellow, Main.rand.NextFloat());
-                    if (FargoSoulsUtil.EModeRespritesActive && EModeGlobalNPC.empressBoss != -1)
-                    {
-                        float amount4 = (float)Math.Cos(Main.rand.NextFloat() * ((float)Math.PI * 2f)) * 0.5f + 0.5f;
-                        c = Main.hslToRgb(0f, 1f, MathHelper.Lerp(0f, 0.9f, amount4));
-                    }
-                    ParticleSpawnSettings p = new() { SpawnPosition = pos, Velocity = (Vector2.UnitY * Main.rand.NextFloat(-2, 2)).RotatedByRandom(MathHelper.Pi / 12f), DrawColor = c, Lifetime = 30, Scale = new(0.75f, 1.5f) };
-                    SparkParticleEmitter.SpawnSparkWithBloom(p, bloomScale: new(0.375f, 0.75f));
+                    CosmosMetaballParticle.SpawnParticle(pos, Main.rand.NextVector2Circular(1, 1) - Vector2.UnitY * Main.rand.NextFloat(1, 2), 0.1f, 1.6f, -Main.rand.NextFloat() / 18);
                 }
-                fullBright = true;
-                Lighting.AddLight(Player.Center, TorchID.Ichor);
             }
 
-            if (Anticoagulation || BloodDrinker)
+            fullBright = true;
+            Lighting.AddLight(Player.Center, TorchID.Rainbow);
+        }
+
+        if ((CurseoftheMoon || MutantFang) && drawInfo.shadow == 0f)
+        {
+            if ((Player.miscCounter % 50 > 40 && Main.rand.NextBool(MutantFang ? 4 : 6)) || Player.miscCounter % 50 == 40)
             {
-                if (drawInfo.shadow == 0f && (!BloodDrinker || Main.rand.NextBool(3)))
-                {
-                    int d = Dust.NewDust(Player.position + Player.velocity, Player.width, Player.height, DustID.VampireHeal, Scale: Main.rand.NextFloat(1.5f, 2f));
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 0.5f;
-                    Main.dust[d].velocity.Y -= 5;
-                    Main.dust[d].fadeIn = 2f;
-                    drawInfo.DustCache.Add(d);
-                }
-                Lighting.AddLight(Player.Center, TorchID.Crimson);
+                Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, MutantFang ? ModContent.DustType<MutantFangDust>() : ModContent.DustType<MoonCurseDust>(), Alpha: 255, Scale: 3f);
+                float scale = Main.rand.NextFloat(1, 2);
+                d.customData = Player;
+                d.fadeIn = Main.rand.NextFloat(MathHelper.TwoPi);
+                d.position = Player.Center + (100 * scale * Vector2.UnitX.RotatedBy(d.fadeIn));
+                d.scale = scale;
+                drawInfo.DustCache.Add(d.dustIndex);
             }
 
-            if (Hexed)
+            Dust e = Dust.NewDustPerfect(Player.EyePosition() + (Vector2.UnitY * 2), DustID.Vortex, Scale: 0.7f);
+            e.rotation = -MathHelper.PiOver4;
+            e.noGravity = true;
+            e.velocity *= 0;
+            e.customData = Player;
+            drawInfo.DustCache.Add(e.dustIndex);
+
+            Lighting.AddLight(Player.Center, TorchID.UltraBright);
+        }
+
+        if (DeathMarked)
+        {
+            if (drawInfo.shadow == 0f)
             {
-                if (Main.rand.NextBool(3) && drawInfo.shadow == 0f)
-                {
-                    Color c = Color.Lerp(Color.DarkRed, Color.Red, Main.rand.NextFloat());
-                    Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.HealingPlus, newColor: c, Scale: 1.6f);
-                    d.velocity.X /= 2f;
-                    d.noGravity = true;
-                    d.position.Y += 4f;
-                    drawInfo.DustCache.Add(d.dustIndex);
-                }
-                fullBright = true;
+                int dust = Dust.NewDust(Player.position, Player.width, Player.height, DustID.Wraith, Alpha: 150, Scale: 1.5f);
+                Main.dust[dust].noGravity = true;
+                Main.dust[dust].velocity *= 1.5f;
+                drawInfo.DustCache.Add(dust);
             }
+            r *= 0.8f;
+            g *= 0.8f;
+            b *= 0.8f;
+            //fullBright = true;
+        }
 
-            if (IvyVenom)
+        if (LavaWet)
+        {
+            if (drawInfo.shadow == 0f && Main.rand.NextBool(3))
             {
-                bool mush = FargoSoulsUtil.EModeRespritesActive && NPC.plantBoss != -1;
-                int index = Player.FindBuffIndex(ModContent.BuffType<IvyVenomBuff>());
-                if (index != -1)
+                if (Main.rand.NextBool(6))
                 {
-                    float timemult = MathHelper.Lerp(1, 5, (float)Player.buffTime[index] / (20 * 60));
-                    int frequency = (int)Math.Abs(timemult * 2 - 13);
-                    if (Main.rand.NextBool(frequency) && drawInfo.shadow == 0f)
-                    {
-                        Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, mush ? DustID.GlowingMushroom : DustID.JungleSpore, Alpha: 100, Scale: 0.5f);
-                        d.noGravity = true;
-                        d.fadeIn = 1.5f;
-                        d.velocity *= 2;
-                        drawInfo.DustCache.Add(d.dustIndex);
-
-                        if (Main.rand.NextBool(3) && !Main.dedServ)
-                        {
-                            Gore l = Gore.NewGoreDirect(Player.GetSource_FromThis(), Main.rand.NextVector2FromRectangle(Player.Hitbox), -Player.velocity, mush ? GoreID.TreeLeaf_Mushroom : GoreID.TreeLeaf_Jungle);
-                            l.timeLeft = 1;
-                            l.alpha = 50;
-                            l.scale = 1.3f;
-                        }
-                    }
-                }
-                if (mush)
-                {
-                    r *= 0.5f;
-                    g *= 0.4f;
+                    int dust = Dust.NewDust(Player.position, Player.width, Player.height, DustID.Lava, Alpha: 150, Scale: 1.5f);
+                    Main.dust[dust].noGravity = true;
+                    drawInfo.DustCache.Add(dust);
                 }
                 else
                 {
-                    r *= 0.5f;
-                    b *= 0.4f;
-                }
-            }
-
-            if (FlamesoftheCosmos)
-            {
-                if (!Main.gamePaused && drawInfo.shadow == 0)
-                {
-                    if (Main.rand.NextBool(5))
-                    {
-                        Vector2 pos = Main.rand.NextVector2FromRectangle(Player.Hitbox);
-                        FlameParticle.Spawn(pos, Main.rand.NextVector2Circular(1, 1), Main.DiscoColor, 0.8f, 30);
-                    }
-
-                    if (Main.rand.NextBool(5))
-                    {
-                        Vector2 pos = Main.rand.NextVector2FromRectangle(Player.Hitbox) + Player.velocity;
-                        CosmosMetaballParticle.SpawnParticle(pos, Main.rand.NextVector2Circular(1, 1) - Vector2.UnitY * Main.rand.NextFloat(1, 2), 0.1f, 1.6f, -Main.rand.NextFloat() / 18);
-                    }
-                }
-
-                fullBright = true;
-                Lighting.AddLight(Player.Center, TorchID.Rainbow);
-            }
-
-            if ((CurseoftheMoon || MutantFang) && drawInfo.shadow == 0f)
-            {
-                if ((Player.miscCounter % 50 > 40 && Main.rand.NextBool(MutantFang ? 4 : 6)) || Player.miscCounter % 50 == 40)
-                {
-                    Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, MutantFang ? ModContent.DustType<MutantFangDust>() : ModContent.DustType<MoonCurseDust>(), Alpha: 255, Scale: 3f);
-                    float scale = Main.rand.NextFloat(1, 2);
-                    d.customData = Player;
-                    d.fadeIn = Main.rand.NextFloat(MathHelper.TwoPi);
-                    d.position = Player.Center + (100 * scale * Vector2.UnitX.RotatedBy(d.fadeIn));
-                    d.scale = scale;
-                    drawInfo.DustCache.Add(d.dustIndex);
-                }
-
-                Dust e = Dust.NewDustPerfect(Player.EyePosition() + (Vector2.UnitY * 2), DustID.Vortex, Scale: 0.7f);
-                e.rotation = -MathHelper.PiOver4;
-                e.noGravity = true;
-                e.velocity *= 0;
-                e.customData = Player;
-                drawInfo.DustCache.Add(e.dustIndex);
-
-                Lighting.AddLight(Player.Center, TorchID.UltraBright);
-            }
-
-            if (DeathMarked)
-            {
-                if (drawInfo.shadow == 0f)
-                {
-                    int dust = Dust.NewDust(Player.position, Player.width, Player.height, DustID.Wraith, Alpha: 150, Scale: 1.5f);
-                    Main.dust[dust].noGravity = true;
-                    Main.dust[dust].velocity *= 1.5f;
+                    int dust = Dust.NewDust(Player.position, Player.width, Player.height, DustID.OrangeTorch, Alpha: 150, Scale: 2f);
+                    if (Main.dust[dust].velocity.Y < 0)
+                        Main.dust[dust].velocity.Y = 0;
+                    Main.dust[dust].customData = 1; //tile collision
                     drawInfo.DustCache.Add(dust);
                 }
-                r *= 0.8f;
-                g *= 0.8f;
-                b *= 0.8f;
-                //fullBright = true;
             }
+        }
 
-            if (LavaWet)
+        if (Supercharged)
+        {
+            drawInfo.drawPlayer.electrified = true; //sprite visual
+            if (Main.rand.NextBool(6) && drawInfo.shadow == 0f && !Main.gamePaused)
             {
-                if (drawInfo.shadow == 0f && Main.rand.NextBool(3))
+                Vector2 dir = Main.rand.NextVector2Circular(20, 15);
+                ParticleSpawnSettings p = new() { SpawnPosition = Player.Center + dir, Velocity = Player.velocity * 0.7f + dir, DrawColor = Color.Teal, Lifetime = 50, Scale = new Vector2(0.33f, 1f) * Main.rand.NextFloat(0.4f, 1f) };
+                SparkParticleEmitter.SpawnGravitySpark(p, 0.33f);
+            }
+        }
+
+        if (TwinsInstall)
+        {
+            if (drawInfo.shadow == 0f && !Main.gamePaused)
+            {
+                Vector2 spawnpos = Player.MountedCenter - Vector2.UnitY * 10f;
+                Vector2 dir = new(Main.rand.NextFloat(0, 2), Main.rand.NextFloat(-18, -22));
+                Color color = Color.Lerp(Color.Green, Color.Yellow, Main.rand.NextFloat());
+                ParticleSpawnSettings s = new() { SpawnPosition = spawnpos, Velocity = Player.velocity * 0.7f + dir, DrawColor = color, Lifetime = 50, Scale = new(Main.rand.NextFloat(0.8f, 1.6f)) };
+                SmokeParticleEmitter.SpawnSmoke(s, scaleChangeRate: 0.1f, drawLayer: Common.Graphics.Layering.DrawLayer.BeforeProjectiles);
+            }
+        }
+    }
+
+    public override void MeleeEffects(Item item, Rectangle hitbox)
+    {
+        if (!item.noMelee && !item.noUseGraphic && item.useStyle == ItemUseStyleID.Swing)
+        {
+            FargoSoulsGlobalProjectile.FlaskLikeVisuals(Player, new(hitbox.X, hitbox.Y), hitbox.Width, hitbox.Height, Vector2.UnitX * Player.direction);
+        }
+    }
+
+    public void ConcentratedRainbowMatterTryAutoHeal()
+    {
+        if (ConcentratedRainbowMatter
+            && Player.statLife < Player.statLifeMax2
+            && Player.potionDelay <= 0
+            && Player.HasEffect<RainbowHealEffect>())
+        {
+            Item potion = Player.QuickHeal_GetItemToUse();
+            if (potion != null)
+            {
+                int heal = Player.GetHealLife(potion); //GetHealMultiplier(potion.healLife);
+                float threshold = ClientConfig.Instance.RainbowHealThreshold / 100f;
+                if (Player.statLife < Player.statLifeMax2 * threshold && //heal when low
+                                                                         //Player.statLife < Player.statLifeMax2 - heal && //only heal when full benefit (no wasted overheal)
+                    Main.npc.Any(n => n.active && n.damage > 0 && !n.friendly //only heal when danger nearby (not after respawn in safety)
+                        && Player.Distance(n.Center) < 1200 && (n.noTileCollide || Collision.CanHitLine(Player.Center, 0, 0, n.Center, 0, 0))))
                 {
-                    if (Main.rand.NextBool(6))
-                    {
-                        int dust = Dust.NewDust(Player.position, Player.width, Player.height, DustID.Lava, Alpha: 150, Scale: 1.5f);
-                        Main.dust[dust].noGravity = true;
-                        drawInfo.DustCache.Add(dust);
-                    }
-                    else
-                    {
-                        int dust = Dust.NewDust(Player.position, Player.width, Player.height, DustID.OrangeTorch, Alpha: 150, Scale: 2f);
-                        if (Main.dust[dust].velocity.Y < 0)
-                            Main.dust[dust].velocity.Y = 0;
-                        Main.dust[dust].customData = 1; //tile collision
-                        drawInfo.DustCache.Add(dust);
-                    }
+                    Player.QuickHeal();
                 }
             }
+        }
+    }
 
-            if (Supercharged)
+
+    private PlayerDeathReason DeathByLocalization(string key)
+    {
+        LocalizedText DeathText = Language.GetText($"Mods.FargowiltasSouls.DeathMessage.{key}");
+        return PlayerDeathReason.ByCustomReason(DeathText.ToNetworkText(Player.name));
+    }
+
+    public override bool PreKill(double damage, int hitDirection, bool pvp, ref bool playSound, ref bool genGore, ref PlayerDeathReason damageSource)
+    {
+        bool retVal = true;
+
+        bool dodgable = true;
+        if ((damageSource.SourceProjectileLocalIndex != -1 && !Main.projectile[damageSource.SourceProjectileLocalIndex].IsDamageDodgable()) || (damageSource.SourceNPCIndex != -1 && !Main.npc[damageSource.SourceNPCIndex].IsDamageDodgeable()))
+            dodgable = false;
+
+        if (Player.statLife <= 0 && dodgable) //revives
+        {
+            if (Player.whoAmI == Main.myPlayer && retVal && AbomRebirth)
             {
-                drawInfo.drawPlayer.electrified = true; //sprite visual
-                if (Main.rand.NextBool(6) && drawInfo.shadow == 0f && !Main.gamePaused)
+                if (!WasHurtBySomething)
                 {
-                    Vector2 dir = Main.rand.NextVector2Circular(20, 15);
-                    ParticleSpawnSettings p = new() { SpawnPosition = Player.Center + dir, Velocity = Player.velocity * 0.7f + dir, DrawColor = Color.Teal, Lifetime = 50, Scale = new Vector2(0.33f, 1f) * Main.rand.NextFloat(0.4f, 1f) };
-                    SparkParticleEmitter.SpawnGravitySpark(p, 0.33f);
+                    Player.statLife = 1;
+                    return false; //short circuits the rest, this is deliberate
                 }
             }
-
-            if (TwinsInstall)
+            if (Player.whoAmI == Main.myPlayer && retVal && Player.HasEffect<SpectreEffect>() && !Player.HasBuff<FossilReviveCDBuff>())
             {
-                if (drawInfo.shadow == 0f && !Main.gamePaused)
+                SpectreEffect.SpectreRevive(Player);
+                retVal = false;
+            }
+            if (Player.whoAmI == Main.myPlayer && retVal && Player.HasEffect<FossilEffect>() && !Player.HasBuff<FossilReviveCDBuff>())
+            {
+                FossilEffect.FossilRevive(Player);
+                retVal = false;
+            }
+
+            if (Player.whoAmI == Main.myPlayer && retVal && MutantSetBonusItem != null && Player.FindBuffIndex(ModContent.BuffType<MutantRebirthBuff>()) == -1)
+            {
+                TryCleanseDebuffs();
+                Player.statLife = Player.statLifeMax2;
+                Player.HealEffect(Player.statLifeMax2);
+                Player.immune = true;
+                Player.immuneTime = 180;
+                Player.hurtCooldowns[0] = 180;
+                Player.hurtCooldowns[1] = 180;
+                string text = Language.GetTextValue($"Mods.{Mod.Name}.Message.Revived");
+                Main.NewText(text, Color.LimeGreen);
+                Player.AddBuff(ModContent.BuffType<MutantRebirthBuff>(), FargoSoulsUtil.SecondsToFrames(120));
+                retVal = false;
+            }
+
+            if (Player.whoAmI == Main.myPlayer && retVal && AnabasisCellItem != null && !AnabasisCellRevived)
+            {
+                SoundEngine.PlaySound(FargosSoundRegistry.StyxRevive, Player.Center);
+                AnabasisCellRevived = true;
+                int heal = 1;
+                Player.statLife = heal;
+                Player.HealEffect(heal);
+                Player.immune = true;
+                Player.immuneTime = 120;
+                Player.hurtCooldowns[0] = 120;
+                Player.hurtCooldowns[1] = 120;
+                string text = Language.GetTextValue($"Mods.{Mod.Name}.Message.Revived");
+                CombatText.NewText(Player.Hitbox, Color.Yellow, text, true);
+                Main.NewText(text, Color.Yellow);
+                Player.AddBuff(ModContent.BuffType<AbomRebirthBuff>(), 900);
+                retVal = false;
+            }
+        }
+
+        //killed by damage over time
+        //no need to add new debuffs here, effectively unused due to emode preventing death from DoT
+        if (damage == 10.0 && hitDirection == 0 && damageSource.SourceOtherIndex == 8)
+        {
+            //if (Anticoagulation)
+            //damageSource = DeathByLocalization("Anticoagulation");
+
+            if (Rotting)
+                damageSource = DeathByLocalization("Rotting");
+
+            if (IvyVenom)
+                damageSource = PlayerDeathReason.ByOther(9);
+
+            if (Shadowflame)
+                damageSource = DeathByLocalization("Shadowflame");
+
+            if (Daybroken)
+                damageSource = PlayerDeathReason.ByOther(8);
+
+            if (FlamesoftheCosmos || CurseoftheMoon || MutantFang)
+                damageSource = DeathByLocalization("DivineWrath");
+        }
+
+        if (StatLifePrevious > 0 && Player.statLife > StatLifePrevious)
+            StatLifePrevious = Player.statLife;
+
+        if (!retVal)
+        {
+            if (Player.whoAmI == Main.myPlayer && MutantSetBonusItem != null)
+                Projectile.NewProjectile(Player.GetSource_Accessory(MutantSetBonusItem), Player.Center, -Vector2.UnitY, ModContent.ProjectileType<GiantDeathray>(), (int)(7000 * Player.ActualClassDamage(DamageClass.Magic)), 10f, Player.whoAmI);
+        }
+
+
+        if (Main.myPlayer == Player.whoAmI && ModeHandler.EternityMode && retVal)
+        {
+            if (Player.statLife <= 0)
+            {
+                if (FargoUtils.AnyBossAlive())
                 {
-                    Vector2 spawnpos = Player.MountedCenter - Vector2.UnitY * 10f;
-                    Vector2 dir = new(Main.rand.NextFloat(0, 2), Main.rand.NextFloat(-18, -22));
-                    Color color = Color.Lerp(Color.Green, Color.Yellow, Main.rand.NextFloat());
-                    ParticleSpawnSettings s = new() { SpawnPosition = spawnpos, Velocity = Player.velocity * 0.7f + dir, DrawColor = color, Lifetime = 50, Scale = new(Main.rand.NextFloat(0.8f, 1.6f)) };
-                    SmokeParticleEmitter.SpawnSmoke(s, scaleChangeRate: 0.1f, drawLayer: Common.Graphics.Layering.DrawLayer.BeforeProjectiles);
+                    ModContent.GetInstance<FiftyDeathToEternityBossAchievement>().IntCondition.Value++;
                 }
             }
         }
 
-        public override void MeleeEffects(Item item, Rectangle hitbox)
+        return retVal;
+    }
+    public override void ModifyDrawInfo(ref PlayerDrawSet drawInfo)
+    {
+        if (GuardRaised)
         {
-            if (!item.noMelee && !item.noUseGraphic && item.useStyle == ItemUseStyleID.Swing)
+            drawInfo.drawPlayer.shieldRaised = true;
+            if (shieldTimer > 0)
             {
-                FargoSoulsGlobalProjectile.FlaskLikeVisuals(Player, new(hitbox.X, hitbox.Y), hitbox.Width, hitbox.Height, Vector2.UnitX * Player.direction);
-            }
-        }
+                int shader = 0;
+                if (Player.HasEffect<PumpkingsCapeEffect>())
+                    shader = GameShaders.Armor.GetShaderIdFromItemId(ItemID.PixieDye);
+                else if (Player.HasEffect<LithosphericEffect>())
+                    shader = GameShaders.Armor.GetShaderIdFromItemId(ItemID.PurpleOozeDye);
+                else if (Player.HasEffect<DreadShellEffect>())
+                    shader = GameShaders.Armor.GetShaderIdFromItemId(ItemID.BloodbathDye);
+                else if (Player.HasEffect<SilverEffect>())
+                    shader = GameShaders.Armor.GetShaderIdFromItemId(ItemID.ReflectiveSilverDye);
 
-        public void ConcentratedRainbowMatterTryAutoHeal()
-        {
-            if (ConcentratedRainbowMatter
-                && Player.statLife < Player.statLifeMax2
-                && Player.potionDelay <= 0
-                && Player.HasEffect<RainbowHealEffect>())
-            {
-                Item potion = Player.QuickHeal_GetItemToUse();
-                if (potion != null)
+                if (shader != 0)
                 {
-                    int heal = Player.GetHealLife(potion); //GetHealMultiplier(potion.healLife);
-                    float threshold = ClientConfig.Instance.RainbowHealThreshold / 100f;
-                    if (Player.statLife < Player.statLifeMax2 * threshold && //heal when low
-                                                                             //Player.statLife < Player.statLifeMax2 - heal && //only heal when full benefit (no wasted overheal)
-                        Main.npc.Any(n => n.active && n.damage > 0 && !n.friendly //only heal when danger nearby (not after respawn in safety)
-                            && Player.Distance(n.Center) < 1200 && (n.noTileCollide || Collision.CanHitLine(Player.Center, 0, 0, n.Center, 0, 0))))
-                    {
-                        Player.QuickHeal();
-                    }
+                    drawInfo.cBody = shader;
+                    drawInfo.cHead = shader;
+                    drawInfo.cLegs = shader;
+                    drawInfo.cWings = shader;
+                    drawInfo.cHandOn = shader;
+                    drawInfo.cHandOff = shader;
+                    drawInfo.cShoe = shader;
+                    drawInfo.cBack = shader;
+                    drawInfo.cBackpack = shader;
+                    drawInfo.cShield = shader;
+                    drawInfo.cNeck = shader;
+                    drawInfo.cHandOn = shader;
+                    drawInfo.cHandOff = shader;
+                    drawInfo.cBalloon = shader;
+                    drawInfo.cBalloonFront = shader;
+                    drawInfo.cFace = shader;
+                    drawInfo.cFaceHead = shader;
+                    drawInfo.cFront = shader;
                 }
             }
         }
 
-
-        private PlayerDeathReason DeathByLocalization(string key)
+        if (Player.body == EquipLoader.GetEquipSlot(Mod, "StyxChestplate", EquipType.Body))
         {
-            LocalizedText DeathText = Language.GetText($"Mods.FargowiltasSouls.DeathMessage.{key}");
-            return PlayerDeathReason.ByCustomReason(DeathText.ToNetworkText(Player.name));
+            drawInfo.bodyGlowMask = ModContent.ItemType<StyxChestplate>();
+            drawInfo.bodyGlowColor = Color.White;
+            drawInfo.armGlowColor = Color.White;
+        }
+        if (Player.body == EquipLoader.GetEquipSlot(Mod, "GaiaPlate", EquipType.Body))
+        {
+            drawInfo.bodyGlowMask = ModContent.ItemType<GaiaPlate>();
+            drawInfo.bodyGlowColor = Color.White;
+            drawInfo.armGlowColor = Color.White;
+        }
+        if (Player.body == EquipLoader.GetEquipSlot(Mod, "EridanusBattleplate", EquipType.Body))
+        {
+            drawInfo.bodyGlowMask = ModContent.ItemType<EridanusBattleplate>();
+            drawInfo.bodyGlowColor = Color.White;
+            drawInfo.armGlowColor = Color.White;
         }
 
-        public override bool PreKill(double damage, int hitDirection, bool pvp, ref bool playSound, ref bool genGore, ref PlayerDeathReason damageSource)
+        if (Berserked && drawInfo.shadow == 0f)
         {
-            bool retVal = true;
-
-            bool dodgable = true;
-            if ((damageSource.SourceProjectileLocalIndex != -1 && !Main.projectile[damageSource.SourceProjectileLocalIndex].IsDamageDodgable()) || (damageSource.SourceNPCIndex != -1 && !Main.npc[damageSource.SourceNPCIndex].IsDamageDodgeable()))
-                dodgable = false;
-
-            if (Player.statLife <= 0 && dodgable) //revives
-            {
-                if (Player.whoAmI == Main.myPlayer && retVal && AbomRebirth)
-                {
-                    if (!WasHurtBySomething)
-                    {
-                        Player.statLife = 1;
-                        return false; //short circuits the rest, this is deliberate
-                    }
-                }
-                if (Player.whoAmI == Main.myPlayer && retVal && Player.HasEffect<SpectreEffect>() && !Player.HasBuff<FossilReviveCDBuff>())
-                {
-                    SpectreEffect.SpectreRevive(Player);
-                    retVal = false;
-                }
-                if (Player.whoAmI == Main.myPlayer && retVal && Player.HasEffect<FossilEffect>() && !Player.HasBuff<FossilReviveCDBuff>())
-                {
-                    FossilEffect.FossilRevive(Player);
-                    retVal = false;
-                }
-
-                if (Player.whoAmI == Main.myPlayer && retVal && MutantSetBonusItem != null && Player.FindBuffIndex(ModContent.BuffType<MutantRebirthBuff>()) == -1)
-                {
-                    TryCleanseDebuffs();
-                    Player.statLife = Player.statLifeMax2;
-                    Player.HealEffect(Player.statLifeMax2);
-                    Player.immune = true;
-                    Player.immuneTime = 180;
-                    Player.hurtCooldowns[0] = 180;
-                    Player.hurtCooldowns[1] = 180;
-                    string text = Language.GetTextValue($"Mods.{Mod.Name}.Message.Revived");
-                    Main.NewText(text, Color.LimeGreen);
-                    Player.AddBuff(ModContent.BuffType<MutantRebirthBuff>(), FargoSoulsUtil.SecondsToFrames(120));
-                    retVal = false;
-                }
-
-                if (Player.whoAmI == Main.myPlayer && retVal && AnabasisCellItem != null && !AnabasisCellRevived)
-                {
-                    SoundEngine.PlaySound(FargosSoundRegistry.StyxRevive, Player.Center);
-                    AnabasisCellRevived = true;
-                    int heal = 1;
-                    Player.statLife = heal;
-                    Player.HealEffect(heal);
-                    Player.immune = true;
-                    Player.immuneTime = 120;
-                    Player.hurtCooldowns[0] = 120;
-                    Player.hurtCooldowns[1] = 120;
-                    string text = Language.GetTextValue($"Mods.{Mod.Name}.Message.Revived");
-                    CombatText.NewText(Player.Hitbox, Color.Yellow, text, true);
-                    Main.NewText(text, Color.Yellow);
-                    Player.AddBuff(ModContent.BuffType<AbomRebirthBuff>(), 900);
-                    retVal = false;
-                }
-            }
-
-            //killed by damage over time
-            //no need to add new debuffs here, effectively unused due to emode preventing death from DoT
-            if (damage == 10.0 && hitDirection == 0 && damageSource.SourceOtherIndex == 8)
-            {
-                //if (Anticoagulation)
-                //damageSource = DeathByLocalization("Anticoagulation");
-
-                if (Rotting)
-                    damageSource = DeathByLocalization("Rotting");
-
-                if (IvyVenom)
-                    damageSource = PlayerDeathReason.ByOther(9);
-
-                if (Shadowflame)
-                    damageSource = DeathByLocalization("Shadowflame");
-
-                if (Daybroken)
-                    damageSource = PlayerDeathReason.ByOther(8);
-
-                if (FlamesoftheCosmos || CurseoftheMoon || MutantFang)
-                    damageSource = DeathByLocalization("DivineWrath");
-            }
-
-            if (StatLifePrevious > 0 && Player.statLife > StatLifePrevious)
-                StatLifePrevious = Player.statLife;
-
-            if (!retVal)
-            {
-                if (Player.whoAmI == Main.myPlayer && MutantSetBonusItem != null)
-                    Projectile.NewProjectile(Player.GetSource_Accessory(MutantSetBonusItem), Player.Center, -Vector2.UnitY, ModContent.ProjectileType<GiantDeathray>(), (int)(7000 * Player.ActualClassDamage(DamageClass.Magic)), 10f, Player.whoAmI);
-            }
-
-
-            if (Main.myPlayer == Player.whoAmI && ModeHandler.EternityMode && retVal)
-            {
-                if (Player.statLife <= 0)
-                {
-                    if (FargoUtils.AnyBossAlive())
-                    {
-                        ModContent.GetInstance<FiftyDeathToEternityBossAchievement>().IntCondition.Value++;
-                    }
-                }
-            }
-
-            return retVal;
-        }
-        public override void ModifyDrawInfo(ref PlayerDrawSet drawInfo)
-        {
-            if (GuardRaised)
-            {
-                drawInfo.drawPlayer.shieldRaised = true;
-                if (shieldTimer > 0)
-                {
-                    int shader = 0;
-                    if (Player.HasEffect<PumpkingsCapeEffect>())
-                        shader = GameShaders.Armor.GetShaderIdFromItemId(ItemID.PixieDye);
-                    else if (Player.HasEffect<LithosphericEffect>())
-                        shader = GameShaders.Armor.GetShaderIdFromItemId(ItemID.PurpleOozeDye);
-                    else if (Player.HasEffect<DreadShellEffect>())
-                        shader = GameShaders.Armor.GetShaderIdFromItemId(ItemID.BloodbathDye);
-                    else if (Player.HasEffect<SilverEffect>())
-                        shader = GameShaders.Armor.GetShaderIdFromItemId(ItemID.ReflectiveSilverDye);
-
-                    if (shader != 0)
-                    {
-                        drawInfo.cBody = shader;
-                        drawInfo.cHead = shader;
-                        drawInfo.cLegs = shader;
-                        drawInfo.cWings = shader;
-                        drawInfo.cHandOn = shader;
-                        drawInfo.cHandOff = shader;
-                        drawInfo.cShoe = shader;
-                        drawInfo.cBack = shader;
-                        drawInfo.cBackpack = shader;
-                        drawInfo.cShield = shader;
-                        drawInfo.cNeck = shader;
-                        drawInfo.cHandOn = shader;
-                        drawInfo.cHandOff = shader;
-                        drawInfo.cBalloon = shader;
-                        drawInfo.cBalloonFront = shader;
-                        drawInfo.cFace = shader;
-                        drawInfo.cFaceHead = shader;
-                        drawInfo.cFront = shader;
-                    }
-                }
-            }
-
-            if (Player.body == EquipLoader.GetEquipSlot(Mod, "StyxChestplate", EquipType.Body))
-            {
-                drawInfo.bodyGlowMask = ModContent.ItemType<StyxChestplate>();
-                drawInfo.bodyGlowColor = Color.White;
-                drawInfo.armGlowColor = Color.White;
-            }
-            if (Player.body == EquipLoader.GetEquipSlot(Mod, "GaiaPlate", EquipType.Body))
-            {
-                drawInfo.bodyGlowMask = ModContent.ItemType<GaiaPlate>();
-                drawInfo.bodyGlowColor = Color.White;
-                drawInfo.armGlowColor = Color.White;
-            }
-            if (Player.body == EquipLoader.GetEquipSlot(Mod, "EridanusBattleplate", EquipType.Body))
-            {
-                drawInfo.bodyGlowMask = ModContent.ItemType<EridanusBattleplate>();
-                drawInfo.bodyGlowColor = Color.White;
-                drawInfo.armGlowColor = Color.White;
-            }
-
-            if (Berserked && drawInfo.shadow == 0f)
-            {
-                drawInfo.colorEyes = FargoSoulsUtil.EModeRespritesActive && EModeGlobalNPC.eyeBoss != -1 ? Color.Lerp(Color.Teal, Color.White, 0.2f) : Color.Red;
-            }
-
-            if (Player.legs == EquipLoader.GetEquipSlot(Mod, "SquirrelGreaves", EquipType.Legs) && !drawInfo.headOnlyRender)
-            {
-                drawInfo.bodyVect += new Vector2(0, 2) * Player.gravDir;
-                Player.headPosition += new Vector2(0, -2) * Player.gravDir;
-            }
+            drawInfo.colorEyes = FargoSoulsUtil.EModeRespritesActive && EModeGlobalNPC.eyeBoss != -1 ? Color.Lerp(Color.Teal, Color.White, 0.2f) : Color.Red;
         }
 
-
-
-
-        public override void OnExtraJumpStarted(ExtraJump jump, ref bool playSound)
+        if (Player.legs == EquipLoader.GetEquipSlot(Mod, "SquirrelGreaves", EquipType.Legs) && !drawInfo.headOnlyRender)
         {
-            if (Player.HasEffect<CobaltEffect>() && Player.whoAmI == Main.myPlayer && jump is not FlipperJump)
+            drawInfo.bodyVect += new Vector2(0, 2) * Player.gravDir;
+            Player.headPosition += new Vector2(0, -2) * Player.gravDir;
+        }
+    }
+
+
+
+
+    public override void OnExtraJumpStarted(ExtraJump jump, ref bool playSound)
+    {
+        if (Player.HasEffect<CobaltEffect>() && Player.whoAmI == Main.myPlayer && jump is not FlipperJump)
+        {
+            Projectile p = FargoSoulsUtil.NewProjectileDirectSafe(Player.GetSource_EffectItem<CobaltEffect>(), Player.Center, Vector2.Zero, ModContent.ProjectileType<CobaltExplosion>(), AncientCobaltEffect.BaseDamage(Player) / 2, 0f, Main.myPlayer);
+            if (p != null)
+                p.FargoSouls().CanSplit = false;
+        }
+        if (Player.HasEffect<GelicWingSpikes>() && Player.whoAmI == Main.myPlayer && jump is UnicornMountJump)
+        {
+            int dam = 25;
+            for (int j = -1; j <= 1; j += 2)
             {
-                Projectile p = FargoSoulsUtil.NewProjectileDirectSafe(Player.GetSource_EffectItem<CobaltEffect>(), Player.Center, Vector2.Zero, ModContent.ProjectileType<CobaltExplosion>(), AncientCobaltEffect.BaseDamage(Player) / 2, 0f, Main.myPlayer);
-                if (p != null)
-                    p.FargoSouls().CanSplit = false;
-            }
-            if (Player.HasEffect<GelicWingSpikes>() && Player.whoAmI == Main.myPlayer && jump is UnicornMountJump)
-            {
-                int dam = 25;
-                for (int j = -1; j <= 1; j += 2)
+                Vector2 baseVel = Vector2.UnitX.RotatedBy(MathHelper.ToRadians(-10 * j));
+                int max = 4;
+                int ai2 = Player.FargoSouls().PureHeart ? 1 : 0;
+                for (int i = 0; i < max; i++)
                 {
-                    Vector2 baseVel = Vector2.UnitX.RotatedBy(MathHelper.ToRadians(-10 * j));
-                    int max = 4;
-                    int ai2 = Player.FargoSouls().PureHeart ? 1 : 0;
-                    for (int i = 0; i < max; i++)
-                    {
-                        Vector2 vel = Main.rand.NextFloat(5f, 10f) * j * baseVel.RotatedBy(-MathHelper.PiOver4 * 0.8f / max * i * j);
-                        Projectile.NewProjectile(Player.GetSource_Accessory(Player.EffectItem<GelicWingSpikes>()), Player.Bottom - Vector2.UnitY * 8, vel, ModContent.ProjectileType<GelicWingSpike>(), FargoSoulsUtil.HighestDamageTypeScaling(Player, dam), 5f, Main.myPlayer, 0, 0, ai2);
-                    }
+                    Vector2 vel = Main.rand.NextFloat(5f, 10f) * j * baseVel.RotatedBy(-MathHelper.PiOver4 * 0.8f / max * i * j);
+                    Projectile.NewProjectile(Player.GetSource_Accessory(Player.EffectItem<GelicWingSpikes>()), Player.Bottom - Vector2.UnitY * 8, vel, ModContent.ProjectileType<GelicWingSpike>(), FargoSoulsUtil.HighestDamageTypeScaling(Player, dam), 5f, Main.myPlayer, 0, 0, ai2);
                 }
             }
         }
-        public override void ModifyExtraJumpDurationMultiplier(ExtraJump jump, ref float duration)
+    }
+    public override void ModifyExtraJumpDurationMultiplier(ExtraJump jump, ref float duration)
+    {
+        if (Player.HasEffect<CobaltEffect>())
+            duration *= 1.2f;
+    }
+    public void AddPet(bool toggle, bool vanityToggle, int buff, int proj)
+    {
+        if (vanityToggle)
         {
-            if (Player.HasEffect<CobaltEffect>())
-                duration *= 1.2f;
+            PetsActive = false;
+            return;
         }
-        public void AddPet(bool toggle, bool vanityToggle, int buff, int proj)
+
+        if (Player.whoAmI == Main.myPlayer && toggle && Player.FindBuffIndex(buff) == -1 && Player.ownedProjectileCounts[proj] < 1)
         {
-            if (vanityToggle)
+            Projectile p = Main.projectile[Projectile.NewProjectile(Player.GetSource_Misc("Pet"), Player.Center.X, Player.Center.Y, 0f, -1f, proj, 0, 0f, Player.whoAmI)];
+            p.netUpdate = true;
+        }
+    }
+    public void AddMinion(Item item, bool toggle, int proj, int damage, float knockback)
+    {
+        if (Player.whoAmI != Main.myPlayer) return;
+        if (Player.ownedProjectileCounts[proj] < 1 && Player.whoAmI == Main.myPlayer && toggle)
+        {
+            FargoSoulsUtil.NewSummonProjectile(Player.GetSource_Accessory(item), Player.Center, -Vector2.UnitY, proj, damage, knockback, Main.myPlayer);
+        }
+    }
+
+    public static void Squeak(Vector2 center, float volume = 1f)
+    {
+        if (!Main.dedServ)
+            SoundEngine.PlaySound(new SoundStyle($"FargowiltasSouls/Assets/Sounds/SqueakyToy/squeak{Main.rand.Next(1, 7)}") with { Volume = volume }, center);
+    }
+
+
+    public int frameCounter;
+    public int frameSnow = 1;
+    public int frameMutantAura;
+
+    public override void HideDrawLayers(PlayerDrawSet drawInfo)
+    {
+        if (ImmuneToDamage || (ShellHide && Player.GetCooldown<TurtleEffect>() >= 70))
+        {
+            foreach (var layer in PlayerDrawLayerLoader.Layers)
             {
-                PetsActive = false;
-                return;
+                if (layer == PlayerDrawLayers.MountBack || layer == PlayerDrawLayers.MountFront)
+                    continue;
+                layer.Hide();
             }
-
-            if (Player.whoAmI == Main.myPlayer && toggle && Player.FindBuffIndex(buff) == -1 && Player.ownedProjectileCounts[proj] < 1)
-            {
-                Projectile p = Main.projectile[Projectile.NewProjectile(Player.GetSource_Misc("Pet"), Player.Center.X, Player.Center.Y, 0f, -1f, proj, 0, 0f, Player.whoAmI)];
-                p.netUpdate = true;
-            }
         }
-        public void AddMinion(Item item, bool toggle, int proj, int damage, float knockback)
+        else if (SpecialDash)
         {
-            if (Player.whoAmI != Main.myPlayer) return;
-            if (Player.ownedProjectileCounts[proj] < 1 && Player.whoAmI == Main.myPlayer && toggle)
+            foreach (var layer in PlayerDrawLayerLoader.Layers)
             {
-                FargoSoulsUtil.NewSummonProjectile(Player.GetSource_Accessory(item), Player.Center, -Vector2.UnitY, proj, damage, knockback, Main.myPlayer);
-            }
-        }
-
-        public static void Squeak(Vector2 center, float volume = 1f)
-        {
-            if (!Main.dedServ)
-                SoundEngine.PlaySound(new SoundStyle($"FargowiltasSouls/Assets/Sounds/SqueakyToy/squeak{Main.rand.Next(1, 7)}") with { Volume = volume }, center);
-        }
-
-
-        public int frameCounter;
-        public int frameSnow = 1;
-        public int frameMutantAura;
-
-        public override void HideDrawLayers(PlayerDrawSet drawInfo)
-        {
-            if (ImmuneToDamage || (ShellHide && Player.GetCooldown<TurtleEffect>() >= 70))
-            {
-                foreach (var layer in PlayerDrawLayerLoader.Layers)
+                if (layer == PlayerDrawLayers.MountBack || layer == PlayerDrawLayers.MountFront)
                 {
-                    if (layer == PlayerDrawLayers.MountBack || layer == PlayerDrawLayers.MountFront)
-                        continue;
                     layer.Hide();
                 }
             }
-            else if (SpecialDash)
-            {
-                foreach (var layer in PlayerDrawLayerLoader.Layers)
-                {
-                    if (layer == PlayerDrawLayers.MountBack || layer == PlayerDrawLayers.MountFront)
-                    {
-                        layer.Hide();
-                    }
-                }
-            }
+        }
 
-            if (drawInfo.drawPlayer.FargoSouls().IsGrabbedBySpirit)
+        if (drawInfo.drawPlayer.FargoSouls().IsGrabbedBySpirit)
+        {
+            foreach (var layer in PlayerDrawLayerLoader.Layers)
             {
-                foreach (var layer in PlayerDrawLayerLoader.Layers)
-                {
-                    if (layer.FullName != "FargowiltasSouls/BandagedPlayerLayer" && layer.FullName != "FargowiltasSouls/MashDrawLayer")
-                        layer.Hide();
-                }
-            }
-
-            if (SwordRework.BroadswordRework(drawInfo.heldItem, Player) && drawInfo.drawPlayer.ItemAnimationActive)
-            {
-                PlayerDrawLayers.HeldItem.Hide();
+                if (layer.FullName != "FargowiltasSouls/BandagedPlayerLayer" && layer.FullName != "FargowiltasSouls/MashDrawLayer")
+                    layer.Hide();
             }
         }
 
-        public int GetHealMultiplier(int heal)
+        if (SwordRework.BroadswordRework(drawInfo.heldItem, Player) && drawInfo.drawPlayer.ItemAnimationActive)
         {
-            float multiplier = 1f;
-
-            if (Player.HasEffect<HallowHealMultiplier>())
-                multiplier *= HallowHealMultiplier.HealMultiplier(Player);
-
-            if (MutantPresence)
-                multiplier *= 0.8f;
-
-            heal = (int)(heal * multiplier);
-
-            return heal;
+            PlayerDrawLayers.HeldItem.Hide();
         }
-        public override void GetHealLife(Item item, bool quickHeal, ref int healValue)
-        {
-            healValue = GetHealMultiplier(healValue);
-            if (Player.HasEffect<ShroomiteHealEffect>())
-                if (item.type == ItemID.Mushroom && healValue < 75)
-                    healValue = 50;
+    }
 
-            PatreonPlayer.Lumina_GetHealValue(Player, ref healValue);
+    public int GetHealMultiplier(int heal)
+    {
+        float multiplier = 1f;
+
+        if (Player.HasEffect<HallowHealMultiplier>())
+            multiplier *= HallowHealMultiplier.HealMultiplier(Player);
+
+        if (MutantPresence)
+            multiplier *= 0.8f;
+
+        heal = (int)(heal * multiplier);
+
+        return heal;
+    }
+    public override void GetHealLife(Item item, bool quickHeal, ref int healValue)
+    {
+        healValue = GetHealMultiplier(healValue);
+        if (Player.HasEffect<ShroomiteHealEffect>())
+            if (item.type == ItemID.Mushroom && healValue < 75)
+                healValue = 50;
+
+        PatreonPlayer.Lumina_GetHealValue(Player, ref healValue);
+    }
+
+    public override void GetHealMana(Item item, bool quickHeal, ref int healValue)
+    {
+        if (BrambleArmor)
+            healValue /= 2;
+    }
+    public void HealPlayer(int amount) => Player.Heal(GetHealMultiplier(amount));
+
+    public override void CatchFish(FishingAttempt attempt, ref int itemDrop, ref int npcSpawn, ref AdvancedPopupRequest sonar, ref Vector2 sonarPosition)
+    {
+        //~6% chance, remember that honey fishing is also slow
+        if (attempt.inHoney && attempt.veryrare && Main.rand.NextBool(3) && !attempt.crate)
+        {
+            itemDrop = ModContent.ItemType<Beel>();
+            return;
+        }
+    }
+
+    public override void CopyClientState(ModPlayer clientClone)
+    {
+        FargoSoulsPlayer modPlayer = clientClone as FargoSoulsPlayer;
+        modPlayer.Toggler = Toggler;
+    }
+
+    public void SyncToggle(AccessoryEffect effect)
+    {
+        if (!TogglesToSync.ContainsKey(effect))
+            TogglesToSync.Add(effect, Player.GetToggle(effect).ToggleBool);
+    }
+
+    public void SyncActiveSkill(int index)
+    {
+        if (!SkillsToSync.ContainsKey(index))
+            SkillsToSync.Add(index, ActiveSkills[index]);
+    }
+
+    /// <summary>
+    /// Syncs <see cref="LocalMousePosition"/> to other clients in multiplayer. 
+    /// </summary>
+    public static void SyncLocalMousePosition(int toWho = -1, int fromWho = -1)
+    {
+        if (Main.gameMenu)
+            return;
+        if (Main.netMode == NetmodeID.MultiplayerClient)
+        {
+            ModPacket packet = FargowiltasSouls.Instance.GetPacket();
+            packet.Write((byte)FargowiltasSouls.PacketID.SyncLocalMousePosition);
+            packet.WritePackedVector2(Main.player[fromWho].FargoSouls().LocalMousePosition);
+            Main.player[fromWho].FargoSouls().MouseSyncTimer = 0;
+            packet.Send();
+        }
+    }
+
+    public override void SyncPlayer(int toWho, int fromWho, bool newPlayer)
+    {
+        ModPacket defaultPacket = Mod.GetPacket();
+        defaultPacket.Write((byte)FargowiltasSouls.PacketID.SyncDefaultToggles);
+        defaultPacket.Write((byte)Player.whoAmI);
+        defaultPacket.Write(Toggler_ExtraAttacksDisabled);
+        defaultPacket.Write(Toggler_MinionsDisabled);
+        defaultPacket.Write(Toggler_ExtraJumpsDisabled);
+        defaultPacket.Send(toWho, fromWho);
+
+        foreach (KeyValuePair<AccessoryEffect, bool> toggle in TogglesToSync)
+        {
+            ModPacket packet = Mod.GetPacket();
+
+            packet.Write((byte)FargowiltasSouls.PacketID.SyncOneToggle);
+            packet.Write((byte)Player.whoAmI);
+            packet.Write(toggle.Key.FullName);
+            packet.Write(toggle.Value);
+
+            packet.Send(toWho, fromWho);
         }
 
-        public override void GetHealMana(Item item, bool quickHeal, ref int healValue)
-        {
-            if (BrambleArmor)
-                healValue /= 2;
-        }
-        public void HealPlayer(int amount) => Player.Heal(GetHealMultiplier(amount));
+        TogglesToSync.Clear();
 
-        public override void CatchFish(FishingAttempt attempt, ref int itemDrop, ref int npcSpawn, ref AdvancedPopupRequest sonar, ref Vector2 sonarPosition)
+        foreach (KeyValuePair<int, AccessoryEffect> skill in SkillsToSync)
         {
-            //~6% chance, remember that honey fishing is also slow
-            if (attempt.inHoney && attempt.veryrare && Main.rand.NextBool(3) && !attempt.crate)
+            ModPacket packet = Mod.GetPacket();
+
+            packet.Write((byte)FargowiltasSouls.PacketID.SyncActiveSkill);
+            packet.Write((byte)Player.whoAmI);
+            packet.Write(skill.Key);
+            int skillIndex = skill.Value == null ? -1 : skill.Value.Index;
+            packet.Write(skillIndex);
+
+            packet.Send(toWho, fromWho);
+        }
+
+        SkillsToSync.Clear();
+
+        if (newPlayer)
+        {
+            SyncLocalMousePosition(toWho, fromWho);
+        }
+    }
+    public override void SendClientChanges(ModPlayer clientPlayer)
+    {
+        FargoSoulsPlayer modPlayer = clientPlayer as FargoSoulsPlayer;
+        if (modPlayer.Toggler.Toggles != Toggler.Toggles)
+        {
+            ModPacket packet = Mod.GetPacket();
+            packet.Write((byte)FargowiltasSouls.PacketID.SyncTogglesOnJoin);
+            packet.Write((byte)Player.whoAmI);
+            packet.Write((byte)Toggler.Toggles.Count);
+
+            for (int i = 0; i < Toggler.Toggles.Count; i++)
             {
-                itemDrop = ModContent.ItemType<Beel>();
-                return;
-            }
-        }
-
-        public override void CopyClientState(ModPlayer clientClone)
-        {
-            FargoSoulsPlayer modPlayer = clientClone as FargoSoulsPlayer;
-            modPlayer.Toggler = Toggler;
-        }
-
-        public void SyncToggle(AccessoryEffect effect)
-        {
-            if (!TogglesToSync.ContainsKey(effect))
-                TogglesToSync.Add(effect, Player.GetToggle(effect).ToggleBool);
-        }
-
-        public void SyncActiveSkill(int index)
-        {
-            if (!SkillsToSync.ContainsKey(index))
-                SkillsToSync.Add(index, ActiveSkills[index]);
-        }
-
-        /// <summary>
-        /// Syncs <see cref="LocalMousePosition"/> to other clients in multiplayer. 
-        /// </summary>
-        public static void SyncLocalMousePosition(int toWho = -1, int fromWho = -1)
-        {
-            if (Main.gameMenu)
-                return;
-            if (Main.netMode == NetmodeID.MultiplayerClient)
-            {
-                ModPacket packet = FargowiltasSouls.Instance.GetPacket();
-                packet.Write((byte)FargowiltasSouls.PacketID.SyncLocalMousePosition);
-                packet.WritePackedVector2(Main.player[fromWho].FargoSouls().LocalMousePosition);
-                Main.player[fromWho].FargoSouls().MouseSyncTimer = 0;
-                packet.Send();
-            }
-        }
-
-        public override void SyncPlayer(int toWho, int fromWho, bool newPlayer)
-        {
-            ModPacket defaultPacket = Mod.GetPacket();
-            defaultPacket.Write((byte)FargowiltasSouls.PacketID.SyncDefaultToggles);
-            defaultPacket.Write((byte)Player.whoAmI);
-            defaultPacket.Write(Toggler_ExtraAttacksDisabled);
-            defaultPacket.Write(Toggler_MinionsDisabled);
-            defaultPacket.Write(Toggler_ExtraJumpsDisabled);
-            defaultPacket.Send(toWho, fromWho);
-
-            foreach (KeyValuePair<AccessoryEffect, bool> toggle in TogglesToSync)
-            {
-                ModPacket packet = Mod.GetPacket();
-
-                packet.Write((byte)FargowiltasSouls.PacketID.SyncOneToggle);
-                packet.Write((byte)Player.whoAmI);
-                packet.Write(toggle.Key.FullName);
-                packet.Write(toggle.Value);
-
-                packet.Send(toWho, fromWho);
-            }
-
-            TogglesToSync.Clear();
-
-            foreach (KeyValuePair<int, AccessoryEffect> skill in SkillsToSync)
-            {
-                ModPacket packet = Mod.GetPacket();
-
-                packet.Write((byte)FargowiltasSouls.PacketID.SyncActiveSkill);
-                packet.Write((byte)Player.whoAmI);
-                packet.Write(skill.Key);
-                int skillIndex = skill.Value == null ? -1 : skill.Value.Index;
-                packet.Write(skillIndex);
-
-                packet.Send(toWho, fromWho);
-            }
-
-            SkillsToSync.Clear();
-
-            if (newPlayer)
-            {
-                SyncLocalMousePosition(toWho, fromWho);
-            }
-        }
-        public override void SendClientChanges(ModPlayer clientPlayer)
-        {
-            FargoSoulsPlayer modPlayer = clientPlayer as FargoSoulsPlayer;
-            if (modPlayer.Toggler.Toggles != Toggler.Toggles)
-            {
-                ModPacket packet = Mod.GetPacket();
-                packet.Write((byte)FargowiltasSouls.PacketID.SyncTogglesOnJoin);
-                packet.Write((byte)Player.whoAmI);
-                packet.Write((byte)Toggler.Toggles.Count);
-
-                for (int i = 0; i < Toggler.Toggles.Count; i++)
-                {
-                    packet.Write(Toggler.Toggles.Values.ElementAt(i).ToggleBool);
-                }
-
-                packet.Send();
-            }
-        }
-
-        public void AddBuffNoStack(int buff, int duration)
-        {
-            if (!Player.HasBuff(buff) && ReallyAwfulDebuffCooldown <= 0)
-            {
-                Player.AddBuff(buff, duration);
-                int d = Player.FindBuffIndex(buff);
-                if (d != -1) //if debuff successfully applied
-                    ReallyAwfulDebuffCooldown = Player.buffTime[d] + 240;
-            }
-        }
-
-        public void TryAdditionalAttacks(int damage, DamageClass damageType)
-        {
-
-        }
-
-        public Rectangle GetPrecisionHurtbox()
-        {
-            Rectangle hurtbox = Player.Hitbox;
-            hurtbox.X += hurtbox.Width / 2;
-            hurtbox.Y += hurtbox.Height / 2;
-            hurtbox.Width = Math.Min(hurtbox.Width, hurtbox.Height);
-            hurtbox.Height = Math.Min(hurtbox.Width, hurtbox.Height);
-            hurtbox.X -= hurtbox.Width / 2;
-            hurtbox.Y -= hurtbox.Height / 2;
-            return hurtbox;
-        }
-        public bool ForceEffect(ModItem modItem, bool allowPaused = false)
-        {
-            bool CheckForces(int type)
-            {
-                int force = BaseEnchant.Force[type];
-                if (force <= 0)
-                    return BaseEnchant.CraftsInto[type] > 0 && CheckForces(BaseEnchant.CraftsInto[type]); //check force of enchant it crafts into, recursively
-                return ForceEffects.Contains(force);
-            }
-            bool CheckWizard(int type)
-            {
-                if (WizardedItem != null && !WizardedItem.IsAir && WizardedItem.type == type)
-                    return true;
-                return BaseEnchant.CraftsInto[type] > 0 && CheckWizard(BaseEnchant.CraftsInto[type]);
-            }
-            if (TerrariaSoul)
-                return true;
-
-            if (CosmosForce)
-                return true;
-
-            if ((Main.gamePaused && !allowPaused) || modItem == null || modItem.Item == null || modItem.Item.IsAir)
-                return false;
-
-            if (modItem is BaseSoul || modItem is BaseForce)
-                return true;
-
-            if (modItem is BaseEnchant)
-            {
-                if (CheckWizard(modItem.Item.type) || CheckForces(modItem.Item.type))
-                    return true;
+                packet.Write(Toggler.Toggles.Values.ElementAt(i).ToggleBool);
             }
 
+            packet.Send();
+        }
+    }
 
-            return false;
-        }
-        public bool ForceEffect<T>(bool allowPaused = false) where T : BaseEnchant => ForceEffect(ModContent.GetInstance<T>(), allowPaused);
-        public bool ForceEffect(int? enchType, bool allowPaused = false)
+    public void AddBuffNoStack(int buff, int duration)
+    {
+        if (!Player.HasBuff(buff) && ReallyAwfulDebuffCooldown <= 0)
         {
-            if (enchType == null || enchType <= 0)
-                return false;
+            Player.AddBuff(buff, duration);
+            int d = Player.FindBuffIndex(buff);
+            if (d != -1) //if debuff successfully applied
+                ReallyAwfulDebuffCooldown = Player.buffTime[d] + 240;
+        }
+    }
 
-            ModItem item = ModContent.GetModItem((int)enchType);
-            return item != null && ForceEffect(item, allowPaused);
-        }
-        public override void PreSavePlayer()
-        {
-            SquireEnchant.ResetMountStats(this);
-        }
+    public void TryAdditionalAttacks(int damage, DamageClass damageType)
+    {
 
     }
+
+    public Rectangle GetPrecisionHurtbox()
+    {
+        Rectangle hurtbox = Player.Hitbox;
+        hurtbox.X += hurtbox.Width / 2;
+        hurtbox.Y += hurtbox.Height / 2;
+        hurtbox.Width = Math.Min(hurtbox.Width, hurtbox.Height);
+        hurtbox.Height = Math.Min(hurtbox.Width, hurtbox.Height);
+        hurtbox.X -= hurtbox.Width / 2;
+        hurtbox.Y -= hurtbox.Height / 2;
+        return hurtbox;
+    }
+    public bool ForceEffect(ModItem modItem, bool allowPaused = false)
+    {
+        bool CheckForces(int type)
+        {
+            int force = BaseEnchant.Force[type];
+            if (force <= 0)
+                return BaseEnchant.CraftsInto[type] > 0 && CheckForces(BaseEnchant.CraftsInto[type]); //check force of enchant it crafts into, recursively
+            return ForceEffects.Contains(force);
+        }
+        bool CheckWizard(int type)
+        {
+            if (WizardedItem != null && !WizardedItem.IsAir && WizardedItem.type == type)
+                return true;
+            return BaseEnchant.CraftsInto[type] > 0 && CheckWizard(BaseEnchant.CraftsInto[type]);
+        }
+        if (TerrariaSoul)
+            return true;
+
+        if (CosmosForce)
+            return true;
+
+        if ((Main.gamePaused && !allowPaused) || modItem == null || modItem.Item == null || modItem.Item.IsAir)
+            return false;
+
+        if (modItem is BaseSoul || modItem is BaseForce)
+            return true;
+
+        if (modItem is BaseEnchant)
+        {
+            if (CheckWizard(modItem.Item.type) || CheckForces(modItem.Item.type))
+                return true;
+        }
+
+
+        return false;
+    }
+    public bool ForceEffect<T>(bool allowPaused = false) where T : BaseEnchant => ForceEffect(ModContent.GetInstance<T>(), allowPaused);
+    public bool ForceEffect(int? enchType, bool allowPaused = false)
+    {
+        if (enchType == null || enchType <= 0)
+            return false;
+
+        ModItem item = ModContent.GetModItem((int)enchType);
+        return item != null && ForceEffect(item, allowPaused);
+    }
+    public override void PreSavePlayer()
+    {
+        SquireEnchant.ResetMountStats(this);
+    }
+
 }

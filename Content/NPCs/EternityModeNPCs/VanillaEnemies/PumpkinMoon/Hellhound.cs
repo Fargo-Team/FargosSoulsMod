@@ -3,24 +3,23 @@ using FargowiltasSouls.Core.NPCMatching;
 using Terraria;
 using Terraria.ID;
 
-namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PumpkinMoon
+namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PumpkinMoon;
+
+public class Hellhound : EModeNPCBehaviour
 {
-    public class Hellhound : EModeNPCBehaviour
+    public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.Hellhound);
+
+    public override void SetDefaults(NPC npc)
     {
-        public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.Hellhound);
+        base.SetDefaults(npc);
 
-        public override void SetDefaults(NPC npc)
-        {
-            base.SetDefaults(npc);
+        npc.lavaImmune = true;
+    }
 
-            npc.lavaImmune = true;
-        }
+    public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
+    {
+        base.OnHitPlayer(npc, target, hurtInfo);
 
-        public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
-        {
-            base.OnHitPlayer(npc, target, hurtInfo);
-
-            //target.AddBuff(BuffID.Rabies, 3600);
-        }
+        //target.AddBuff(BuffID.Rabies, 3600);
     }
 }

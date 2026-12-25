@@ -7,53 +7,52 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses
+namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses;
+
+public class MechElectricOrbSpaz : MechElectricOrb
 {
-    public class MechElectricOrbSpaz : MechElectricOrb
+    public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.MechanicalBosses.MechElectricOrb.KEY;
+    public override void SetDefaults()
     {
-        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.MechanicalBosses.MechElectricOrb.KEY;
-        public override void SetDefaults()
+        base.SetDefaults();
+
+        Projectile.timeLeft = 180;
+
+        if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()))
+            CooldownSlot = ImmunityCooldownID.Bosses;
+    }
+
+    public override void AI()
+    {
+        base.AI();
+
+        if (++Projectile.ai[1] < 75) //straight accel
+            Projectile.velocity *= ModeHandler.MasochistMode ? 1.06f : 1.05f;
+
+        Player target = FargoSoulsUtil.PlayerExists(Projectile.ai[0]);
+        if (target != null)
         {
-            base.SetDefaults();
+            float rotation = Projectile.velocity.ToRotation();
+            Vector2 vel = target.Center - Projectile.Center;
+            float targetAngle = vel.ToRotation();
 
-            Projectile.timeLeft = 180;
-
-            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()))
-                CooldownSlot = ImmunityCooldownID.Bosses;
-        }
-
-        public override void AI()
-        {
-            base.AI();
-
-            if (++Projectile.ai[1] < 75) //straight accel
-                Projectile.velocity *= ModeHandler.MasochistMode ? 1.06f : 1.05f;
-
-            Player target = FargoSoulsUtil.PlayerExists(Projectile.ai[0]);
-            if (target != null)
+            //if spaz alive and player isnt behind projectile
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.spazBoss, NPCID.Spazmatism)
+                && System.Math.Abs(MathHelper.WrapAngle(targetAngle - rotation)) < MathHelper.PiOver2)
             {
-                float rotation = Projectile.velocity.ToRotation();
-                Vector2 vel = target.Center - Projectile.Center;
-                float targetAngle = vel.ToRotation();
+                const float deadZone = 600;
+                const float maxHomingRampupDistance = 1800;
+                const float maxLerp = 0.8f;
 
-                //if spaz alive and player isnt behind projectile
-                if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.spazBoss, NPCID.Spazmatism)
-                    && System.Math.Abs(MathHelper.WrapAngle(targetAngle - rotation)) < MathHelper.PiOver2)
-                {
-                    const float deadZone = 600;
-                    const float maxHomingRampupDistance = 1800;
-                    const float maxLerp = 0.8f;
+                float ratio = (Main.npc[EModeGlobalNPC.spazBoss].Distance(target.Center) - deadZone) / (maxHomingRampupDistance - deadZone);
+                ratio *= ratio; //so the lerp effect ramps up much more violently at distance
+                if (ratio < 0)
+                    ratio = 0;
+                if (ratio > 1)
+                    ratio = 1;
 
-                    float ratio = (Main.npc[EModeGlobalNPC.spazBoss].Distance(target.Center) - deadZone) / (maxHomingRampupDistance - deadZone);
-                    ratio *= ratio; //so the lerp effect ramps up much more violently at distance
-                    if (ratio < 0)
-                        ratio = 0;
-                    if (ratio > 1)
-                        ratio = 1;
-
-                    float lerp = maxLerp * ratio;
-                    Projectile.velocity = new Vector2(Projectile.velocity.Length(), 0f).RotatedBy(rotation.AngleLerp(targetAngle, lerp));
-                }
+                float lerp = maxLerp * ratio;
+                Projectile.velocity = new Vector2(Projectile.velocity.Length(), 0f).RotatedBy(rotation.AngleLerp(targetAngle, lerp));
             }
         }
     }

@@ -15,345 +15,344 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Core.ModPlayers
+namespace FargowiltasSouls.Core.ModPlayers;
+
+public partial class EModePlayer : ModPlayer
 {
-    public partial class EModePlayer : ModPlayer
+    public const int MaxShorterDebuffsTimer = 60;
+    public int TorchGodTimer;
+    public int ShorterDebuffsTimer;
+    public int MythrilHalberdTimer;
+    public int WeaponHitCounter;
+    public int AdamantiteWeaponSpeed;
+    public int TitaniumWeaponSpeed;
+    public int CrossNecklaceTimer;
+    public int PalladiumHealTimer;
+    private int WeaponUseTimer => Player.FargoSouls().WeaponUseTimer;
+    public int Respawns;
+
+    public bool WaterWet => Player.wet && !Player.lavaWet && !Player.honeyWet && !Player.shimmerWet && !Player.FargoSouls().MutantAntibodies;
+    public override void ResetEffects()
     {
-        public const int MaxShorterDebuffsTimer = 60;
-        public int TorchGodTimer;
-        public int ShorterDebuffsTimer;
-        public int MythrilHalberdTimer;
-        public int WeaponHitCounter;
-        public int AdamantiteWeaponSpeed;
-        public int TitaniumWeaponSpeed;
-        public int CrossNecklaceTimer;
-        public int PalladiumHealTimer;
-        private int WeaponUseTimer => Player.FargoSouls().WeaponUseTimer;
-        public int Respawns;
 
-        public bool WaterWet => Player.wet && !Player.lavaWet && !Player.honeyWet && !Player.shimmerWet && !Player.FargoSouls().MutantAntibodies;
-        public override void ResetEffects()
+        if (!FargoUtils.AnyBossAlive())
+            Respawns = 0;
+    }
+
+    public bool PreventRespawn()
+    {
+        if (Main.netMode == NetmodeID.SinglePlayer)
+            return false;
+        bool diff;
+        var mode = SoulConfig.Instance.MultiplayerRespawnPrevention;
+
+        if (mode == RespawnPreventionSetting.Masochist)
+            diff = ModeHandler.MasochistMode;
+        else if (mode == RespawnPreventionSetting.Eternity)
+            diff = ModeHandler.EternityMode;
+        else
+            diff = false;
+
+        return diff && FargoUtils.AnyBossAlive() && Respawns >= 2;
+    }
+    public override void UpdateDead()
+    {
+        ResetEffects();
+
+        ShorterDebuffsTimer = 0;
+        if (PreventRespawn())
+            Player.respawnTimer = 60 * 5;
+    }
+
+    public override void OnEnterWorld()
+    {
+        foreach (NPC npc in Main.npc.Where(npc => npc.active))
         {
-
-            if (!FargoUtils.AnyBossAlive())
-                Respawns = 0;
-        }
-
-        public bool PreventRespawn()
-        {
-            if (Main.netMode == NetmodeID.SinglePlayer)
-                return false;
-            bool diff;
-            var mode = SoulConfig.Instance.MultiplayerRespawnPrevention;
-
-            if (mode == RespawnPreventionSetting.Masochist)
-                diff = ModeHandler.MasochistMode;
-            else if (mode == RespawnPreventionSetting.Eternity)
-                diff = ModeHandler.EternityMode;
-            else
-                diff = false;
-
-            return diff && FargoUtils.AnyBossAlive() && Respawns >= 2;
-        }
-        public override void UpdateDead()
-        {
-            ResetEffects();
-
-            ShorterDebuffsTimer = 0;
-            if (PreventRespawn())
-                Player.respawnTimer = 60 * 5;
-        }
-
-        public override void OnEnterWorld()
-        {
-            foreach (NPC npc in Main.npc.Where(npc => npc.active))
+            foreach (var entityGlobal in npc.EntityGlobals)
             {
-                foreach (var entityGlobal in npc.EntityGlobals)
+                if (entityGlobal is EModeNPCBehaviour eModeNPC)
                 {
-                    if (entityGlobal is EModeNPCBehaviour eModeNPC)
-                    {
-                        eModeNPC.TryLoadSprites(npc);
-                    }
+                    eModeNPC.TryLoadSprites(npc);
                 }
             }
         }
-        public override void PreUpdateBuffs()
-        {
-            MurderGreaterDangersense();
-        }
-        public override void PostUpdate()
-        {
-            MurderGreaterDangersense();
-        }
-        private void MurderGreaterDangersense()//KILL alchnpc greater dangersense (when boss alive)
-        {
-            if (!ModeHandler.EternityMode)
-                return;
+    }
+    public override void PreUpdateBuffs()
+    {
+        MurderGreaterDangersense();
+    }
+    public override void PostUpdate()
+    {
+        MurderGreaterDangersense();
+    }
+    private void MurderGreaterDangersense()//KILL alchnpc greater dangersense (when boss alive)
+    {
+        if (!ModeHandler.EternityMode)
+            return;
 
-            if (Fargowiltas.Fargowiltas.AlchemistNPCMod is Mod alchNPC && FargoUtils.AnyBossAlive())
+        if (Fargowiltas.Fargowiltas.AlchemistNPCMod is Mod alchNPC && FargoUtils.AnyBossAlive())
+        {
+            if (alchNPC.TryFind("GreaterDangersense", out ModBuff greaterDangersense))
             {
-                if (alchNPC.TryFind("GreaterDangersense", out ModBuff greaterDangersense))
-                {
-                    MurderBuff(greaterDangersense.Type);
-                }
-            }
-            if (Fargowiltas.Fargowiltas.AlchemistNPCLiteMod is Mod alchNPCLite && FargoUtils.AnyBossAlive())
-            {
-                if (alchNPCLite.TryFind("GreaterDangersense", out ModBuff greaterDangersense))
-                {
-                    MurderBuff(greaterDangersense.Type);
-                }
-            }
-            void MurderBuff(int type)
-            {
-                if (Player.HasBuff(type))
-                {
-                    int index = Player.FindBuffIndex(type);
-                    Player.DelBuff(index);
-                    Player.ClearBuff(type);
-                }
+                MurderBuff(greaterDangersense.Type);
             }
         }
-
-        public static List<int> IronTiles =
-        [
-            TileID.Iron,
-            TileID.IronBrick,
-            TileID.Lead,
-            TileID.LeadBrick,
-            TileID.MetalBars
-        ];
-        public static List<int> IronWalls =
-        [
-            WallID.IronFence,
-            WallID.WroughtIronFence,
-            WallID.MetalFence,
-        ];
-        public override void PostUpdateBuffs()
+        if (Fargowiltas.Fargowiltas.AlchemistNPCLiteMod is Mod alchNPCLite && FargoUtils.AnyBossAlive())
         {
-            if (!ModeHandler.EternityMode)
-                return;
-
-            Player.tileSpeed += 0.25f;
-            Player.wallSpeed += 0.25f;
-
-            Player.moveSpeed += 0.25f;
-
-            Player.statManaMax2 += 50;
-            Player.manaRegenDelay = Math.Min(Player.manaRegenDelay, 30);
-            Player.manaRegenBonus += 5;
-
-            Player.wellFed = true; //no longer expert half regen unless fed
-
-            if (Player.chaosState && EmodeItemBalance.HasEmodeChange(Player, ItemID.RodofDiscord).Contains("RodofDiscord"))
+            if (alchNPCLite.TryFind("GreaterDangersense", out ModBuff greaterDangersense))
             {
-                Player.statDefense *= 0.6f;
-                Player.endurance -= 0.4f;
-                Player.GetDamage(DamageClass.Generic) *= 0.6f;
-            }
-
-            if (!NPC.downedBoss2 && Player.HasBuff(BuffID.Wrath) && EmodeItemBalance.HasEmodeChange(Player, ItemID.WrathPotion).Contains("EarlyPotionsWrath"))
-            {
-                Player.GetDamage(DamageClass.Generic) -= 0.05f;
-            }
-
-            if (!NPC.downedBoss2 && Player.HasBuff(BuffID.Rage) && EmodeItemBalance.HasEmodeChange(Player, ItemID.RagePotion).Contains("EarlyPotionsRage"))
-            {
-                Player.GetCritChance(DamageClass.Generic) -= 5f;
-            }
-
-            if (!Main.hardMode && Player.HasBuff(BuffID.Ironskin) && EmodeItemBalance.HasEmodeChange(Player, ItemID.IronskinPotion).Contains("Ironskin"))
-            {
-                Player.statDefense -= 4;
+                MurderBuff(greaterDangersense.Type);
             }
         }
-
-        public override void UpdateBadLifeRegen()
+        void MurderBuff(int type)
         {
-            if (!ModeHandler.EternityMode)
-                return;
-
-            float regenReductionTime = FargoSoulsUtil.SecondsToFrames(5);
-
-            if (Player.lifeRegen > 0 && Player.lifeRegenTime < regenReductionTime)
-                Player.lifeRegen = (int)(Player.lifeRegen * Player.lifeRegenTime / regenReductionTime);
-        }
-
-        public override void PostUpdateEquips()
-        {
-            if (!ModeHandler.EternityMode)
-                return;
-
-            if (Player.longInvince && !Player.immune && EmodeItemBalance.HasEmodeChange(Player, ItemID.CrossNecklace).Contains("CrossNecklaceNerf"))
+            if (Player.HasBuff(type))
             {
-                if (CrossNecklaceTimer < 20)
-                {
-                    Player.longInvince = false;
-                    CrossNecklaceTimer++;
-                }
-            }
-            else
-            {
-                CrossNecklaceTimer = 0;
-            }
-
-            if (Player.vortexStealthActive && !Player.HasBuff(ModContent.BuffType<VortexStealthCDBuff>()) && EmodeItemBalance.HasEmodeChange(Player, ItemID.VortexHelmet).Contains("VortexSet"))
-            {
-                Player.AddBuff(ModContent.BuffType<VortexStealthCDBuff>(), VortexStealthCDBuff.STEALTH_UPTIME + VortexStealthCDBuff.STEALTH_DOWNTIME);
+                int index = Player.FindBuffIndex(type);
+                Player.DelBuff(index);
+                Player.ClearBuff(type);
             }
         }
+    }
 
-        private void HandleTimersAlways()
+    public static List<int> IronTiles =
+    [
+        TileID.Iron,
+        TileID.IronBrick,
+        TileID.Lead,
+        TileID.LeadBrick,
+        TileID.MetalBars
+    ];
+    public static List<int> IronWalls =
+    [
+        WallID.IronFence,
+        WallID.WroughtIronFence,
+        WallID.MetalFence,
+    ];
+    public override void PostUpdateBuffs()
+    {
+        if (!ModeHandler.EternityMode)
+            return;
+
+        Player.tileSpeed += 0.25f;
+        Player.wallSpeed += 0.25f;
+
+        Player.moveSpeed += 0.25f;
+
+        Player.statManaMax2 += 50;
+        Player.manaRegenDelay = Math.Min(Player.manaRegenDelay, 30);
+        Player.manaRegenBonus += 5;
+
+        Player.wellFed = true; //no longer expert half regen unless fed
+
+        if (Player.chaosState && EmodeItemBalance.HasEmodeChange(Player, ItemID.RodofDiscord).Contains("RodofDiscord"))
         {
-            if (WeaponUseTimer > 0)
-                ShorterDebuffsTimer += 1;
-            else if (ShorterDebuffsTimer > 0)
-                ShorterDebuffsTimer -= 1;
-
-            if (ShorterDebuffsTimer > 60)
-                ShorterDebuffsTimer = 60;
-
-            if (PalladiumHealTimer > 0)
-                PalladiumHealTimer--;
+            Player.statDefense *= 0.6f;
+            Player.endurance -= 0.4f;
+            Player.GetDamage(DamageClass.Generic) *= 0.6f;
         }
 
-        public override void PostUpdateMiscEffects()
+        if (!NPC.downedBoss2 && Player.HasBuff(BuffID.Wrath) && EmodeItemBalance.HasEmodeChange(Player, ItemID.WrathPotion).Contains("EarlyPotionsWrath"))
         {
-            HandleTimersAlways();
-
-            if (!ModeHandler.EternityMode)
-                return;
-
-
-            if (AdamantiteWeaponSpeed > 0)
-                AdamantiteWeaponSpeed--;
-            if (TitaniumWeaponSpeed > 0)
-                TitaniumWeaponSpeed--;
+            Player.GetDamage(DamageClass.Generic) -= 0.05f;
         }
-        public override void PreUpdateMovement()
-        {
-            if (!ModeHandler.EternityMode)
-                return;
 
-            if (Player.slowFall && Player.TryingToHoverDown && EmodeItemBalance.HasEmodeChange(Player, ItemID.FeatherfallPotion).Contains("FeatherfallPotionNerf"))
+        if (!NPC.downedBoss2 && Player.HasBuff(BuffID.Rage) && EmodeItemBalance.HasEmodeChange(Player, ItemID.RagePotion).Contains("EarlyPotionsRage"))
+        {
+            Player.GetCritChance(DamageClass.Generic) -= 5f;
+        }
+
+        if (!Main.hardMode && Player.HasBuff(BuffID.Ironskin) && EmodeItemBalance.HasEmodeChange(Player, ItemID.IronskinPotion).Contains("Ironskin"))
+        {
+            Player.statDefense -= 4;
+        }
+    }
+
+    public override void UpdateBadLifeRegen()
+    {
+        if (!ModeHandler.EternityMode)
+            return;
+
+        float regenReductionTime = FargoSoulsUtil.SecondsToFrames(5);
+
+        if (Player.lifeRegen > 0 && Player.lifeRegenTime < regenReductionTime)
+            Player.lifeRegen = (int)(Player.lifeRegen * Player.lifeRegenTime / regenReductionTime);
+    }
+
+    public override void PostUpdateEquips()
+    {
+        if (!ModeHandler.EternityMode)
+            return;
+
+        if (Player.longInvince && !Player.immune && EmodeItemBalance.HasEmodeChange(Player, ItemID.CrossNecklace).Contains("CrossNecklaceNerf"))
+        {
+            if (CrossNecklaceTimer < 20)
             {
-                bool rain = Player.HasEffect<RainFeatherfallEffect>();
-                if (Player.velocity.Y * Player.gravDir > Player.maxFallSpeed / 1.25f && !rain)
-                    Player.velocity.Y = Player.gravDir * Player.maxFallSpeed / 1.25f;
-            }
-
-            base.PreUpdateMovement();
-        }
-        public override void ModifyHitByNPC(NPC npc, ref Player.HurtModifiers modifiers)
-        {
-            if (!ModeHandler.EternityMode)
-                return;
-
-            if (Player.resistCold && npc.coldDamage && EmodeItemBalance.HasEmodeChange(Player, ItemID.WarmthPotion).Contains("WarmthPotionNerf")) //warmth potion nerf
-            {
-                modifiers.SourceDamage *= 1f / 0.7f; // warmth potion modifies source damage (pre defense) for some fucking reason. anti-30% 
-                modifiers.FinalDamage *= 0.85f;
+                Player.longInvince = false;
+                CrossNecklaceTimer++;
             }
         }
-        public override void ModifyHitByProjectile(Projectile proj, ref Player.HurtModifiers modifiers)
+        else
         {
-            if (!ModeHandler.EternityMode)
-                return;
-
-            if (Player.resistCold && proj.coldDamage && EmodeItemBalance.HasEmodeChange(Player, ItemID.WarmthPotion).Contains("WarmthPotionNerf")) //warmth potion nerf
-            {
-                modifiers.SourceDamage *= 1f / 0.7f; // warmth potion modifies source damage (pre defense) for some fucking reason. anti-30%
-                modifiers.FinalDamage *= 0.85f;
-            }
+            CrossNecklaceTimer = 0;
         }
-        public override void ModifyHurt(ref Player.HurtModifiers modifiers)
+
+        if (Player.vortexStealthActive && !Player.HasBuff(ModContent.BuffType<VortexStealthCDBuff>()) && EmodeItemBalance.HasEmodeChange(Player, ItemID.VortexHelmet).Contains("VortexSet"))
         {
-            ShorterDebuffsTimer = MaxShorterDebuffsTimer;
+            Player.AddBuff(ModContent.BuffType<VortexStealthCDBuff>(), VortexStealthCDBuff.STEALTH_UPTIME + VortexStealthCDBuff.STEALTH_DOWNTIME);
+        }
+    }
 
-            if (!ModeHandler.EternityMode)
-                base.ModifyHurt(ref modifiers);
+    private void HandleTimersAlways()
+    {
+        if (WeaponUseTimer > 0)
+            ShorterDebuffsTimer += 1;
+        else if (ShorterDebuffsTimer > 0)
+            ShorterDebuffsTimer -= 1;
 
-            //because NO MODIFY/ONHITPLAYER HOOK WORKS
-            if (modifiers.DamageSource.SourceProjectileType == ProjectileID.Explosives)
-                Player.FargoSouls().AddBuffNoStack(ModContent.BuffType<StunnedBuff>(), 60);
+        if (ShorterDebuffsTimer > 60)
+            ShorterDebuffsTimer = 60;
+
+        if (PalladiumHealTimer > 0)
+            PalladiumHealTimer--;
+    }
+
+    public override void PostUpdateMiscEffects()
+    {
+        HandleTimersAlways();
+
+        if (!ModeHandler.EternityMode)
+            return;
 
 
+        if (AdamantiteWeaponSpeed > 0)
+            AdamantiteWeaponSpeed--;
+        if (TitaniumWeaponSpeed > 0)
+            TitaniumWeaponSpeed--;
+    }
+    public override void PreUpdateMovement()
+    {
+        if (!ModeHandler.EternityMode)
+            return;
+
+        if (Player.slowFall && Player.TryingToHoverDown && EmodeItemBalance.HasEmodeChange(Player, ItemID.FeatherfallPotion).Contains("FeatherfallPotionNerf"))
+        {
+            bool rain = Player.HasEffect<RainFeatherfallEffect>();
+            if (Player.velocity.Y * Player.gravDir > Player.maxFallSpeed / 1.25f && !rain)
+                Player.velocity.Y = Player.gravDir * Player.maxFallSpeed / 1.25f;
+        }
+
+        base.PreUpdateMovement();
+    }
+    public override void ModifyHitByNPC(NPC npc, ref Player.HurtModifiers modifiers)
+    {
+        if (!ModeHandler.EternityMode)
+            return;
+
+        if (Player.resistCold && npc.coldDamage && EmodeItemBalance.HasEmodeChange(Player, ItemID.WarmthPotion).Contains("WarmthPotionNerf")) //warmth potion nerf
+        {
+            modifiers.SourceDamage *= 1f / 0.7f; // warmth potion modifies source damage (pre defense) for some fucking reason. anti-30% 
+            modifiers.FinalDamage *= 0.85f;
+        }
+    }
+    public override void ModifyHitByProjectile(Projectile proj, ref Player.HurtModifiers modifiers)
+    {
+        if (!ModeHandler.EternityMode)
+            return;
+
+        if (Player.resistCold && proj.coldDamage && EmodeItemBalance.HasEmodeChange(Player, ItemID.WarmthPotion).Contains("WarmthPotionNerf")) //warmth potion nerf
+        {
+            modifiers.SourceDamage *= 1f / 0.7f; // warmth potion modifies source damage (pre defense) for some fucking reason. anti-30%
+            modifiers.FinalDamage *= 0.85f;
+        }
+    }
+    public override void ModifyHurt(ref Player.HurtModifiers modifiers)
+    {
+        ShorterDebuffsTimer = MaxShorterDebuffsTimer;
+
+        if (!ModeHandler.EternityMode)
             base.ModifyHurt(ref modifiers);
-        }
-        public override void OnHurt(Player.HurtInfo info)
+
+        //because NO MODIFY/ONHITPLAYER HOOK WORKS
+        if (modifiers.DamageSource.SourceProjectileType == ProjectileID.Explosives)
+            Player.FargoSouls().AddBuffNoStack(ModContent.BuffType<StunnedBuff>(), 60);
+
+
+        base.ModifyHurt(ref modifiers);
+    }
+    public override void OnHurt(Player.HurtInfo info)
+    {
+        if (info.Damage > 10 & EmodeItemBalance.HasEmodeChange(Player, Player.HeldItem.type).Contains("TitaniumMelee"))
         {
-            if (info.Damage > 10 & EmodeItemBalance.HasEmodeChange(Player, Player.HeldItem.type).Contains("TitaniumMelee"))
-            {
-                TitaniumWeaponSpeed = 60 * 4;
-            }
+            TitaniumWeaponSpeed = 60 * 4;
         }
-        public override void Kill(double damage, int hitDirection, bool pvp, PlayerDeathReason damageSource)
+    }
+    public override void Kill(double damage, int hitDirection, bool pvp, PlayerDeathReason damageSource)
+    {
+        if (!ModeHandler.EternityMode)
+            return;
+
+        if (ModeHandler.MasochistMode && Player.whoAmI == Main.myPlayer)
         {
-            if (!ModeHandler.EternityMode)
-                return;
-
-            if (ModeHandler.MasochistMode && Player.whoAmI == Main.myPlayer)
-            {
-                if (FargoUtils.AnyBossAlive())
-                    Respawns++;
-            }
-        }
-
-        public override void ModifyWeaponDamage(Item item, ref StatModifier damage)
-        {
-            if (!ModeHandler.EternityMode)
-                return;
-
-            EmodeItemBalance.BalanceWeaponStats(Player, item, ref damage);
-        }
-
-        public float AttackSpeed
-        {
-            get { return Player.FargoSouls().AttackSpeed; }
-            set { Player.FargoSouls().AttackSpeed = value; }
-        }
-
-        public override bool ModifyNurseHeal(NPC nurse, ref int health, ref bool removeDebuffs, ref string chatText)
-        {
-            if (!ModeHandler.EternityMode)
-                return base.ModifyNurseHeal(nurse, ref health, ref removeDebuffs, ref chatText);
-
-            if (Main.LocalPlayer.HasBuff(ModContent.BuffType<RushJobBuff>()))
-            {
-                chatText = Language.GetTextValue("Mods.FargowiltasSouls.Buffs.RushJobBuff.NurseChat");
-                return false;
-            }
-
-            return base.ModifyNurseHeal(nurse, ref health, ref removeDebuffs, ref chatText);
-        }
-
-        public override void PostNurseHeal(NPC nurse, int health, bool removeDebuffs, int price)
-        {
-            if (!ModeHandler.EternityMode)
-                return;
-
             if (FargoUtils.AnyBossAlive())
-                Main.LocalPlayer.AddBuff(ModContent.BuffType<RushJobBuff>(), 10);
+                Respawns++;
         }
+    }
 
-        public override void ModifyZoom(ref float zoom)
+    public override void ModifyWeaponDamage(Item item, ref StatModifier damage)
+    {
+        if (!ModeHandler.EternityMode)
+            return;
+
+        EmodeItemBalance.BalanceWeaponStats(Player, item, ref damage);
+    }
+
+    public float AttackSpeed
+    {
+        get { return Player.FargoSouls().AttackSpeed; }
+        set { Player.FargoSouls().AttackSpeed = value; }
+    }
+
+    public override bool ModifyNurseHeal(NPC nurse, ref int health, ref bool removeDebuffs, ref string chatText)
+    {
+        if (!ModeHandler.EternityMode)
+            return base.ModifyNurseHeal(nurse, ref health, ref removeDebuffs, ref chatText);
+
+        if (Main.LocalPlayer.HasBuff(ModContent.BuffType<RushJobBuff>()))
         {
-            if (!ModeHandler.EternityMode || !Player.HasEffect<MasoCarrotEffect>())
-                return;
-
-            if (PlayerInput.UsingGamepad && (PlayerInput.GamepadThumbstickRight.Length() != 0f || !Main.SmartCursorIsUsed))
-            {
-                if (zoom == -1f)
-                    zoom = 1f;
-                zoom /= 2;
-            }
-            else if (Main.mouseRight)
-            {
-                if (zoom == -1f)
-                    zoom = 1f;
-                zoom /= 2;
-            }
-            base.ModifyZoom(ref zoom);
+            chatText = Language.GetTextValue("Mods.FargowiltasSouls.Buffs.RushJobBuff.NurseChat");
+            return false;
         }
+
+        return base.ModifyNurseHeal(nurse, ref health, ref removeDebuffs, ref chatText);
+    }
+
+    public override void PostNurseHeal(NPC nurse, int health, bool removeDebuffs, int price)
+    {
+        if (!ModeHandler.EternityMode)
+            return;
+
+        if (FargoUtils.AnyBossAlive())
+            Main.LocalPlayer.AddBuff(ModContent.BuffType<RushJobBuff>(), 10);
+    }
+
+    public override void ModifyZoom(ref float zoom)
+    {
+        if (!ModeHandler.EternityMode || !Player.HasEffect<MasoCarrotEffect>())
+            return;
+
+        if (PlayerInput.UsingGamepad && (PlayerInput.GamepadThumbstickRight.Length() != 0f || !Main.SmartCursorIsUsed))
+        {
+            if (zoom == -1f)
+                zoom = 1f;
+            zoom /= 2;
+        }
+        else if (Main.mouseRight)
+        {
+            if (zoom == -1f)
+                zoom = 1f;
+            zoom /= 2;
+        }
+        base.ModifyZoom(ref zoom);
     }
 }

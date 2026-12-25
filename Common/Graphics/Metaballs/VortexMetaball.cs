@@ -5,70 +5,69 @@ using Terraria;
 using Terraria.ModLoader;
 
 
-namespace FargowiltasSouls.Common.Graphics.Metaballs
+namespace FargowiltasSouls.Common.Graphics.Metaballs;
+
+public class VortexMetaball : Metaball
 {
-    public class VortexMetaball : Metaball
+    public override IEnumerable<Texture2D> LayerTextures => [FargoTexture.Metaballs.CosmosMetaballLayer.Asset.Value];
+
+    public override bool ShouldRender => VortexMetaballParticle.VortexMetaball.Count >= 1;
+
+    public override Color EdgeColor(int drawLayer) => Color.Lerp(Color.Cyan, Color.Lime, 0.25f);
+    public override bool FixedToScreen => true;
+    public override DrawLayer[] DrawLayers => [DrawLayer.AfterNPCs, DrawLayer.AfterDusts];
+
+    internal override void Update()
     {
-        public override IEnumerable<Texture2D> LayerTextures => [FargoTexture.Metaballs.CosmosMetaballLayer.Asset.Value];
+        foreach (var p in VortexMetaballParticle.VortexMetaball)
+            p.Update();
 
-        public override bool ShouldRender => VortexMetaballParticle.VortexMetaball.Count >= 1;
-
-        public override Color EdgeColor(int drawLayer) => Color.Lerp(Color.Cyan, Color.Lime, 0.25f);
-        public override bool FixedToScreen => true;
-        public override DrawLayer[] DrawLayers => [DrawLayer.AfterNPCs, DrawLayer.AfterDusts];
-
-        internal override void Update()
-        {
-            foreach (var p in VortexMetaballParticle.VortexMetaball)
-                p.Update();
-
-            VortexMetaballParticle.VortexMetaball.RemoveAll(p => p.Size <= 0.05f);
-        }
-
-        internal override void PreDrawCallContent()
-        {
-            foreach (var p in VortexMetaballParticle.VortexMetaball)
-                p.Draw();
-        }
-
-        internal override void ClearInstances()
-        {
-            VortexMetaballParticle.VortexMetaball.Clear();
-        }
+        VortexMetaballParticle.VortexMetaball.RemoveAll(p => p.Size <= 0.05f);
     }
 
-    public class VortexMetaballParticle
+    internal override void PreDrawCallContent()
     {
-        internal static List<VortexMetaballParticle> VortexMetaball { get; private set; } = [];
+        foreach (var p in VortexMetaballParticle.VortexMetaball)
+            p.Draw();
+    }
 
-        public float Size;
-        public Vector2 Velocity;
-        public Vector2 Center;
+    internal override void ClearInstances()
+    {
+        VortexMetaballParticle.VortexMetaball.Clear();
+    }
+}
 
-        private VortexMetaballParticle(Vector2 center, Vector2 velocity, float size)
-        {
-            Size = size;
-            Velocity = velocity;
-            Center = center;
-        }
+public class VortexMetaballParticle
+{
+    internal static List<VortexMetaballParticle> VortexMetaball { get; private set; } = [];
 
-        public void Update()
-        {
-            Velocity *= 0.96f;
-            Size *= 0.9f;
-            Center += Velocity;
-        }
+    public float Size;
+    public Vector2 Velocity;
+    public Vector2 Center;
 
-        public static void SpawnParticle(Vector2 center, Vector2 velocity, float size)
-        {
-            VortexMetaball.Add(new(center, velocity, size));
-        }
+    private VortexMetaballParticle(Vector2 center, Vector2 velocity, float size)
+    {
+        Size = size;
+        Velocity = velocity;
+        Center = center;
+    }
 
-        public void Draw()
-        {
-            Texture2D baseTex = FargoTexture.Metaballs.BasicCircle.Asset.Value;
+    public void Update()
+    {
+        Velocity *= 0.96f;
+        Size *= 0.9f;
+        Center += Velocity;
+    }
 
-            ModContent.GetInstance<VortexMetaball>().AddMetaballFill(new(baseTex, Center - Main.screenPosition, null, 0f, baseTex.Size() / 2f, Size, SpriteEffects.None), 1);
-        }
+    public static void SpawnParticle(Vector2 center, Vector2 velocity, float size)
+    {
+        VortexMetaball.Add(new(center, velocity, size));
+    }
+
+    public void Draw()
+    {
+        Texture2D baseTex = FargoTexture.Metaballs.BasicCircle.Asset.Value;
+
+        ModContent.GetInstance<VortexMetaball>().AddMetaballFill(new(baseTex, Center - Main.screenPosition, null, 0f, baseTex.Size() / 2f, Size, SpriteEffects.None), 1);
     }
 }

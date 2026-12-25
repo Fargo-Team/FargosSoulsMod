@@ -13,311 +13,310 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
+namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos;
+
+public class CosmosVortex : ModProjectile
 {
-    public class CosmosVortex : ModProjectile
+    public override string Texture => "Terraria/Images/Projectile_578";
+
+    public override void SetDefaults()
     {
-        public override string Texture => "Terraria/Images/Projectile_578";
+        Projectile.width = 32;
+        Projectile.height = 32;
+        Projectile.hostile = true;
+        Projectile.ignoreWater = true;
+        Projectile.tileCollide = false;
+        Projectile.alpha = 255;
+        Projectile.penetrate = -1;
+        Projectile.FargoSouls().DeletionImmuneRank = 2;
+        CooldownSlot = ImmunityCooldownID.Bosses;
 
-        public override void SetDefaults()
+        Projectile.hide = true;
+    }
+
+    public override bool? CanDamage()
+    {
+        return Projectile.scale >= 2;
+    }
+
+    public override void AI()
+    {
+        if (Lighting.NotRetro)
         {
-            Projectile.width = 32;
-            Projectile.height = 32;
-            Projectile.hostile = true;
-            Projectile.ignoreWater = true;
-            Projectile.tileCollide = false;
-            Projectile.alpha = 255;
-            Projectile.penetrate = -1;
-            Projectile.FargoSouls().DeletionImmuneRank = 2;
-            CooldownSlot = ImmunityCooldownID.Bosses;
-
-            Projectile.hide = true;
+            BlackHoleRenderer.NewBlackHole(new(Projectile.Center, Vector2.One * 0.35f * Projectile.scale));
         }
 
-        public override bool? CanDamage()
+        int time = 360;
+        int maxScale = 3;
+        float rotationMult = ModeHandler.MasochistMode ? 1.4f : 1f;
+
+        if (Projectile.ai[1] == 0)
+            time = 30;
+
+        void Suck()
         {
-            return Projectile.scale >= 2;
+            Player player = Main.LocalPlayer;
+            if (player.active && !player.dead && !player.ghost && Projectile.Center != player.Center && Projectile.Distance(player.Center) < 3000)
+            {
+                float dragSpeed = Projectile.Distance(player.Center) / 60;
+                player.position += Projectile.DirectionFrom(player.Center) * dragSpeed;
+                player.AddBuff(ModContent.BuffType<LowGroundEridanusBuff>(), 2);
+                player.wingTime = player.wingTimeMax;
+            }
         }
+        ;
 
-        public override void AI()
+        Projectile.ai[0]++;
+        if (Projectile.ai[0] <= 50)
         {
-            if (Lighting.NotRetro)
+
+            if (Main.rand.NextBool(4))
             {
-                BlackHoleRenderer.NewBlackHole(new(Projectile.Center, Vector2.One * 0.35f * Projectile.scale));
+                Vector2 spinningpoint = Vector2.UnitY.RotatedByRandom(6.28318548202515);
+                Dust dust = Main.dust[Dust.NewDust(Projectile.Center - spinningpoint * 30f, 0, 0, DustID.Vortex, 0.0f, 0.0f, 0, new Color(), 1f)];
+                dust.noGravity = true;
+                dust.position = Projectile.Center - spinningpoint * Main.rand.Next(10, 21);
+                dust.velocity = spinningpoint.RotatedBy((float)Math.PI / 2, new Vector2()) * 4f;
+                dust.scale = 0.5f + Main.rand.NextFloat();
+                dust.fadeIn = 0.5f;
+            }
+            if (Main.rand.NextBool(4))
+            {
+                Vector2 spinningpoint = Vector2.UnitY.RotatedByRandom(6.28318548202515);
+                Dust dust = Main.dust[Dust.NewDust(Projectile.Center - spinningpoint * 30f, 0, 0, DustID.Granite, 0.0f, 0.0f, 0, new Color(), 1f)];
+                dust.noGravity = true;
+                dust.position = Projectile.Center - spinningpoint * 30f;
+                dust.velocity = spinningpoint.RotatedBy(-(float)Math.PI / 2, new Vector2()) * 2f;
+                dust.scale = 0.5f + Main.rand.NextFloat();
+                dust.fadeIn = 0.5f;
             }
 
-            int time = 360;
-            int maxScale = 3;
-            float rotationMult = ModeHandler.MasochistMode ? 1.4f : 1f;
-
-            if (Projectile.ai[1] == 0)
-                time = 30;
-
-            void Suck()
+            if (Main.rand.NextBool())
             {
-                Player player = Main.LocalPlayer;
-                if (player.active && !player.dead && !player.ghost && Projectile.Center != player.Center && Projectile.Distance(player.Center) < 3000)
+                Dust dust3 = Main.dust[Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0f, 0f, 0, new Color(), 1f)];
+                dust3.velocity *= 5f;
+                dust3.fadeIn = 1f;
+                dust3.scale = 1f + Main.rand.NextFloat() + Main.rand.Next(4) * 0.3f;
+                dust3.noGravity = true;
+            }
+
+            float num1 = 0.5f;
+            for (int i = 0; i < 5; ++i)
+            {
+                if (Main.rand.NextFloat() >= num1)
                 {
-                    float dragSpeed = Projectile.Distance(player.Center) / 60;
-                    player.position += Projectile.DirectionFrom(player.Center) * dragSpeed;
-                    player.AddBuff(ModContent.BuffType<LowGroundEridanusBuff>(), 2);
-                    player.wingTime = player.wingTimeMax;
+                    float f = Main.rand.NextFloat() * 6.283185f;
+                    float num2 = Main.rand.NextFloat();
+                    Dust dust = Dust.NewDustPerfect(Projectile.Center + f.ToRotationVector2() * (110 + 600 * num2), DustID.Vortex, (f - 3.141593f).ToRotationVector2() * (14 + 8 * num2), 0, default, 1f);
+                    dust.scale = 0.9f;
+                    dust.fadeIn = 1.15f + num2 * 0.3f;
+                    //dust.color = new Color(1f, 1f, 1f, num1) * (1f - num1);
+                    dust.noGravity = true;
+                    //dust.noLight = true;
                 }
             }
-            ;
 
-            Projectile.ai[0]++;
-            if (Projectile.ai[0] <= 50)
+        }
+        else if (Projectile.ai[0] <= 90)
+        {
+            Projectile.scale = (Projectile.ai[0] - 50) / 40 * maxScale;
+            Projectile.alpha = 0;// 255 - (int)(255 * Projectile.scale / maxScale);
+            Projectile.rotation = Projectile.rotation - 0.1570796f;
+
+            if (Main.rand.NextBool())
             {
+                Vector2 spinningpoint = Vector2.UnitY.RotatedByRandom(6.28318548202515) * Projectile.scale;
+                Dust dust = Main.dust[Dust.NewDust(Projectile.Center - spinningpoint * 30f, 0, 0, DustID.Vortex, 0.0f, 0.0f, 0, new Color(), 1f)];
+                dust.noGravity = true;
+                dust.position = Projectile.Center - spinningpoint * Main.rand.Next(10, 21);
+                dust.velocity = spinningpoint.RotatedBy((float)Math.PI / 2, new Vector2()) * 6f;
+                dust.scale = 0.5f + Main.rand.NextFloat();
+                dust.fadeIn = 0.5f;
+                dust.customData = Projectile.Center;
+            }
+            if (Main.rand.NextBool())
+            {
+                Vector2 spinningpoint = Vector2.UnitY.RotatedByRandom(6.28318548202515) * Projectile.scale;
+                Dust dust = Main.dust[Dust.NewDust(Projectile.Center - spinningpoint * 30f, 0, 0, DustID.Granite, 0.0f, 0.0f, 0, new Color(), 1f)];
+                dust.noGravity = true;
+                dust.position = Projectile.Center - spinningpoint * 30f;
+                dust.velocity = spinningpoint.RotatedBy(-(float)Math.PI / 2, new Vector2()) * 3f;
+                dust.scale = 0.5f + Main.rand.NextFloat();
+                dust.fadeIn = 0.5f;
+                dust.customData = Projectile.Center;
+            }
 
-                if (Main.rand.NextBool(4))
+            if (Main.rand.NextBool())
+            {
+                Dust dust3 = Main.dust[Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0f, 0f, 0, new Color(), 1f)];
+                dust3.velocity *= 5f;
+                dust3.fadeIn = 1f;
+                dust3.scale = 1f + Main.rand.NextFloat() + Main.rand.Next(4) * 0.3f;
+                dust3.noGravity = true;
+            }
+
+            float num1 = 0.5f;
+            for (int i = 0; i < 5; ++i)
+            {
+                if (Main.rand.NextFloat() >= num1)
                 {
-                    Vector2 spinningpoint = Vector2.UnitY.RotatedByRandom(6.28318548202515);
-                    Dust dust = Main.dust[Dust.NewDust(Projectile.Center - spinningpoint * 30f, 0, 0, DustID.Vortex, 0.0f, 0.0f, 0, new Color(), 1f)];
+                    float f = Main.rand.NextFloat() * 6.283185f;
+                    float num2 = Main.rand.NextFloat();
+                    Dust dust = Dust.NewDustPerfect(Projectile.Center + f.ToRotationVector2() * (110 + 600 * num2), DustID.Vortex, (f - 3.141593f).ToRotationVector2() * (14 + 8 * num2), 0, default, 1f);
+                    dust.scale = 0.9f;
+                    dust.fadeIn = 1.15f + num2 * 0.3f;
+                    //dust.color = new Color(1f, 1f, 1f, num1) * (1f - num1);
                     dust.noGravity = true;
-                    dust.position = Projectile.Center - spinningpoint * Main.rand.Next(10, 21);
-                    dust.velocity = spinningpoint.RotatedBy((float)Math.PI / 2, new Vector2()) * 4f;
-                    dust.scale = 0.5f + Main.rand.NextFloat();
-                    dust.fadeIn = 0.5f;
+                    //dust.noLight = true;
                 }
-                if (Main.rand.NextBool(4))
-                {
-                    Vector2 spinningpoint = Vector2.UnitY.RotatedByRandom(6.28318548202515);
-                    Dust dust = Main.dust[Dust.NewDust(Projectile.Center - spinningpoint * 30f, 0, 0, DustID.Granite, 0.0f, 0.0f, 0, new Color(), 1f)];
-                    dust.noGravity = true;
-                    dust.position = Projectile.Center - spinningpoint * 30f;
-                    dust.velocity = spinningpoint.RotatedBy(-(float)Math.PI / 2, new Vector2()) * 2f;
-                    dust.scale = 0.5f + Main.rand.NextFloat();
-                    dust.fadeIn = 0.5f;
-                }
+            }
 
-                if (Main.rand.NextBool())
-                {
-                    Dust dust3 = Main.dust[Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0f, 0f, 0, new Color(), 1f)];
-                    dust3.velocity *= 5f;
-                    dust3.fadeIn = 1f;
-                    dust3.scale = 1f + Main.rand.NextFloat() + Main.rand.Next(4) * 0.3f;
-                    dust3.noGravity = true;
-                }
+            if (Projectile.ai[1] != 0)
+                Suck();
 
-                float num1 = 0.5f;
-                for (int i = 0; i < 5; ++i)
+            int p = Player.FindClosest(Projectile.Center, 0, 0);
+            if (p != -1)
+            {
+                Projectile.localAI[1] =
+                    Projectile.Center == Main.player[p].Center ? 0 : Projectile.SafeDirectionTo(Main.player[p].Center).ToRotation();
+                Projectile.localAI[1] += (float)Math.PI * 2 / 3 / 2;
+            }
+        }
+        else if (Projectile.ai[0] <= 90 + time)
+        {
+            Projectile.scale = maxScale;
+            Projectile.alpha = 0;
+            Projectile.rotation = Projectile.rotation - rotationMult * (float)Math.PI / 60f;
+
+            if (Projectile.ai[1] != 0)
+            {
+                Suck();
+
+                int lightningTime = ModeHandler.EternityMode && Projectile.ai[1] != 1f ? 6 : 15;
+                if (ModeHandler.MasochistMode)
+                    lightningTime = ModeHandler.EternityMode && Projectile.ai[1] != 1f ? 5 : 8;
+
+                if (Projectile.localAI[0] % lightningTime == 0) //shoot lightning out, rotate 48 degrees per second by default
                 {
-                    if (Main.rand.NextFloat() >= num1)
+                    //Projectile.localAI[0] = 0;
+
+                    SoundEngine.PlaySound(SoundID.Item82, Projectile.Center);
+
+                    if (FargoSoulsUtil.HostCheck)
                     {
-                        float f = Main.rand.NextFloat() * 6.283185f;
-                        float num2 = Main.rand.NextFloat();
-                        Dust dust = Dust.NewDustPerfect(Projectile.Center + f.ToRotationVector2() * (110 + 600 * num2), DustID.Vortex, (f - 3.141593f).ToRotationVector2() * (14 + 8 * num2), 0, default, 1f);
-                        dust.scale = 0.9f;
-                        dust.fadeIn = 1.15f + num2 * 0.3f;
-                        //dust.color = new Color(1f, 1f, 1f, num1) * (1f - num1);
-                        dust.noGravity = true;
-                        //dust.noLight = true;
-                    }
-                }
-
-            }
-            else if (Projectile.ai[0] <= 90)
-            {
-                Projectile.scale = (Projectile.ai[0] - 50) / 40 * maxScale;
-                Projectile.alpha = 0;// 255 - (int)(255 * Projectile.scale / maxScale);
-                Projectile.rotation = Projectile.rotation - 0.1570796f;
-
-                if (Main.rand.NextBool())
-                {
-                    Vector2 spinningpoint = Vector2.UnitY.RotatedByRandom(6.28318548202515) * Projectile.scale;
-                    Dust dust = Main.dust[Dust.NewDust(Projectile.Center - spinningpoint * 30f, 0, 0, DustID.Vortex, 0.0f, 0.0f, 0, new Color(), 1f)];
-                    dust.noGravity = true;
-                    dust.position = Projectile.Center - spinningpoint * Main.rand.Next(10, 21);
-                    dust.velocity = spinningpoint.RotatedBy((float)Math.PI / 2, new Vector2()) * 6f;
-                    dust.scale = 0.5f + Main.rand.NextFloat();
-                    dust.fadeIn = 0.5f;
-                    dust.customData = Projectile.Center;
-                }
-                if (Main.rand.NextBool())
-                {
-                    Vector2 spinningpoint = Vector2.UnitY.RotatedByRandom(6.28318548202515) * Projectile.scale;
-                    Dust dust = Main.dust[Dust.NewDust(Projectile.Center - spinningpoint * 30f, 0, 0, DustID.Granite, 0.0f, 0.0f, 0, new Color(), 1f)];
-                    dust.noGravity = true;
-                    dust.position = Projectile.Center - spinningpoint * 30f;
-                    dust.velocity = spinningpoint.RotatedBy(-(float)Math.PI / 2, new Vector2()) * 3f;
-                    dust.scale = 0.5f + Main.rand.NextFloat();
-                    dust.fadeIn = 0.5f;
-                    dust.customData = Projectile.Center;
-                }
-
-                if (Main.rand.NextBool())
-                {
-                    Dust dust3 = Main.dust[Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0f, 0f, 0, new Color(), 1f)];
-                    dust3.velocity *= 5f;
-                    dust3.fadeIn = 1f;
-                    dust3.scale = 1f + Main.rand.NextFloat() + Main.rand.Next(4) * 0.3f;
-                    dust3.noGravity = true;
-                }
-
-                float num1 = 0.5f;
-                for (int i = 0; i < 5; ++i)
-                {
-                    if (Main.rand.NextFloat() >= num1)
-                    {
-                        float f = Main.rand.NextFloat() * 6.283185f;
-                        float num2 = Main.rand.NextFloat();
-                        Dust dust = Dust.NewDustPerfect(Projectile.Center + f.ToRotationVector2() * (110 + 600 * num2), DustID.Vortex, (f - 3.141593f).ToRotationVector2() * (14 + 8 * num2), 0, default, 1f);
-                        dust.scale = 0.9f;
-                        dust.fadeIn = 1.15f + num2 * 0.3f;
-                        //dust.color = new Color(1f, 1f, 1f, num1) * (1f - num1);
-                        dust.noGravity = true;
-                        //dust.noLight = true;
-                    }
-                }
-
-                if (Projectile.ai[1] != 0)
-                    Suck();
-
-                int p = Player.FindClosest(Projectile.Center, 0, 0);
-                if (p != -1)
-                {
-                    Projectile.localAI[1] =
-                        Projectile.Center == Main.player[p].Center ? 0 : Projectile.SafeDirectionTo(Main.player[p].Center).ToRotation();
-                    Projectile.localAI[1] += (float)Math.PI * 2 / 3 / 2;
-                }
-            }
-            else if (Projectile.ai[0] <= 90 + time)
-            {
-                Projectile.scale = maxScale;
-                Projectile.alpha = 0;
-                Projectile.rotation = Projectile.rotation - rotationMult * (float)Math.PI / 60f;
-
-                if (Projectile.ai[1] != 0)
-                {
-                    Suck();
-
-                    int lightningTime = ModeHandler.EternityMode && Projectile.ai[1] != 1f ? 6 : 15;
-                    if (ModeHandler.MasochistMode)
-                        lightningTime = ModeHandler.EternityMode && Projectile.ai[1] != 1f ? 5 : 8;
-
-                    if (Projectile.localAI[0] % lightningTime == 0) //shoot lightning out, rotate 48 degrees per second by default
-                    {
-                        //Projectile.localAI[0] = 0;
-
-                        SoundEngine.PlaySound(SoundID.Item82, Projectile.Center);
-
-                        if (FargoSoulsUtil.HostCheck)
+                        const int max = 3;
+                        for (int i = 0; i < max; i++)
                         {
-                            const int max = 3;
-                            for (int i = 0; i < max; i++)
-                            {
-                                Vector2 dir = Vector2.UnitX.RotatedBy(Projectile.localAI[1] + 2 * (float)Math.PI / max * i);
-                                float ai1New = Main.rand.NextBool() ? 1 : -1; //randomize starting direction
-                                Vector2 vel = Vector2.Normalize(dir) * 6f;
-                                Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, vel * 6, ModContent.ProjectileType<CosmosLightning>(),
-                                    Projectile.damage, 0, Main.myPlayer, dir.ToRotation(), ai1New);
-                            }
-                        }
-
-                        Projectile.localAI[1] += rotationMult * MathHelper.ToRadians(48f / 60f * lightningTime) * Projectile.ai[1];
-                    }
-
-                    //emode, ai1 check is a phase 2 check
-                    if (ModeHandler.EternityMode && Projectile.ai[1] != 1f && Projectile.localAI[0] % 75 == 0)
-                    {
-                        if (FargoSoulsUtil.HostCheck)
-                        {
-                            const int max = 7;
-                            for (int i = 0; i < max; i++)
-                            {
-                                Vector2 dir = Vector2.UnitX.RotatedBy(-Projectile.localAI[1] + 2 * (float)Math.PI / max * i);
-                                int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, dir * 4, ModContent.ProjectileType<CosmosLightningOrb>(), Projectile.damage, 0, Main.myPlayer);
-                                if (p != Main.maxProjectiles)
-                                    Main.projectile[p].timeLeft = 90 + time - (int)Projectile.ai[0] + 60;
-                            }
+                            Vector2 dir = Vector2.UnitX.RotatedBy(Projectile.localAI[1] + 2 * (float)Math.PI / max * i);
+                            float ai1New = Main.rand.NextBool() ? 1 : -1; //randomize starting direction
+                            Vector2 vel = Vector2.Normalize(dir) * 6f;
+                            Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, vel * 6, ModContent.ProjectileType<CosmosLightning>(),
+                                Projectile.damage, 0, Main.myPlayer, dir.ToRotation(), ai1New);
                         }
                     }
 
-                    Projectile.localAI[0]++;
+                    Projectile.localAI[1] += rotationMult * MathHelper.ToRadians(48f / 60f * lightningTime) * Projectile.ai[1];
                 }
-            }
-            else
-            {
-                Projectile.scale = (float)(1.0 - (Projectile.ai[0] - time) / 60.0) * maxScale;
-                Projectile.alpha = 255 - (int)(255 * Projectile.scale / maxScale);
-                Projectile.rotation = Projectile.rotation - rotationMult * (float)Math.PI / 30f;
-                if (Projectile.alpha >= 255)
-                    Projectile.Kill();
-            }
-        }
 
-        public override void OnHitPlayer(Player target, Player.HurtInfo info)
-        {
-            if (ModeHandler.EternityMode)
-                target.AddBuff(ModContent.BuffType<FlamesoftheUniverseBuff>(), 120);
-        }
-
-        public override void OnKill(int timeLeft)
-        {
-            SoundEngine.PlaySound(SoundID.Item92, Projectile.Center);
-            int type = 229;
-            for (int index = 0; index < 80; ++index)
-            {
-                Dust dust = Main.dust[Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, type, 0.0f, 0.0f, 0, new Color(), 1f)];
-                dust.velocity *= 5f;
-                dust.fadeIn = 1f;
-                if (!Main.rand.NextBool(3))
+                //emode, ai1 check is a phase 2 check
+                if (ModeHandler.EternityMode && Projectile.ai[1] != 1f && Projectile.localAI[0] % 75 == 0)
                 {
-                    dust.noGravity = true;
-                    dust.velocity *= 3f;
-                    dust.scale *= 1.5f;
+                    if (FargoSoulsUtil.HostCheck)
+                    {
+                        const int max = 7;
+                        for (int i = 0; i < max; i++)
+                        {
+                            Vector2 dir = Vector2.UnitX.RotatedBy(-Projectile.localAI[1] + 2 * (float)Math.PI / max * i);
+                            int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, dir * 4, ModContent.ProjectileType<CosmosLightningOrb>(), Projectile.damage, 0, Main.myPlayer);
+                            if (p != Main.maxProjectiles)
+                                Main.projectile[p].timeLeft = 90 + time - (int)Projectile.ai[0] + 60;
+                        }
+                    }
                 }
+
+                Projectile.localAI[0]++;
             }
         }
-
-        public override Color? GetAlpha(Color lightColor)
+        else
         {
-            return Color.White * Projectile.Opacity;
+            Projectile.scale = (float)(1.0 - (Projectile.ai[0] - time) / 60.0) * maxScale;
+            Projectile.alpha = 255 - (int)(255 * Projectile.scale / maxScale);
+            Projectile.rotation = Projectile.rotation - rotationMult * (float)Math.PI / 30f;
+            if (Projectile.alpha >= 255)
+                Projectile.Kill();
         }
+    }
 
-        public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
+    public override void OnHitPlayer(Player target, Player.HurtInfo info)
+    {
+        if (ModeHandler.EternityMode)
+            target.AddBuff(ModContent.BuffType<FlamesoftheUniverseBuff>(), 120);
+    }
+
+    public override void OnKill(int timeLeft)
+    {
+        SoundEngine.PlaySound(SoundID.Item92, Projectile.Center);
+        int type = 229;
+        for (int index = 0; index < 80; ++index)
         {
-            if (Projectile.hide)
-                overWiresUI.Add(index);
-        }
-
-        private static Core.WrapperShaderData<Core.AssetReferences.Assets.Effects.Shaders.BlackHoleShader.Parameters> Shader;
-        public override bool PreDraw(ref Color lightColor)
-        {
-            var spriteBatch = Main.spriteBatch;
-            Color mainColor = Color.Cyan;
-
-            Shader ??= ShaderEffect.BlackHoleShader.CreateAutoloadPass();
-
-            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
-            Shader.Parameters.screenSize = Main.ScreenSize.ToVector2();
-            Shader.Parameters.opacity = 0.5f * Projectile.Opacity;
-
-            Shader.Parameters.mainColor = mainColor.ToVector4();
-
-            spriteBatch.GraphicsDevice.Textures[1] = FargoTexture.Noise.WavyNoise.Asset.Value;
-            spriteBatch.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
-            Shader.Apply();
-
-            var texture = FargoTexture.AdditiveTextures.Bloom.Asset.Value;
-            Vector2 origin = texture.Size() / 2;
-
-            using (spriteBatch.Scope())
+            Dust dust = Main.dust[Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, type, 0.0f, 0.0f, 0, new Color(), 1f)];
+            dust.velocity *= 5f;
+            dust.fadeIn = 1f;
+            if (!Main.rand.NextBool(3))
             {
-                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, Shader.Shader, Main.GameViewMatrix.TransformationMatrix);
-                spriteBatch.Draw(texture, Projectile.Center - Main.screenPosition, null, mainColor * Projectile.Opacity, 0, origin, 0.5f * Projectile.scale, SpriteEffects.None, 0);
-                spriteBatch.End();
+                dust.noGravity = true;
+                dust.velocity *= 3f;
+                dust.scale *= 1.5f;
             }
-
-            if (!Lighting.NotRetro || Lighting.Mode == Terraria.Graphics.Light.LightMode.White)
-            {
-                var dark = AssetReferences.Common.Graphics.Particles.ParticleTextures.MetaballBase.Asset.Value;
-                Vector2 darkOrigin = dark.Size() / 2;
-
-                spriteBatch.Draw(dark, Projectile.Center - Main.screenPosition, null, Color.Black * Projectile.Opacity, 0, darkOrigin, 0.6f * Projectile.scale, SpriteEffects.None, 0);
-            }
-            return false;
         }
+    }
+
+    public override Color? GetAlpha(Color lightColor)
+    {
+        return Color.White * Projectile.Opacity;
+    }
+
+    public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
+    {
+        if (Projectile.hide)
+            overWiresUI.Add(index);
+    }
+
+    private static Core.WrapperShaderData<Core.AssetReferences.Assets.Effects.Shaders.BlackHoleShader.Parameters> Shader;
+    public override bool PreDraw(ref Color lightColor)
+    {
+        var spriteBatch = Main.spriteBatch;
+        Color mainColor = Color.Cyan;
+
+        Shader ??= ShaderEffect.BlackHoleShader.CreateAutoloadPass();
+
+        Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+        Shader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+        Shader.Parameters.opacity = 0.5f * Projectile.Opacity;
+
+        Shader.Parameters.mainColor = mainColor.ToVector4();
+
+        spriteBatch.GraphicsDevice.Textures[1] = FargoTexture.Noise.WavyNoise.Asset.Value;
+        spriteBatch.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+        Shader.Apply();
+
+        var texture = FargoTexture.AdditiveTextures.Bloom.Asset.Value;
+        Vector2 origin = texture.Size() / 2;
+
+        using (spriteBatch.Scope())
+        {
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, Shader.Shader, Main.GameViewMatrix.TransformationMatrix);
+            spriteBatch.Draw(texture, Projectile.Center - Main.screenPosition, null, mainColor * Projectile.Opacity, 0, origin, 0.5f * Projectile.scale, SpriteEffects.None, 0);
+            spriteBatch.End();
+        }
+
+        if (!Lighting.NotRetro || Lighting.Mode == Terraria.Graphics.Light.LightMode.White)
+        {
+            var dark = AssetReferences.Common.Graphics.Particles.ParticleTextures.MetaballBase.Asset.Value;
+            Vector2 darkOrigin = dark.Size() / 2;
+
+            spriteBatch.Draw(dark, Projectile.Center - Main.screenPosition, null, Color.Black * Projectile.Opacity, 0, darkOrigin, 0.6f * Projectile.scale, SpriteEffects.None, 0);
+        }
+        return false;
     }
 }

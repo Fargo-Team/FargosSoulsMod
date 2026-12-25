@@ -7,78 +7,77 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
+namespace FargowiltasSouls.Content.Items.Accessories.Enchantments;
+
+public class DarkArtistEnchant : BaseEnchant
 {
-    public class DarkArtistEnchant : BaseEnchant
+    public override void SetStaticDefaults()
     {
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-        }
+        base.SetStaticDefaults();
+    }
 
-        public override Color nameColor => new(155, 92, 176);
+    public override Color nameColor => new(155, 92, 176);
 
-        public override void SafeModifyTooltips(List<TooltipLine> tooltips)
+    public override void SafeModifyTooltips(List<TooltipLine> tooltips)
+    {
+        base.SafeModifyTooltips(tooltips);
+        FargoSoulsPlayer localSoulsPlayer = Main.LocalPlayer.FargoSouls();
+        if (localSoulsPlayer.ApprenticeForceList != null)
         {
-            base.SafeModifyTooltips(tooltips);
-            FargoSoulsPlayer localSoulsPlayer = Main.LocalPlayer.FargoSouls();
-            if (localSoulsPlayer.ApprenticeForceList != null)
+            foreach (int force in localSoulsPlayer.ApprenticeForceList)
             {
-                foreach (int force in localSoulsPlayer.ApprenticeForceList)
+                ModItem forceItem = ContentSamples.ItemsByType[force].ModItem;
+                if (forceItem != null)
                 {
-                    ModItem forceItem = ContentSamples.ItemsByType[force].ModItem;
-                    if (forceItem != null)
-                    {
-                        if (forceItem is SpiritForce) //different tooltip for changed homing behavior
-                            tooltips.Add(new TooltipLine(forceItem.Mod, "apprenticeforce", $"[i:{forceItem.Item.type}]: {Language.GetTextValue($"Mods.FargowiltasSouls.Items.{forceItem.Name}.DarkArtistEffect")}"));
-                        else tooltips.Add(new TooltipLine(forceItem.Mod, "apprenticeforce", $"[i:{forceItem.Item.type}]: {Language.GetTextValue($"Mods.FargowiltasSouls.Items.{forceItem.Name}.ApprenticeEffect")}"));
-                    }
+                    if (forceItem is SpiritForce) //different tooltip for changed homing behavior
+                        tooltips.Add(new TooltipLine(forceItem.Mod, "apprenticeforce", $"[i:{forceItem.Item.type}]: {Language.GetTextValue($"Mods.FargowiltasSouls.Items.{forceItem.Name}.DarkArtistEffect")}"));
+                    else tooltips.Add(new TooltipLine(forceItem.Mod, "apprenticeforce", $"[i:{forceItem.Item.type}]: {Language.GetTextValue($"Mods.FargowiltasSouls.Items.{forceItem.Name}.ApprenticeEffect")}"));
                 }
             }
         }
+    }
 
-        public override void SetDefaults()
-        {
-            base.SetDefaults();
+    public override void SetDefaults()
+    {
+        base.SetDefaults();
 
-            Item.rare = ItemRarityID.Yellow;
-            Item.value = 250000;
-        }
+        Item.rare = ItemRarityID.Yellow;
+        Item.value = 250000;
+    }
 
-        public override void UpdateAccessory(Player player, bool hideVisual)
-        {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            modPlayer.ApprenticeEnchantActive = true;
-            modPlayer.DarkArtistEnchantActive = true;
-            player.AddEffect<ApprenticeSupport>(Item);
-        }
+    public override void UpdateAccessory(Player player, bool hideVisual)
+    {
+        FargoSoulsPlayer modPlayer = player.FargoSouls();
+        modPlayer.ApprenticeEnchantActive = true;
+        modPlayer.DarkArtistEnchantActive = true;
+        player.AddEffect<ApprenticeSupport>(Item);
+    }
 
 
-        public override void AddRecipes()
-        {
-            CreateRecipe()
-                .AddIngredient(ItemID.ApprenticeAltHead)
-                .AddIngredient(ItemID.ApprenticeAltShirt)
-                .AddIngredient(ItemID.ApprenticeAltPants)
-                .AddIngredient<ApprenticeEnchant>()
-                .AddIngredient(ItemID.DD2FlameburstTowerT3Popper)
-                //.AddIngredient(ItemID.ShadowbeamStaff);
-                .AddIngredient(ItemID.InfernoFork)
-                //Razorpine
-                //staff of earth
+    public override void AddRecipes()
+    {
+        CreateRecipe()
+            .AddIngredient(ItemID.ApprenticeAltHead)
+            .AddIngredient(ItemID.ApprenticeAltShirt)
+            .AddIngredient(ItemID.ApprenticeAltPants)
+            .AddIngredient<ApprenticeEnchant>()
+            .AddIngredient(ItemID.DD2FlameburstTowerT3Popper)
+            //.AddIngredient(ItemID.ShadowbeamStaff);
+            .AddIngredient(ItemID.InfernoFork)
+            //Razorpine
+            //staff of earth
 
-                .AddTile<EnchantedTreeSheet>()
-                .Register();
-        }
+            .AddTile<EnchantedTreeSheet>()
+            .Register();
+    }
 
-        public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, player.ForceEffect<ApprenticeSupport>() ? 400 : 250);
+    public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, player.ForceEffect<ApprenticeSupport>() ? 400 : 250);
 
-        public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
-        {
-            damageClass = DamageClass.Generic;
-            tooltipColor = null;
-            scaling = null;
-            return BaseDamage(Main.LocalPlayer);
-        }
+    public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
+    {
+        damageClass = DamageClass.Generic;
+        tooltipColor = null;
+        scaling = null;
+        return BaseDamage(Main.LocalPlayer);
     }
 }

@@ -19,832 +19,831 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
+namespace FargowiltasSouls.Content.Bosses.Champions.Spirit;
+
+[AutoloadBossHead]
+public class SpiritChampion : ModNPC
 {
-    [AutoloadBossHead]
-    public class SpiritChampion : ModNPC
+    public override void SetStaticDefaults()
     {
-        public override void SetStaticDefaults()
+        Main.npcFrameCount[NPC.type] = 2;
+        NPCID.Sets.TrailCacheLength[NPC.type] = 6;
+        NPCID.Sets.TrailingMode[NPC.type] = 1;
+        NPCID.Sets.MPAllowedEnemies[Type] = true;
+        NPCID.Sets.NoMultiplayerSmoothingByType[NPC.type] = true;
+        NPCID.Sets.MustAlwaysDraw[Type] = true;
+        NPCID.Sets.BossBestiaryPriority.Add(NPC.type);
+        NPCID.Sets.DoesntDespawnToInactivityAndCountsNPCSlots[Type] = true;
+
+        NPC.AddDebuffImmunities(
+        [
+            BuffID.Confused,
+            BuffID.OnFire
+        ]);
+
+        NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, new NPCID.Sets.NPCBestiaryDrawModifiers()
         {
-            Main.npcFrameCount[NPC.type] = 2;
-            NPCID.Sets.TrailCacheLength[NPC.type] = 6;
-            NPCID.Sets.TrailingMode[NPC.type] = 1;
-            NPCID.Sets.MPAllowedEnemies[Type] = true;
-            NPCID.Sets.NoMultiplayerSmoothingByType[NPC.type] = true;
-            NPCID.Sets.MustAlwaysDraw[Type] = true;
-            NPCID.Sets.BossBestiaryPriority.Add(NPC.type);
-            NPCID.Sets.DoesntDespawnToInactivityAndCountsNPCSlots[Type] = true;
+            CustomTexturePath = $"FargowiltasSouls/Content/Bosses/Champions/Spirit/{Name}_Still",
+            Position = new Vector2(4, 0),
+            PortraitScale = 0.5f,
+            PortraitPositionXOverride = 0
+        });
+    }
 
-            NPC.AddDebuffImmunities(
-            [
-                BuffID.Confused,
-                BuffID.OnFire
-            ]);
+    public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
+    {
+        bestiaryEntry.Info.AddRange([
+            BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.UndergroundDesert,
+            new FlavorTextBestiaryInfoElement($"Mods.FargowiltasSouls.Bestiary.{Name}")
+        ]);
+    }
 
-            NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, new NPCID.Sets.NPCBestiaryDrawModifiers()
-            {
-                CustomTexturePath = $"FargowiltasSouls/Content/Bosses/Champions/Spirit/{Name}_Still",
-                Position = new Vector2(4, 0),
-                PortraitScale = 0.5f,
-                PortraitPositionXOverride = 0
-            });
+    public override Color? GetAlpha(Color drawColor)
+    {
+        if (NPC.IsABestiaryIconDummy)
+        {
+            // This is required because we have NPC.alpha = 255, in the bestiary it would look transparent
+            return NPC.GetBestiaryEntryColor();
         }
+        return base.GetAlpha(drawColor);
+    }
 
-        public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
+    private bool doPredictiveSandnado;
+    public const float auraDistance = 1200;
+
+    public override void SetDefaults()
+    {
+        NPC.width = 120;
+        NPC.height = 150;
+        NPC.damage = 125;
+        NPC.defense = 40;
+        NPC.lifeMax = 300000;
+        NPC.HitSound = CursedCoffin.CursedCoffin.CoffinHitSound with { Volume = 0.15f};
+        NPC.DeathSound = SoundID.NPCDeath52;
+        NPC.noGravity = true;
+        NPC.noTileCollide = true;
+        NPC.knockBackResist = 0f;
+        NPC.lavaImmune = true;
+        NPC.aiStyle = -1;
+        NPC.value = Item.buyPrice(6, 50);
+        NPC.npcSlots = 6;
+
+        NPC.dontTakeDamage = true;
+        NPC.alpha = 255;
+    }
+
+    public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
+    {
+        NPC.lifeMax = (int)(NPC.lifeMax * balance);
+    }
+
+    public override bool CanHitPlayer(Player target, ref int CooldownSlot)
+    {
+        CooldownSlot = ImmunityCooldownID.Bosses;
+        return true;
+    }
+
+    public override void SendExtraAI(BinaryWriter writer)
+    {
+        writer.Write(NPC.localAI[0]);
+        writer.Write(NPC.localAI[1]);
+        writer.Write(NPC.localAI[2]);
+        writer.Write(NPC.localAI[3]);
+    }
+
+    public override void ReceiveExtraAI(BinaryReader reader)
+    {
+        NPC.localAI[0] = reader.ReadSingle();
+        NPC.localAI[1] = reader.ReadSingle();
+        NPC.localAI[2] = reader.ReadSingle();
+        NPC.localAI[3] = reader.ReadSingle();
+    }
+
+    public override void AI()
+    {
+        EModeGlobalNPC.championBoss = NPC.whoAmI;
+
+        if (NPC.localAI[3] == 0) //spawn friends
         {
-            bestiaryEntry.Info.AddRange([
-                BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.UndergroundDesert,
-                new FlavorTextBestiaryInfoElement($"Mods.FargowiltasSouls.Bestiary.{Name}")
-            ]);
-        }
+            NPC.TargetClosest(false);
 
-        public override Color? GetAlpha(Color drawColor)
-        {
-            if (NPC.IsABestiaryIconDummy)
-            {
-                // This is required because we have NPC.alpha = 255, in the bestiary it would look transparent
-                return NPC.GetBestiaryEntryColor();
-            }
-            return base.GetAlpha(drawColor);
-        }
-
-        private bool doPredictiveSandnado;
-        public const float auraDistance = 1200;
-
-        public override void SetDefaults()
-        {
-            NPC.width = 120;
-            NPC.height = 150;
-            NPC.damage = 125;
-            NPC.defense = 40;
-            NPC.lifeMax = 300000;
-            NPC.HitSound = CursedCoffin.CursedCoffin.CoffinHitSound with { Volume = 0.15f};
-            NPC.DeathSound = SoundID.NPCDeath52;
-            NPC.noGravity = true;
+            NPC.velocity = Vector2.Zero;
             NPC.noTileCollide = true;
-            NPC.knockBackResist = 0f;
-            NPC.lavaImmune = true;
-            NPC.aiStyle = -1;
-            NPC.value = Item.buyPrice(6, 50);
-            NPC.npcSlots = 6;
+            NPC.noGravity = true;
+            NPC.alpha = 0;
 
-            NPC.dontTakeDamage = true;
-            NPC.alpha = 255;
-        }
+            if (NPC.ai[1] < 120)
+                NPC.ai[1] = 120;
 
-        public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
-        {
-            NPC.lifeMax = (int)(NPC.lifeMax * balance);
-        }
-
-        public override bool CanHitPlayer(Player target, ref int CooldownSlot)
-        {
-            CooldownSlot = ImmunityCooldownID.Bosses;
-            return true;
-        }
-
-        public override void SendExtraAI(BinaryWriter writer)
-        {
-            writer.Write(NPC.localAI[0]);
-            writer.Write(NPC.localAI[1]);
-            writer.Write(NPC.localAI[2]);
-            writer.Write(NPC.localAI[3]);
-        }
-
-        public override void ReceiveExtraAI(BinaryReader reader)
-        {
-            NPC.localAI[0] = reader.ReadSingle();
-            NPC.localAI[1] = reader.ReadSingle();
-            NPC.localAI[2] = reader.ReadSingle();
-            NPC.localAI[3] = reader.ReadSingle();
-        }
-
-        public override void AI()
-        {
-            EModeGlobalNPC.championBoss = NPC.whoAmI;
-
-            if (NPC.localAI[3] == 0) //spawn friends
+            if (FargoSoulsUtil.HostCheck)
             {
-                NPC.TargetClosest(false);
-
-                NPC.velocity = Vector2.Zero;
-                NPC.noTileCollide = true;
-                NPC.noGravity = true;
-                NPC.alpha = 0;
-
-                if (NPC.ai[1] < 120)
-                    NPC.ai[1] = 120;
-
-                if (FargoSoulsUtil.HostCheck)
+                int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 0f, NPC.whoAmI, -1f, -1f, NPC.target);
+                if (n != Main.maxNPCs)
                 {
-                    int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 0f, NPC.whoAmI, -1f, -1f, NPC.target);
-                    if (n != Main.maxNPCs)
+                    Main.npc[n].velocity.X = Main.rand.NextFloat(-24f, 24f);
+                    Main.npc[n].velocity.Y = Main.rand.NextFloat(-24f, 24f);
+                    if (Main.netMode == NetmodeID.Server)
+                        NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
+                }
+                n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 0f, NPC.whoAmI, -1f, 1f, NPC.target);
+                if (n != Main.maxNPCs)
+                {
+                    Main.npc[n].velocity.X = Main.rand.NextFloat(-24f, 24f);
+                    Main.npc[n].velocity.Y = Main.rand.NextFloat(-24f, 24f);
+                    if (Main.netMode == NetmodeID.Server)
+                        NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
+                }
+                n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 0f, NPC.whoAmI, 1f, -1f, NPC.target);
+                if (n != Main.maxNPCs)
+                {
+                    Main.npc[n].velocity.X = Main.rand.NextFloat(-24f, 24f);
+                    Main.npc[n].velocity.Y = Main.rand.NextFloat(-24f, 24f);
+                    if (Main.netMode == NetmodeID.Server)
+                        NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
+                }
+                n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 0f, NPC.whoAmI, 1f, 1f, NPC.target);
+                if (n != Main.maxNPCs)
+                {
+                    Main.npc[n].velocity.X = Main.rand.NextFloat(-24f, 24f);
+                    Main.npc[n].velocity.Y = Main.rand.NextFloat(-24f, 24f);
+                    if (Main.netMode == NetmodeID.Server)
+                        NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
+                }
+            }
+
+            if (FargoSoulsUtil.HostCheck && ModeHandler.MasochistMode) // extra hand that always grabs you
+            {
+                int n2 = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 3f, NPC.whoAmI, 1f, 1f, NPC.target);
+                if (n2 != Main.maxNPCs)
+                {
+                    Main.npc[n2].velocity.X = Main.rand.NextFloat(-24f, 24f);
+                    Main.npc[n2].velocity.Y = Main.rand.NextFloat(-24f, 24f);
+                    if (Main.netMode == NetmodeID.Server)
+                        NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n2);
+                }
+            }
+            NPC.ai[1] = 0;
+            NPC.ai[2] = 0;
+            NPC.ai[3] = 0;
+            NPC.localAI[3] = 1;
+            NPC.netUpdate = true;
+            return;
+        }
+
+        Player player = Main.player[NPC.target];
+        Vector2 targetPos;
+
+        if (NPC.HasValidTarget && NPC.Distance(player.Center) < 2500 && (Framing.GetTileSafely(player.Center).WallType != WallID.None || player.ZoneUndergroundDesert))
+            NPC.timeLeft = 600;
+        else if (NPC.Distance(player.Center) > 3000 && NPC.timeLeft <= 30)
+        {
+            NPC.active = false;
+            return;
+        }
+
+        NPC.dontTakeDamage = false;
+
+        switch ((int)NPC.ai[0])
+        {
+            case -4: //final float
+                NPC.dontTakeDamage = true;
+                goto case 0;
+
+            case -3: //final you think you're safe
+                NPC.dontTakeDamage = true;
+
+                if (NPC.localAI[2] == 0)
+                    NPC.localAI[2] = 1;
+
+                if (!player.active || player.dead || Vector2.Distance(NPC.Center, player.Center) > 2500f
+                    || Framing.GetTileSafely(player.Center).WallType == WallID.None && !player.ZoneUndergroundDesert) //despawn code
+                {
+                    NPC.TargetClosest(false);
+                    if (NPC.timeLeft > 30)
+                        NPC.timeLeft = 30;
+
+                    NPC.noTileCollide = true;
+                    NPC.noGravity = true;
+                    NPC.velocity.Y += 1f;
+
+                    return;
+                }
+
+                targetPos = new Vector2(NPC.localAI[0], NPC.localAI[1]);
+                if (NPC.Distance(targetPos) > 25)
+                    Movement(targetPos, 0.8f, 24f);
+
+                if (NPC.ai[1] == 0) //respawn dead hands
+                {
+                    int size = ModeHandler.MasochistMode ? 5 : 4;
+                    bool[] foundHand = new bool[size];
+
+                    for (int i = 0; i < Main.maxNPCs; i++)
                     {
-                        Main.npc[n].velocity.X = Main.rand.NextFloat(-24f, 24f);
-                        Main.npc[n].velocity.Y = Main.rand.NextFloat(-24f, 24f);
-                        if (Main.netMode == NetmodeID.Server)
-                            NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
+                        if (Main.npc[i].active && Main.npc[i].type == ModContent.NPCType<SpiritChampionHand>() && Main.npc[i].ai[1] == NPC.whoAmI)
+                        {
+                            if (!foundHand[0])
+                                foundHand[0] = Main.npc[i].ai[2] == -1f && Main.npc[i].ai[3] == -1f;
+                            if (!foundHand[1])
+                                foundHand[1] = Main.npc[i].ai[2] == -1f && Main.npc[i].ai[3] == 1f;
+                            if (!foundHand[2])
+                                foundHand[2] = Main.npc[i].ai[2] == 1f && Main.npc[i].ai[3] == -1f;
+                            if (!foundHand[3])
+                                foundHand[3] = Main.npc[i].ai[2] == 1f && Main.npc[i].ai[3] == 1f;
+                            if (ModeHandler.MasochistMode && !foundHand[4])
+                                foundHand[4] = Main.npc[i].ai[0] == 3f || Main.npc[i].ai[3] == 1f;
+                        }
                     }
-                    n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 0f, NPC.whoAmI, -1f, 1f, NPC.target);
-                    if (n != Main.maxNPCs)
+
+                    if (FargoSoulsUtil.HostCheck) //if hands somehow disappear
                     {
-                        Main.npc[n].velocity.X = Main.rand.NextFloat(-24f, 24f);
-                        Main.npc[n].velocity.Y = Main.rand.NextFloat(-24f, 24f);
-                        if (Main.netMode == NetmodeID.Server)
-                            NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
+                        if (!foundHand[0])
+                        {
+                            int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 0f, NPC.whoAmI, -1f, -1f, NPC.target);
+                            if (n != Main.maxNPCs)
+                            {
+                                Main.npc[n].velocity.X = Main.rand.NextFloat(-24f, 24f);
+                                Main.npc[n].velocity.Y = Main.rand.NextFloat(-24f, 24f);
+                                if (Main.netMode == NetmodeID.Server)
+                                    NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
+                            }
+                        }
+                        if (!foundHand[1])
+                        {
+                            int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 0f, NPC.whoAmI, -1f, 1f, NPC.target);
+                            if (n != Main.maxNPCs)
+                            {
+                                Main.npc[n].velocity.X = Main.rand.NextFloat(-24f, 24f);
+                                Main.npc[n].velocity.Y = Main.rand.NextFloat(-24f, 24f);
+                                if (Main.netMode == NetmodeID.Server)
+                                    NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
+                            }
+                        }
+                        if (!foundHand[2])
+                        {
+                            int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 0f, NPC.whoAmI, 1f, -1f, NPC.target);
+                            if (n != Main.maxNPCs)
+                            {
+                                Main.npc[n].velocity.X = Main.rand.NextFloat(-24f, 24f);
+                                Main.npc[n].velocity.Y = Main.rand.NextFloat(-24f, 24f);
+                                if (Main.netMode == NetmodeID.Server)
+                                    NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
+                            }
+                        }
+                        if (!foundHand[3])
+                        {
+                            int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 0f, NPC.whoAmI, 1f, 1f, NPC.target);
+                            if (n != Main.maxNPCs)
+                            {
+                                Main.npc[n].velocity.X = Main.rand.NextFloat(-24f, 24f);
+                                Main.npc[n].velocity.Y = Main.rand.NextFloat(-24f, 24f);
+                                if (Main.netMode == NetmodeID.Server)
+                                    NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
+                            }
+                        }
+                        if (ModeHandler.MasochistMode && !foundHand[4])
+                        {
+                            int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 3f, NPC.whoAmI, 1f, 1f, NPC.target);
+                            if (n != Main.maxNPCs)
+                            {
+                                Main.npc[n].velocity.X = Main.rand.NextFloat(-24f, 24f);
+                                Main.npc[n].velocity.Y = Main.rand.NextFloat(-24f, 24f);
+                                if (Main.netMode == NetmodeID.Server)
+                                    NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
+                            }
+                        }
                     }
-                    n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 0f, NPC.whoAmI, 1f, -1f, NPC.target);
-                    if (n != Main.maxNPCs)
+                }
+                else if (NPC.ai[1] == 120)
+                {
+
+                    for (int i = 0; i < Main.maxNPCs; i++) //update ai
                     {
-                        Main.npc[n].velocity.X = Main.rand.NextFloat(-24f, 24f);
-                        Main.npc[n].velocity.Y = Main.rand.NextFloat(-24f, 24f);
-                        if (Main.netMode == NetmodeID.Server)
-                            NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
+                        if (Main.npc[i].active && Main.npc[i].type == ModContent.NPCType<SpiritChampionHand>() && Main.npc[i].ai[1] == NPC.whoAmI && Main.npc[i].ai[0] != 3f)
+                        {
+                            Main.npc[i].ai[0] = 1f;
+                            Main.npc[i].netUpdate = true;
+                        }
                     }
-                    n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 0f, NPC.whoAmI, 1f, 1f, NPC.target);
-                    if (n != Main.maxNPCs)
+
+                    if (FargoSoulsUtil.HostCheck) //spawn super hand
                     {
-                        Main.npc[n].velocity.X = Main.rand.NextFloat(-24f, 24f);
-                        Main.npc[n].velocity.Y = Main.rand.NextFloat(-24f, 24f);
-                        if (Main.netMode == NetmodeID.Server)
-                            NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
+
+                        int n2 = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 3f, NPC.whoAmI, 1f, 1f, NPC.target);
+                        if (n2 != Main.maxNPCs)
+                        {
+                            Main.npc[n2].velocity.X = Main.rand.NextFloat(-24f, 24f);
+                            Main.npc[n2].velocity.Y = Main.rand.NextFloat(-24f, 24f);
+                            if (Main.netMode == NetmodeID.Server)
+                                NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n2);
+                        }
                     }
                 }
 
-                if (FargoSoulsUtil.HostCheck && ModeHandler.MasochistMode) // extra hand that always grabs you
+                if (++NPC.ai[2] > 85) //bone spray
                 {
-                    int n2 = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 3f, NPC.whoAmI, 1f, 1f, NPC.target);
-                    if (n2 != Main.maxNPCs)
+                    NPC.ai[2] = 0;
+
+                    if (FargoSoulsUtil.HostCheck)
                     {
-                        Main.npc[n2].velocity.X = Main.rand.NextFloat(-24f, 24f);
-                        Main.npc[n2].velocity.Y = Main.rand.NextFloat(-24f, 24f);
-                        if (Main.netMode == NetmodeID.Server)
-                            NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n2);
+                        int crosses = ModeHandler.MasochistMode ? 12 : 3;
+                        for (int i = 0; i < crosses; i++)
+                        {
+                            Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.position.X + Main.rand.Next(NPC.width), NPC.position.Y + Main.rand.Next(NPC.height),
+                                Main.rand.NextFloat(-8f, 8f), Main.rand.NextFloat(-8f, 8f), ModContent.ProjectileType<SpiritCrossBone>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
+                        }
                     }
                 }
+
+                if (++NPC.ai[3] > 110)
+                {
+                    NPC.ai[3] = 0;
+                    if (FargoSoulsUtil.HostCheck) //sandnado
+                    {
+                        Vector2 target = player.Center;
+                        target.Y -= 100;
+                        Projectile.NewProjectile(NPC.GetSource_FromThis(), target, Vector2.Zero, ProjectileID.SandnadoHostileMark, 0, 0f, Main.myPlayer);
+
+                        int length = (int)NPC.Distance(target) / 10;
+                        Vector2 offset = NPC.SafeDirectionTo(target) * 10f;
+                        for (int i = 0; i < length; i++) //dust warning line for sandnado
+                        {
+                            int d = Dust.NewDust(NPC.Center + offset * i, 0, 0, DustID.Sandnado, 0f, 0f, 0, new Color());
+                            Main.dust[d].noLight = true;
+                            Main.dust[d].scale = 1.25f;
+                        }
+                    }
+                }
+
+                if (++NPC.ai[1] > 600)
+                {
+                    NPC.dontTakeDamage = false;
+                    NPC.netUpdate = true;
+                    NPC.ai[0] = 0;
+                    NPC.ai[1] = 0;
+                    NPC.ai[2] = 0;
+                    NPC.ai[3] = 0;
+                    NPC.localAI[3] = 2; //can die now
+                }
+                break;
+
+            case -1:
+                targetPos = new Vector2(NPC.localAI[0], NPC.localAI[1]);
+                if (NPC.Distance(targetPos) > 25)
+                    Movement(targetPos, 0.8f, 24f);
+
+                if (++NPC.ai[1] > 360)
+                {
+                    NPC.TargetClosest();
+                    NPC.ai[0] = 4;
+                    NPC.ai[1] = 0;
+                    NPC.ai[2] = 0;
+                    NPC.ai[3] = 0;
+                    NPC.netUpdate = true;
+
+                    if (NPC.Hitbox.Intersects(player.Hitbox))
+                    {
+                        player.velocity.X = player.Center.X < NPC.Center.X ? -15f : 15f;
+                        player.velocity.Y = -10f;
+                    }
+                }
+                break;
+
+            case 0: //float to player
+                if (!player.active || player.dead || Vector2.Distance(NPC.Center, player.Center) > 2500f
+                    || Framing.GetTileSafely(player.Center).WallType == WallID.None && !player.ZoneUndergroundDesert) //despawn code
+                {
+                    NPC.TargetClosest(false);
+                    if (NPC.timeLeft > 30)
+                        NPC.timeLeft = 30;
+
+                    NPC.noTileCollide = true;
+                    NPC.noGravity = true;
+                    NPC.velocity.Y += 1f;
+
+                    return;
+                }
+
+                if (NPC.ai[1] == 0)
+                {
+                    targetPos = player.Center;
+                    NPC.velocity = (targetPos - NPC.Center) / 75;
+
+                    NPC.localAI[0] = targetPos.X;
+                    NPC.localAI[1] = targetPos.Y;
+                }
+
+                if (++NPC.ai[1] > 75)
+                {
+                    NPC.TargetClosest();
+                    NPC.ai[0]++;
+                    NPC.ai[1] = 0;
+                    NPC.ai[2] = 0;
+                    NPC.ai[3] = 0;
+                    NPC.netUpdate = true;
+                }
+                break;
+
+            case 1: //cross bone/sandnado
+                NPC.TargetClosest();
+                NPC.ai[0]++;
                 NPC.ai[1] = 0;
                 NPC.ai[2] = 0;
                 NPC.ai[3] = 0;
-                NPC.localAI[3] = 1;
                 NPC.netUpdate = true;
-                return;
-            }
+                break;
 
-            Player player = Main.player[NPC.target];
-            Vector2 targetPos;
+            case 2:
+                NPC.TargetClosest();
+                NPC.ai[0]++;
+                NPC.ai[1] = 0;
+                NPC.ai[2] = 0;
+                NPC.ai[3] = 0;
+                NPC.netUpdate = true;
+                goto case 3;
 
-            if (NPC.HasValidTarget && NPC.Distance(player.Center) < 2500 && (Framing.GetTileSafely(player.Center).WallType != WallID.None || player.ZoneUndergroundDesert))
-                NPC.timeLeft = 600;
-            else if (NPC.Distance(player.Center) > 3000 && NPC.timeLeft <= 30)
-            {
-                NPC.active = false;
-                return;
-            }
+            case 3: //grab
+                targetPos = new Vector2(NPC.localAI[0], NPC.localAI[1]);
+                if (NPC.Distance(targetPos) > 25)
+                    Movement(targetPos, 0.8f, 24f);
 
-            NPC.dontTakeDamage = false;
-
-            switch ((int)NPC.ai[0])
-            {
-                case -4: //final float
-                    NPC.dontTakeDamage = true;
-                    goto case 0;
-
-                case -3: //final you think you're safe
-                    NPC.dontTakeDamage = true;
-
-                    if (NPC.localAI[2] == 0)
-                        NPC.localAI[2] = 1;
-
-                    if (!player.active || player.dead || Vector2.Distance(NPC.Center, player.Center) > 2500f
-                        || Framing.GetTileSafely(player.Center).WallType == WallID.None && !player.ZoneUndergroundDesert) //despawn code
+                if (++NPC.ai[2] == 30)
+                {
+                    for (int i = 0; i < Main.maxNPCs; i++)
                     {
-                        NPC.TargetClosest(false);
-                        if (NPC.timeLeft > 30)
-                            NPC.timeLeft = 30;
-
-                        NPC.noTileCollide = true;
-                        NPC.noGravity = true;
-                        NPC.velocity.Y += 1f;
-
-                        return;
+                        if (Main.npc[i].active && Main.npc[i].type == ModContent.NPCType<SpiritChampionHand>() && Main.npc[i].ai[1] == NPC.whoAmI && Main.npc[i].ai[0] != 3f)
+                        {
+                            Main.npc[i].ai[0] = 1f;
+                            Main.npc[i].netUpdate = true;
+                        }
                     }
+                }
 
+                if (++NPC.ai[3] > 55) //homing spectre bolts
+                {
+                    NPC.ai[3] = 0;
+                    SoundEngine.PlaySound(SoundID.Item43, NPC.Center);
+                    if (FargoSoulsUtil.HostCheck)
+                    {
+                        const int max = 5;
+                        for (int i = 0; i < max; i++)
+                        {
+                            Vector2 speed = Main.rand.NextFloat(1, 2) * Vector2.UnitX.RotatedByRandom(Math.PI * 2);
+                            float ai1 = 60 + Main.rand.Next(30);
+                            Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, speed, ModContent.ProjectileType<SpiritSpirit>(),
+                                FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.whoAmI, ai1);
+                        }
+                    }
+                }
+
+                if (++NPC.ai[1] > 360)
+                {
+                    NPC.TargetClosest();
+                    NPC.ai[0]++;
+                    NPC.ai[1] = 0;
+                    NPC.ai[2] = 0;
+                    NPC.ai[3] = 0;
+                    NPC.netUpdate = true;
+                }
+                break;
+
+            case 4:
+                goto case 0;
+
+            case 5: //swords
+                targetPos = new Vector2(NPC.localAI[0], NPC.localAI[1]);
+                if (NPC.Distance(targetPos) > 25)
+                    Movement(targetPos, 0.8f, 24f);
+
+                if (++NPC.ai[2] > 80)
+                {
+                    NPC.ai[2] = 0;
+
+                    SoundEngine.PlaySound(FargosSoundRegistry.CoffinBigShot with {Pitch = -0.2f, PitchVariance = 0.2f, Volume = 0.6f}, NPC.Center);
+
+                    if (FargoSoulsUtil.HostCheck)
+                    {
+                        for (int i = 0; i < 15; i++) //sword burst
+                        {
+                            float speed = Main.rand.NextFloat(4f, 8f);
+                            Vector2 velocity = speed * Vector2.UnitX.RotatedBy(Main.rand.NextDouble() * 2 * Math.PI);
+                            float ai1 = speed / Main.rand.NextFloat(60f, 120f);
+                            Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, velocity, ModContent.ProjectileType<SpiritSword>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 0f, ai1);
+                        }
+
+                        const int max = 12; //hand ring
+                        for (int i = 0; i < max; i++)
+                        {
+                            Vector2 vel = NPC.SafeDirectionTo(player.Center).RotatedBy(Math.PI * 2 / max * i);
+                            float ai0 = 1.04f;
+                            Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, vel, ModContent.ProjectileType<SpiritHand>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, ai0);
+                        }
+                    }
+                }
+
+                if (++NPC.ai[1] > 300)
+                {
+                    NPC.TargetClosest();
+                    NPC.ai[0]++;
+                    NPC.ai[1] = 0;
+                    NPC.ai[2] = 0;
+                    NPC.ai[3] = 0;
+                    NPC.netUpdate = true;
+                }
+                break;
+
+            case 6:
+                goto case 0;
+
+            case 7: //skip this number, staying on even number allows hands to remain drawn close
+                NPC.ai[0]++;
+                break;
+
+            case 8: //shadow hands, reflect, mummy spirits
+                {
                     targetPos = new Vector2(NPC.localAI[0], NPC.localAI[1]);
                     if (NPC.Distance(targetPos) > 25)
                         Movement(targetPos, 0.8f, 24f);
-
-                    if (NPC.ai[1] == 0) //respawn dead hands
-                    {
-                        int size = ModeHandler.MasochistMode ? 5 : 4;
-                        bool[] foundHand = new bool[size];
-
-                        for (int i = 0; i < Main.maxNPCs; i++)
-                        {
-                            if (Main.npc[i].active && Main.npc[i].type == ModContent.NPCType<SpiritChampionHand>() && Main.npc[i].ai[1] == NPC.whoAmI)
-                            {
-                                if (!foundHand[0])
-                                    foundHand[0] = Main.npc[i].ai[2] == -1f && Main.npc[i].ai[3] == -1f;
-                                if (!foundHand[1])
-                                    foundHand[1] = Main.npc[i].ai[2] == -1f && Main.npc[i].ai[3] == 1f;
-                                if (!foundHand[2])
-                                    foundHand[2] = Main.npc[i].ai[2] == 1f && Main.npc[i].ai[3] == -1f;
-                                if (!foundHand[3])
-                                    foundHand[3] = Main.npc[i].ai[2] == 1f && Main.npc[i].ai[3] == 1f;
-                                if (ModeHandler.MasochistMode && !foundHand[4])
-                                    foundHand[4] = Main.npc[i].ai[0] == 3f || Main.npc[i].ai[3] == 1f;
-                            }
-                        }
-
-                        if (FargoSoulsUtil.HostCheck) //if hands somehow disappear
-                        {
-                            if (!foundHand[0])
-                            {
-                                int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 0f, NPC.whoAmI, -1f, -1f, NPC.target);
-                                if (n != Main.maxNPCs)
-                                {
-                                    Main.npc[n].velocity.X = Main.rand.NextFloat(-24f, 24f);
-                                    Main.npc[n].velocity.Y = Main.rand.NextFloat(-24f, 24f);
-                                    if (Main.netMode == NetmodeID.Server)
-                                        NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
-                                }
-                            }
-                            if (!foundHand[1])
-                            {
-                                int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 0f, NPC.whoAmI, -1f, 1f, NPC.target);
-                                if (n != Main.maxNPCs)
-                                {
-                                    Main.npc[n].velocity.X = Main.rand.NextFloat(-24f, 24f);
-                                    Main.npc[n].velocity.Y = Main.rand.NextFloat(-24f, 24f);
-                                    if (Main.netMode == NetmodeID.Server)
-                                        NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
-                                }
-                            }
-                            if (!foundHand[2])
-                            {
-                                int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 0f, NPC.whoAmI, 1f, -1f, NPC.target);
-                                if (n != Main.maxNPCs)
-                                {
-                                    Main.npc[n].velocity.X = Main.rand.NextFloat(-24f, 24f);
-                                    Main.npc[n].velocity.Y = Main.rand.NextFloat(-24f, 24f);
-                                    if (Main.netMode == NetmodeID.Server)
-                                        NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
-                                }
-                            }
-                            if (!foundHand[3])
-                            {
-                                int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 0f, NPC.whoAmI, 1f, 1f, NPC.target);
-                                if (n != Main.maxNPCs)
-                                {
-                                    Main.npc[n].velocity.X = Main.rand.NextFloat(-24f, 24f);
-                                    Main.npc[n].velocity.Y = Main.rand.NextFloat(-24f, 24f);
-                                    if (Main.netMode == NetmodeID.Server)
-                                        NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
-                                }
-                            }
-                            if (ModeHandler.MasochistMode && !foundHand[4])
-                            {
-                                int n = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 3f, NPC.whoAmI, 1f, 1f, NPC.target);
-                                if (n != Main.maxNPCs)
-                                {
-                                    Main.npc[n].velocity.X = Main.rand.NextFloat(-24f, 24f);
-                                    Main.npc[n].velocity.Y = Main.rand.NextFloat(-24f, 24f);
-                                    if (Main.netMode == NetmodeID.Server)
-                                        NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n);
-                                }
-                            }
-                        }
-                    }
-                    else if (NPC.ai[1] == 120)
-                    {
-
-                        for (int i = 0; i < Main.maxNPCs; i++) //update ai
-                        {
-                            if (Main.npc[i].active && Main.npc[i].type == ModContent.NPCType<SpiritChampionHand>() && Main.npc[i].ai[1] == NPC.whoAmI && Main.npc[i].ai[0] != 3f)
-                            {
-                                Main.npc[i].ai[0] = 1f;
-                                Main.npc[i].netUpdate = true;
-                            }
-                        }
-
-                        if (FargoSoulsUtil.HostCheck) //spawn super hand
-                        {
-
-                            int n2 = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 3f, NPC.whoAmI, 1f, 1f, NPC.target);
-                            if (n2 != Main.maxNPCs)
-                            {
-                                Main.npc[n2].velocity.X = Main.rand.NextFloat(-24f, 24f);
-                                Main.npc[n2].velocity.Y = Main.rand.NextFloat(-24f, 24f);
-                                if (Main.netMode == NetmodeID.Server)
-                                    NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n2);
-                            }
-                        }
-                    }
-
-                    if (++NPC.ai[2] > 85) //bone spray
-                    {
-                        NPC.ai[2] = 0;
-
-                        if (FargoSoulsUtil.HostCheck)
-                        {
-                            int crosses = ModeHandler.MasochistMode ? 12 : 3;
-                            for (int i = 0; i < crosses; i++)
-                            {
-                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.position.X + Main.rand.Next(NPC.width), NPC.position.Y + Main.rand.Next(NPC.height),
-                                    Main.rand.NextFloat(-8f, 8f), Main.rand.NextFloat(-8f, 8f), ModContent.ProjectileType<SpiritCrossBone>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
-                            }
-                        }
-                    }
-
-                    if (++NPC.ai[3] > 110)
-                    {
-                        NPC.ai[3] = 0;
-                        if (FargoSoulsUtil.HostCheck) //sandnado
-                        {
-                            Vector2 target = player.Center;
-                            target.Y -= 100;
-                            Projectile.NewProjectile(NPC.GetSource_FromThis(), target, Vector2.Zero, ProjectileID.SandnadoHostileMark, 0, 0f, Main.myPlayer);
-
-                            int length = (int)NPC.Distance(target) / 10;
-                            Vector2 offset = NPC.SafeDirectionTo(target) * 10f;
-                            for (int i = 0; i < length; i++) //dust warning line for sandnado
-                            {
-                                int d = Dust.NewDust(NPC.Center + offset * i, 0, 0, DustID.Sandnado, 0f, 0f, 0, new Color());
-                                Main.dust[d].noLight = true;
-                                Main.dust[d].scale = 1.25f;
-                            }
-                        }
-                    }
-
-                    if (++NPC.ai[1] > 600)
-                    {
-                        NPC.dontTakeDamage = false;
-                        NPC.netUpdate = true;
-                        NPC.ai[0] = 0;
-                        NPC.ai[1] = 0;
-                        NPC.ai[2] = 0;
-                        NPC.ai[3] = 0;
-                        NPC.localAI[3] = 2; //can die now
-                    }
-                    break;
-
-                case -1:
-                    targetPos = new Vector2(NPC.localAI[0], NPC.localAI[1]);
-                    if (NPC.Distance(targetPos) > 25)
-                        Movement(targetPos, 0.8f, 24f);
-
-                    if (++NPC.ai[1] > 360)
-                    {
-                        NPC.TargetClosest();
-                        NPC.ai[0] = 4;
-                        NPC.ai[1] = 0;
-                        NPC.ai[2] = 0;
-                        NPC.ai[3] = 0;
-                        NPC.netUpdate = true;
-
-                        if (NPC.Hitbox.Intersects(player.Hitbox))
-                        {
-                            player.velocity.X = player.Center.X < NPC.Center.X ? -15f : 15f;
-                            player.velocity.Y = -10f;
-                        }
-                    }
-                    break;
-
-                case 0: //float to player
-                    if (!player.active || player.dead || Vector2.Distance(NPC.Center, player.Center) > 2500f
-                        || Framing.GetTileSafely(player.Center).WallType == WallID.None && !player.ZoneUndergroundDesert) //despawn code
-                    {
-                        NPC.TargetClosest(false);
-                        if (NPC.timeLeft > 30)
-                            NPC.timeLeft = 30;
-
-                        NPC.noTileCollide = true;
-                        NPC.noGravity = true;
-                        NPC.velocity.Y += 1f;
-
-                        return;
-                    }
 
                     if (NPC.ai[1] == 0)
                     {
-                        targetPos = player.Center;
-                        NPC.velocity = (targetPos - NPC.Center) / 75;
-
-                        NPC.localAI[0] = targetPos.X;
-                        NPC.localAI[1] = targetPos.Y;
+                        SoundEngine.PlaySound(FargosSoundRegistry.CoffinSoulShot with { Volume = 0.6f}, NPC.Center);
+                        SoundEngine.PlaySound(SoundID.Zombie80, NPC.Center);
                     }
 
-                    if (++NPC.ai[1] > 75)
-                    {
-                        NPC.TargetClosest();
-                        NPC.ai[0]++;
-                        NPC.ai[1] = 0;
-                        NPC.ai[2] = 0;
-                        NPC.ai[3] = 0;
-                        NPC.netUpdate = true;
-                    }
-                    break;
-
-                case 1: //cross bone/sandnado
-                    NPC.TargetClosest();
-                    NPC.ai[0]++;
-                    NPC.ai[1] = 0;
-                    NPC.ai[2] = 0;
-                    NPC.ai[3] = 0;
-                    NPC.netUpdate = true;
-                    break;
-
-                case 2:
-                    NPC.TargetClosest();
-                    NPC.ai[0]++;
-                    NPC.ai[1] = 0;
-                    NPC.ai[2] = 0;
-                    NPC.ai[3] = 0;
-                    NPC.netUpdate = true;
-                    goto case 3;
-
-                case 3: //grab
-                    targetPos = new Vector2(NPC.localAI[0], NPC.localAI[1]);
-                    if (NPC.Distance(targetPos) > 25)
-                        Movement(targetPos, 0.8f, 24f);
-
-                    if (++NPC.ai[2] == 30)
-                    {
-                        for (int i = 0; i < Main.maxNPCs; i++)
-                        {
-                            if (Main.npc[i].active && Main.npc[i].type == ModContent.NPCType<SpiritChampionHand>() && Main.npc[i].ai[1] == NPC.whoAmI && Main.npc[i].ai[0] != 3f)
-                            {
-                                Main.npc[i].ai[0] = 1f;
-                                Main.npc[i].netUpdate = true;
-                            }
-                        }
-                    }
-
-                    if (++NPC.ai[3] > 55) //homing spectre bolts
+                    if (++NPC.ai[3] > 10) //spirits
                     {
                         NPC.ai[3] = 0;
-                        SoundEngine.PlaySound(SoundID.Item43, NPC.Center);
-                        if (FargoSoulsUtil.HostCheck)
+
+                        SoundEngine.PlaySound(SoundID.Item8, NPC.Center);
+
+                        if (FargoSoulsUtil.HostCheck) //vanilla code from desert spirits idfk
                         {
-                            const int max = 5;
-                            for (int i = 0; i < max; i++)
+                            Point tileCoordinates1 = NPC.Center.ToTileCoordinates();
+                            Point tileCoordinates2 = Main.player[NPC.target].Center.ToTileCoordinates();
+                            Vector2 vector2 = Main.player[NPC.target].Center - NPC.Center;
+                            int num1 = 6;
+                            int num2 = 6;
+                            int num3 = 0;
+                            int num4 = 2;
+                            int num5 = 0;
+                            bool flag1 = false;
+                            if (vector2.Length() > 2000)
+                                flag1 = true;
+                            while (!flag1 && num5 < 50)
                             {
-                                Vector2 speed = Main.rand.NextFloat(1, 2) * Vector2.UnitX.RotatedByRandom(Math.PI * 2);
-                                float ai1 = 60 + Main.rand.Next(30);
-                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, speed, ModContent.ProjectileType<SpiritSpirit>(),
-                                    FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, NPC.whoAmI, ai1);
-                            }
-                        }
-                    }
-
-                    if (++NPC.ai[1] > 360)
-                    {
-                        NPC.TargetClosest();
-                        NPC.ai[0]++;
-                        NPC.ai[1] = 0;
-                        NPC.ai[2] = 0;
-                        NPC.ai[3] = 0;
-                        NPC.netUpdate = true;
-                    }
-                    break;
-
-                case 4:
-                    goto case 0;
-
-                case 5: //swords
-                    targetPos = new Vector2(NPC.localAI[0], NPC.localAI[1]);
-                    if (NPC.Distance(targetPos) > 25)
-                        Movement(targetPos, 0.8f, 24f);
-
-                    if (++NPC.ai[2] > 80)
-                    {
-                        NPC.ai[2] = 0;
-
-                        SoundEngine.PlaySound(FargosSoundRegistry.CoffinBigShot with {Pitch = -0.2f, PitchVariance = 0.2f, Volume = 0.6f}, NPC.Center);
-
-                        if (FargoSoulsUtil.HostCheck)
-                        {
-                            for (int i = 0; i < 15; i++) //sword burst
-                            {
-                                float speed = Main.rand.NextFloat(4f, 8f);
-                                Vector2 velocity = speed * Vector2.UnitX.RotatedBy(Main.rand.NextDouble() * 2 * Math.PI);
-                                float ai1 = speed / Main.rand.NextFloat(60f, 120f);
-                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, velocity, ModContent.ProjectileType<SpiritSword>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, 0f, ai1);
-                            }
-
-                            const int max = 12; //hand ring
-                            for (int i = 0; i < max; i++)
-                            {
-                                Vector2 vel = NPC.SafeDirectionTo(player.Center).RotatedBy(Math.PI * 2 / max * i);
-                                float ai0 = 1.04f;
-                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, vel, ModContent.ProjectileType<SpiritHand>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, ai0);
-                            }
-                        }
-                    }
-
-                    if (++NPC.ai[1] > 300)
-                    {
-                        NPC.TargetClosest();
-                        NPC.ai[0]++;
-                        NPC.ai[1] = 0;
-                        NPC.ai[2] = 0;
-                        NPC.ai[3] = 0;
-                        NPC.netUpdate = true;
-                    }
-                    break;
-
-                case 6:
-                    goto case 0;
-
-                case 7: //skip this number, staying on even number allows hands to remain drawn close
-                    NPC.ai[0]++;
-                    break;
-
-                case 8: //shadow hands, reflect, mummy spirits
-                    {
-                        targetPos = new Vector2(NPC.localAI[0], NPC.localAI[1]);
-                        if (NPC.Distance(targetPos) > 25)
-                            Movement(targetPos, 0.8f, 24f);
-
-                        if (NPC.ai[1] == 0)
-                        {
-                            SoundEngine.PlaySound(FargosSoundRegistry.CoffinSoulShot with { Volume = 0.6f}, NPC.Center);
-                            SoundEngine.PlaySound(SoundID.Zombie80, NPC.Center);
-                        }
-
-                        if (++NPC.ai[3] > 10) //spirits
-                        {
-                            NPC.ai[3] = 0;
-
-                            SoundEngine.PlaySound(SoundID.Item8, NPC.Center);
-
-                            if (FargoSoulsUtil.HostCheck) //vanilla code from desert spirits idfk
-                            {
-                                Point tileCoordinates1 = NPC.Center.ToTileCoordinates();
-                                Point tileCoordinates2 = Main.player[NPC.target].Center.ToTileCoordinates();
-                                Vector2 vector2 = Main.player[NPC.target].Center - NPC.Center;
-                                int num1 = 6;
-                                int num2 = 6;
-                                int num3 = 0;
-                                int num4 = 2;
-                                int num5 = 0;
-                                bool flag1 = false;
-                                if (vector2.Length() > 2000)
-                                    flag1 = true;
-                                while (!flag1 && num5 < 50)
+                                ++num5;
+                                int index1 = Main.rand.Next(tileCoordinates2.X - num1, tileCoordinates2.X + num1 + 1);
+                                int index2 = Main.rand.Next(tileCoordinates2.Y - num1, tileCoordinates2.Y + num1 + 1);
+                                if ((index2 < tileCoordinates2.Y - num3 || index2 > tileCoordinates2.Y + num3 || index1 < tileCoordinates2.X - num3 || index1 > tileCoordinates2.X + num3) && (index2 < tileCoordinates1.Y - num2 || index2 > tileCoordinates1.Y + num2 || index1 < tileCoordinates1.X - num2 || index1 > tileCoordinates1.X + num2) && !Main.tile[index1, index2].HasUnactuatedTile)
                                 {
-                                    ++num5;
-                                    int index1 = Main.rand.Next(tileCoordinates2.X - num1, tileCoordinates2.X + num1 + 1);
-                                    int index2 = Main.rand.Next(tileCoordinates2.Y - num1, tileCoordinates2.Y + num1 + 1);
-                                    if ((index2 < tileCoordinates2.Y - num3 || index2 > tileCoordinates2.Y + num3 || index1 < tileCoordinates2.X - num3 || index1 > tileCoordinates2.X + num3) && (index2 < tileCoordinates1.Y - num2 || index2 > tileCoordinates1.Y + num2 || index1 < tileCoordinates1.X - num2 || index1 > tileCoordinates1.X + num2) && !Main.tile[index1, index2].HasUnactuatedTile)
+                                    bool flag2 = true;
+                                    if (flag2 && Main.tile[index1, index2].LiquidType == LiquidID.Lava && Main.tile[index1, index2].LiquidAmount > 0)
+                                        flag2 = false;
+                                    if (flag2 && Collision.SolidTiles(index1 - num4, index1 + num4, index2 - num4, index2 + num4))
+                                        flag2 = false;
+                                    if (flag2)
                                     {
-                                        bool flag2 = true;
-                                        if (flag2 && Main.tile[index1, index2].LiquidType == LiquidID.Lava && Main.tile[index1, index2].LiquidAmount > 0)
-                                            flag2 = false;
-                                        if (flag2 && Collision.SolidTiles(index1 - num4, index1 + num4, index2 - num4, index2 + num4))
-                                            flag2 = false;
-                                        if (flag2)
-                                        {
-                                            Projectile.NewProjectile(NPC.GetSource_FromThis(), index1 * 16 + 8, index2 * 16 + 8, 0, 0f,
-                                                ProjectileID.DesertDjinnCurse, 0, 1f, Main.myPlayer, NPC.target, 0);
-                                            break;
-                                        }
+                                        Projectile.NewProjectile(NPC.GetSource_FromThis(), index1 * 16 + 8, index2 * 16 + 8, 0, 0f,
+                                            ProjectileID.DesertDjinnCurse, 0, 1f, Main.myPlayer, NPC.target, 0);
+                                        break;
                                     }
                                 }
                             }
                         }
-
-                        if (++NPC.ai[2] > 70) //hands
-                        {
-                            NPC.ai[2] = 0;
-
-                            if (FargoSoulsUtil.HostCheck)
-                            {
-                                for (int i = 0; i < 4; i++)
-                                {
-                                    Vector2 vel = NPC.SafeDirectionTo(player.Center).RotatedBy(Math.PI / 6 * (Main.rand.NextDouble() - 0.5));
-                                    float ai0 = Main.rand.NextFloat(1.04f, 1.06f);
-                                    float ai1 = Main.rand.NextFloat(0.025f);
-                                    Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, vel, ModContent.ProjectileType<SpiritHand>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, ai0, ai1);
-                                }
-                            }
-                        }
-
-                        if (NPC.ai[1] % 30 == 0 && FargoSoulsUtil.HostCheck)
-                        {
-                            int crossbones = ModeHandler.MasochistMode ? 3 : 2;
-                            for (int i = 0; i < crossbones; i++)
-                            {
-                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.position.X + Main.rand.Next(NPC.width), NPC.position.Y + Main.rand.Next(NPC.height),
-                                    Main.rand.NextFloat(-1f, 1f), Main.rand.NextFloat(-8f, 0f), ModContent.ProjectileType<SpiritCrossBone>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
-                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.position.X + Main.rand.Next(NPC.width), NPC.position.Y + Main.rand.Next(NPC.height),
-                                    Main.rand.NextFloat(-1f, 1f), Main.rand.NextFloat(8f, 0f), ModContent.ProjectileType<SpiritCrossBoneReverse>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
-                            }
-                        }
-
-                        if (++NPC.ai[1] > 360)
-                        {
-                            NPC.TargetClosest();
-                            NPC.ai[0]++;
-                            NPC.ai[1] = 0;
-                            NPC.ai[2] = 0;
-                            NPC.ai[3] = 0;
-                            NPC.netUpdate = true;
-                        }
                     }
-                    break;
 
-                case 9: //skip this number, get back to usual behaviour
-                    NPC.ai[0]++;
-                    break;
-
-                default:
-                    NPC.ai[0] = 0;
-                    goto case 0;
-            }
-
-            if (NPC.localAI[2] != 0 && ModeHandler.EternityMode) //aura
-            {
-                float range = NPC.Distance(player.Center);
-                if (range > auraDistance && range < 3000)
-                {
-                    if (++NPC.localAI[2] > 60)
+                    if (++NPC.ai[2] > 70) //hands
                     {
-                        NPC.localAI[2] = 1;
-                        NPC.netUpdate = true;
+                        NPC.ai[2] = 0;
 
-                        if (FargoSoulsUtil.HostCheck) //spawn super hand
+                        if (FargoSoulsUtil.HostCheck)
                         {
-
-                            int n2 = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 4f, NPC.whoAmI, 1f, 1f, NPC.target);
-                            if (n2 != Main.maxNPCs)
+                            for (int i = 0; i < 4; i++)
                             {
-                                Main.npc[n2].velocity.X = Main.rand.NextFloat(-24f, 24f);
-                                Main.npc[n2].velocity.Y = Main.rand.NextFloat(-24f, 24f);
-                                if (Main.netMode == NetmodeID.Server)
-                                    NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n2);
+                                Vector2 vel = NPC.SafeDirectionTo(player.Center).RotatedBy(Math.PI / 6 * (Main.rand.NextDouble() - 0.5));
+                                float ai0 = Main.rand.NextFloat(1.04f, 1.06f);
+                                float ai1 = Main.rand.NextFloat(0.025f);
+                                Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, vel, ModContent.ProjectileType<SpiritHand>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer, ai0, ai1);
                             }
+                        }
+                    }
+
+                    if (NPC.ai[1] % 30 == 0 && FargoSoulsUtil.HostCheck)
+                    {
+                        int crossbones = ModeHandler.MasochistMode ? 3 : 2;
+                        for (int i = 0; i < crossbones; i++)
+                        {
+                            Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.position.X + Main.rand.Next(NPC.width), NPC.position.Y + Main.rand.Next(NPC.height),
+                                Main.rand.NextFloat(-1f, 1f), Main.rand.NextFloat(-8f, 0f), ModContent.ProjectileType<SpiritCrossBone>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
+                            Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.position.X + Main.rand.Next(NPC.width), NPC.position.Y + Main.rand.Next(NPC.height),
+                                Main.rand.NextFloat(-1f, 1f), Main.rand.NextFloat(8f, 0f), ModContent.ProjectileType<SpiritCrossBoneReverse>(), FargoSoulsUtil.ScaledProjectileDamage(NPC.defDamage), 0f, Main.myPlayer);
+                        }
+                    }
+
+                    if (++NPC.ai[1] > 360)
+                    {
+                        NPC.TargetClosest();
+                        NPC.ai[0]++;
+                        NPC.ai[1] = 0;
+                        NPC.ai[2] = 0;
+                        NPC.ai[3] = 0;
+                        NPC.netUpdate = true;
+                    }
+                }
+                break;
+
+            case 9: //skip this number, get back to usual behaviour
+                NPC.ai[0]++;
+                break;
+
+            default:
+                NPC.ai[0] = 0;
+                goto case 0;
+        }
+
+        if (NPC.localAI[2] != 0 && ModeHandler.EternityMode) //aura
+        {
+            float range = NPC.Distance(player.Center);
+            if (range > auraDistance && range < 3000)
+            {
+                if (++NPC.localAI[2] > 60)
+                {
+                    NPC.localAI[2] = 1;
+                    NPC.netUpdate = true;
+
+                    if (FargoSoulsUtil.HostCheck) //spawn super hand
+                    {
+
+                        int n2 = NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<SpiritChampionHand>(), NPC.whoAmI, 4f, NPC.whoAmI, 1f, 1f, NPC.target);
+                        if (n2 != Main.maxNPCs)
+                        {
+                            Main.npc[n2].velocity.X = Main.rand.NextFloat(-24f, 24f);
+                            Main.npc[n2].velocity.Y = Main.rand.NextFloat(-24f, 24f);
+                            if (Main.netMode == NetmodeID.Server)
+                                NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, n2);
                         }
                     }
                 }
             }
         }
+    }
 
-        private void Movement(Vector2 targetPos, float speedModifier, float cap = 12f)
+    private void Movement(Vector2 targetPos, float speedModifier, float cap = 12f)
+    {
+        if (NPC.Center.X < targetPos.X)
         {
-            if (NPC.Center.X < targetPos.X)
-            {
-                NPC.velocity.X += speedModifier;
-                if (NPC.velocity.X < 0)
-                    NPC.velocity.X += speedModifier * 2;
-            }
+            NPC.velocity.X += speedModifier;
+            if (NPC.velocity.X < 0)
+                NPC.velocity.X += speedModifier * 2;
+        }
+        else
+        {
+            NPC.velocity.X -= speedModifier;
+            if (NPC.velocity.X > 0)
+                NPC.velocity.X -= speedModifier * 2;
+        }
+        if (NPC.Center.Y < targetPos.Y)
+        {
+            NPC.velocity.Y += speedModifier;
+            if (NPC.velocity.Y < 0)
+                NPC.velocity.Y += speedModifier * 2;
+        }
+        else
+        {
+            NPC.velocity.Y -= speedModifier;
+            if (NPC.velocity.Y > 0)
+                NPC.velocity.Y -= speedModifier * 2;
+        }
+        if (Math.Abs(NPC.velocity.X) > cap)
+            NPC.velocity.X = cap * Math.Sign(NPC.velocity.X);
+        if (Math.Abs(NPC.velocity.Y) > cap)
+            NPC.velocity.Y = cap * Math.Sign(NPC.velocity.Y);
+    }
+
+    public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
+    {
+        if (ModeHandler.EternityMode)
+        {
+            target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 300);
+        }
+    }
+
+    public override void BossLoot(ref int potionType)
+    {
+        potionType = ItemID.SuperHealingPotion;
+    }
+
+    public override void FindFrame(int frameHeight)
+    {
+        NPC.frame.Y = (int)NPC.ai[0] switch
+        {
+            //eyes closed
+            -4 or 0 or 2 or 4 or 6 or 8 => frameHeight,
+            //eyes open
+            _ => 0,
+        };
+        if (NPC.localAI[3] == 0)
+        {
+            if (NPC.ai[2] == 1 && NPC.ai[1] > 180)
+                NPC.frame.Y = 0;
             else
-            {
-                NPC.velocity.X -= speedModifier;
-                if (NPC.velocity.X > 0)
-                    NPC.velocity.X -= speedModifier * 2;
-            }
-            if (NPC.Center.Y < targetPos.Y)
-            {
-                NPC.velocity.Y += speedModifier;
-                if (NPC.velocity.Y < 0)
-                    NPC.velocity.Y += speedModifier * 2;
-            }
-            else
-            {
-                NPC.velocity.Y -= speedModifier;
-                if (NPC.velocity.Y > 0)
-                    NPC.velocity.Y -= speedModifier * 2;
-            }
-            if (Math.Abs(NPC.velocity.X) > cap)
-                NPC.velocity.X = cap * Math.Sign(NPC.velocity.X);
-            if (Math.Abs(NPC.velocity.Y) > cap)
-                NPC.velocity.Y = cap * Math.Sign(NPC.velocity.Y);
+                NPC.frame.Y = frameHeight;
         }
+    }
 
-        public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
+    public override void HitEffect(NPC.HitInfo hit)
+    {
+        if (NPC.life <= 0)
         {
-            if (ModeHandler.EternityMode)
+            for (int i = 1; i <= 5; i++)
             {
-                target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 300);
+                Vector2 pos = NPC.position + new Vector2(Main.rand.NextFloat(NPC.width), Main.rand.NextFloat(NPC.height));
+                if (!Main.dedServ)
+                    Gore.NewGore(NPC.GetSource_FromThis(), pos, NPC.velocity, ModContent.Find<ModGore>(Mod.Name, $"SpiritGore{i}").Type, NPC.scale);
             }
         }
+    }
 
-        public override void BossLoot(ref int potionType)
+    public override void OnKill()
+    {
+        NPC.SetEventFlagCleared(ref WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.SpiritChampion], -1);
+    }
+
+    public override void ModifyNPCLoot(NPCLoot npcLoot)
+    {
+        npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<SpiritMask>(), 7));
+
+        npcLoot.Add(new ChampionEnchDropRule(BaseForce.EnchantsIn<SpiritForce>()));
+
+        npcLoot.Add(ItemDropRule.MasterModeCommonDrop(ModContent.ItemType<SpiritChampionRelic>()));
+        npcLoot.Add(ItemDropRule.MasterModeDropOnAllPlayers(ModContent.ItemType<AccursedRags>(), 4));
+    }
+
+    private static WrapperShaderData<ShaderEffect.Auras.SpiritAuraShader.Parameters> SpiritAuraShader;
+    public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+    {
+        Texture2D texture2D13 = TextureAssets.Npc[NPC.type].Value;
+        Rectangle rectangle = NPC.frame;
+        Vector2 origin2 = rectangle.Size() / 2f;
+
+        Color color26 = drawColor;
+        color26 = NPC.GetAlpha(color26);
+
+        SpriteEffects effects = NPC.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+
+        for (int i = 0; i < NPCID.Sets.TrailCacheLength[NPC.type]; i++)
         {
-            potionType = ItemID.SuperHealingPotion;
+            Color color27 = color26 * 0.5f;
+            color27 *= (float)(NPCID.Sets.TrailCacheLength[NPC.type] - i) / NPCID.Sets.TrailCacheLength[NPC.type];
+            Vector2 value4 = NPC.oldPos[i];
+            float num165 = NPC.rotation;
+            Main.EntitySpriteDraw(texture2D13, value4 + NPC.Size / 2f - screenPos + new Vector2(0, NPC.gfxOffY), new Rectangle?(rectangle), color27, num165, origin2, NPC.scale, effects, 0);
         }
 
-        public override void FindFrame(int frameHeight)
+        Main.EntitySpriteDraw(texture2D13, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Rectangle?(rectangle), NPC.GetAlpha(drawColor), NPC.rotation, origin2, NPC.scale, effects, 0);
+
+        if (NPC.localAI[2] != 0 && ModeHandler.EternityMode) //aura
         {
-            NPC.frame.Y = (int)NPC.ai[0] switch
-            {
-                //eyes closed
-                -4 or 0 or 2 or 4 or 6 or 8 => frameHeight,
-                //eyes open
-                _ => 0,
-            };
-            if (NPC.localAI[3] == 0)
-            {
-                if (NPC.ai[2] == 1 && NPC.ai[1] > 180)
-                    NPC.frame.Y = 0;
-                else
-                    NPC.frame.Y = frameHeight;
-            }
+            Color outerColor = Color.LightYellow;
+            outerColor.A = 0;
+
+            Color darkColor = outerColor;
+            Color mediumColor = Color.Lerp(outerColor, Color.White, 0.75f);
+            Color lightColor2 = Color.Lerp(outerColor, Color.White, 0.5f);
+
+            Vector2 auraPos = NPC.Center;
+            float radius = auraDistance;
+            var target = Main.LocalPlayer;
+            var blackTile = TextureAssets.MagicPixel;
+            var diagonalNoise = FargoTexture.Noise.SandyNoise.Asset;
+            if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
+                return false;
+            var maxOpacity = NPC.Opacity;
+
+            SpiritAuraShader ??= ShaderEffect.Auras.SpiritAuraShader.CreateAutoloadPass();
+
+            SpiritAuraShader.Parameters.colorMult = 7.35f;
+            SpiritAuraShader.Parameters.time = Main.GlobalTimeWrappedHourly;
+            SpiritAuraShader.Parameters.radius = radius;
+            SpiritAuraShader.Parameters.anchorPoint = auraPos;
+            SpiritAuraShader.Parameters.screenPosition = Main.screenPosition;
+            SpiritAuraShader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+            SpiritAuraShader.Parameters.playerPosition = target.Center;
+            SpiritAuraShader.Parameters.maxOpacity = maxOpacity;
+
+            spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
+
+            spriteBatch.End();
+            spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, SpiritAuraShader.Shader, Main.GameViewMatrix.TransformationMatrix);
+
+            SpiritAuraShader.Apply();
+            Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
+            spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
+            spriteBatch.End();
+            spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
         }
 
-        public override void HitEffect(NPC.HitInfo hit)
-        {
-            if (NPC.life <= 0)
-            {
-                for (int i = 1; i <= 5; i++)
-                {
-                    Vector2 pos = NPC.position + new Vector2(Main.rand.NextFloat(NPC.width), Main.rand.NextFloat(NPC.height));
-                    if (!Main.dedServ)
-                        Gore.NewGore(NPC.GetSource_FromThis(), pos, NPC.velocity, ModContent.Find<ModGore>(Mod.Name, $"SpiritGore{i}").Type, NPC.scale);
-                }
-            }
-        }
-
-        public override void OnKill()
-        {
-            NPC.SetEventFlagCleared(ref WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.SpiritChampion], -1);
-        }
-
-        public override void ModifyNPCLoot(NPCLoot npcLoot)
-        {
-            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<SpiritMask>(), 7));
-
-            npcLoot.Add(new ChampionEnchDropRule(BaseForce.EnchantsIn<SpiritForce>()));
-
-            npcLoot.Add(ItemDropRule.MasterModeCommonDrop(ModContent.ItemType<SpiritChampionRelic>()));
-            npcLoot.Add(ItemDropRule.MasterModeDropOnAllPlayers(ModContent.ItemType<AccursedRags>(), 4));
-        }
-
-        private static WrapperShaderData<ShaderEffect.Auras.SpiritAuraShader.Parameters> SpiritAuraShader;
-        public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-        {
-            Texture2D texture2D13 = TextureAssets.Npc[NPC.type].Value;
-            Rectangle rectangle = NPC.frame;
-            Vector2 origin2 = rectangle.Size() / 2f;
-
-            Color color26 = drawColor;
-            color26 = NPC.GetAlpha(color26);
-
-            SpriteEffects effects = NPC.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-
-            for (int i = 0; i < NPCID.Sets.TrailCacheLength[NPC.type]; i++)
-            {
-                Color color27 = color26 * 0.5f;
-                color27 *= (float)(NPCID.Sets.TrailCacheLength[NPC.type] - i) / NPCID.Sets.TrailCacheLength[NPC.type];
-                Vector2 value4 = NPC.oldPos[i];
-                float num165 = NPC.rotation;
-                Main.EntitySpriteDraw(texture2D13, value4 + NPC.Size / 2f - screenPos + new Vector2(0, NPC.gfxOffY), new Rectangle?(rectangle), color27, num165, origin2, NPC.scale, effects, 0);
-            }
-
-            Main.EntitySpriteDraw(texture2D13, NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY), new Rectangle?(rectangle), NPC.GetAlpha(drawColor), NPC.rotation, origin2, NPC.scale, effects, 0);
-
-            if (NPC.localAI[2] != 0 && ModeHandler.EternityMode) //aura
-            {
-                Color outerColor = Color.LightYellow;
-                outerColor.A = 0;
-
-                Color darkColor = outerColor;
-                Color mediumColor = Color.Lerp(outerColor, Color.White, 0.75f);
-                Color lightColor2 = Color.Lerp(outerColor, Color.White, 0.5f);
-
-                Vector2 auraPos = NPC.Center;
-                float radius = auraDistance;
-                var target = Main.LocalPlayer;
-                var blackTile = TextureAssets.MagicPixel;
-                var diagonalNoise = FargoTexture.Noise.SandyNoise.Asset;
-                if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
-                    return false;
-                var maxOpacity = NPC.Opacity;
-
-                SpiritAuraShader ??= ShaderEffect.Auras.SpiritAuraShader.CreateAutoloadPass();
-
-                SpiritAuraShader.Parameters.colorMult = 7.35f;
-                SpiritAuraShader.Parameters.time = Main.GlobalTimeWrappedHourly;
-                SpiritAuraShader.Parameters.radius = radius;
-                SpiritAuraShader.Parameters.anchorPoint = auraPos;
-                SpiritAuraShader.Parameters.screenPosition = Main.screenPosition;
-                SpiritAuraShader.Parameters.screenSize = Main.ScreenSize.ToVector2();
-                SpiritAuraShader.Parameters.playerPosition = target.Center;
-                SpiritAuraShader.Parameters.maxOpacity = maxOpacity;
-
-                spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
-
-                spriteBatch.End();
-                spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, SpiritAuraShader.Shader, Main.GameViewMatrix.TransformationMatrix);
-
-                SpiritAuraShader.Apply();
-                Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
-                spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
-                spriteBatch.End();
-                spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
-            }
-
-            return false;
-        }
+        return false;
     }
 }

@@ -6,22 +6,21 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Pets
+namespace FargowiltasSouls.Content.Items.Pets;
+
+public class EnerGear : PetItem
 {
-    public class EnerGear : PetItem
+    public override string Texture => FargoTexture.Content.Items.Pets.EnerGear.KEY;
+
+    public override int DefaultsTo => ItemID.QueenBeePetItem;
+    public override int ProjectileType => ModContent.ProjectileType<BiteSizeBaron>();
+    public override int BuffType => ModContent.BuffType<BiteSizeBaronBuff>();
+
+    public override void SetStaticDefaults()
     {
-        public override string Texture => FargoTexture.Content.Items.Pets.EnerGear.KEY;
-
-        public override int DefaultsTo => ItemID.QueenBeePetItem;
-        public override int ProjectileType => ModContent.ProjectileType<BiteSizeBaron>();
-        public override int BuffType => ModContent.BuffType<BiteSizeBaronBuff>();
-
-        public override void SetStaticDefaults()
-        {
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 11));
-            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
-        }
-
-        public override Color? GetAlpha(Color lightColor) => Color.White;
+        Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 11));
+        ItemID.Sets.AnimatesAsSoul[Item.type] = true;
     }
+
+    public override Color? GetAlpha(Color lightColor) => Color.White;
 }

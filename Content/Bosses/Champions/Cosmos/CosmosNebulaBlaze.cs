@@ -8,161 +8,160 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
+namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos;
+
+public class CosmosNebulaBlaze : ModProjectile
 {
-    public class CosmosNebulaBlaze : ModProjectile
+    public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.MoonLord.MoonLordNebulaBlaze.KEY;
+
+    public override void SetStaticDefaults()
     {
-        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.MoonLord.MoonLordNebulaBlaze.KEY;
+        Main.projFrames[Projectile.type] = 4;
+        ProjectileID.Sets.TrailCacheLength[Projectile.type] = 12;
+        ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+    }
 
-        public override void SetStaticDefaults()
+    public override void SetDefaults()
+    {
+        Projectile.width = 30;
+        Projectile.height = 30;
+        Projectile.aiStyle = -1;
+        Projectile.timeLeft = 120 * 3;
+        Projectile.hostile = true;
+        Projectile.tileCollide = false;
+
+        Projectile.extraUpdates = 2;
+        CooldownSlot = ImmunityCooldownID.Bosses;
+
+        if (ModeHandler.MasochistMode)
+            Projectile.FargoSouls().GrazeCheck = Projectile => false;
+    }
+
+    public override void AI() //vanilla code echprimebegone
+    {
+        if (++Projectile.localAI[1] < 45 * 3
+            && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<CosmosChampion>())
+            && Main.npc[EModeGlobalNPC.championBoss].HasValidTarget) //home
         {
-            Main.projFrames[Projectile.type] = 4;
-            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 12;
-            ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+            float rotation = Projectile.velocity.ToRotation();
+            Vector2 vel = Main.player[Main.npc[EModeGlobalNPC.championBoss].target].Center - Projectile.Center;
+            float targetAngle = vel.ToRotation();
+            Projectile.velocity = new Vector2(Projectile.velocity.Length(), 0f).RotatedBy(rotation.AngleLerp(targetAngle, Projectile.ai[0]));
         }
 
-        public override void SetDefaults()
+        float num1 = 5f;
+        //float num2 = 250f;
+        //float num3 = 6f;
+        Vector2 vector2_1 = new(10f, 12.5f);
+        float num4 = 1.2f;
+        Vector3 rgb = new(0.7f, 0.1f, 0.5f);
+        int num5 = 4 * Projectile.MaxUpdates;
+        int Type1 = Utils.SelectRandom(Main.rand, new int[5] { 242, 73, 72, 71, byte.MaxValue });
+        int Type2 = byte.MaxValue;
+        if (Projectile.ai[1] == 0.0)
         {
-            Projectile.width = 30;
-            Projectile.height = 30;
-            Projectile.aiStyle = -1;
-            Projectile.timeLeft = 120 * 3;
-            Projectile.hostile = true;
-            Projectile.tileCollide = false;
-
-            Projectile.extraUpdates = 2;
-            CooldownSlot = ImmunityCooldownID.Bosses;
-
-            if (ModeHandler.MasochistMode)
-                Projectile.FargoSouls().GrazeCheck = Projectile => false;
+            Projectile.ai[1] = 1f;
+            Projectile.localAI[0] = -Main.rand.Next(48);
+            SoundEngine.PlaySound(SoundID.Item34 with { Volume = 0.5f, Pitch = 1f, MaxInstances = 10}, Projectile.position);
         }
-
-        public override void AI() //vanilla code echprimebegone
+        if (Projectile.ai[1] >= 1.0 && Projectile.ai[1] < (double)num1)
         {
-            if (++Projectile.localAI[1] < 45 * 3
-                && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<CosmosChampion>())
-                && Main.npc[EModeGlobalNPC.championBoss].HasValidTarget) //home
-            {
-                float rotation = Projectile.velocity.ToRotation();
-                Vector2 vel = Main.player[Main.npc[EModeGlobalNPC.championBoss].target].Center - Projectile.Center;
-                float targetAngle = vel.ToRotation();
-                Projectile.velocity = new Vector2(Projectile.velocity.Length(), 0f).RotatedBy(rotation.AngleLerp(targetAngle, Projectile.ai[0]));
-            }
-
-            float num1 = 5f;
-            //float num2 = 250f;
-            //float num3 = 6f;
-            Vector2 vector2_1 = new(10f, 12.5f);
-            float num4 = 1.2f;
-            Vector3 rgb = new(0.7f, 0.1f, 0.5f);
-            int num5 = 4 * Projectile.MaxUpdates;
-            int Type1 = Utils.SelectRandom(Main.rand, new int[5] { 242, 73, 72, 71, byte.MaxValue });
-            int Type2 = byte.MaxValue;
-            if (Projectile.ai[1] == 0.0)
-            {
+            ++Projectile.ai[1];
+            if (Projectile.ai[1] == (double)num1)
                 Projectile.ai[1] = 1f;
-                Projectile.localAI[0] = -Main.rand.Next(48);
-                SoundEngine.PlaySound(SoundID.Item34 with { Volume = 0.5f, Pitch = 1f, MaxInstances = 10}, Projectile.position);
-            }
-            if (Projectile.ai[1] >= 1.0 && Projectile.ai[1] < (double)num1)
+        }
+        Projectile.alpha = Projectile.alpha - 40;
+        if (Projectile.alpha < 0)
+            Projectile.alpha = 0;
+        Projectile.spriteDirection = Projectile.direction;
+        Projectile.frameCounter = Projectile.frameCounter + 1;
+        if (Projectile.frameCounter >= num5)
+        {
+            Projectile.frame = Projectile.frame + 1;
+            Projectile.frameCounter = 0;
+            if (Projectile.frame >= 4)
+                Projectile.frame = 0;
+        }
+        //Lighting.AddLight(Projectile.Center, rgb);
+        Projectile.rotation = Projectile.velocity.ToRotation();
+        ++Projectile.localAI[0];
+        if (Projectile.localAI[0] == 48.0)
+            Projectile.localAI[0] = 0.0f;
+        else if (Projectile.alpha == 0 && Projectile.timeLeft % 2 == 0)
+        {
+            for (int index1 = 0; index1 < 2; ++index1)
             {
-                ++Projectile.ai[1];
-                if (Projectile.ai[1] == (double)num1)
-                    Projectile.ai[1] = 1f;
-            }
-            Projectile.alpha = Projectile.alpha - 40;
-            if (Projectile.alpha < 0)
-                Projectile.alpha = 0;
-            Projectile.spriteDirection = Projectile.direction;
-            Projectile.frameCounter = Projectile.frameCounter + 1;
-            if (Projectile.frameCounter >= num5)
-            {
-                Projectile.frame = Projectile.frame + 1;
-                Projectile.frameCounter = 0;
-                if (Projectile.frame >= 4)
-                    Projectile.frame = 0;
-            }
-            //Lighting.AddLight(Projectile.Center, rgb);
-            Projectile.rotation = Projectile.velocity.ToRotation();
-            ++Projectile.localAI[0];
-            if (Projectile.localAI[0] == 48.0)
-                Projectile.localAI[0] = 0.0f;
-            else if (Projectile.alpha == 0 && Projectile.timeLeft % 2 == 0)
-            {
-                for (int index1 = 0; index1 < 2; ++index1)
-                {
-                    Vector2 vector2_3 = -Vector2.UnitY.RotatedBy(Projectile.localAI[0] * 0.130899697542191 + index1 * 3.14159274101257, new Vector2()) * vector2_1 - Projectile.rotation.ToRotationVector2() * 10f;
-                    int index2 = Dust.NewDust(Projectile.Center, 0, 0, Type2, 0.0f, 0.0f, 160, new Color(), 1f);
-                    Main.dust[index2].scale = num4;
-                    Main.dust[index2].noGravity = true;
-                    Main.dust[index2].position = Projectile.Center + vector2_3 + Projectile.velocity * 2f;
-                    Main.dust[index2].velocity = Vector2.Normalize(Projectile.Center + Projectile.velocity * 2f * 8f - Main.dust[index2].position) * 2f + Projectile.velocity * 2f;
-                }
-            }
-            if (Main.rand.NextBool(12))
-            {
-                Vector2 vector2_2 = -Vector2.UnitX.RotatedByRandom(0.785398185253143).RotatedBy((double)Projectile.velocity.ToRotation(), new Vector2());
-                int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, Type1, 0.0f, 0.0f, 0, new Color(), 1.2f);
-                Main.dust[index2].velocity *= 0.3f;
-                Main.dust[index2].velocity *= Projectile.MaxUpdates / 3;
+                Vector2 vector2_3 = -Vector2.UnitY.RotatedBy(Projectile.localAI[0] * 0.130899697542191 + index1 * 3.14159274101257, new Vector2()) * vector2_1 - Projectile.rotation.ToRotationVector2() * 10f;
+                int index2 = Dust.NewDust(Projectile.Center, 0, 0, Type2, 0.0f, 0.0f, 160, new Color(), 1f);
+                Main.dust[index2].scale = num4;
                 Main.dust[index2].noGravity = true;
-                Main.dust[index2].position = Projectile.Center + vector2_2 * Projectile.width / 2f;
-                if (Main.rand.NextBool())
-                    Main.dust[index2].fadeIn = 1.4f;
+                Main.dust[index2].position = Projectile.Center + vector2_3 + Projectile.velocity * 2f;
+                Main.dust[index2].velocity = Vector2.Normalize(Projectile.Center + Projectile.velocity * 2f * 8f - Main.dust[index2].position) * 2f + Projectile.velocity * 2f;
             }
         }
-
-        public override void OnKill(int timeLeft)
+        if (Main.rand.NextBool(12))
         {
+            Vector2 vector2_2 = -Vector2.UnitX.RotatedByRandom(0.785398185253143).RotatedBy((double)Projectile.velocity.ToRotation(), new Vector2());
+            int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, Type1, 0.0f, 0.0f, 0, new Color(), 1.2f);
+            Main.dust[index2].velocity *= 0.3f;
+            Main.dust[index2].velocity *= Projectile.MaxUpdates / 3;
+            Main.dust[index2].noGravity = true;
+            Main.dust[index2].position = Projectile.Center + vector2_2 * Projectile.width / 2f;
+            if (Main.rand.NextBool())
+                Main.dust[index2].fadeIn = 1.4f;
+        }
+    }
 
+    public override void OnKill(int timeLeft)
+    {
+
+    }
+
+    public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
+    {
+        if (NPC.AnyNPCs(ModContent.NPCType<CosmosChampion>()))
+        {
+            modifiers.ScalingArmorPenetration += 0.25f;
+        }
+    }
+    public override void OnHitPlayer(Player target, Player.HurtInfo info)
+    {
+        if (ModeHandler.EternityMode)
+        {
+            //target.AddBuff(ModContent.BuffType<BerserkedBuff>(), 300);
+            target.AddBuff(ModContent.BuffType<BoneFractureBuff>(), 300);
+        }
+    }
+
+    public override Color? GetAlpha(Color lightColor)
+    {
+        return Color.White * Projectile.Opacity;
+    }
+
+    public override bool PreDraw(ref Color lightColor)
+    {
+        Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
+        int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
+        int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
+        Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
+        Vector2 origin2 = rectangle.Size() / 2f;
+
+        Color color26 = lightColor;
+        color26 = Projectile.GetAlpha(color26);
+
+        SpriteEffects effects = Projectile.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+
+        for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i += 2)
+        {
+            Color color27 = Color.HotPink * Projectile.Opacity;
+            color27.A = 0;
+            color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
+            Vector2 value4 = Projectile.oldPos[i];
+            float num165 = Projectile.oldRot[i];
+            //Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
         }
 
-        public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
-        {
-            if (NPC.AnyNPCs(ModContent.NPCType<CosmosChampion>()))
-            {
-                modifiers.ScalingArmorPenetration += 0.25f;
-            }
-        }
-        public override void OnHitPlayer(Player target, Player.HurtInfo info)
-        {
-            if (ModeHandler.EternityMode)
-            {
-                //target.AddBuff(ModContent.BuffType<BerserkedBuff>(), 300);
-                target.AddBuff(ModContent.BuffType<BoneFractureBuff>(), 300);
-            }
-        }
-
-        public override Color? GetAlpha(Color lightColor)
-        {
-            return Color.White * Projectile.Opacity;
-        }
-
-        public override bool PreDraw(ref Color lightColor)
-        {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
-
-            Color color26 = lightColor;
-            color26 = Projectile.GetAlpha(color26);
-
-            SpriteEffects effects = Projectile.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-
-            for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i += 2)
-            {
-                Color color27 = Color.HotPink * Projectile.Opacity;
-                color27.A = 0;
-                color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
-                Vector2 value4 = Projectile.oldPos[i];
-                float num165 = Projectile.oldRot[i];
-                //Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
-            }
-
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
-            return false;
-        }
+        Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
+        return false;
     }
 }

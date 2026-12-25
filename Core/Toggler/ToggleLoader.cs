@@ -2,39 +2,38 @@
 using System;
 using System.Collections.Generic;
 
-namespace FargowiltasSouls.Core.Toggler
+namespace FargowiltasSouls.Core.Toggler;
+
+public static class ToggleLoader
 {
-    public static class ToggleLoader
+    public static Dictionary<AccessoryEffect, Toggle> LoadedToggles
     {
-        public static Dictionary<AccessoryEffect, Toggle> LoadedToggles
-        {
-            get;
-            set;
-        }
-        public static HashSet<Header> LoadedHeaders
-        {
-            get;
-            set;
-        }
+        get;
+        set;
+    }
+    public static HashSet<Header> LoadedHeaders
+    {
+        get;
+        set;
+    }
 
-        public static void Unload()
-        {
-            LoadedToggles?.Clear();
-            LoadedHeaders?.Clear();
-        }
+    public static void Unload()
+    {
+        LoadedToggles?.Clear();
+        LoadedHeaders?.Clear();
+    }
 
-        public static void RegisterToggle(Toggle toggle)
-        {
-            LoadedToggles ??= [];
-            if (LoadedToggles.ContainsKey(toggle.Effect)) throw new Exception("Toggle of effect " + toggle.Effect.Name + " is already registered");
+    public static void RegisterToggle(Toggle toggle)
+    {
+        LoadedToggles ??= [];
+        if (LoadedToggles.ContainsKey(toggle.Effect)) throw new Exception("Toggle of effect " + toggle.Effect.Name + " is already registered");
 
-            LoadedToggles.Add(toggle.Effect, toggle);
+        LoadedToggles.Add(toggle.Effect, toggle);
 
-        }
-        public static void RegisterHeader(Header header)
-        {
-            LoadedHeaders ??= [];
-            LoadedHeaders.Add(header);
-        }
+    }
+    public static void RegisterHeader(Header header)
+    {
+        LoadedHeaders ??= [];
+        LoadedHeaders.Add(header);
     }
 }

@@ -4,14 +4,13 @@ using FargowiltasSouls.Content.Projectiles.Pets;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Pets
-{
-    public class ChibiHat : PetItem
-    {
-        public override string Texture => FargoTexture.Content.Items.Pets.ChibiHat.KEY;
+namespace FargowiltasSouls.Content.Items.Pets;
 
-        public override int DefaultsTo => ItemID.QueenBeePetItem;
-        public override int ProjectileType => ModContent.ProjectileType<ChibiDevi>();
-        public override int BuffType => ModContent.BuffType<ChibiDeviBuff>();
-    }
+public class ChibiHat : PetItem
+{
+    public override string Texture => FargoTexture.Content.Items.Pets.ChibiHat.KEY;
+
+    public override int DefaultsTo => ItemID.QueenBeePetItem;
+    public override int ProjectileType => ModContent.ProjectileType<ChibiDevi>();
+    public override int BuffType => ModContent.BuffType<ChibiDeviBuff>();
 }

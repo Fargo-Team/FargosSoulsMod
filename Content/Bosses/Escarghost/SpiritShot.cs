@@ -7,115 +7,114 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Bosses.Escarghost
+namespace FargowiltasSouls.Content.Bosses.Escarghost;
+
+public class SpiritShot : ModProjectile
 {
-    public class SpiritShot : ModProjectile
+    public override string Texture => FargoSoulsUtil.EmptyTexture;
+
+    public override void SetStaticDefaults()
     {
-        public override string Texture => FargoSoulsUtil.EmptyTexture;
+        ProjectileID.Sets.TrailingMode[Type] = 1;
+        ProjectileID.Sets.TrailCacheLength[Type] = 20;
+    }
 
-        public override void SetStaticDefaults()
+    public override void SetDefaults()
+    {
+        Projectile.width = 16;
+        Projectile.height = 16;
+        Projectile.aiStyle = -1;
+        Projectile.hostile = true;
+        Projectile.tileCollide = false;
+        Projectile.ignoreWater = true;
+        Projectile.timeLeft = 600;
+        Projectile.coldDamage = true;
+    }
+    public override void AI()
+    {
+        if (Projectile.localAI[0] == 0f)
         {
-            ProjectileID.Sets.TrailingMode[Type] = 1;
-            ProjectileID.Sets.TrailCacheLength[Type] = 20;
+            Projectile.localAI[0] = 1f;
+            SoundEngine.PlaySound(FargosSoundRegistry.DeviIceOrb, Projectile.Center);
         }
 
-        public override void SetDefaults()
+        //int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 135, Projectile.velocity.X * 0.2f, Projectile.velocity.Y * 0.2f, 100, new Color(), 2f);
+        //Main.dust[index2].noGravity = true;
+        //Main.dust[index2].velocity.X *= 0.3f;
+        //Main.dust[index2].velocity.Y *= 0.3f;
+
+        if (--Projectile.ai[1] > -60f && Projectile.ai[1] < 0f) //homing for 1sec, with delay
         {
-            Projectile.width = 16;
-            Projectile.height = 16;
-            Projectile.aiStyle = -1;
-            Projectile.hostile = true;
-            Projectile.tileCollide = false;
-            Projectile.ignoreWater = true;
-            Projectile.timeLeft = 600;
-            Projectile.coldDamage = true;
-        }
-        public override void AI()
-        {
-            if (Projectile.localAI[0] == 0f)
+            Player player = FargoSoulsUtil.PlayerExists(Projectile.ai[0]);
+            if (player != null && player.active && !player.dead)
             {
-                Projectile.localAI[0] = 1f;
-                SoundEngine.PlaySound(FargosSoundRegistry.DeviIceOrb, Projectile.Center);
+                Vector2 dist = player.Center - Projectile.Center;
+                dist.Normalize();
+                dist *= 12f;
+                Projectile.velocity.X = (Projectile.velocity.X * 40 + dist.X) / 41;
+                Projectile.velocity.Y = (Projectile.velocity.Y * 40 + dist.Y) / 41;
             }
-
-            //int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, 135, Projectile.velocity.X * 0.2f, Projectile.velocity.Y * 0.2f, 100, new Color(), 2f);
-            //Main.dust[index2].noGravity = true;
-            //Main.dust[index2].velocity.X *= 0.3f;
-            //Main.dust[index2].velocity.Y *= 0.3f;
-
-            if (--Projectile.ai[1] > -60f && Projectile.ai[1] < 0f) //homing for 1sec, with delay
+            else
             {
-                Player player = FargoSoulsUtil.PlayerExists(Projectile.ai[0]);
-                if (player != null && player.active && !player.dead)
-                {
-                    Vector2 dist = player.Center - Projectile.Center;
-                    dist.Normalize();
-                    dist *= 12f;
-                    Projectile.velocity.X = (Projectile.velocity.X * 40 + dist.X) / 41;
-                    Projectile.velocity.Y = (Projectile.velocity.Y * 40 + dist.Y) / 41;
-                }
-                else
-                {
-                    Projectile.ai[0] = -1f;
-                    Projectile.netUpdate = true;
-                }
-            }
-
-            Projectile.spriteDirection = Projectile.direction = Projectile.velocity.X > 0 ? 1 : -1;
-            Projectile.rotation += 0.3f * Projectile.direction;
-        }
-
-        public override void OnKill(int timeLeft)
-        {
-            SoundEngine.PlaySound(SoundID.Item10, Projectile.position);
-            for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Type]; i++)
-            {
-                Dust d = Dust.NewDustPerfect(Projectile.oldPos[i] + Projectile.Size / 2 + Projectile.velocity, DustID.HallowedTorch);
-                d.scale = MathHelper.Lerp(0.3f, 1.5f, (float)(ProjectileID.Sets.TrailCacheLength[Type] - i) / ProjectileID.Sets.TrailCacheLength[Type]);
-                d.noGravity = true;
-                if (i != 1)
-                    d.noLight = true;
+                Projectile.ai[0] = -1f;
+                Projectile.netUpdate = true;
             }
         }
 
-        public override Color? GetAlpha(Color lightColor)
+        Projectile.spriteDirection = Projectile.direction = Projectile.velocity.X > 0 ? 1 : -1;
+        Projectile.rotation += 0.3f * Projectile.direction;
+    }
+
+    public override void OnKill(int timeLeft)
+    {
+        SoundEngine.PlaySound(SoundID.Item10, Projectile.position);
+        for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Type]; i++)
         {
-            return new Color(200, 200, 200, 25);
+            Dust d = Dust.NewDustPerfect(Projectile.oldPos[i] + Projectile.Size / 2 + Projectile.velocity, DustID.HallowedTorch);
+            d.scale = MathHelper.Lerp(0.3f, 1.5f, (float)(ProjectileID.Sets.TrailCacheLength[Type] - i) / ProjectileID.Sets.TrailCacheLength[Type]);
+            d.noGravity = true;
+            if (i != 1)
+                d.noLight = true;
         }
+    }
 
-        public float WidthFunction(float completionRatio)
+    public override Color? GetAlpha(Color lightColor)
+    {
+        return new Color(200, 200, 200, 25);
+    }
+
+    public float WidthFunction(float completionRatio)
+    {
+        float baseWidth = Projectile.scale * Projectile.width * 1.3f;
+        float threshold = 0.1f;
+        if (completionRatio < threshold)
         {
-            float baseWidth = Projectile.scale * Projectile.width * 1.3f;
-            float threshold = 0.1f;
-            if (completionRatio < threshold)
-            {
 
-                return MathHelper.SmoothStep(3.5f, baseWidth, completionRatio / 0.1f);
-            }
-            completionRatio = (completionRatio - threshold) / (1 - threshold);
-            return MathHelper.SmoothStep(baseWidth, 0f, completionRatio);
+            return MathHelper.SmoothStep(3.5f, baseWidth, completionRatio / 0.1f);
         }
+        completionRatio = (completionRatio - threshold) / (1 - threshold);
+        return MathHelper.SmoothStep(baseWidth, 0f, completionRatio);
+    }
 
-        public static Color ColorFunction(float completionRatio)
-        {
-            return Color.Lerp(Color.HotPink, Color.Transparent, completionRatio) * 0.7f;
-        }
-        private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
-        public override bool PreDraw(ref Color lightColor)
-        {
-            Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
-            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+    public static Color ColorFunction(float completionRatio)
+    {
+        return Color.Lerp(Color.HotPink, Color.Transparent, completionRatio) * 0.7f;
+    }
+    private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
+    public override bool PreDraw(ref Color lightColor)
+    {
+        Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
+        Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
 
-            Shader.Apply();
+        Shader.Apply();
 
-            Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
-            Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
-            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
-            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+        Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+        Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+        Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
+        Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
 
-            FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 20);
+        FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 20);
 
-            return base.PreDraw(ref lightColor);
-        }
+        return base.PreDraw(ref lightColor);
     }
 }

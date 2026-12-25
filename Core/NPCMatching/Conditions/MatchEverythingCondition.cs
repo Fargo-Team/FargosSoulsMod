@@ -1,7 +1,6 @@
-﻿namespace FargowiltasSouls.Core.NPCMatching.Conditions
+﻿namespace FargowiltasSouls.Core.NPCMatching.Conditions;
+
+public class MatchEverythingCondition : INPCMatchCondition
 {
-    public class MatchEverythingCondition : INPCMatchCondition
-    {
-        public bool Satisfies(int type) => true;
-    }
+    public bool Satisfies(int type) => true;
 }

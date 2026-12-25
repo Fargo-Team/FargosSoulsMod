@@ -3,22 +3,21 @@ using FargowiltasSouls.Content.Items.Accessories.Eternity;
 using Terraria.Achievements;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Achievements.Obtainment
+namespace FargowiltasSouls.Content.Achievements.Obtainment;
+
+public class AeolusBootsAchievement : ModAchievement
 {
-    public class AeolusBootsAchievement : ModAchievement
+    public override string TextureName => FargoTexture.Content.Achievements.ObtainmentAchievements.KEY;
+
+    public override int Index => 3;
+
+    public override void SetStaticDefaults()
     {
-        public override string TextureName => FargoTexture.Content.Achievements.ObtainmentAchievements.KEY;
+        Achievement.SetCategory(Terraria.Achievements.AchievementCategory.Collector);
 
-        public override int Index => 3;
-
-        public override void SetStaticDefaults()
-        {
-            Achievement.SetCategory(Terraria.Achievements.AchievementCategory.Collector);
-
-            AddItemCraftCondition(ModContent.ItemType<AeolusBoots>());
-        }
-
-        public override Position GetDefaultPosition() => new After("GET_TERRASPARK_BOOTS");
-        public override Position GetAdvisorPosition() => new After("PHOTOSYNTHESIS");
+        AddItemCraftCondition(ModContent.ItemType<AeolusBoots>());
     }
+
+    public override Position GetDefaultPosition() => new After("GET_TERRASPARK_BOOTS");
+    public override Position GetAdvisorPosition() => new After("PHOTOSYNTHESIS");
 }

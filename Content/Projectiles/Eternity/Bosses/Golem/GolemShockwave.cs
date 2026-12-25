@@ -4,56 +4,55 @@ using System;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Bosses.Escarghost
+namespace FargowiltasSouls.Content.Bosses.Escarghost;
+
+public class GolemShockwave : ModProjectile
 {
-    public class GolemShockwave : ModProjectile
+    public override string Texture => FargoSoulsUtil.EmptyTexture;
+    public override void SetDefaults()
     {
-        public override string Texture => FargoSoulsUtil.EmptyTexture;
-        public override void SetDefaults()
+        Projectile.width = 100;
+        Projectile.height = 64;
+        Projectile.friendly = false;
+        Projectile.hostile = true;
+        Projectile.ignoreWater = false;
+        Projectile.tileCollide = false;
+        Projectile.penetrate = -1;
+        Projectile.timeLeft = 3;
+    }
+
+    public override void OnKill(int timeLeft)
+    {
+        for (int i = 0; i < 45; i++)
         {
-            Projectile.width = 100;
-            Projectile.height = 64;
-            Projectile.friendly = false;
-            Projectile.hostile = true;
-            Projectile.ignoreWater = false;
-            Projectile.tileCollide = false;
-            Projectile.penetrate = -1;
-            Projectile.timeLeft = 3;
+            Vector2 pos = Main.rand.NextVector2FromRectangle(Projectile.Hitbox);
+            Vector2 vel = Vector2.UnitY * -Main.rand.NextFloat(1, 4);
+            bool recolor = ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors;
+            Color c = recolor ? Color.Lerp(Color.Cyan, Color.LightSkyBlue, 0.5f) : Color.OrangeRed;
+            SmokeCloudParticle.EasySpawn(pos, vel, Main.rand.NextBool(5) ? c : Color.WhiteSmoke, 80, 0.3f, 1f);
         }
 
-        public override void OnKill(int timeLeft)
+        if (Projectile.ai[0] == 0)
         {
-            for (int i = 0; i < 45; i++)
+            for (int i = -1; i <= 1; i += 2)
             {
-                Vector2 pos = Main.rand.NextVector2FromRectangle(Projectile.Hitbox);
-                Vector2 vel = Vector2.UnitY * -Main.rand.NextFloat(1, 4);
-                bool recolor = ModeHandler.EternityMode && SoulConfig.Instance.BossRecolors;
-                Color c = recolor ? Color.Lerp(Color.Cyan, Color.LightSkyBlue, 0.5f) : Color.OrangeRed;
-                SmokeCloudParticle.EasySpawn(pos, vel, Main.rand.NextBool(5) ? c : Color.WhiteSmoke, 80, 0.3f, 1f);
-            }
-
-            if (Projectile.ai[0] == 0)
-            {
-                for (int i = -1; i <= 1; i += 2)
-                {
-                    int dif = Projectile.width;
-                    var pos2 = FargoSoulsUtil.FindGround(Projectile.Center + Vector2.UnitX * i * dif, true);
-                    pos2.Y -= 16;
-                    Projectile.NewProjectile(Projectile.InheritSource(Projectile), pos2, Vector2.Zero, ModContent.ProjectileType<GolemShockwave>(), Projectile.damage, 3f, Main.myPlayer, ai0: i);
-                }
-                
-            }
-            else if (Math.Abs(Projectile.ai[0]) < (ModeHandler.MasochistMode ? 16 : 2))
-            {
-                int i = Math.Sign(Projectile.ai[0]) + (int)Projectile.ai[0];
                 int dif = Projectile.width;
-                var pos2 = FargoSoulsUtil.FindGround(Projectile.Center + Vector2.UnitX * Math.Sign(Projectile.ai[0]) * dif, true);
+                var pos2 = FargoSoulsUtil.FindGround(Projectile.Center + Vector2.UnitX * i * dif, true);
                 pos2.Y -= 16;
-                if (!Collision.CanHitLine(Projectile.Center, 1, 1, pos2, 1, 1))
-                    return;
                 Projectile.NewProjectile(Projectile.InheritSource(Projectile), pos2, Vector2.Zero, ModContent.ProjectileType<GolemShockwave>(), Projectile.damage, 3f, Main.myPlayer, ai0: i);
             }
-            return;
+            
         }
+        else if (Math.Abs(Projectile.ai[0]) < (ModeHandler.MasochistMode ? 16 : 2))
+        {
+            int i = Math.Sign(Projectile.ai[0]) + (int)Projectile.ai[0];
+            int dif = Projectile.width;
+            var pos2 = FargoSoulsUtil.FindGround(Projectile.Center + Vector2.UnitX * Math.Sign(Projectile.ai[0]) * dif, true);
+            pos2.Y -= 16;
+            if (!Collision.CanHitLine(Projectile.Center, 1, 1, pos2, 1, 1))
+                return;
+            Projectile.NewProjectile(Projectile.InheritSource(Projectile), pos2, Vector2.Zero, ModContent.ProjectileType<GolemShockwave>(), Projectile.damage, 3f, Main.myPlayer, ai0: i);
+        }
+        return;
     }
 }

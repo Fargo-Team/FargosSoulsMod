@@ -3,19 +3,18 @@
 using Terraria;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Buffs.Souls
-{
-    public class DeerSinewBuff : ModBuff
-    {
-        public override string Texture => FargoTexture.Content.Buffs.Souls.DeerSinewBuff.KEY;
-        public override void SetStaticDefaults()
-        {
-            Main.debuff[Type] = true;
-            Main.buffNoSave[Type] = true;
-            Main.buffNoTimeDisplay[Type] = true;
+namespace FargowiltasSouls.Content.Buffs.Souls;
 
-            Terraria.ID.BuffID.Sets.NurseCannotRemoveDebuff[Type] = true;
-            FargoBuffSets.BuffDisplayBlacklist[Type] = true;
-        }
+public class DeerSinewBuff : ModBuff
+{
+    public override string Texture => FargoTexture.Content.Buffs.Souls.DeerSinewBuff.KEY;
+    public override void SetStaticDefaults()
+    {
+        Main.debuff[Type] = true;
+        Main.buffNoSave[Type] = true;
+        Main.buffNoTimeDisplay[Type] = true;
+
+        Terraria.ID.BuffID.Sets.NurseCannotRemoveDebuff[Type] = true;
+        FargoBuffSets.BuffDisplayBlacklist[Type] = true;
     }
 }

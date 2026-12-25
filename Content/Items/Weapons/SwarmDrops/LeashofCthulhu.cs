@@ -8,48 +8,47 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
+namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
+
+[LegacyName("MechanicalLeashOfCthulhu")]
+public class LeashofCthulhu : SoulsItem
 {
-    [LegacyName("MechanicalLeashOfCthulhu")]
-    public class LeashofCthulhu : SoulsItem
+    public override string Texture => FargoTexture.Content.Items.Weapons.SwarmDrops.LeashofCthulhu.KEY;
+    public override void SetStaticDefaults()
     {
-        public override string Texture => FargoTexture.Content.Items.Weapons.SwarmDrops.LeashofCthulhu.KEY;
-        public override void SetStaticDefaults()
-        {
-            ItemID.Sets.ToolTipDamageMultiplier[Type] = 2f;
-        }
+        ItemID.Sets.ToolTipDamageMultiplier[Type] = 2f;
+    }
 
-        public override void SetDefaults()
-        {
-            Item.damage = 250;
-            Item.width = 30;
-            Item.height = 10;
-            Item.value = Item.sellPrice(0, 20);
-            Item.rare = ModContent.RarityType<CosmosRarity>();
-            Item.noMelee = true;
-            Item.useStyle = ItemUseStyleID.Shoot;
-            Item.autoReuse = true;
-            Item.useAnimation = 16;
-            Item.useTime = 16;
-            Item.knockBack = 6f;
-            Item.noUseGraphic = true;
-            Item.shoot = ModContent.ProjectileType<LeashofCthulhuFlail>();
-            Item.shootSpeed = 50f;
-            Item.UseSound = null;
-            Item.DamageType = DamageClass.Melee;
-            Item.channel = true;
-        }
+    public override void SetDefaults()
+    {
+        Item.damage = 250;
+        Item.width = 30;
+        Item.height = 10;
+        Item.value = Item.sellPrice(0, 20);
+        Item.rare = ModContent.RarityType<CosmosRarity>();
+        Item.noMelee = true;
+        Item.useStyle = ItemUseStyleID.Shoot;
+        Item.autoReuse = true;
+        Item.useAnimation = 16;
+        Item.useTime = 16;
+        Item.knockBack = 6f;
+        Item.noUseGraphic = true;
+        Item.shoot = ModContent.ProjectileType<LeashofCthulhuFlail>();
+        Item.shootSpeed = 50f;
+        Item.UseSound = null;
+        Item.DamageType = DamageClass.Melee;
+        Item.channel = true;
+    }
 
-        public override void AddRecipes()
-        {
-            CreateRecipe()
-            .AddIngredient<Eyeleash>()
-            .AddIngredient<EnergizerEye>()
-            .AddIngredient(ItemID.LunarBar, 10)
+    public override void AddRecipes()
+    {
+        CreateRecipe()
+        .AddIngredient<Eyeleash>()
+        .AddIngredient<EnergizerEye>()
+        .AddIngredient(ItemID.LunarBar, 10)
 
-            .AddTile<LuminiteOmniforgeTile>()
+        .AddTile<LuminiteOmniforgeTile>()
 
-            .Register();
-        }
+        .Register();
     }
 }

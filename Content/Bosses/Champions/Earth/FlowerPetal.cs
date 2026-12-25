@@ -7,123 +7,122 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Bosses.Champions.Earth
+namespace FargowiltasSouls.Content.Bosses.Champions.Earth;
+
+public class FlowerPetal : ModProjectile
 {
-    public class FlowerPetal : ModProjectile
+    public override string Texture => "Terraria/Images/Projectile_221";
+
+    public override void SetStaticDefaults()
     {
-        public override string Texture => "Terraria/Images/Projectile_221";
+        Main.projFrames[Projectile.type] = 3;
+        ProjectileID.Sets.TrailCacheLength[Projectile.type] = 16;
+        ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+    }
 
-        public override void SetStaticDefaults()
+    public override void SetDefaults()
+    {
+        Projectile.width = 20;
+        Projectile.height = 20;
+        Projectile.aiStyle = -1;
+        Projectile.hostile = true;
+        Projectile.timeLeft = 105;
+        Projectile.tileCollide = false;
+        Projectile.ignoreWater = true;
+
+        Projectile.alpha = 255;
+        Projectile.hide = true;
+        CooldownSlot = ImmunityCooldownID.Bosses;
+    }
+
+    public override void AI()
+    {
+        if (Projectile.localAI[0] == 0f)
         {
-            Main.projFrames[Projectile.type] = 3;
-            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 16;
-            ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+            Projectile.localAI[0] = 1f;
+            Projectile.scale = Main.rand.NextFloat(1.5f, 2f);
+            Projectile.frame = Main.rand.Next(3);
+            Projectile.hide = false;
         }
 
-        public override void SetDefaults()
-        {
-            Projectile.width = 20;
-            Projectile.height = 20;
-            Projectile.aiStyle = -1;
-            Projectile.hostile = true;
-            Projectile.timeLeft = 105;
-            Projectile.tileCollide = false;
-            Projectile.ignoreWater = true;
+        Projectile.alpha -= 10;
+        if (Projectile.alpha < 0)
+            Projectile.alpha = 0;
 
-            Projectile.alpha = 255;
-            Projectile.hide = true;
-            CooldownSlot = ImmunityCooldownID.Bosses;
+        if (++Projectile.localAI[1] > 30 && Projectile.localAI[1] < 100)
+        {
+            Projectile.velocity *= 1.06f;
         }
 
-        public override void AI()
+        Projectile.rotation += Projectile.velocity.X * 0.01f;
+        Projectile.rotation += Projectile.velocity.X.NonZeroSign() * 0.17f;
+    }
+
+    public override void OnKill(int timeLeft)
+    {
+        if (Projectile.ai[0] == 0 && FargoSoulsUtil.HostCheck)
         {
-            if (Projectile.localAI[0] == 0f)
+            for (int i = -1; i <= 1; i++) //split
             {
-                Projectile.localAI[0] = 1f;
-                Projectile.scale = Main.rand.NextFloat(1.5f, 2f);
-                Projectile.frame = Main.rand.Next(3);
-                Projectile.hide = false;
-            }
-
-            Projectile.alpha -= 10;
-            if (Projectile.alpha < 0)
-                Projectile.alpha = 0;
-
-            if (++Projectile.localAI[1] > 30 && Projectile.localAI[1] < 100)
-            {
-                Projectile.velocity *= 1.06f;
-            }
-
-            Projectile.rotation += Projectile.velocity.X * 0.01f;
-            Projectile.rotation += Projectile.velocity.X.NonZeroSign() * 0.17f;
-        }
-
-        public override void OnKill(int timeLeft)
-        {
-            if (Projectile.ai[0] == 0 && FargoSoulsUtil.HostCheck)
-            {
-                for (int i = -1; i <= 1; i++) //split
-                {
-                    Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Projectile.velocity.RotatedBy(MathHelper.ToRadians(5) * i) / 2f,
-                        Projectile.type, Projectile.damage, 0f, Main.myPlayer, 1f);
-                }
+                Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Projectile.velocity.RotatedBy(MathHelper.ToRadians(5) * i) / 2f,
+                    Projectile.type, Projectile.damage, 0f, Main.myPlayer, 1f);
             }
         }
+    }
 
-        public override void OnHitPlayer(Player target, Player.HurtInfo info)
+    public override void OnHitPlayer(Player target, Player.HurtInfo info)
+    {
+        if (ModeHandler.EternityMode)
+            target.AddBuff(ModContent.BuffType<SmiteBuff>(), 600);
+    }
+
+    public override Color? GetAlpha(Color lightColor)
+    {
+        return Color.White * Projectile.Opacity;
+    }
+    private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
+    public override bool PreDraw(ref Color lightColor)
+    {
+        Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
+        Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+
+        Shader.Apply();
+
+        Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+        Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+        Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
+        Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+        FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 20);
+
+        Texture2D texture = Projectile.GetTexture();
+        Vector2 drawPos = Projectile.GetDrawPosition();
+        Rectangle frame = Projectile.GetDefaultFrame();
+        SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+
+
+        Main.spriteBatch.End();
+        Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
+        for (int j = 0; j < 12; j++)
         {
-            if (ModeHandler.EternityMode)
-                target.AddBuff(ModContent.BuffType<SmiteBuff>(), 600);
+            Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 2f * Projectile.scale;
+            Color glowColor = Color.HotPink * Projectile.Opacity;
+
+            Main.EntitySpriteDraw(texture, drawPos + afterimageOffset, frame, glowColor, Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
         }
+        Main.spriteBatch.ResetToDefault();
+        Main.EntitySpriteDraw(texture, drawPos, frame, Projectile.GetAlpha(lightColor), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
+        return false;
+    }
 
-        public override Color? GetAlpha(Color lightColor)
-        {
-            return Color.White * Projectile.Opacity;
-        }
-        private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
-        public override bool PreDraw(ref Color lightColor)
-        {
-            Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
-            Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+    public float WidthFunction(float completionRatio)
+    {
+        float baseWidth = Projectile.scale * Projectile.width * 0.9f;
+        return MathHelper.SmoothStep(baseWidth, 3.5f, completionRatio);
+    }
 
-            Shader.Apply();
-
-            Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
-            Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
-            Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
-            Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
-
-            FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 20);
-
-            Texture2D texture = Projectile.GetTexture();
-            Vector2 drawPos = Projectile.GetDrawPosition();
-            Rectangle frame = Projectile.GetDefaultFrame();
-            SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-
-
-            Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-            for (int j = 0; j < 12; j++)
-            {
-                Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 2f * Projectile.scale;
-                Color glowColor = Color.HotPink * Projectile.Opacity;
-
-                Main.EntitySpriteDraw(texture, drawPos + afterimageOffset, frame, glowColor, Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
-            }
-            Main.spriteBatch.ResetToDefault();
-            Main.EntitySpriteDraw(texture, drawPos, frame, Projectile.GetAlpha(lightColor), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
-            return false;
-        }
-
-        public float WidthFunction(float completionRatio)
-        {
-            float baseWidth = Projectile.scale * Projectile.width * 0.9f;
-            return MathHelper.SmoothStep(baseWidth, 3.5f, completionRatio);
-        }
-
-        public static Color ColorFunction(float completionRatio)
-        {
-            return Color.Lerp(Color.DeepPink, Color.Transparent, completionRatio) * 0.7f;
-        }
+    public static Color ColorFunction(float completionRatio)
+    {
+        return Color.Lerp(Color.DeepPink, Color.Transparent, completionRatio) * 0.7f;
     }
 }

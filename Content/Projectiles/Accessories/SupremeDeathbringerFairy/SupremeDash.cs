@@ -7,145 +7,144 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFairy
+namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFairy;
+
+public class SupremeDash : ModProjectile
 {
-    public class SupremeDash : ModProjectile
+    public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.Skeletron.SkeletronPunch.KEY;
+    public override void SetStaticDefaults()
     {
-        public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.Skeletron.SkeletronPunch.KEY;
-        public override void SetStaticDefaults()
+        ProjectileID.Sets.TrailCacheLength[Type] = 10;
+        ProjectileID.Sets.TrailingMode[Type] = 2;
+    }
+
+    public override void SetDefaults()
+    {
+        Projectile.width = Player.defaultHeight;
+        Projectile.height = Player.defaultHeight;
+        Projectile.aiStyle = -1;
+        Projectile.friendly = true;
+        Projectile.DamageType = DamageClass.Generic;
+        Projectile.ignoreWater = true;
+        Projectile.timeLeft = 15;
+        Projectile.FargoSouls().CanSplit = false;
+        Projectile.FargoSouls().TimeFreezeImmune = true;
+        Projectile.FargoSouls().DeletionImmuneRank = 2;
+    }
+
+    public override void AI()
+    {
+        Player player = Main.player[Projectile.owner];
+        if (!player.active || player.dead)
         {
-            ProjectileID.Sets.TrailCacheLength[Type] = 10;
-            ProjectileID.Sets.TrailingMode[Type] = 2;
+            Projectile.Kill();
+            return;
         }
 
-        public override void SetDefaults()
+        if (player.HasBuff(ModContent.BuffType<Buffs.Souls.TimeFrozenBuff>()))
         {
-            Projectile.width = Player.defaultHeight;
-            Projectile.height = Player.defaultHeight;
-            Projectile.aiStyle = -1;
-            Projectile.friendly = true;
-            Projectile.DamageType = DamageClass.Generic;
-            Projectile.ignoreWater = true;
-            Projectile.timeLeft = 15;
-            Projectile.FargoSouls().CanSplit = false;
-            Projectile.FargoSouls().TimeFreezeImmune = true;
-            Projectile.FargoSouls().DeletionImmuneRank = 2;
+            Projectile.Kill();
+            return;
         }
 
-        public override void AI()
+        player.dashDelay = 5;
+        player.FargoSouls().IsDashingTimer = 0;
+
+        player.Center = Projectile.Center - Projectile.velocity;
+        if (Projectile.timeLeft > 1) //trying to avoid wallclipping
+            player.position += Projectile.velocity;
+        player.velocity = Projectile.velocity * .5f;
+        if (Projectile.velocity.X != 0)
+            player.direction = Projectile.velocity.X > 0 ? 1 : -1;
+        player.controlUseItem = false;
+        player.controlUseTile = false;
+        player.controlHook = false;
+
+        if (Projectile.velocity != Vector2.Zero)
+            Projectile.rotation = Projectile.velocity.ToRotation();
+
+        if (Projectile.localAI[0] == 0)
         {
-            Player player = Main.player[Projectile.owner];
-            if (!player.active || player.dead)
+            Projectile.localAI[0] = 1;
+            SoundEngine.PlaySound(SoundID.DD2_MonkStaffSwing, Projectile.Center);
+        }
+    }
+
+    public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+    {
+        Player player = Main.player[Projectile.owner];
+        if (Projectile.numHits < 1)
+        {
+            player.immune = true;
+            player.immuneNoBlink = true;
+            player.immuneTime += 40;
+            player.velocity.X = -player.velocity.X;
+            player.velocity.Y = -player.velocity.Y * 1.2f; //higher to counteract gravity slightly
+            if (FargoSoulsUtil.HostCheck)
+                SoundEngine.PlaySound(FargosSoundRegistry.SDFPunchHit with { Volume = 0.8f }, Projectile.Center);
+            player.AddBuff(ModContent.BuffType<BerserkerInstallBuff>(), 120);
+        }
+    }
+
+    public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
+    {
+        modifiers.Knockback *= 3;
+    }
+    public override void OnKill(int timeLeft)
+    {
+        SoundEngine.PlaySound(SoundID.DD2_SkeletonHurt, Projectile.Center);
+        for (int i = 0; i < 10; i++)
+        {
+            int d = Dust.NewDust(Main.player[Projectile.owner].Center, Projectile.width, Projectile.height, DustID.Bone, 0, 0, 0, default, 1f);
+            Main.dust[d].noGravity = true;
+            Main.dust[d].velocity *= 4f;
+            Main.dust[d].velocity += Projectile.velocity;
+        }
+
+        if (!Main.dedServ)
+        {
+            for (int i = 1; i <= 3; i++)
             {
-                Projectile.Kill();
-                return;
+                Vector2 pos = Projectile.position + new Vector2(Main.rand.NextFloat(Projectile.width), Main.rand.NextFloat(Projectile.height));
+                if (!Main.dedServ)
+                    Gore.NewGore(Projectile.GetSource_FromThis(), pos, Projectile.velocity * 0.3f, ModContent.Find<ModGore>(Mod.Name, $"SDFPunchGore{i}").Type, Projectile.scale);
             }
+        }
+    }
 
-            if (player.HasBuff(ModContent.BuffType<Buffs.Souls.TimeFrozenBuff>()))
-            {
-                Projectile.Kill();
-                return;
-            }
+    public override bool OnTileCollide(Vector2 oldVelocity)
+    {
+        return false; //dont kill proj when hits tiles
+    }
 
-            player.dashDelay = 5;
-            player.FargoSouls().IsDashingTimer = 0;
+    public override bool PreDraw(ref Color lightColor)
+    {
+        if (Projectile.localAI[0] != 0)
+        {
+            Texture2D texture = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
+            Rectangle rectangle = new(0, 0, 56, 54);
+            Vector2 origin = rectangle.Size() / 2f;
 
-            player.Center = Projectile.Center - Projectile.velocity;
-            if (Projectile.timeLeft > 1) //trying to avoid wallclipping
-                player.position += Projectile.velocity;
-            player.velocity = Projectile.velocity * .5f;
-            if (Projectile.velocity.X != 0)
-                player.direction = Projectile.velocity.X > 0 ? 1 : -1;
-            player.controlUseItem = false;
-            player.controlUseTile = false;
-            player.controlHook = false;
+            Color color26 = Projectile.GetAlpha(lightColor);
 
+            SpriteEffects effects = Projectile.direction < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+            float rotationOffset = Projectile.direction < 0 ? MathHelper.Pi : 0;
+            float scale = Projectile.scale * 1f;
+            Vector2 posOffset = Vector2.Zero;
             if (Projectile.velocity != Vector2.Zero)
-                Projectile.rotation = Projectile.velocity.ToRotation();
+                posOffset = 16f * Projectile.velocity.SafeNormalize(Vector2.Zero);
 
-            if (Projectile.localAI[0] == 0)
+            for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
             {
-                Projectile.localAI[0] = 1;
-                SoundEngine.PlaySound(SoundID.DD2_MonkStaffSwing, Projectile.Center);
-            }
-        }
-
-        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-        {
-            Player player = Main.player[Projectile.owner];
-            if (Projectile.numHits < 1)
-            {
-                player.immune = true;
-                player.immuneNoBlink = true;
-                player.immuneTime += 40;
-                player.velocity.X = -player.velocity.X;
-                player.velocity.Y = -player.velocity.Y * 1.2f; //higher to counteract gravity slightly
-                if (FargoSoulsUtil.HostCheck)
-                    SoundEngine.PlaySound(FargosSoundRegistry.SDFPunchHit with { Volume = 0.8f }, Projectile.Center);
-                player.AddBuff(ModContent.BuffType<BerserkerInstallBuff>(), 120);
-            }
-        }
-
-        public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
-        {
-            modifiers.Knockback *= 3;
-        }
-        public override void OnKill(int timeLeft)
-        {
-            SoundEngine.PlaySound(SoundID.DD2_SkeletonHurt, Projectile.Center);
-            for (int i = 0; i < 10; i++)
-            {
-                int d = Dust.NewDust(Main.player[Projectile.owner].Center, Projectile.width, Projectile.height, DustID.Bone, 0, 0, 0, default, 1f);
-                Main.dust[d].noGravity = true;
-                Main.dust[d].velocity *= 4f;
-                Main.dust[d].velocity += Projectile.velocity;
+                Color color27 = color26 * 0.5f;
+                color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
+                Vector2 value4 = Projectile.oldPos[i];
+                float num165 = Projectile.oldRot[i] + rotationOffset;
+                Main.EntitySpriteDraw(texture, posOffset + value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin, scale, effects, 0);
             }
 
-            if (!Main.dedServ)
-            {
-                for (int i = 1; i <= 3; i++)
-                {
-                    Vector2 pos = Projectile.position + new Vector2(Main.rand.NextFloat(Projectile.width), Main.rand.NextFloat(Projectile.height));
-                    if (!Main.dedServ)
-                        Gore.NewGore(Projectile.GetSource_FromThis(), pos, Projectile.velocity * 0.3f, ModContent.Find<ModGore>(Mod.Name, $"SDFPunchGore{i}").Type, Projectile.scale);
-                }
-            }
+            Main.EntitySpriteDraw(texture, posOffset + Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color26, Projectile.rotation + rotationOffset, origin, scale, effects, 0);
         }
-
-        public override bool OnTileCollide(Vector2 oldVelocity)
-        {
-            return false; //dont kill proj when hits tiles
-        }
-
-        public override bool PreDraw(ref Color lightColor)
-        {
-            if (Projectile.localAI[0] != 0)
-            {
-                Texture2D texture = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-                Rectangle rectangle = new(0, 0, 56, 54);
-                Vector2 origin = rectangle.Size() / 2f;
-
-                Color color26 = Projectile.GetAlpha(lightColor);
-
-                SpriteEffects effects = Projectile.direction < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-                float rotationOffset = Projectile.direction < 0 ? MathHelper.Pi : 0;
-                float scale = Projectile.scale * 1f;
-                Vector2 posOffset = Vector2.Zero;
-                if (Projectile.velocity != Vector2.Zero)
-                    posOffset = 16f * Projectile.velocity.SafeNormalize(Vector2.Zero);
-
-                for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
-                {
-                    Color color27 = color26 * 0.5f;
-                    color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
-                    Vector2 value4 = Projectile.oldPos[i];
-                    float num165 = Projectile.oldRot[i] + rotationOffset;
-                    Main.EntitySpriteDraw(texture, posOffset + value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin, scale, effects, 0);
-                }
-
-                Main.EntitySpriteDraw(texture, posOffset + Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color26, Projectile.rotation + rotationOffset, origin, scale, effects, 0);
-            }
-            return false;
-        }
+        return false;
     }
 }

@@ -3,52 +3,51 @@ using System;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Bosses.Escarghost
+namespace FargowiltasSouls.Content.Bosses.Escarghost;
+
+public class EscarghostSlam : ModProjectile
 {
-    public class EscarghostSlam : ModProjectile
+    public override string Texture => FargoSoulsUtil.EmptyTexture;
+    public override void SetDefaults()
     {
-        public override string Texture => FargoSoulsUtil.EmptyTexture;
-        public override void SetDefaults()
+        Projectile.width = 100;
+        Projectile.height = 64;
+        Projectile.friendly = false;
+        Projectile.hostile = true;
+        Projectile.ignoreWater = false;
+        Projectile.tileCollide = false;
+        Projectile.penetrate = -1;
+        Projectile.timeLeft = 3;
+    }
+
+    public override void OnKill(int timeLeft)
+    {
+        for (int i = 0; i < 15; i++)
         {
-            Projectile.width = 100;
-            Projectile.height = 64;
-            Projectile.friendly = false;
-            Projectile.hostile = true;
-            Projectile.ignoreWater = false;
-            Projectile.tileCollide = false;
-            Projectile.penetrate = -1;
-            Projectile.timeLeft = 3;
+            Vector2 pos = Main.rand.NextVector2FromRectangle(Projectile.Hitbox);
+            Vector2 vel = Vector2.UnitY * -Main.rand.NextFloat(1, 7);
+            SmokeCloudParticle.EasySpawn(pos, vel, Color.WhiteSmoke, 60, 0.3f, 1f);
         }
 
-        public override void OnKill(int timeLeft)
+        if (Projectile.ai[0] == 0)
         {
-            for (int i = 0; i < 15; i++)
+            for (int i = -1; i <= 1; i += 2)
             {
-                Vector2 pos = Main.rand.NextVector2FromRectangle(Projectile.Hitbox);
-                Vector2 vel = Vector2.UnitY * -Main.rand.NextFloat(1, 7);
-                SmokeCloudParticle.EasySpawn(pos, vel, Color.WhiteSmoke, 60, 0.3f, 1f);
-            }
-
-            if (Projectile.ai[0] == 0)
-            {
-                for (int i = -1; i <= 1; i += 2)
-                {
-                    int dif = Projectile.width;
-                    var pos2 = FargoSoulsUtil.FindGround(Projectile.Center + Vector2.UnitX * i * dif, true);
-                    pos2.Y -= 16;
-                    Projectile.NewProjectile(Projectile.InheritSource(Projectile), pos2, Vector2.Zero, ModContent.ProjectileType<EscarghostSlam>(), Projectile.damage, 3f, Main.myPlayer, ai0: i);
-                }
-                
-            }
-            else if (Math.Abs(Projectile.ai[0]) < 5)
-            {
-                int i = Math.Sign(Projectile.ai[0]) + (int)Projectile.ai[0];
                 int dif = Projectile.width;
-                var pos2 = FargoSoulsUtil.FindGround(Projectile.Center + Vector2.UnitX * Math.Sign(Projectile.ai[0]) * dif, true);
+                var pos2 = FargoSoulsUtil.FindGround(Projectile.Center + Vector2.UnitX * i * dif, true);
                 pos2.Y -= 16;
                 Projectile.NewProjectile(Projectile.InheritSource(Projectile), pos2, Vector2.Zero, ModContent.ProjectileType<EscarghostSlam>(), Projectile.damage, 3f, Main.myPlayer, ai0: i);
             }
-            return;
+            
         }
+        else if (Math.Abs(Projectile.ai[0]) < 5)
+        {
+            int i = Math.Sign(Projectile.ai[0]) + (int)Projectile.ai[0];
+            int dif = Projectile.width;
+            var pos2 = FargoSoulsUtil.FindGround(Projectile.Center + Vector2.UnitX * Math.Sign(Projectile.ai[0]) * dif, true);
+            pos2.Y -= 16;
+            Projectile.NewProjectile(Projectile.InheritSource(Projectile), pos2, Vector2.Zero, ModContent.ProjectileType<EscarghostSlam>(), Projectile.damage, 3f, Main.myPlayer, ai0: i);
+        }
+        return;
     }
 }

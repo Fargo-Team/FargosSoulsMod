@@ -2,15 +2,14 @@
 using FargowiltasSouls.Core.NPCMatching;
 using Terraria.ID;
 
-namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert
+namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Desert;
+
+public class Ghouls : EModeNPCBehaviour
 {
-    public class Ghouls : EModeNPCBehaviour
-    {
-        public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchTypeRange(
-            NPCID.DesertGhoul,
-            NPCID.DesertGhoulCorruption,
-            NPCID.DesertGhoulCrimson,
-            NPCID.DesertGhoulHallow
-        );
-    }
+    public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchTypeRange(
+        NPCID.DesertGhoul,
+        NPCID.DesertGhoulCorruption,
+        NPCID.DesertGhoulCrimson,
+        NPCID.DesertGhoulHallow
+    );
 }

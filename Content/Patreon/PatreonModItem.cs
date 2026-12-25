@@ -3,20 +3,19 @@ using System.Collections.Generic;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Patreon
+namespace FargowiltasSouls.Content.Patreon;
+
+public abstract class PatreonModItem : SoulsItem
 {
-    public abstract class PatreonModItem : SoulsItem
+
+    public override void SafeModifyTooltips(List<TooltipLine> tooltips)
     {
+        base.SafeModifyTooltips(tooltips);
 
-        public override void SafeModifyTooltips(List<TooltipLine> tooltips)
+        TooltipLine line = new(Mod, "tooltip", Language.GetTextValue($"Mods.{Mod.Name}.Items.Extra.PatreonItem"))
         {
-            base.SafeModifyTooltips(tooltips);
-
-            TooltipLine line = new(Mod, "tooltip", Language.GetTextValue($"Mods.{Mod.Name}.Items.Extra.PatreonItem"))
-            {
-                OverrideColor = Color.Cyan
-            };
-            tooltips.Add(line);
-        }
+            OverrideColor = Color.Cyan
+        };
+        tooltips.Add(line);
     }
 }

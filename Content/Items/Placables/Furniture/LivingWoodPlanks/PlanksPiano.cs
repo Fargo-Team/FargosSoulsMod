@@ -5,52 +5,51 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
-{
-    public class PlanksPiano : SoulsItem
-    {
-        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksPiano.KEY;
-        public override void SetDefaults()
-        {
-            Item.DefaultToPlaceableTile(ModContent.TileType<PlanksPianoTile>());
-        }
+namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
 
-        public override void AddRecipes()
-        {
-            CreateRecipe()
-                .AddIngredient(ModContent.ItemType<Materials.Planks>(), 15)
-                .AddIngredient(ItemID.Bone, 4)
-                .AddIngredient(ItemID.Book)
-                .AddTile(TileID.Sawmill)
-                .Register();
-        }
+public class PlanksPiano : SoulsItem
+{
+    public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksPiano.KEY;
+    public override void SetDefaults()
+    {
+        Item.DefaultToPlaceableTile(ModContent.TileType<PlanksPianoTile>());
     }
 
-    public class PlanksPianoTile : ModTile
+    public override void AddRecipes()
     {
-        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksPianoTile.KEY;
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<Materials.Planks>(), 15)
+            .AddIngredient(ItemID.Bone, 4)
+            .AddIngredient(ItemID.Book)
+            .AddTile(TileID.Sawmill)
+            .Register();
+    }
+}
 
-        public override void SetStaticDefaults()
-        {
-            Main.tileTable[Type] = true;
-            Main.tileSolidTop[Type] = true;
-            Main.tileNoAttach[Type] = true;
-            Main.tileLavaDeath[Type] = true;
-            Main.tileLighted[Type] = true;
-            Main.tileWaterDeath[Type] = false;
-            Main.tileFrameImportant[Type] = true;
+public class PlanksPianoTile : ModTile
+{
+    public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksPianoTile.KEY;
 
-            TileID.Sets.DisableSmartCursor[Type] = true;
-            TileID.Sets.IgnoredByNpcStepUp[Type] = true;
+    public override void SetStaticDefaults()
+    {
+        Main.tileTable[Type] = true;
+        Main.tileSolidTop[Type] = true;
+        Main.tileNoAttach[Type] = true;
+        Main.tileLavaDeath[Type] = true;
+        Main.tileLighted[Type] = true;
+        Main.tileWaterDeath[Type] = false;
+        Main.tileFrameImportant[Type] = true;
 
-            DustType = DustID.WoodFurniture;
-            VanillaFallbackOnModDeletion = TileID.Pianos;
+        TileID.Sets.DisableSmartCursor[Type] = true;
+        TileID.Sets.IgnoredByNpcStepUp[Type] = true;
 
-            TileObjectData.newTile.CopyFrom(TileObjectData.Style3x2);
-            TileObjectData.addTile(Type);
+        DustType = DustID.WoodFurniture;
+        VanillaFallbackOnModDeletion = TileID.Pianos;
 
-            AddToArray(ref TileID.Sets.RoomNeeds.CountsAsTable);
-            AddMapEntry(new Microsoft.Xna.Framework.Color(191, 142, 111), Language.GetText("ItemName.Piano"));
-        }
+        TileObjectData.newTile.CopyFrom(TileObjectData.Style3x2);
+        TileObjectData.addTile(Type);
+
+        AddToArray(ref TileID.Sets.RoomNeeds.CountsAsTable);
+        AddMapEntry(new Microsoft.Xna.Framework.Color(191, 142, 111), Language.GetText("ItemName.Piano"));
     }
 }

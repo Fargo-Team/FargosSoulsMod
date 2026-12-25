@@ -1,30 +1,29 @@
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Placables.Furniture.Trophies
+namespace FargowiltasSouls.Content.Items.Placables.Furniture.Trophies;
+
+public class AbomTrophy : BaseTrophy, IFloatingLootItem
 {
-    public class AbomTrophy : BaseTrophy, IFloatingLootItem
+    protected override int TileType => ModContent.TileType<AbomTrophyTile>();
+}
+[LegacyName("AbomTrophy")]
+public class AbomTrophyTile : BaseTrophyTile
+{
+    protected override int ItemType => ModContent.ItemType<AbomTrophy>();
+
+    public override void SetStaticDefaults()
     {
-        protected override int TileType => ModContent.TileType<AbomTrophyTile>();
+        base.SetStaticDefaults();
+        AnimationFrameHeight = 54;
     }
-    [LegacyName("AbomTrophy")]
-    public class AbomTrophyTile : BaseTrophyTile
+
+    public override void AnimateTile(ref int frame, ref int frameCounter)
     {
-        protected override int ItemType => ModContent.ItemType<AbomTrophy>();
-
-        public override void SetStaticDefaults()
+        if (++frameCounter >= 6)
         {
-            base.SetStaticDefaults();
-            AnimationFrameHeight = 54;
-        }
-
-        public override void AnimateTile(ref int frame, ref int frameCounter)
-        {
-            if (++frameCounter >= 6)
-            {
-                frameCounter = 0;
-                frame++;
-                frame %= 4;
-            }
+            frameCounter = 0;
+            frame++;
+            frame %= 4;
         }
     }
 }

@@ -62,7 +62,10 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
         float speed = 17;
         public override void AI()
         {
-            BlackHoleRenderer.NewBlackHole(new(Projectile.Center, Vector2.One * 0.75f * Projectile.scale));
+            if (Lighting.NotRetro)
+            {
+                BlackHoleRenderer.NewBlackHole(new(Projectile.Center, Vector2.One * 0.75f * Projectile.scale));
+            }
 
             NPC npc = FargoSoulsUtil.NPCExists(Projectile.ai[1], npcType);
             if (npc != null)
@@ -169,6 +172,14 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos
                 spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, Shader.Shader, Main.GameViewMatrix.TransformationMatrix);
                 spriteBatch.Draw(texture, Projectile.Center - Main.screenPosition, null, mainColor * Projectile.Opacity, 0, origin, 1.25f * Projectile.scale, SpriteEffects.None, 0);
                 spriteBatch.End();
+            }
+
+            if (!Lighting.NotRetro)
+            {
+                var dark = AssetReferences.Common.Graphics.Particles.ParticleTextures.MetaballBase.Asset.Value;
+                Vector2 darkOrigin = dark.Size() / 2;
+
+                spriteBatch.Draw(dark, Projectile.Center - Main.screenPosition, null, Color.Black * Projectile.Opacity, 0, darkOrigin, 1.35f * Projectile.scale, SpriteEffects.None, 0);
             }
 
             return false;

@@ -10,6 +10,7 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Common.Graphics.Renderers
 {
+    [Autoload(Side = ModSide.Client)]
     public class FlameFieldRenderer : ModSystem
     {
         public static RenderTarget2D RenderTarget;
@@ -17,29 +18,23 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
 
         public override void Load()
         {
-            if (!Main.dedServ)
+            var gd = Main.graphics.GraphicsDevice;
+            Main.QueueMainThreadAction(() =>
             {
-                var gd = Main.graphics.GraphicsDevice;
-                Main.QueueMainThreadAction(() =>
-                {
-                    RenderTarget = new RenderTarget2D(gd, (int)gd.Viewport.Width, (int)gd.Viewport.Height);
-                    Main.OnPreDraw += PrepareTarget;
-                });
-            }
+                RenderTarget = new RenderTarget2D(gd, (int)gd.Viewport.Width, (int)gd.Viewport.Height);
+            });
 
+            Main.OnPreDraw += PrepareTarget;
+            Main.OnResolutionChanged += resolution => FargoSoulsUtil.ResizeRenderTarget(ref RenderTarget, resolution);
             On_Main.DrawProjectiles += DrawProjectiles;
         }
 
         public override void Unload()
         {
-            if (!Main.dedServ)
+            Main.QueueMainThreadAction(() =>
             {
-                Main.QueueMainThreadAction(() =>
-                {
-                    RenderTarget.Dispose();
-                    Main.OnPreDraw -= PrepareTarget;
-                });
-            }
+                RenderTarget.Dispose();
+            });
         }
 
         public override void OnWorldUnload() => LastAbomDirection = -1;
@@ -87,6 +82,7 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
             PrepareGenericDeathray(GenericDeathray);
 
             var graphicDevice = Main.instance.GraphicsDevice;
+            var oldTargets = graphicDevice.GetRenderTargets();
             var spriteBatch = Main.spriteBatch;
 
             graphicDevice.SetRenderTarget(RenderTarget);
@@ -106,6 +102,8 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
                 FargoSoulsUtil.RenderTrail(controlPoints.ToArray(), deathRay.WidthFunction, AbomDeathray.ColorFunction, projectile.Size / 2, GenericDeathray.Shader, 20, BlendState.Additive);
             }
             spriteBatch.End();
+
+            graphicDevice.SetRenderTargets(oldTargets);
         }
 
         #region Helper Methods

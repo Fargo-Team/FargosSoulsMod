@@ -44,6 +44,7 @@ namespace FargowiltasSouls.Content.Items.Accessories.Eternity
                 {
                     player.statDefense += 8;
                     player.endurance += 0.04f;
+                    break;
                 }
             }
         }

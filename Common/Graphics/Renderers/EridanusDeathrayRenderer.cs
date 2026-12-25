@@ -21,8 +21,9 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
             Main.QueueMainThreadAction(() =>
             {
                 FargoSoulsUtil.ResizeRenderTarget(ref DeathrayTarget, Main.ScreenSize.ToVector2(), false);
-                Main.OnPreDraw += PrepareDeathrayTarget;
             });
+
+            Main.OnPreDraw += PrepareDeathrayTarget;
             Main.OnResolutionChanged += (resolution) => FargoSoulsUtil.ResizeRenderTarget(ref DeathrayTarget, resolution);
             DrawAtLayerSystem.OnAfterProjectiles += DrawDeathrayTarget;
         }
@@ -75,6 +76,7 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
 
             var spriteBatch = Main.spriteBatch;
             var gd = Main.instance.GraphicsDevice;
+            var oldTargets = gd.GetRenderTargets();
             const int drawLength = 3000;
 
             gd.SetRenderTarget(DeathrayTarget);
@@ -90,6 +92,8 @@ namespace FargowiltasSouls.Common.Graphics.Renderers
             }
 
             spriteBatch.End();
+
+            gd.SetRenderTargets(oldTargets);
         }
 
         private void DrawDeathray(Projectile projectile, int drawLength)

@@ -807,9 +807,13 @@ namespace FargowiltasSouls.Content.Items
                     ItemBalance(tooltips, EModeChange.Nerf, "WhipStack");
                 }
             }
-            if (item.prefix is PrefixID.Warding or PrefixID.Guarding && !Main.hardMode)
+            if (item.prefix is PrefixID.Guarding && !Main.hardMode)
             {
                 ItemBalance(tooltips, EModeChange.Nerf, "DefensePrefix");
+            }
+            if (item.prefix is PrefixID.Warding && (!Main.hardMode || !NPC.downedMoonlord))
+            {
+                ItemBalance(tooltips, EModeChange.Nerf, "DefensePrefix2");
             }
             if (item.prefix is PrefixID.Hard or PrefixID.Armored)
             {

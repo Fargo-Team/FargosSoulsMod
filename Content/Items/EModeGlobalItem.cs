@@ -94,10 +94,19 @@ namespace FargowiltasSouls.Content.Items
             orig(self, item);
             if (!ModeHandler.EternityMode)
                 return;
+
+            // guarding: 1 prehm, 2 hm
+            // warding: 2 prehm, 3 hm, 4 postml
             if (item.prefix == PrefixID.Guarding && !Main.hardMode)
                 self.statDefense -= 1;
-            if (item.prefix == PrefixID.Warding && !Main.hardMode)
-                self.statDefense -= 2;
+            if (item.prefix == PrefixID.Warding)
+            {
+                if (!Main.hardMode)
+                    self.statDefense -= 2;
+                else if (!NPC.downedMoonlord)
+                    self.statDefense -= 1;
+            }
+                
             if (item.prefix == PrefixID.Hard)
             {
                 self.statDefense -= 1;

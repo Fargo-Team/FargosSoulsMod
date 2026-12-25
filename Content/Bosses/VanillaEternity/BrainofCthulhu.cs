@@ -112,8 +112,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
         {
             base.SetDefaults(npc);
 
-            if (npc.damage < 37)
-                npc.damage = 37;
+            if (npc.damage < 40)
+                npc.damage = 40;
             npc.lifeMax = (int)Math.Round(npc.lifeMax * 1.35);
             npc.scale += 0.25f;
         }
@@ -957,6 +957,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             base.SetDefaults(npc);
             if (npc.damage < 32)
                 npc.damage = 32;
+            npc.knockBackResist = 0f;
             npc.lifeMax = (int)Math.Round(npc.lifeMax * 1.5);
         }
 
@@ -991,6 +992,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                 return result;
 
             npc.Opacity = brain.Opacity;
+            npc.knockBackResist = 0f;
 
             int teleportTime = BrainofCthulhu.TeleportTime;
             float indexFrac = 0f;

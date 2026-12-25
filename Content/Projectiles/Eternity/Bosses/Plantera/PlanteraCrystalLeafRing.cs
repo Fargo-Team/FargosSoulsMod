@@ -69,7 +69,7 @@ namespace FargowiltasSouls.Content.Projectiles.Eternity
 
             Projectile.rotation = Projectile.ai[1] + (float)Math.PI / 2f;
 
-            if (Projectile.localAI[0] > 20)
+            if (Projectile.localAI[0] > 28)
             {
                 Projectile.localAI[0] = 1;
                 NPC plantera = FargoSoulsUtil.NPCExists(NPC.plantBoss, NPCID.Plantera);

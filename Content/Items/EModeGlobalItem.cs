@@ -350,9 +350,9 @@ namespace FargowiltasSouls.Content.Items
         }
         public override void ModifyWeaponDamage(Item item, Player player, ref StatModifier damage)
         {
-            if (player.Eternity().MythrilHalberdTimer >= 120 && item.type == ItemID.MythrilSword)
+            if (player.Eternity().MythrilHalberdTimer >= 120 && (item.type == ItemID.MythrilSword || item.type == ItemID.MythrilHalberd))
             {
-                float attackSpeedContrib = player.FargoSouls().AttackSpeed - 1;
+                float attackSpeedContrib = player.FargoSouls().CachedAttackSpeed - 1;
                 attackSpeedContrib /= 3;
                 attackSpeedContrib += 1;
                 damage *= 8 * attackSpeedContrib;

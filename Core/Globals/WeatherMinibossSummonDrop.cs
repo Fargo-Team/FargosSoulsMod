@@ -9,9 +9,9 @@ namespace FargowiltasSouls.Core.Globals
     {
         public override void ModifyGlobalLoot(GlobalLoot globalLoot)
         {
-            globalLoot.Add(ItemDropRule.ByCondition(new PortableAntColonyDropCondition(), ModContent.ItemType<PortableAntColony>(), 40));
-            globalLoot.Add(ItemDropRule.ByCondition(new SlimyBranchDropCondition(), ModContent.ItemType<SlimyBranch>(), 40));
-            globalLoot.Add(ItemDropRule.ByCondition(new SnatcherSeedDropCondition(), ModContent.ItemType<DragonSeed>(), 200));
+            globalLoot.Add(ItemDropRule.ByCondition(new PortableAntColonyDropCondition(), ModContent.ItemType<PortableAntColony>(), 30));
+            globalLoot.Add(ItemDropRule.ByCondition(new SlimyBranchDropCondition(), ModContent.ItemType<SlimyBranch>(), 30));
+            globalLoot.Add(ItemDropRule.ByCondition(new SnatcherSeedDropCondition(), ModContent.ItemType<DragonSeed>(), 150));
         }
     }
 }

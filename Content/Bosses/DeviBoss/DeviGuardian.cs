@@ -8,88 +8,87 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Bosses.DeviBoss
+namespace FargowiltasSouls.Content.Bosses.DeviBoss;
+
+public class DeviGuardian : ModProjectile
 {
-    public class DeviGuardian : ModProjectile
+    public override string Texture => FargoTexture.Content.Bosses.DeviBoss.DeviGuardian.KEY;
+
+    public override void SetStaticDefaults()
     {
-        public override string Texture => FargoTexture.Content.Bosses.DeviBoss.DeviGuardian.KEY;
+        Main.projFrames[Type] = 4;
+    }
 
-        public override void SetStaticDefaults()
+    public override void SetDefaults()
+    {
+        Projectile.width = 42;
+        Projectile.height = 42;
+        Projectile.penetrate = -1;
+        Projectile.hostile = true;
+        Projectile.tileCollide = false;
+        Projectile.ignoreWater = true;
+        Projectile.aiStyle = -1;
+        CooldownSlot = ImmunityCooldownID.Bosses;
+
+        Projectile.timeLeft = 600;
+        Projectile.hide = true;
+
+        Projectile.frame = 1;
+    }
+
+    public override void AI()
+    {
+        if (Projectile.localAI[0] == 0)
         {
-            Main.projFrames[Type] = 4;
+            Projectile.localAI[0] = 1;
+            Projectile.hide = false;
+            Projectile.ai[1] = Main.rand.Next(3);
+
+            SoundEngine.PlaySound(SoundID.Item21, Projectile.Center);
         }
 
-        public override void SetDefaults()
+        Projectile.direction = Projectile.spriteDirection = Projectile.velocity.X < 0 ? -1 : 1;
+        Projectile.rotation = Projectile.velocity.ToRotation();
+
+        Projectile.frameCounter++;
+        if (Projectile.frameCounter > 8)
         {
-            Projectile.width = 42;
-            Projectile.height = 42;
-            Projectile.penetrate = -1;
-            Projectile.hostile = true;
-            Projectile.tileCollide = false;
-            Projectile.ignoreWater = true;
-            Projectile.aiStyle = -1;
-            CooldownSlot = ImmunityCooldownID.Bosses;
-
-            Projectile.timeLeft = 600;
-            Projectile.hide = true;
-
-            Projectile.frame = 1;
+            Projectile.frameCounter = 0;
+            Projectile.frame++;
+            if (Projectile.frame >= Main.projFrames[Type])
+                Projectile.frame = 1;
         }
 
-        public override void AI()
+        Vector2 metaPos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 3f, Projectile.width / 3f);
+        SkeletronMetaballParticle.SpawnParticle(metaPos, Main.rand.NextVector2Circular(1f, 1f) + Projectile.velocity * 0.65f, 0.625f);
+
+        Projectile.frameCounter++;
+        if (Projectile.frameCounter > 8)
         {
-            if (Projectile.localAI[0] == 0)
-            {
-                Projectile.localAI[0] = 1;
-                Projectile.hide = false;
-                Projectile.ai[1] = Main.rand.Next(3);
-
-                SoundEngine.PlaySound(SoundID.Item21, Projectile.Center);
-            }
-
-            Projectile.direction = Projectile.spriteDirection = Projectile.velocity.X < 0 ? -1 : 1;
-            Projectile.rotation = Projectile.velocity.ToRotation();
-
-            Projectile.frameCounter++;
-            if (Projectile.frameCounter > 8)
-            {
-                Projectile.frameCounter = 0;
-                Projectile.frame++;
-                if (Projectile.frame >= Main.projFrames[Type])
-                    Projectile.frame = 1;
-            }
-
-            Vector2 metaPos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 3f, Projectile.width / 3f);
-            SkeletronMetaballParticle.SpawnParticle(metaPos, Main.rand.NextVector2Circular(1f, 1f) + Projectile.velocity * 0.65f, 0.625f);
-
-            Projectile.frameCounter++;
-            if (Projectile.frameCounter > 8)
-            {
-                Projectile.frameCounter = 0;
-                Projectile.frame++;
-                if (Projectile.frame >= Main.projFrames[Type])
-                    Projectile.frame = 1;
-            }
+            Projectile.frameCounter = 0;
+            Projectile.frame++;
+            if (Projectile.frame >= Main.projFrames[Type])
+                Projectile.frame = 1;
         }
+    }
 
-        public override void OnHitPlayer(Player target, Player.HurtInfo info)
-        {
-            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.guardBoss, NPCID.DungeonGuardian))
-                target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 300);
-        }
+    public override void OnHitPlayer(Player target, Player.HurtInfo info)
+    {
+        if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.guardBoss, NPCID.DungeonGuardian))
+            target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 300);
+    }
 
-        public override bool PreDraw(ref Color lightColor)
-        {
-            Texture2D texture = FargoSoulsUtil.EModeRespritesActive ? FargoTexture.Content.Bosses.DeviBoss.DeviGuardian_Recolor.Asset.Value : TextureAssets.Projectile[Type].Value;
-            var drawPos = Projectile.GetDrawPosition();
+    public override bool PreDraw(ref Color lightColor)
+    {
+        Texture2D texture = FargoSoulsUtil.EModeRespritesActive ? FargoTexture.Content.Bosses.DeviBoss.DeviGuardian_Recolor.Asset.Value : TextureAssets.Projectile[Type].Value;
+        var drawPos = Projectile.GetDrawPosition();
 
-            int sizeY = texture.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
-            int frameY = Projectile.frame * sizeY;
-            Rectangle rectangle = new(46 * (int)Projectile.ai[1], frameY, 46, sizeY);
-            Vector2 origin = rectangle.Size() / 2f;
-            SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipVertically;
-            Main.EntitySpriteDraw(texture, drawPos, rectangle, Projectile.GetAlpha(Color.White), Projectile.rotation, origin, Projectile.scale, spriteEffects, 0);
-            return false;
-        }
+        int sizeY = texture.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
+        int frameY = Projectile.frame * sizeY;
+        Rectangle rectangle = new(46 * (int)Projectile.ai[1], frameY, 46, sizeY);
+        Vector2 origin = rectangle.Size() / 2f;
+        SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipVertically;
+        Main.EntitySpriteDraw(texture, drawPos, rectangle, Projectile.GetAlpha(Color.White), Projectile.rotation, origin, Projectile.scale, spriteEffects, 0);
+        return false;
     }
 }

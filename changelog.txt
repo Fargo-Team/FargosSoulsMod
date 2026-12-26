@@ -1,1 +1,3 @@
 NEW UPDATE - V {ModVersion}
+
+Fixed blood scythe texture error

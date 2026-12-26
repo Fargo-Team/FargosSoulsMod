@@ -1,16 +1,15 @@
 ﻿using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Placables.Furniture.Relics
+namespace FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
+
+public class CursedCoffinRelic : BaseRelic
 {
-    public class CursedCoffinRelic : BaseRelic
-    {
-        protected override int TileType => ModContent.TileType<CursedCoffinRelicTile>();
+    protected override int TileType => ModContent.TileType<CursedCoffinRelicTile>();
 
-    }
+}
 
-    [LegacyName("CursedCoffinRelic")]
-    public class CursedCoffinRelicTile : BaseRelicTile
-    {
-        protected override int ItemType => ModContent.ItemType<Items.Placables.Furniture.Relics.CursedCoffinRelic>();
-    }
+[LegacyName("CursedCoffinRelic")]
+public class CursedCoffinRelicTile : BaseRelicTile
+{
+    protected override int ItemType => ModContent.ItemType<Items.Placables.Furniture.Relics.CursedCoffinRelic>();
 }

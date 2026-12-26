@@ -3,49 +3,48 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Patreon.ManliestDove
+namespace FargowiltasSouls.Content.Patreon.ManliestDove;
+
+public class FigBranch : PatreonModItem
 {
-    public class FigBranch : PatreonModItem
+    public override void SetStaticDefaults()
     {
-        public override void SetStaticDefaults()
+        base.SetStaticDefaults();
+    }
+
+    public override void SetDefaults()
+    {
+        Item.CloneDefaults(ItemID.ZephyrFish);
+        Item.shoot = ModContent.ProjectileType<DoveProj>();
+        Item.buffType = ModContent.BuffType<DoveBuff>();
+    }
+
+    public override bool? UseItem(Player player)
+    {
+        if (player.whoAmI == Main.myPlayer)
         {
-            base.SetStaticDefaults();
+            player.AddBuff(Item.buffType, 3600);
         }
+        return true;
+    }
 
-        public override void SetDefaults()
+    public override void AddRecipes()
+    {
+        if (SoulConfig.Instance.PatreonDove)
         {
-            Item.CloneDefaults(ItemID.ZephyrFish);
-            Item.shoot = ModContent.ProjectileType<DoveProj>();
-            Item.buffType = ModContent.BuffType<DoveBuff>();
-        }
+            CreateRecipe()
+            .AddRecipeGroup("FargowiltasSouls:AnyBird")
+            .AddIngredient(ItemID.Wood, 50)
+            .AddIngredient(ItemID.BorealWood, 50)
+            .AddIngredient(ItemID.RichMahogany, 50)
+            .AddIngredient(ItemID.PalmWood, 50)
+            .AddIngredient(ItemID.Ebonwood, 50)
+            .AddIngredient(ItemID.Shadewood, 50)
 
-        public override bool? UseItem(Player player)
-        {
-            if (player.whoAmI == Main.myPlayer)
-            {
-                player.AddBuff(Item.buffType, 3600);
-            }
-            return true;
-        }
-
-        public override void AddRecipes()
-        {
-            if (SoulConfig.Instance.PatreonDove)
-            {
-                CreateRecipe()
-                .AddRecipeGroup("FargowiltasSouls:AnyBird")
-                .AddIngredient(ItemID.Wood, 50)
-                .AddIngredient(ItemID.BorealWood, 50)
-                .AddIngredient(ItemID.RichMahogany, 50)
-                .AddIngredient(ItemID.PalmWood, 50)
-                .AddIngredient(ItemID.Ebonwood, 50)
-                .AddIngredient(ItemID.Shadewood, 50)
-
-                .AddTile(TileID.LivingLoom)
+            .AddTile(TileID.LivingLoom)
 
 
-                .Register();
-            }
+            .Register();
         }
     }
 }

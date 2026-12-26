@@ -6,83 +6,82 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
+namespace FargowiltasSouls.Content.Items.Accessories.Enchantments;
+
+public class CrimsonEnchant : BaseEnchant
 {
-    public class CrimsonEnchant : BaseEnchant
+    public override void SetStaticDefaults()
     {
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-        }
-
-        public override Color nameColor => new(200, 54, 75);
-
-
-        public override void SetDefaults()
-        {
-            base.SetDefaults();
-
-            Item.rare = ItemRarityID.Green;
-            Item.value = 50000;
-        }
-
-        public override void UpdateAccessory(Player player, bool hideVisual)
-        {
-            player.AddEffect<CrimsonEffect>(Item);
-        }
-
-        public override void AddRecipes()
-        {
-            CreateRecipe()
-                .AddIngredient(ItemID.CrimsonHelmet)
-                .AddIngredient(ItemID.CrimsonScalemail)
-                .AddIngredient(ItemID.CrimsonGreaves)
-                .AddIngredient(ItemID.TheUndertaker)
-                .AddIngredient(ItemID.TheMeatball)
-                .AddIngredient(ItemID.CrimsonHeart)
-
-                .AddTile<EnchantedTreeSheet>()
-                .Register();
-        }
+        base.SetStaticDefaults();
     }
-    public class CrimsonEffect : AccessoryEffect
+
+    public override Color nameColor => new(200, 54, 75);
+
+
+    public override void SetDefaults()
     {
-        public override Header ToggleHeader => Header.GetHeader<NatureHeader>();
-        public override int ToggleItemType => ModContent.ItemType<CrimsonEnchant>();
-        public override void PostUpdateEquips(Player player)
-        {
-            if (player.HasBuff(BuffID.PotionSickness) || !player.HasEffectEnchant<CrimsonEffect>())
-                return;
-            player.moveSpeed += player.ForceEffect<CrimsonEffect>() ? 0.4f : 0.25f;
-        }
-        public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
-        {
-            if (player.HasBuff(BuffID.PotionSickness) || !player.HasEffectEnchant<CrimsonEffect>())
-                return;
+        base.SetDefaults();
 
-            bool wiz = player.ForceEffect<CrimsonEffect>();
+        Item.rare = ItemRarityID.Green;
+        Item.value = 50000;
+    }
 
-            if (!wiz && !Main.rand.NextBool(4))
-                return;
-            if (wiz && !Main.rand.NextBool(2))
-                return;
+    public override void UpdateAccessory(Player player, bool hideVisual)
+    {
+        player.AddEffect<CrimsonEffect>(Item);
+    }
 
-            int heal = wiz ? 3 : 2; // increase to buff how much health per proc
-            float mult = wiz ? 5.5f : 6.5f; // increase to nerf by decreasing cap
+    public override void AddRecipes()
+    {
+        CreateRecipe()
+            .AddIngredient(ItemID.CrimsonHelmet)
+            .AddIngredient(ItemID.CrimsonScalemail)
+            .AddIngredient(ItemID.CrimsonGreaves)
+            .AddIngredient(ItemID.TheUndertaker)
+            .AddIngredient(ItemID.TheMeatball)
+            .AddIngredient(ItemID.CrimsonHeart)
 
-            if (!target.Hostile() || !target.canGhostHeal)
-                return;
+            .AddTile<EnchantedTreeSheet>()
+            .Register();
+    }
+}
+public class CrimsonEffect : AccessoryEffect
+{
+    public override Header ToggleHeader => Header.GetHeader<NatureHeader>();
+    public override int ToggleItemType => ModContent.ItemType<CrimsonEnchant>();
+    public override void PostUpdateEquips(Player player)
+    {
+        if (player.HasBuff(BuffID.PotionSickness) || !player.HasEffectEnchant<CrimsonEffect>())
+            return;
+        player.moveSpeed += player.ForceEffect<CrimsonEffect>() ? 0.4f : 0.25f;
+    }
+    public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
+    {
+        if (player.HasBuff(BuffID.PotionSickness) || !player.HasEffectEnchant<CrimsonEffect>())
+            return;
 
-            int lowestHealthCheck = player.statLifeMax2 - player.statLife;
+        bool wiz = player.ForceEffect<CrimsonEffect>();
 
-            heal = Math.Min(heal, lowestHealthCheck);
+        if (!wiz && !Main.rand.NextBool(4))
+            return;
+        if (wiz && !Main.rand.NextBool(2))
+            return;
 
-            if (heal <= 0 || player.lifeSteal <= 0f || player.moonLeech)
-                return;
+        int heal = wiz ? 3 : 2; // increase to buff how much health per proc
+        float mult = wiz ? 6.5f : 8f; // increase to nerf by decreasing cap
 
-            player.lifeSteal -= heal * mult;
-            if (player.whoAmI == Main.myPlayer)
-                Projectile.NewProjectile(player.GetSource_EffectItem<CrimsonEffect>(), target.Center, Vector2.Zero, ProjectileID.VampireHeal, 0, 0f, player.whoAmI, player.whoAmI, heal);
-        }
+        if (!target.Hostile() || !target.canGhostHeal)
+            return;
+
+        int lowestHealthCheck = player.statLifeMax2 - player.statLife;
+
+        heal = Math.Min(heal, lowestHealthCheck);
+
+        if (heal <= 0 || player.lifeSteal <= 0f || player.moonLeech)
+            return;
+
+        player.lifeSteal -= heal * mult;
+        if (player.whoAmI == Main.myPlayer)
+            Projectile.NewProjectile(player.GetSource_EffectItem<CrimsonEffect>(), target.Center, Vector2.Zero, ProjectileID.VampireHeal, 0, 0f, player.whoAmI, player.whoAmI, heal);
     }
 }

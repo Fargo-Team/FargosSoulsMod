@@ -4,35 +4,34 @@ using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Buffs.Souls
+namespace FargowiltasSouls.Content.Buffs.Souls;
+
+public class MoltenAmplifyBuff : ModBuff
 {
-    public class MoltenAmplifyBuff : ModBuff
+    public override string Texture => FargoTexture.Content.Buffs.PlaceholderDebuff.KEY;
+
+    public override void SetStaticDefaults()
     {
-        public override string Texture => FargoTexture.Content.Buffs.PlaceholderDebuff.KEY;
 
-        public override void SetStaticDefaults()
+        Main.buffNoSave[Type] = true;
+        Main.debuff[Type] = true;
+    }
+
+    public override void Update(NPC npc, ref int buffIndex)
+    {
+        npc.FargoSouls().MoltenAmplify = true;
+
+        foreach (var player in Main.ActivePlayers)
         {
-
-            Main.buffNoSave[Type] = true;
-            Main.debuff[Type] = true;
-        }
-
-        public override void Update(NPC npc, ref int buffIndex)
-        {
-            npc.FargoSouls().MoltenAmplify = true;
-
-            foreach (var player in Main.ActivePlayers)
+            if (player.HasEffect<MoltenEffect>() && !player.FargoSouls().MoltenAmplified)
             {
-                if (player.HasEffect<MoltenEffect>() && !player.FargoSouls().MoltenAmplified)
-                {
-                    player.FargoSouls().MoltenAmplified = true;
-                    float modifier = 0.15f;
-                    if (!player.HasEffectEnchant<MoltenEffect>())
-                        modifier = 0.2f;
-                    else if (player.ForceEffect<MoltenEffect>())
-                        modifier = 0.25f;
-                    player.GetDamage(DamageClass.Generic) += modifier;
-                }
+                player.FargoSouls().MoltenAmplified = true;
+                float modifier = 0.15f;
+                if (!player.HasEffectEnchant<MoltenEffect>())
+                    modifier = 0.2f;
+                else if (player.ForceEffect<MoltenEffect>())
+                    modifier = 0.25f;
+                player.GetDamage(DamageClass.Generic) += modifier;
             }
         }
     }

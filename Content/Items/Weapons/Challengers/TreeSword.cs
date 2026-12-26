@@ -5,33 +5,32 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Weapons.Challengers
-{
-    public class TreeSword : SoulsItem
-    {
-        public override bool IsLoadingEnabled(Mod mod) => false;
-        public override string Texture => FargoTexture.Content.Items.Weapons.Challengers.TreeSword.KEY;
+namespace FargowiltasSouls.Content.Items.Weapons.Challengers;
 
-        public override void SetDefaults()
-        {
-            Item.damage = 15;
-            Item.DamageType = DamageClass.Melee;
-            Item.width = 36;
-            Item.height = 36;
-            Item.useTime = 27;
-            Item.useAnimation = 27;
-            Item.useStyle = ItemUseStyleID.Swing;
-            Item.knockBack = 4;
-            Item.value = Item.sellPrice(0, 0, 50);
-            Item.rare = ItemRarityID.Blue;
-            Item.UseSound = SoundID.Item1;
-            Item.autoReuse = true;
-            Item.shoot = ModContent.ProjectileType<Acorn>();
-            Item.shootSpeed = 9f;
-        }
-        public override void AddRecipes()
-        {
-            CreateRecipe().AddIngredient<TrojanSquirrelBag>(2).AddTile(TileID.Solidifier).DisableDecraft().Register();
-        }
+public class TreeSword : SoulsItem
+{
+    public override bool IsLoadingEnabled(Mod mod) => false;
+    public override string Texture => FargoTexture.Content.Items.Weapons.Challengers.TreeSword.KEY;
+
+    public override void SetDefaults()
+    {
+        Item.damage = 15;
+        Item.DamageType = DamageClass.Melee;
+        Item.width = 36;
+        Item.height = 36;
+        Item.useTime = 27;
+        Item.useAnimation = 27;
+        Item.useStyle = ItemUseStyleID.Swing;
+        Item.knockBack = 4;
+        Item.value = Item.sellPrice(0, 0, 50);
+        Item.rare = ItemRarityID.Blue;
+        Item.UseSound = SoundID.Item1;
+        Item.autoReuse = true;
+        Item.shoot = ModContent.ProjectileType<Acorn>();
+        Item.shootSpeed = 9f;
+    }
+    public override void AddRecipes()
+    {
+        CreateRecipe().AddIngredient<TrojanSquirrelBag>(2).AddTile(TileID.Solidifier).DisableDecraft().Register();
     }
 }

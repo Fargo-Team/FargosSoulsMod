@@ -1,28 +1,27 @@
 ﻿using Terraria;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Patreon.BallisticBanana
+namespace FargowiltasSouls.Content.Patreon.BallisticBanana;
+
+public class DragonSupportBuff : ModBuff
 {
-    public class DragonSupportBuff : ModBuff
+    public override void SetStaticDefaults()
     {
-        public override void SetStaticDefaults()
+        Main.buffNoTimeDisplay[Type] = true;
+        Main.buffNoSave[Type] = true;
+    }
+
+    public override void Update(Player player, ref int buffIndex)
+    {
+        PatreonPlayer patronPlayer = player.GetModPlayer<PatreonPlayer>();
+
+        if (player.ownedProjectileCounts[ModContent.ProjectileType<DragonSupportMinion>()] > 0) patronPlayer.DragonSupport = true;
+
+        if (!patronPlayer.DragonSupport)
         {
-            Main.buffNoTimeDisplay[Type] = true;
-            Main.buffNoSave[Type] = true;
+            player.DelBuff(buffIndex);
+            buffIndex--;
         }
-
-        public override void Update(Player player, ref int buffIndex)
-        {
-            PatreonPlayer patronPlayer = player.GetModPlayer<PatreonPlayer>();
-
-            if (player.ownedProjectileCounts[ModContent.ProjectileType<DragonSupportMinion>()] > 0) patronPlayer.DragonSupport = true;
-
-            if (!patronPlayer.DragonSupport)
-            {
-                player.DelBuff(buffIndex);
-                buffIndex--;
-            }
-            else player.buffTime[buffIndex] = 18000;
-        }
+        else player.buffTime[buffIndex] = 18000;
     }
 }

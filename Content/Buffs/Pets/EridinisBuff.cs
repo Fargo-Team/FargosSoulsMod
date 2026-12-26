@@ -3,21 +3,20 @@ using FargowiltasSouls.Content.Projectiles.Pets;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Buffs.Pets
+namespace FargowiltasSouls.Content.Buffs.Pets;
+
+public class EridinisBuff : ModBuff
 {
-    public class EridinisBuff : ModBuff
+    public override string Texture => FargoTexture.Content.Buffs.Pets.EridinisBuff.KEY;
+
+    public override void SetStaticDefaults()
     {
-        public override string Texture => FargoTexture.Content.Buffs.Pets.EridinisBuff.KEY;
+        Main.vanityPet[Type] = true;
+        Main.buffNoTimeDisplay[Type] = true;
+    }
 
-        public override void SetStaticDefaults()
-        {
-            Main.vanityPet[Type] = true;
-            Main.buffNoTimeDisplay[Type] = true;
-        }
-
-        public override void Update(Player player, ref int buffIndex)
-        {
-            player.BuffHandle_SpawnPetIfNeededAndSetTime(buffIndex, ref player.FargoSouls().Eridinis, ModContent.ProjectileType<Eridinis>());
-        }
+    public override void Update(Player player, ref int buffIndex)
+    {
+        player.BuffHandle_SpawnPetIfNeededAndSetTime(buffIndex, ref player.FargoSouls().Eridinis, ModContent.ProjectileType<Eridinis>());
     }
 }

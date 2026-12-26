@@ -3,28 +3,27 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Materials
-{
-    [LegacyName("PhantasmalEnergy")]
-    public class BrokenSpearhead : SoulsItem, IFloatingLootItem
-    {
-        public override string Texture => FargoTexture.Content.Items.Materials.BrokenSpearhead.KEY;
+namespace FargowiltasSouls.Content.Items.Materials;
 
-        public override void SetDefaults()
+[LegacyName("PhantasmalEnergy")]
+public class BrokenSpearhead : SoulsItem, IFloatingLootItem
+{
+    public override string Texture => FargoTexture.Content.Items.Materials.BrokenSpearhead.KEY;
+
+    public override void SetDefaults()
+    {
+        Item.width = 30;
+        Item.height = 30;
+        Item.rare = ItemRarityID.Purple;
+    }
+    public override Color? GetAlpha(Color lightColor) => Color.White;
+    public override void SafeModifyTooltips(List<TooltipLine> list)
+    {
+        foreach (TooltipLine line2 in list)
         {
-            Item.width = 30;
-            Item.height = 30;
-            Item.rare = ItemRarityID.Purple;
-        }
-        public override Color? GetAlpha(Color lightColor) => Color.White;
-        public override void SafeModifyTooltips(List<TooltipLine> list)
-        {
-            foreach (TooltipLine line2 in list)
+            if (line2.Mod == "Terraria" && line2.Name == "ItemName")
             {
-                if (line2.Mod == "Terraria" && line2.Name == "ItemName")
-                {
-                    line2.OverrideColor = Main.DiscoColor;
-                }
+                line2.OverrideColor = Main.DiscoColor;
             }
         }
     }

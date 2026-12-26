@@ -2,23 +2,22 @@
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Vanity.Masks
+namespace FargowiltasSouls.Content.Items.Vanity.Masks;
+
+[AutoloadEquip(EquipType.Head)]
+public class EscarghostMask : ModItem
 {
-    [AutoloadEquip(EquipType.Head)]
-    public class EscarghostMask : ModItem
+    public override string Texture => FargoTexture.Content.Items.Vanity.Masks.EscarghostMask.KEY;
+    public override void SetStaticDefaults()
     {
-        public override string Texture => FargoTexture.Content.Items.Vanity.Masks.EscarghostMask.KEY;
-        public override void SetStaticDefaults()
-        {
-            ArmorIDs.Head.Sets.DrawHead[Item.headSlot] = false;
-        }
-        public override void SetDefaults()
-        {
-            Item.width = 18;
-            Item.height = 18;
-            Item.rare = ItemRarityID.Blue;
-            Item.vanity = true;
-            Item.value = Terraria.Item.sellPrice(0, 0, 75);
-        }
+        ArmorIDs.Head.Sets.DrawHead[Item.headSlot] = false;
+    }
+    public override void SetDefaults()
+    {
+        Item.width = 18;
+        Item.height = 18;
+        Item.rare = ItemRarityID.Blue;
+        Item.vanity = true;
+        Item.value = Terraria.Item.sellPrice(0, 0, 75);
     }
 }

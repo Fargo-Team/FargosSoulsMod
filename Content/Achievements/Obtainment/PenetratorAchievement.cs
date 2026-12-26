@@ -2,19 +2,18 @@
 using FargowiltasSouls.Content.Items.Weapons.FinalUpgrades;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Achievements.Obtainment
+namespace FargowiltasSouls.Content.Achievements.Obtainment;
+
+public class PenetratorAchievement : ModAchievement
 {
-    public class PenetratorAchievement : ModAchievement
+    public override string TextureName => FargoTexture.Content.Achievements.ObtainmentAchievements.KEY;
+
+    public override int Index => 6;
+
+    public override void SetStaticDefaults()
     {
-        public override string TextureName => FargoTexture.Content.Achievements.ObtainmentAchievements.KEY;
+        Achievement.SetCategory(Terraria.Achievements.AchievementCategory.Collector);
 
-        public override int Index => 6;
-
-        public override void SetStaticDefaults()
-        {
-            Achievement.SetCategory(Terraria.Achievements.AchievementCategory.Collector);
-
-            AddItemCraftCondition(ModContent.ItemType<Penetrator>());
-        }
+        AddItemCraftCondition(ModContent.ItemType<Penetrator>());
     }
 }

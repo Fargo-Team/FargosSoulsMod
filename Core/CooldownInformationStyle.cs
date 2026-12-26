@@ -1,10 +1,9 @@
-﻿namespace FargowiltasSouls.Core
+﻿namespace FargowiltasSouls.Core;
+
+public enum CooldownInformationStyle
 {
-    public enum CooldownInformationStyle
-    {
-        Percentage,
-        Ticks,
-        Both,
-        None
-    }
+    Percentage,
+    Ticks,
+    Both,
+    None
 }

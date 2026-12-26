@@ -1,7 +1,6 @@
-﻿namespace FargowiltasSouls.Core.NPCMatching
+﻿namespace FargowiltasSouls.Core.NPCMatching;
+
+public interface INPCMatchCondition
 {
-    public interface INPCMatchCondition
-    {
-        bool Satisfies(int type);
-    }
+    bool Satisfies(int type);
 }

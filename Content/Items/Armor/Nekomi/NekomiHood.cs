@@ -12,245 +12,244 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Armor.Nekomi
+namespace FargowiltasSouls.Content.Items.Armor.Nekomi;
+
+[AutoloadEquip(EquipType.Head)]
+public class NekomiHood : SoulsItem
 {
-    [AutoloadEquip(EquipType.Head)]
-    public class NekomiHood : SoulsItem
+    public override string Texture => FargoTexture.Content.Items.Armor.Nekomi.NekomiHood.KEY;
+
+    public override void SetDefaults()
     {
-        public override string Texture => FargoTexture.Content.Items.Armor.Nekomi.NekomiHood.KEY;
+        Item.width = 18;
+        Item.height = 18;
+        Item.rare = ItemRarityID.LightRed;
+        Item.value = Item.sellPrice(0, 1, 50);
+        Item.defense = 5;
+    }
 
-        public override void SetDefaults()
+    public override void UpdateEquip(Player player)
+    {
+        player.GetDamage(DamageClass.Generic) += 0.07f;
+        player.maxMinions += 1;
+    }
+
+    public override void PreUpdateVanitySet(Player player)
+    {
+        if (player.Patreon().Closet && player.FargoSouls().EridanusEmpower)
         {
-            Item.width = 18;
-            Item.height = 18;
-            Item.rare = ItemRarityID.LightRed;
-            Item.value = Item.sellPrice(0, 1, 50);
-            Item.defense = 5;
-        }
-
-        public override void UpdateEquip(Player player)
-        {
-            player.GetDamage(DamageClass.Generic) += 0.07f;
-            player.maxMinions += 1;
-        }
-
-        public override void PreUpdateVanitySet(Player player)
-        {
-            if (player.Patreon().Closet && player.FargoSouls().EridanusEmpower)
-            {
-                if (player.ownedProjectileCounts[ModContent.ProjectileType<NekomiDevi>()] <= 0 && Main.myPlayer == player.whoAmI)
-                    Projectile.NewProjectile(player.GetSource_Misc(""), player.Center, Vector2.Zero, ModContent.ProjectileType<NekomiDevi>(), 0, 0f, player.whoAmI, ai2: 1);
-            }
-        }
-
-        public override bool IsArmorSet(Item head, Item body, Item legs)
-        {
-            return body.type == ModContent.ItemType<NekomiHoodie>() && legs.type == ModContent.ItemType<NekomiLeggings>();
-        }
-
-        public override void UpdateArmorSet(Player player)
-        {
-            player.setBonus = getSetBonusString();
-            NekomiSetBonus(player, Item);
-        }
-
-        public static string getSetBonusString()
-        {
-            string key = Language.GetTextValue(Main.ReversedUpDownArmorSetBonuses ? "Key.UP" : "Key.DOWN");
-            return Language.GetTextValue($"Mods.FargowiltasSouls.SetBonus.Nekomi", key);
-        }
-
-        public const int maxMeter = 3000;
-        public const int meterThreshold = maxMeter / maxTokens;
-        public const int maxTokens = 9;
-        public const int SuperAttackMaxWindow = 30;
-
-        public const int HealPerToken = 2;
-
-        public static void NekomiSetBonusKey(Player player)
-        {
-            player.TryGetModPlayer<NekomiPlayer>(out NekomiPlayer np);
-            if (np.NekomiSet && player.whoAmI == Main.myPlayer)
-            {
-                bool superAttack = np.NekomiAttackReadyTimer > 0;
-                if (superAttack)
-                {
-                    int baseDamage = 450;
-                    if (!Main.hardMode)
-                        baseDamage /= 2;
-                    FargoSoulsUtil.NewSummonProjectile(player.GetSource_Misc(""), player.Center, Vector2.Zero, ModContent.ProjectileType<NekomiDevi>(), baseDamage, 16f, player.whoAmI);
-                    SoundEngine.PlaySound(SoundID.Item43, player.Center);
-                    np.NekomiMeter = 0;
-                    np.NekomiAttackReadyTimer = 0;
-
-                    for (int i = 0; i < Main.maxProjectiles; i++)
-                    {
-                        Projectile p = Main.projectile[i];
-                        if (p.Alive() && p.type == ModContent.ProjectileType<NekomiToken>())
-                            p.ai[2] = 1;
-
-                    }
-
-                    if (Main.myPlayer == player.whoAmI)
-                    {
-                        ModContent.GetInstance<SuperAttackAchievement>().Condition.Complete();
-                    }
-                }
-                else
-                {
-                    int hearts = (int)((double)np.NekomiMeter / maxMeter * maxTokens);
-
-                    for (int i = 0; i < Main.maxProjectiles; i++)
-                    {
-                        Projectile p = Main.projectile[i];
-                        if (p.Alive() && p.type == ModContent.ProjectileType<NekomiToken>())
-                            p.ai[1] = 1;
-                    }
-
-                    if (hearts > 0)
-                        np.NekomiMeter = 0;
-                }
-            }
-        }
-        public static void NekomiSetBonus(Player player, Item item)
-        {
-            player.maxMinions += 1;
-
-            FargoSoulsPlayer fargoPlayer = player.FargoSouls();
-            player.TryGetModPlayer<NekomiPlayer>(out NekomiPlayer np);
-            fargoPlayer.Graze = true;
-            np.NekomiSet = true;
-
-            player.AddEffect<MasoGrazeRing>(item);
-            if (fargoPlayer.Graze && player.whoAmI == Main.myPlayer && player.HasEffect<MasoGrazeRing>() && player.ownedProjectileCounts[ModContent.ProjectileType<GrazeRing>()] < 1)
-                Projectile.NewProjectile(player.GetSource_Accessory(item), player.Center, Vector2.Zero, ModContent.ProjectileType<GrazeRing>(), 0, 0f, Main.myPlayer);
-
-            //const int decayTime = 420;
-            if (np.NekomiTimer > 0)
-            {
-                const int bonusSpeedPoint = 90;
-                int increment = np.NekomiTimer / bonusSpeedPoint + 1;
-                np.NekomiTimer -= increment;
-                np.NekomiMeter += increment;
-
-                if (np.NekomiMeter > maxMeter)
-                    np.NekomiMeter = maxMeter;
-            }
-
-            if (player.whoAmI == Main.myPlayer)
-            {
-                CooldownBarManager.Activate("NekomiHoodGraze", FargoTexture.Content.Items.Armor.Nekomi.NekomiHood.Asset.Value, Color.DeepPink, () => (float)np.NekomiMeter / maxMeter, new(1, 4), true, 0, () => np.NekomiSet);
-
-                if (np.NekomiMeter >= maxMeter)
-                    np.NekomiAttackReadyTimer = SuperAttackMaxWindow;
-            }
-        }
-
-        public static void OnGraze(Player player)//, int damage)
-        {
-            player.TryGetModPlayer<NekomiPlayer>(out NekomiPlayer np);
-            if (np.NekomiSet)
-                np.NekomiTimer = Math.Clamp(np.NekomiTimer + 60, 0, 420);
-
-            if (!Main.dedServ)
-            {
-                SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Accessories/Graze") { Volume = 0.5f }, Main.LocalPlayer.Center);
-            }
-        }
-
-        public override void AddRecipes()
-        {
-            CreateRecipe()
-            .AddIngredient(ItemID.Silk, 10)
-            .AddRecipeGroup("FargowiltasSouls:AnyDemoniteBar", 6)
-            .AddIngredient(ItemID.PinkGel, 5)
-            .AddIngredient<DeviatingEnergy>(5)
-            .AddTile(TileID.Loom)
-
-            .Register();
+            if (player.ownedProjectileCounts[ModContent.ProjectileType<NekomiDevi>()] <= 0 && Main.myPlayer == player.whoAmI)
+                Projectile.NewProjectile(player.GetSource_Misc(""), player.Center, Vector2.Zero, ModContent.ProjectileType<NekomiDevi>(), 0, 0f, player.whoAmI, ai2: 1);
         }
     }
 
-    public class NekomiPlayer : ModPlayer
+    public override bool IsArmorSet(Item head, Item body, Item legs)
     {
-        public bool NekomiSet;
+        return body.type == ModContent.ItemType<NekomiHoodie>() && legs.type == ModContent.ItemType<NekomiLeggings>();
+    }
 
-        public int NekomiMeter;
-        public int NekomiTimer;
-        public int NekomiHitCD;
-        public int NekomiAttackReadyTimer;
-        public override void UpdateDead()
-        {
-            NekomiMeter = 0;
-            NekomiTimer = 0;
-            NekomiAttackReadyTimer = 0;
-        }
-        public override void ResetEffects()
-        {
-            NekomiSet = false;
-            if (NekomiHitCD > 0)
-                NekomiHitCD--;
-            if (NekomiAttackReadyTimer > 0)
-                NekomiAttackReadyTimer--;
-        }
-        public override void PostUpdateEquips()
-        {
-            FargoSoulsPlayer fsp = Main.LocalPlayer.FargoSouls();
+    public override void UpdateArmorSet(Player player)
+    {
+        player.setBonus = getSetBonusString();
+        NekomiSetBonus(player, Item);
+    }
 
-            if (FargoUtils.AnyBossAlive() && !fsp.BossAliveLastFrame)
-                NekomiMeter = 0;
+    public static string getSetBonusString()
+    {
+        string key = Language.GetTextValue(Main.ReversedUpDownArmorSetBonuses ? "Key.UP" : "Key.DOWN");
+        return Language.GetTextValue($"Mods.FargowiltasSouls.SetBonus.Nekomi", key);
+    }
 
-            if (fsp.Graze && NekomiSet)
+    public const int maxMeter = 3000;
+    public const int meterThreshold = maxMeter / maxTokens;
+    public const int maxTokens = 9;
+    public const int SuperAttackMaxWindow = 30;
+
+    public const int HealPerToken = 2;
+
+    public static void NekomiSetBonusKey(Player player)
+    {
+        player.TryGetModPlayer<NekomiPlayer>(out NekomiPlayer np);
+        if (np.NekomiSet && player.whoAmI == Main.myPlayer)
+        {
+            bool superAttack = np.NekomiAttackReadyTimer > 0;
+            if (superAttack)
             {
-                fsp.GrazeRadius *= fsp.DeviGraze ? 1.5f : 0.75f;
-            }
+                int baseDamage = 450;
+                if (!Main.hardMode)
+                    baseDamage /= 2;
+                FargoSoulsUtil.NewSummonProjectile(player.GetSource_Misc(""), player.Center, Vector2.Zero, ModContent.ProjectileType<NekomiDevi>(), baseDamage, 16f, player.whoAmI);
+                SoundEngine.PlaySound(SoundID.Item43, player.Center);
+                np.NekomiMeter = 0;
+                np.NekomiAttackReadyTimer = 0;
 
-            if (NekomiSet)
-            {
-                int heartType = ModContent.ProjectileType<NekomiToken>();
-                int heartCount = (int)((double)NekomiMeter / NekomiHood.maxMeter * NekomiHood.maxTokens);
-                if (Player.ownedProjectileCounts[heartType] < heartCount)
+                for (int i = 0; i < Main.maxProjectiles; i++)
                 {
-                    if (Player.whoAmI == Main.myPlayer && Player.ownedProjectileCounts[heartType] < NekomiHood.maxTokens)
-                    {
-                        Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, Vector2.Zero, heartType, 0, 10f, Player.whoAmI, Player.ownedProjectileCounts[heartType], -1f);
-                        if (++Player.ownedProjectileCounts[heartType] >= NekomiHood.maxTokens)
-                        {
-                            if (!Main.dedServ && NekomiSet) // only play max charge sfx with armor
-                                SoundEngine.PlaySound(FargosSoundRegistry.NekomiCharge, Player.Center);
-                        }
-                    }
+                    Projectile p = Main.projectile[i];
+                    if (p.Alive() && p.type == ModContent.ProjectileType<NekomiToken>())
+                        p.ai[2] = 1;
+
                 }
 
-                if (Player.whoAmI == Main.myPlayer && Player.ownedProjectileCounts[heartType] >= NekomiHood.maxTokens)
+                if (Main.myPlayer == player.whoAmI)
                 {
-                    NekomiTimer = 0;
-                    //NekomiAttackReadyTimer = NekomiHood.SuperAttackMaxWindow;
+                    ModContent.GetInstance<SuperAttackAchievement>().Condition.Complete();
                 }
             }
             else
             {
-                NekomiMeter = 0;
-                NekomiTimer = 0;
+                int hearts = (int)((double)np.NekomiMeter / maxMeter * maxTokens);
+
+                for (int i = 0; i < Main.maxProjectiles; i++)
+                {
+                    Projectile p = Main.projectile[i];
+                    if (p.Alive() && p.type == ModContent.ProjectileType<NekomiToken>())
+                        p.ai[1] = 1;
+                }
+
+                if (hearts > 0)
+                    np.NekomiMeter = 0;
             }
         }
+    }
+    public static void NekomiSetBonus(Player player, Item item)
+    {
+        player.maxMinions += 1;
 
-        public override void OnHurt(Player.HurtInfo info)
+        FargoSoulsPlayer fargoPlayer = player.FargoSouls();
+        player.TryGetModPlayer<NekomiPlayer>(out NekomiPlayer np);
+        fargoPlayer.Graze = true;
+        np.NekomiSet = true;
+
+        player.AddEffect<MasoGrazeRing>(item);
+        if (fargoPlayer.Graze && player.whoAmI == Main.myPlayer && player.HasEffect<MasoGrazeRing>() && player.ownedProjectileCounts[ModContent.ProjectileType<GrazeRing>()] < 1)
+            Projectile.NewProjectile(player.GetSource_Accessory(item), player.Center, Vector2.Zero, ModContent.ProjectileType<GrazeRing>(), 0, 0f, Main.myPlayer);
+
+        //const int decayTime = 420;
+        if (np.NekomiTimer > 0)
         {
-            if (NekomiSet && NekomiHitCD <= 0 && info.Damage > 10)
+            const int bonusSpeedPoint = 90;
+            int increment = np.NekomiTimer / bonusSpeedPoint + 1;
+            np.NekomiTimer -= increment;
+            np.NekomiMeter += increment;
+
+            if (np.NekomiMeter > maxMeter)
+                np.NekomiMeter = maxMeter;
+        }
+
+        if (player.whoAmI == Main.myPlayer)
+        {
+            CooldownBarManager.Activate("NekomiHoodGraze", FargoTexture.Content.Items.Armor.Nekomi.NekomiHood.Asset.Value, Color.DeepPink, () => (float)np.NekomiMeter / maxMeter, new(1, 4), true, 0, () => np.NekomiSet);
+
+            if (np.NekomiMeter >= maxMeter)
+                np.NekomiAttackReadyTimer = SuperAttackMaxWindow;
+        }
+    }
+
+    public static void OnGraze(Player player)//, int damage)
+    {
+        player.TryGetModPlayer<NekomiPlayer>(out NekomiPlayer np);
+        if (np.NekomiSet)
+            np.NekomiTimer = Math.Clamp(np.NekomiTimer + 90, 0, 460);
+
+        if (!Main.dedServ)
+        {
+            SoundEngine.PlaySound(new SoundStyle("FargowiltasSouls/Assets/Sounds/Accessories/Graze") { Volume = 0.5f }, Main.LocalPlayer.Center);
+        }
+    }
+
+    public override void AddRecipes()
+    {
+        CreateRecipe()
+        .AddIngredient(ItemID.Silk, 10)
+        .AddRecipeGroup("FargowiltasSouls:AnyDemoniteBar", 6)
+        .AddIngredient(ItemID.PinkGel, 5)
+        .AddIngredient<DeviatingEnergy>(5)
+        .AddTile(TileID.Loom)
+
+        .Register();
+    }
+}
+
+public class NekomiPlayer : ModPlayer
+{
+    public bool NekomiSet;
+
+    public int NekomiMeter;
+    public int NekomiTimer;
+    public int NekomiHitCD;
+    public int NekomiAttackReadyTimer;
+    public override void UpdateDead()
+    {
+        NekomiMeter = 0;
+        NekomiTimer = 0;
+        NekomiAttackReadyTimer = 0;
+    }
+    public override void ResetEffects()
+    {
+        NekomiSet = false;
+        if (NekomiHitCD > 0)
+            NekomiHitCD--;
+        if (NekomiAttackReadyTimer > 0)
+            NekomiAttackReadyTimer--;
+    }
+    public override void PostUpdateEquips()
+    {
+        FargoSoulsPlayer fsp = Main.LocalPlayer.FargoSouls();
+
+        if (FargoUtils.AnyBossAlive() && !fsp.BossAliveLastFrame)
+            NekomiMeter = 0;
+
+        if (fsp.Graze && NekomiSet)
+        {
+            fsp.GrazeRadius *= fsp.DeviGraze ? 1.5f : 0.75f;
+        }
+
+        if (NekomiSet)
+        {
+            int heartType = ModContent.ProjectileType<NekomiToken>();
+            int heartCount = (int)((double)NekomiMeter / NekomiHood.maxMeter * NekomiHood.maxTokens);
+            if (Player.ownedProjectileCounts[heartType] < heartCount)
             {
-                NekomiHitCD = 60;
-                int meterLost = NekomiHood.meterThreshold;
-
-                int heartsToConsume = NekomiMeter / NekomiHood.meterThreshold;
-                if (heartsToConsume > 1)
-                    heartsToConsume = 1;
-                Player.AddBuff(BuffID.RapidHealing, FargoSoulsUtil.SecondsToFrames(heartsToConsume) * 4);
-
-                NekomiMeter -= meterLost;
-                if (NekomiMeter < 0)
-                    NekomiMeter = 0;
+                if (Player.whoAmI == Main.myPlayer && Player.ownedProjectileCounts[heartType] < NekomiHood.maxTokens)
+                {
+                    Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, Vector2.Zero, heartType, 0, 10f, Player.whoAmI, Player.ownedProjectileCounts[heartType], -1f);
+                    if (++Player.ownedProjectileCounts[heartType] >= NekomiHood.maxTokens)
+                    {
+                        if (!Main.dedServ && NekomiSet) // only play max charge sfx with armor
+                            SoundEngine.PlaySound(FargosSoundRegistry.NekomiCharge, Player.Center);
+                    }
+                }
             }
+
+            if (Player.whoAmI == Main.myPlayer && Player.ownedProjectileCounts[heartType] >= NekomiHood.maxTokens)
+            {
+                NekomiTimer = 0;
+                //NekomiAttackReadyTimer = NekomiHood.SuperAttackMaxWindow;
+            }
+        }
+        else
+        {
+            NekomiMeter = 0;
+            NekomiTimer = 0;
+        }
+    }
+
+    public override void OnHurt(Player.HurtInfo info)
+    {
+        if (NekomiSet && NekomiHitCD <= 0 && info.Damage > 10)
+        {
+            NekomiHitCD = 60;
+            int meterLost = NekomiHood.meterThreshold;
+
+            int heartsToConsume = NekomiMeter / NekomiHood.meterThreshold;
+            if (heartsToConsume > 1)
+                heartsToConsume = 1;
+            Player.AddBuff(BuffID.RapidHealing, FargoSoulsUtil.SecondsToFrames(heartsToConsume) * 4);
+
+            NekomiMeter -= meterLost;
+            if (NekomiMeter < 0)
+                NekomiMeter = 0;
         }
     }
 }

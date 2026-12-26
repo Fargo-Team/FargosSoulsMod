@@ -4,27 +4,26 @@ using FargowiltasSouls.Content.Bosses.Champions.Cosmos;
 using System.Collections.Generic;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Achievements.Boss
+namespace FargowiltasSouls.Content.Achievements.Boss;
+
+public class EridanusAchievement : ModAchievement
 {
-    public class EridanusAchievement : ModAchievement
+    public override string TextureName => FargoTexture.Content.Achievements.BossAchievements.KEY;
+
+    public override int Index => 8;
+
+    public override void SetStaticDefaults()
     {
-        public override string TextureName => FargoTexture.Content.Achievements.BossAchievements.KEY;
+        Achievement.SetCategory(Terraria.Achievements.AchievementCategory.Slayer);
 
-        public override int Index => 8;
+        AddNPCKilledCondition(ModContent.NPCType<CosmosChampion>());
+    }
 
-        public override void SetStaticDefaults()
-        {
-            Achievement.SetCategory(Terraria.Achievements.AchievementCategory.Slayer);
+    public override Position GetDefaultPosition() => new After("CHAMPION_OF_TERRARIA");
+    public override Position GetAdvisorPosition() => new After("CHAMPION_OF_TERRARIA");
 
-            AddNPCKilledCondition(ModContent.NPCType<CosmosChampion>());
-        }
-
-        public override Position GetDefaultPosition() => new After("CHAMPION_OF_TERRARIA");
-        public override Position GetAdvisorPosition() => new After("CHAMPION_OF_TERRARIA");
-
-        public override IEnumerable<Position> GetModdedConstraints()
-        {
-            yield return new After(ModContent.GetInstance<SoulAchievement>());
-        }
+    public override IEnumerable<Position> GetModdedConstraints()
+    {
+        yield return new After(ModContent.GetInstance<SoulAchievement>());
     }
 }

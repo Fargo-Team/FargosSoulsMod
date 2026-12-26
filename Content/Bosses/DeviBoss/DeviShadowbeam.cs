@@ -3,25 +3,24 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Bosses.DeviBoss
+namespace FargowiltasSouls.Content.Bosses.DeviBoss;
+
+public class DeviShadowbeam : ModProjectile
 {
-    public class DeviShadowbeam : ModProjectile
+    public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.ShadowBeamHostile);
+
+    public override void SetDefaults()
     {
-        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.ShadowBeamHostile);
+        Projectile.CloneDefaults(ProjectileID.ShadowBeamHostile);
+        AIType = ProjectileID.ShadowBeamHostile;
 
-        public override void SetDefaults()
-        {
-            Projectile.CloneDefaults(ProjectileID.ShadowBeamHostile);
-            AIType = ProjectileID.ShadowBeamHostile;
-
-            Projectile.timeLeft = ModeHandler.MasochistMode ? 1200 : 420;
-            CooldownSlot = ImmunityCooldownID.Bosses;
-        }
-
-        public override void OnHitPlayer(Player target, Player.HurtInfo info)
-        {
-            target.AddBuff(BuffID.Slow, 90);
-        }
-
+        Projectile.timeLeft = ModeHandler.MasochistMode ? 1200 : 420;
+        CooldownSlot = ImmunityCooldownID.Bosses;
     }
+
+    public override void OnHitPlayer(Player target, Player.HurtInfo info)
+    {
+        target.AddBuff(BuffID.Slow, 90);
+    }
+
 }

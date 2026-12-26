@@ -3,26 +3,25 @@ using System;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Buffs.Souls
+namespace FargowiltasSouls.Content.Buffs.Souls;
+
+public class GuttedHeartCDBuff : ModBuff
 {
-    public class GuttedHeartCDBuff : ModBuff
+    public override string Texture => FargoTexture.Content.Buffs.Souls.GuttedHeartCDBuff.KEY;
+    public override void SetStaticDefaults()
     {
-        public override string Texture => FargoTexture.Content.Buffs.Souls.GuttedHeartCDBuff.KEY;
-        public override void SetStaticDefaults()
-        {
-            Main.buffNoSave[Type] = true;
-            Main.debuff[Type] = true;
-            Terraria.ID.BuffID.Sets.NurseCannotRemoveDebuff[Type] = true;
-        }
+        Main.buffNoSave[Type] = true;
+        Main.debuff[Type] = true;
+        Terraria.ID.BuffID.Sets.NurseCannotRemoveDebuff[Type] = true;
+    }
 
-        public override void Update(Player player, ref int buffIndex)
-        {
-            if (player.whoAmI != Main.myPlayer)
-                return;
-
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.noDodge)
-                return;
+    public override void Update(Player player, ref int buffIndex)
+    {
+        if (player.whoAmI != Main.myPlayer)
+            return;
+        FargoSoulsPlayer modPlayer = player.FargoSouls();
+        if (modPlayer.noDodge)
+            return;
 
             if (!modPlayer.SoulofTheMaster)
             {

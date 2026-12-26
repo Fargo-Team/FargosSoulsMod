@@ -7,51 +7,50 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops
+namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
+
+public class HellBonez : Bonez
 {
-    public class HellBonez : Bonez
+    public override string Texture => FargoTexture.Content.Projectiles.Weapons.SwarmWeapons.HellBonez.KEY;
+    public override void SetStaticDefaults()
     {
-        public override string Texture => FargoTexture.Content.Projectiles.Weapons.SwarmWeapons.HellBonez.KEY;
-        public override void SetStaticDefaults()
-        {
-            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
-            ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
-        }
+        ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
+        ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+    }
 
-        public override void SetDefaults()
-        {
-            Projectile.width = 20;
-            Projectile.height = 20;
-            Projectile.aiStyle = -1;
-            Projectile.friendly = true;
-            Projectile.DamageType = DamageClass.Ranged;
-            Projectile.penetrate = -1;
-            Projectile.scale = 1.5f;
-            Projectile.timeLeft = 120;
-            Projectile.extraUpdates = 1;
+    public override void SetDefaults()
+    {
+        Projectile.width = 20;
+        Projectile.height = 20;
+        Projectile.aiStyle = -1;
+        Projectile.friendly = true;
+        Projectile.DamageType = DamageClass.Ranged;
+        Projectile.penetrate = -1;
+        Projectile.scale = 1.5f;
+        Projectile.timeLeft = 120;
+        Projectile.extraUpdates = 1;
 
-            Projectile.usesIDStaticNPCImmunity = true;
-            Projectile.idStaticNPCHitCooldown = 8;
-        }
+        Projectile.usesIDStaticNPCImmunity = true;
+        Projectile.idStaticNPCHitCooldown = 8;
+    }
 
-        public override void AI()
-        {
-            Projectile.rotation += 0.3f * Math.Sign(Projectile.velocity.X);
-        }
+    public override void AI()
+    {
+        Projectile.rotation += 0.3f * Math.Sign(Projectile.velocity.X);
+    }
 
-        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-        {
-            target.AddBuff(ModContent.BuffType<SoulBurnBuff>(), 60);
-        }
+    public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+    {
+        target.AddBuff(ModContent.BuffType<SoulBurnBuff>(), 60);
+    }
 
-        public override void OnKill(int timeLeft)
+    public override void OnKill(int timeLeft)
+    {
+        SoundEngine.PlaySound(SoundID.Dig, Projectile.position);
+        for (int i = 0; i < 4; i++)
         {
-            SoundEngine.PlaySound(SoundID.Dig, Projectile.position);
-            for (int i = 0; i < 4; i++)
-            {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Bone, Projectile.velocity.X * 0.75f, Projectile.velocity.Y * 0.75f, 0, default, 1.5f);
-                Main.dust[d].noGravity = true;
-            }
+            int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Bone, Projectile.velocity.X * 0.75f, Projectile.velocity.Y * 0.75f, 0, default, 1.5f);
+            Main.dust[d].noGravity = true;
         }
     }
 }

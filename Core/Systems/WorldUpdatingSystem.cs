@@ -20,389 +20,395 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using static FargowiltasSouls.Core.Systems.WorldSavingSystem;
 
-namespace FargowiltasSouls.Core.Systems
+namespace FargowiltasSouls.Core.Systems;
+
+public class WorldUpdatingSystem : ModSystem
 {
-    public class WorldUpdatingSystem : ModSystem
+    public static int rainCD;
+    public static int IceGolemTimer;
+    public static int SandElementalTimer;
+    public static int WyvernTimer;
+    public static bool SeenIceGolemMessage;
+    public static bool SeenSandElementalMessage;
+    public static bool SeenWyvernMessage;
+    public static int CorruptWaterTimer;
+    public static int CrimsonWaterTimer;
+    public static int TavernkeepPortalTimer;
+
+    public static int VagrantSoul = -1;
+    public static int InactiveCursedCoffin = -1;
+    public static int ActiveCursedCoffin = -1;
+    public static int ShadowMimic = -1;
+    public static int TavernkeepPortal = -1;
+
+    public override void PreUpdateNPCs()
     {
-        public static int rainCD;
-        public static int IceGolemTimer;
-        public static int SandElementalTimer;
-        public static int WyvernTimer;
-        public static bool SeenIceGolemMessage;
-        public static bool SeenSandElementalMessage;
-        public static bool SeenWyvernMessage;
-        public static int CorruptWaterTimer;
-        public static int CrimsonWaterTimer;
-        public static int TavernkeepPortalTimer;
-
-        public static int VagrantSoul = -1;
-        public static int InactiveCursedCoffin = -1;
-        public static int ActiveCursedCoffin = -1;
-        public static int ShadowMimic = -1;
-        public static int TavernkeepPortal = -1;
-
-        public override void PreUpdateNPCs()
+        SwarmActive = FargowiltasSouls.MutantMod is Mod fargo && (bool)fargo.Call("SwarmActive");
+        #region Pre Hardmode
+        if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.slimeBoss, NPCID.KingSlime))
         {
-            SwarmActive = FargowiltasSouls.MutantMod is Mod fargo && (bool)fargo.Call("SwarmActive");
-            #region Pre Hardmode
-            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.slimeBoss, NPCID.KingSlime))
-            {
-                EModeGlobalNPC.slimeBoss = -1;
-            }
-            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.eyeBoss, NPCID.EyeofCthulhu))
-            {
-                EModeGlobalNPC.eyeBoss = -1;
-            }
-            if (!Main.IsNPCActiveAndOneOfTypes(VagrantSoul, ModContent.NPCType<VagrantSoul>()))
-            {
-                VagrantSoul = -1;
-            }
-            if (!Main.IsNPCActiveAndOneOfTypes(InactiveCursedCoffin, ModContent.NPCType<CursedCoffinInactive>()))
-            {
-                InactiveCursedCoffin = -1;
-            }
-            if (!Main.IsNPCActiveAndOneOfTypes(ActiveCursedCoffin, ModContent.NPCType<CursedCoffin>()))
-            {
-                ActiveCursedCoffin = -1;
-            }
-            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.eaterBoss, NPCID.EaterofWorldsHead))
-            {
-                EModeGlobalNPC.eaterBoss = -1;
-            }
-            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.brainBoss, NPCID.BrainofCthulhu))
-            {
-                EModeGlobalNPC.brainBoss = -1;
-            }
-            if (!Main.IsNPCActiveAndOneOfTypes(TavernkeepPortal, ModContent.NPCType<TavernkeepPortal>()))
-            {
-                TavernkeepPortal = -1;
-            }
-            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.beeBoss, NPCID.QueenBee))
-            {
-                EModeGlobalNPC.beeBoss = -1;
-            }
-            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.skeleBoss, NPCID.SkeletronHead))
-            {
-                EModeGlobalNPC.skeleBoss = -1;
-            }
-            if (!Main.IsNPCActiveAndOneOfTypes(ShadowMimic, NPCID.Mimic))
-            {
-                ShadowMimic = -1;
-            }
-            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.deviBoss, ModContent.NPCType<DeviBoss>()))
-            {
-                EModeGlobalNPC.deviBoss = -1;
-            }
-            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.wallBoss, NPCID.WallofFlesh))
-            {
-                EModeGlobalNPC.wallBoss = -1;
-            }
-            #endregion Pre Hardmode
-            #region Hardmode
-            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.queenSlimeBoss, NPCID.QueenSlimeBoss))
-            {
-                EModeGlobalNPC.queenSlimeBoss = -1;
-            }
-            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.baronBoss, ModContent.NPCType<BanishedBaron>()))
-            {
-                EModeGlobalNPC.baronBoss = -1;
-            }
-            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.retiBoss, NPCID.Retinazer))
-            {
-                EModeGlobalNPC.retiBoss = -1;
-            }
-            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.spazBoss, NPCID.Spazmatism))
-            {
-                EModeGlobalNPC.spazBoss = -1;
-            }
-            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.primeBoss, NPCID.SkeletronPrime))
-            {
-                EModeGlobalNPC.primeBoss = -1;
-            }
-            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.destroyBoss, NPCID.TheDestroyer))
-            {
-                EModeGlobalNPC.destroyBoss = -1;
-            }
-            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.empressBoss, NPCID.HallowBoss))
-            {
-                EModeGlobalNPC.empressBoss = -1;
-            }
-            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.betsyBoss, NPCID.DD2Betsy))
-            {
-                EModeGlobalNPC.betsyBoss = -1;
-            }
-            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.fishBoss, NPCID.DukeFishron))
-            {
-                EModeGlobalNPC.fishBoss = -1;
-            }
-            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.cultBoss, NPCID.CultistBoss))
-            {
-                EModeGlobalNPC.cultBoss = -1;
-            }
-            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.moonBoss, NPCID.MoonLordCore))
-            {
-                EModeGlobalNPC.moonBoss = -1;
-            }
-            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>()))
-            {
-                EModeGlobalNPC.abomBoss = -1;
-            }
-            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()))
-            {
-                EModeGlobalNPC.mutantBoss = -1;
-            }
-            if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.guardBoss, NPCID.DungeonGuardian))
-            {
-                EModeGlobalNPC.guardBoss = -1;
-            }
-            #endregion Hardmode
-
-            if (FargoSoulsGlobalNPC.WorkshopSpawnDecrease > 0)
-            {
-                FargoSoulsGlobalNPC.WorkshopSpawnDecrease -= 1f / (60 * 6f);
-            }
+            EModeGlobalNPC.slimeBoss = -1;
         }
-
-        public override void PostUpdateWorld()
+        if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.eyeBoss, NPCID.EyeofCthulhu))
         {
-            //NPC.LunarShieldPowerMax = NPC.downedMoonlord ? 50 : 100;
-            if (!DownedBoss[(int)Downed.CursedCoffin] && !Main.hardMode)
+            EModeGlobalNPC.eyeBoss = -1;
+        }
+        if (!Main.IsNPCActiveAndOneOfTypes(VagrantSoul, ModContent.NPCType<VagrantSoul>()))
+        {
+            VagrantSoul = -1;
+        }
+        if (!Main.IsNPCActiveAndOneOfTypes(InactiveCursedCoffin, ModContent.NPCType<CursedCoffinInactive>()))
+        {
+            InactiveCursedCoffin = -1;
+        }
+        if (!Main.IsNPCActiveAndOneOfTypes(ActiveCursedCoffin, ModContent.NPCType<CursedCoffin>()))
+        {
+            ActiveCursedCoffin = -1;
+        }
+        if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.eaterBoss, NPCID.EaterofWorldsHead))
+        {
+            EModeGlobalNPC.eaterBoss = -1;
+        }
+        if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.brainBoss, NPCID.BrainofCthulhu))
+        {
+            EModeGlobalNPC.brainBoss = -1;
+        }
+        if (!Main.IsNPCActiveAndOneOfTypes(TavernkeepPortal, ModContent.NPCType<TavernkeepPortal>()))
+        {
+            TavernkeepPortal = -1;
+        }
+        if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.beeBoss, NPCID.QueenBee))
+        {
+            EModeGlobalNPC.beeBoss = -1;
+        }
+        if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.skeleBoss, NPCID.SkeletronHead))
+        {
+            EModeGlobalNPC.skeleBoss = -1;
+        }
+        if (!Main.IsNPCActiveAndOneOfTypes(ShadowMimic, NPCID.Mimic))
+        {
+            ShadowMimic = -1;
+        }
+        if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.deviBoss, ModContent.NPCType<DeviBoss>()))
+        {
+            EModeGlobalNPC.deviBoss = -1;
+        }
+        if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.wallBoss, NPCID.WallofFlesh))
+        {
+            EModeGlobalNPC.wallBoss = -1;
+        }
+        #endregion Pre Hardmode
+        #region Hardmode
+        if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.queenSlimeBoss, NPCID.QueenSlimeBoss))
+        {
+            EModeGlobalNPC.queenSlimeBoss = -1;
+        }
+        if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.baronBoss, ModContent.NPCType<BanishedBaron>()))
+        {
+            EModeGlobalNPC.baronBoss = -1;
+        }
+        if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.retiBoss, NPCID.Retinazer))
+        {
+            EModeGlobalNPC.retiBoss = -1;
+        }
+        if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.spazBoss, NPCID.Spazmatism))
+        {
+            EModeGlobalNPC.spazBoss = -1;
+        }
+        if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.primeBoss, NPCID.SkeletronPrime))
+        {
+            EModeGlobalNPC.primeBoss = -1;
+        }
+        if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.destroyBoss, NPCID.TheDestroyer))
+        {
+            EModeGlobalNPC.destroyBoss = -1;
+        }
+        if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.empressBoss, NPCID.HallowBoss))
+        {
+            EModeGlobalNPC.empressBoss = -1;
+        }
+        if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.betsyBoss, NPCID.DD2Betsy))
+        {
+            EModeGlobalNPC.betsyBoss = -1;
+        }
+        if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.fishBoss, NPCID.DukeFishron))
+        {
+            EModeGlobalNPC.fishBoss = -1;
+        }
+        if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.cultBoss, NPCID.CultistBoss))
+        {
+            EModeGlobalNPC.cultBoss = -1;
+        }
+        if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.moonBoss, NPCID.MoonLordCore))
+        {
+            EModeGlobalNPC.moonBoss = -1;
+        }
+        if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.abomBoss, ModContent.NPCType<AbomBoss>()))
+        {
+            EModeGlobalNPC.abomBoss = -1;
+        }
+        if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.mutantBoss, ModContent.NPCType<MutantBoss>()))
+        {
+            EModeGlobalNPC.mutantBoss = -1;
+        }
+        if (!Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.guardBoss, NPCID.DungeonGuardian))
+        {
+            EModeGlobalNPC.guardBoss = -1;
+        }
+        #endregion Hardmode
+
+        if (FargoSoulsGlobalNPC.WorkshopSpawnDecrease > 0)
+        {
+            FargoSoulsGlobalNPC.WorkshopSpawnDecrease -= 1f / (60 * 6f);
+        }
+    }
+
+    public override void PostUpdateWorld()
+    {
+        //NPC.LunarShieldPowerMax = NPC.downedMoonlord ? 50 : 100;
+        if (!DownedBoss[(int)Downed.CursedCoffin] && !Main.hardMode)
+        {
+            bool noCoffin = !Main.IsNPCActiveAndOneOfTypes(InactiveCursedCoffin, ModContent.NPCType<CursedCoffinInactive>()) && !Main.IsNPCActiveAndOneOfTypes(ActiveCursedCoffin, ModContent.NPCType<CursedCoffin>());
+
+            if (noCoffin || !ShiftingSandEvent)
             {
-                bool noCoffin = !Main.IsNPCActiveAndOneOfTypes(InactiveCursedCoffin, ModContent.NPCType<CursedCoffinInactive>()) && !Main.IsNPCActiveAndOneOfTypes(ActiveCursedCoffin, ModContent.NPCType<CursedCoffin>());
-
-                if (noCoffin || !ShiftingSandEvent)
+                Vector2 coffinArenaCenter = CoffinArena.FightCenter;
+                for (int i = 0; i < Main.maxPlayers; i++)
                 {
-                    Vector2 coffinArenaCenter = CoffinArena.FightCenter;
-                    for (int i = 0; i < Main.maxPlayers; i++)
+                    Player player = Main.player[i];
+                    if (player != null && player.Alive())
                     {
-                        Player player = Main.player[i];
-                        if (player != null && player.Alive())
+                        float xDif = MathF.Abs(player.Center.X - coffinArenaCenter.X);
+                        if (noCoffin && xDif < 2500 && Math.Abs(player.Center.Y - coffinArenaCenter.Y) < 2500)
                         {
-                            float xDif = MathF.Abs(player.Center.X - coffinArenaCenter.X);
-                            if (noCoffin && xDif < 2500 && Math.Abs(player.Center.Y - coffinArenaCenter.Y) < 2500)
-                            {
-                                NPC.NewNPC(NPC.GetSource_NaturalSpawn(), (int)coffinArenaCenter.X, (int)coffinArenaCenter.Y, ModContent.NPCType<CursedCoffinInactive>());
-                            }
+                            NPC.NewNPC(NPC.GetSource_NaturalSpawn(), (int)coffinArenaCenter.X, (int)coffinArenaCenter.Y, ModContent.NPCType<CursedCoffinInactive>());
+                        }
 
-                            if (!ShiftingSandEvent && player.Center.Y < coffinArenaCenter.Y && xDif < CoffinArena.VectorWidth / 2)
-                            {
-                                ShiftingSandEvent = true;
-                                FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.ShiftingSands", Color.Goldenrod);
-                                if (Main.netMode == NetmodeID.Server)
-                                    NetMessage.SendData(MessageID.WorldData);
-                                CameraSystem.StartScreenshake(player.Center, 5, 200);
+                        if (!ShiftingSandEvent && player.Center.Y < coffinArenaCenter.Y && xDif < CoffinArena.VectorWidth / 2)
+                        {
+                            ShiftingSandEvent = true;
+                            FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.ShiftingSands", Color.Goldenrod);
+                            if (Main.netMode == NetmodeID.Server)
+                                NetMessage.SendData(MessageID.WorldData);
+                            CameraSystem.StartScreenshake(player.Center, 5, 200);
 
-                                for (int x = -10; x < 10; x++)
+                            for (int x = -10; x < 10; x++)
+                            {
+                                for (int y = 0; y < 50; y++)
                                 {
-                                    for (int y = 0; y < 50; y++)
+                                    Tile t = Main.tile[x + (int)(player.Center.X / 16f), y + (int)(player.Center.Y / 16f)];
+                                    if (t.HasTile && t.TileType == TileID.Sand)
                                     {
-                                        Tile t = Main.tile[x + (int)(player.Center.X / 16f), y + (int)(player.Center.Y / 16f)];
-                                        if (t.HasTile && t.TileType == TileID.Sand)
+                                        for (int d = 0; d < 3; d++)
                                         {
-                                            for (int d = 0; d < 3; d++)
-                                            {
-                                                Dust.NewDust(player.Center + Vector2.UnitX * (x * 16 - 8) + Vector2.UnitY * (y * 16 - 8), 16, 16, DustID.Sand);
-                                            }
-                                            break;
+                                            Dust.NewDust(player.Center + Vector2.UnitX * (x * 16 - 8) + Vector2.UnitY * (y * 16 - 8), 16, 16, DustID.Sand);
                                         }
+                                        break;
                                     }
                                 }
-
                             }
+
                         }
                     }
                 }
             }
-
-            if (ModeHandler.EternityMode)
-            {
-                if (Main.bloodMoon)
-                {
-                    if (!HaveForcedAbomFromGoblins && (!DownedAnyBoss || Main.LocalPlayer.statLifeMax < 200) //pre boss, disable some events
-                        && !NPC.AnyNPCs(ModContent.NPCType<Abominationn>()))
-                    {
-                        FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.BloodMoonCancel", new Color(175, 75, 255));
-                        Main.bloodMoon = false;
-                        if (Main.netMode == NetmodeID.Server)
-                            NetMessage.SendData(MessageID.WorldData);
-                    }
-                }
-            }
-
-            if (ModeHandler.EternityMode)
-                PostUpdateWorld_Eternity();
         }
 
-        public void PostUpdateWorld_Eternity()
+        if (ModeHandler.EternityMode)
         {
-            // ice golem, sand elemental and wyvern early spawn
-            if (!Main.hardMode && !FargoUtils.AnyBossAlive() && Main.invasionType == InvasionID.None && !Main.eclipse && !Main.snowMoon && !Main.pumpkinMoon && !DD2Event.Ongoing)
+            if (Main.bloodMoon)
             {
-                int baseCooldown = FargoSoulsUtil.SecondsToFrames(40);
-                int postSpawnCooldown = FargoSoulsUtil.SecondsToFrames(60 * 5);
-
-                int desertNPC = ModContent.NPCType<Tyrantlion>();
-                int blizzardNPC = ModContent.NPCType<Escarghost>();
-
-                int messageDelay = FargoSoulsUtil.SecondsToFrames(10);
-
-
-                bool sandstorm = Sandstorm.Happening;
-                bool blizzard = Main.IsItRaining;
-
-                Player? desertPlayer = sandstorm ? Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 300 && p.townNPCs < 3 && p.ZoneDesert && p.ZoneOverworldHeight, null) : null;
-                Player? snowPlayer = blizzard ? Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 300 && p.townNPCs < 3 && p.ZoneSnow && p.ZoneOverworldHeight, null) : null;
-                Player? skyPlayer = Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 400 && p.townNPCs < 3 && p.ZoneSkyHeight && (p.position.X / 16f < Main.maxTilesX * 0.45 || p.position.X / 16f > Main.maxTilesX * 0.55), null);
-
-                if (sandstorm && desertPlayer != null && !DownedTyrantlion)
+                int lifeToCheck = 100;
+                foreach (Player p in Main.ActivePlayers)
                 {
-                    SandElementalTimer++;
-                    if (SandElementalTimer == baseCooldown - messageDelay && !SeenSandElementalMessage)
-                    {
-                        if (!NPC.AnyNPCs(desertNPC))
-                        {
-                            FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MightyFoe", Color.Goldenrod);
-                            SeenSandElementalMessage = true;
-                            if (Main.netMode == NetmodeID.Server)
-                                NetMessage.SendData(MessageID.WorldData);
-                        }
-                        else
-                            SandElementalTimer = -postSpawnCooldown;
+                    if (p.statLifeMax > lifeToCheck)
+                        lifeToCheck = p.statLifeMax; //find the player with highest life
+                }
 
-                    }
-                    if (SandElementalTimer >= baseCooldown)
+                if (!HaveForcedAbomFromGoblins && (!DownedAnyBoss || lifeToCheck < 200) //pre boss, disable some events
+                    && !NPC.AnyNPCs(ModContent.NPCType<Abominationn>()))
+                {
+                    FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.BloodMoonCancel", new Color(175, 75, 255));
+                    Main.bloodMoon = false;
+                    if (Main.netMode == NetmodeID.Server)
+                        NetMessage.SendData(MessageID.WorldData);
+                }
+            }
+        }
+
+        if (ModeHandler.EternityMode)
+            PostUpdateWorld_Eternity();
+    }
+
+    public void PostUpdateWorld_Eternity()
+    {
+        // ice golem, sand elemental and wyvern early spawn
+        if (!Main.hardMode && !FargoUtils.AnyBossAlive() && Main.invasionType == InvasionID.None && !Main.eclipse && !Main.snowMoon && !Main.pumpkinMoon && !DD2Event.Ongoing)
+        {
+            int baseCooldown = FargoSoulsUtil.SecondsToFrames(40);
+            int postSpawnCooldown = FargoSoulsUtil.SecondsToFrames(60 * 5);
+
+            int desertNPC = ModContent.NPCType<Tyrantlion>();
+            int blizzardNPC = ModContent.NPCType<Escarghost>();
+
+            int messageDelay = FargoSoulsUtil.SecondsToFrames(10);
+
+
+            bool sandstorm = Sandstorm.Happening;
+            bool blizzard = Main.IsItRaining;
+
+            Player? desertPlayer = sandstorm ? Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 300 && p.townNPCs < 3 && p.ZoneDesert && p.ZoneOverworldHeight, null) : null;
+            Player? snowPlayer = blizzard ? Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 300 && p.townNPCs < 3 && p.ZoneSnow && p.ZoneOverworldHeight, null) : null;
+            Player? skyPlayer = Main.player.FirstOrDefault(p => p.Alive() && p.statLifeMax2 >= 400 && p.townNPCs < 3 && p.ZoneSkyHeight && (p.position.X / 16f < Main.maxTilesX * 0.45 || p.position.X / 16f > Main.maxTilesX * 0.55), null);
+
+            if (sandstorm && desertPlayer != null && !DownedTyrantlion)
+            {
+                SandElementalTimer++;
+                if (SandElementalTimer == baseCooldown - messageDelay && !SeenSandElementalMessage)
+                {
+                    if (!NPC.AnyNPCs(desertNPC))
                     {
-                        NPC.SpawnOnPlayer(desertPlayer.whoAmI, desertNPC);
+                        FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MightyFoe", Color.Goldenrod);
+                        SeenSandElementalMessage = true;
+                        if (Main.netMode == NetmodeID.Server)
+                            NetMessage.SendData(MessageID.WorldData);
+                    }
+                    else
                         SandElementalTimer = -postSpawnCooldown;
-                        if (Main.netMode == NetmodeID.Server)
-                            NetMessage.SendData(MessageID.WorldData);
-                    }
+
                 }
-                else
+                if (SandElementalTimer >= baseCooldown)
                 {
-                    if (SandElementalTimer > 0)
-                        SandElementalTimer--;
-                    if (SandElementalTimer < 0)
-                        SandElementalTimer++;
-                    if (SandElementalTimer <= 0 && SeenSandElementalMessage)
+                    NPC.SpawnOnPlayer(desertPlayer.whoAmI, desertNPC);
+                    SandElementalTimer = -postSpawnCooldown;
+                    if (Main.netMode == NetmodeID.Server)
+                        NetMessage.SendData(MessageID.WorldData);
+                }
+            }
+            else
+            {
+                if (SandElementalTimer > 0)
+                    SandElementalTimer--;
+                if (SandElementalTimer < 0)
+                    SandElementalTimer++;
+                if (SandElementalTimer <= 0 && SeenSandElementalMessage)
+                {
+                    SeenSandElementalMessage = false;
+                    if (Main.netMode == NetmodeID.Server)
+                        NetMessage.SendData(MessageID.WorldData);
+                }
+            }
+            if (blizzard && snowPlayer != null && !DownedEscarghost)
+            {
+                IceGolemTimer++;
+                if (IceGolemTimer == baseCooldown - messageDelay && !SeenIceGolemMessage)
+                {
+                    if (!NPC.AnyNPCs(blizzardNPC))
                     {
-                        SeenSandElementalMessage = false;
+                        FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MightyFoe", Color.DarkCyan);
+                        SeenIceGolemMessage = true;
                         if (Main.netMode == NetmodeID.Server)
                             NetMessage.SendData(MessageID.WorldData);
                     }
+                    else
+                        SandElementalTimer = -postSpawnCooldown;
+
                 }
-                if (blizzard && snowPlayer != null && !DownedEscarghost)
+                if (IceGolemTimer >= baseCooldown)
                 {
+                    NPC.SpawnOnPlayer(snowPlayer.whoAmI, blizzardNPC);
+                    IceGolemTimer = -postSpawnCooldown;
+                    if (Main.netMode == NetmodeID.Server)
+                        NetMessage.SendData(MessageID.WorldData);
+                }
+            }
+            else
+            {
+                if (IceGolemTimer > 0)
+                    IceGolemTimer--;
+                if (IceGolemTimer < 0)
                     IceGolemTimer++;
-                    if (IceGolemTimer == baseCooldown - messageDelay && !SeenIceGolemMessage)
+                if (IceGolemTimer <= 0 && SeenIceGolemMessage)
+                {
+                    SeenIceGolemMessage = false;
+                    if (Main.netMode == NetmodeID.Server)
+                        NetMessage.SendData(MessageID.WorldData);
+                }
+            }
+            if (skyPlayer != null)
+            {
+                WyvernTimer++;
+                if (WyvernTimer == (baseCooldown * 5) - messageDelay && !SeenWyvernMessage)
+                {
+                    if (!NPC.AnyNPCs(NPCID.WyvernHead))
                     {
-                        if (!NPC.AnyNPCs(blizzardNPC))
-                        {
-                            FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MightyFoe", Color.DarkCyan);
-                            SeenIceGolemMessage = true;
-                            if (Main.netMode == NetmodeID.Server)
-                                NetMessage.SendData(MessageID.WorldData);
-                        }
-                        else
-                            SandElementalTimer = -postSpawnCooldown;
-
-                    }
-                    if (IceGolemTimer >= baseCooldown)
-                    {
-                        NPC.SpawnOnPlayer(snowPlayer.whoAmI, blizzardNPC);
-                        IceGolemTimer = -postSpawnCooldown;
+                        FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MightyFoe", Color.LightCyan);
+                        SeenWyvernMessage = true;
                         if (Main.netMode == NetmodeID.Server)
                             NetMessage.SendData(MessageID.WorldData);
                     }
+                    else
+                        SandElementalTimer = -postSpawnCooldown * 2;
                 }
-                else
+                if (WyvernTimer >= baseCooldown * 5)
                 {
-                    if (IceGolemTimer > 0)
-                        IceGolemTimer--;
-                    if (IceGolemTimer < 0)
-                        IceGolemTimer++;
-                    if (IceGolemTimer <= 0 && SeenIceGolemMessage)
-                    {
-                        SeenIceGolemMessage = false;
-                        if (Main.netMode == NetmodeID.Server)
-                            NetMessage.SendData(MessageID.WorldData);
-                    }
+                    Vector2 spawnpos = new(skyPlayer.Center.X + Main.rand.Next(-800, 801), skyPlayer.Center.Y - Main.rand.Next(640, 800));
+                    FargoSoulsUtil.NewNPCEasy(NPC.GetSource_NaturalSpawn(), spawnpos, NPCID.WyvernHead);
+                    WyvernTimer = -postSpawnCooldown * 2;
+                    if (Main.netMode == NetmodeID.Server)
+                        NetMessage.SendData(MessageID.WorldData);
                 }
-                if (skyPlayer != null)
-                {
+            }
+            else
+            {
+                if (WyvernTimer > 0)
+                    WyvernTimer--;
+                if (WyvernTimer < 0)
                     WyvernTimer++;
-                    if (WyvernTimer == (baseCooldown * 5) - messageDelay && !SeenWyvernMessage)
-                    {
-                        if (!NPC.AnyNPCs(NPCID.WyvernHead))
-                        {
-                            FargoSoulsUtil.PrintLocalization($"Mods.{Mod.Name}.Message.{Name}.MightyFoe", Color.LightCyan);
-                            SeenWyvernMessage = true;
-                            if (Main.netMode == NetmodeID.Server)
-                                NetMessage.SendData(MessageID.WorldData);
-                        }
-                        else
-                            SandElementalTimer = -postSpawnCooldown * 2;
-                    }
-                    if (WyvernTimer >= baseCooldown * 5)
-                    {
-                        Vector2 spawnpos = new(skyPlayer.Center.X + Main.rand.Next(-800, 801), skyPlayer.Center.Y - Main.rand.Next(640, 800));
-                        FargoSoulsUtil.NewNPCEasy(NPC.GetSource_NaturalSpawn(), spawnpos, NPCID.WyvernHead);
-                        WyvernTimer = -postSpawnCooldown * 2;
-                        if (Main.netMode == NetmodeID.Server)
-                            NetMessage.SendData(MessageID.WorldData);
-                    }
-                }
-                else
+                if (WyvernTimer <= 0 && SeenWyvernMessage)
                 {
-                    if (WyvernTimer > 0)
-                        WyvernTimer--;
-                    if (WyvernTimer < 0)
-                        WyvernTimer++;
-                    if (WyvernTimer <= 0 && SeenWyvernMessage)
-                    {
-                        SeenWyvernMessage = false;
-                        if (Main.netMode == NetmodeID.Server)
-                            NetMessage.SendData(MessageID.WorldData);
-                    }
+                    SeenWyvernMessage = false;
+                    if (Main.netMode == NetmodeID.Server)
+                        NetMessage.SendData(MessageID.WorldData);
                 }
             }
+        }
 
-            if (rainCD > 0)
-            {
-                rainCD--;
-            }
+        if (rainCD > 0)
+        {
+            rainCD--;
+        }
 
-            if (CorruptWaterTimer > 0)
-            {
-                CorruptWaterTimer--;
-            }
+        if (CorruptWaterTimer > 0)
+        {
+            CorruptWaterTimer--;
+        }
 
-            if (CrimsonWaterTimer > 0)
-            {
-                CrimsonWaterTimer--;
-            }
+        if (CrimsonWaterTimer > 0)
+        {
+            CrimsonWaterTimer--;
+        }
 
-            if (NPC.downedBoss2 && !NPC.savedBartender)
+        if (NPC.downedBoss2 && !NPC.savedBartender)
+        {
+            Player? surfacePlayer = Main.player.FirstOrDefault(x => x.active && (x.ZoneOverworldHeight || (Main.remixWorld && x.ZoneUnderworldHeight)));
+            if (surfacePlayer != null && TavernkeepPortal == -1)
             {
-                Player? surfacePlayer = Main.player.FirstOrDefault(x => x.active && (x.ZoneOverworldHeight || (Main.remixWorld && x.ZoneUnderworldHeight)));
-                if (surfacePlayer != null && TavernkeepPortal == -1)
+                int portalCD = FargoSoulsUtil.SecondsToFrames(90);
+
+                TavernkeepPortalTimer++;
+                if (TavernkeepPortalTimer >= portalCD && !NPC.AnyNPCs(NPCID.BartenderUnconscious))
                 {
-                    int portalCD = FargoSoulsUtil.SecondsToFrames(90);
-
+                    FargoSoulsUtil.SpawnOnPlayerNoMessage(surfacePlayer.whoAmI, ModContent.NPCType<TavernkeepPortal>());
+                    TavernkeepPortalTimer = -portalCD;
+                }
+            }
+            else
+            {
+                if (TavernkeepPortalTimer > 0)
+                    TavernkeepPortalTimer--;
+                if (TavernkeepPortalTimer < 0)
                     TavernkeepPortalTimer++;
-                    if (TavernkeepPortalTimer >= portalCD && !NPC.AnyNPCs(NPCID.BartenderUnconscious))
-                    {
-                        FargoSoulsUtil.SpawnOnPlayerNoMessage(surfacePlayer.whoAmI, ModContent.NPCType<TavernkeepPortal>());
-                        TavernkeepPortalTimer = -portalCD;
-                    }
-                }
-                else
-                {
-                    if (TavernkeepPortalTimer > 0)
-                        TavernkeepPortalTimer--;
-                    if (TavernkeepPortalTimer < 0)
-                        TavernkeepPortalTimer++;
-                }
             }
         }
     }

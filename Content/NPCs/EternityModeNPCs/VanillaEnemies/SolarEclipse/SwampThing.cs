@@ -3,24 +3,23 @@ using FargowiltasSouls.Core.NPCMatching;
 using Terraria;
 using Terraria.ID;
 
-namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SolarEclipse
+namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SolarEclipse;
+
+public class SwampThing : EModeNPCBehaviour
 {
-    public class SwampThing : EModeNPCBehaviour
+    public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.SwampThing);
+
+    public override void AI(NPC npc)
     {
-        public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.SwampThing);
+        base.AI(npc);
 
-        public override void AI(NPC npc)
-        {
-            base.AI(npc);
+        //ogre spit?
+    }
 
-            //ogre spit?
-        }
+    public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
+    {
+        base.OnHitPlayer(npc, target, hurtInfo);
 
-        public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
-        {
-            base.OnHitPlayer(npc, target, hurtInfo);
-
-            target.AddBuff(BuffID.OgreSpit, 300);
-        }
+        target.AddBuff(BuffID.OgreSpit, 300);
     }
 }

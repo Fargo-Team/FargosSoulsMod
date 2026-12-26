@@ -3,37 +3,36 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Patreon.DanielTheRobot
+namespace FargowiltasSouls.Content.Patreon.DanielTheRobot;
+
+public class ROBGyro : PatreonModItem
 {
-    public class ROBGyro : PatreonModItem
+    public override void SetDefaults()
     {
-        public override void SetDefaults()
-        {
-            Item.CloneDefaults(ItemID.ZephyrFish);
-            Item.shoot = ModContent.ProjectileType<ROB>();
-            Item.buffType = ModContent.BuffType<ROBBuff>();
-        }
+        Item.CloneDefaults(ItemID.ZephyrFish);
+        Item.shoot = ModContent.ProjectileType<ROB>();
+        Item.buffType = ModContent.BuffType<ROBBuff>();
+    }
 
-        public override bool? UseItem(Player player)
+    public override bool? UseItem(Player player)
+    {
+        if (player.whoAmI == Main.myPlayer)
         {
-            if (player.whoAmI == Main.myPlayer)
-            {
-                player.AddBuff(Item.buffType, 3600);
-            }
-            return true;
+            player.AddBuff(Item.buffType, 3600);
         }
+        return true;
+    }
 
-        public override void AddRecipes()
+    public override void AddRecipes()
+    {
+        if (SoulConfig.Instance.PatreonROB)
         {
-            if (SoulConfig.Instance.PatreonROB)
-            {
-                CreateRecipe()
-                .AddIngredient(ItemID.SoulofMight, 5)
-                .AddRecipeGroup("IronBar", 10)
-                .AddIngredient(ItemID.Wire, 5)
-                .AddTile(TileID.MythrilAnvil)
-                .Register();
-            }
+            CreateRecipe()
+            .AddIngredient(ItemID.SoulofMight, 5)
+            .AddRecipeGroup("IronBar", 10)
+            .AddIngredient(ItemID.Wire, 5)
+            .AddTile(TileID.MythrilAnvil)
+            .Register();
         }
     }
 }

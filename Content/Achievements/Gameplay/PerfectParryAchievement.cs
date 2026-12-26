@@ -4,27 +4,26 @@ using System.Collections.Generic;
 using Terraria.GameContent.Achievements;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Achievements.Gameplay
+namespace FargowiltasSouls.Content.Achievements.Gameplay;
+
+public class PerfectParryAchievement : ModAchievement
 {
-    public class PerfectParryAchievement : ModAchievement
+    public override string TextureName => FargoTexture.Content.Achievements.GameplayAchievements.KEY;
+
+    public override int Index => 1;
+
+    public CustomFlagCondition Condition { get; private set; }
+
+    public override void SetStaticDefaults()
     {
-        public override string TextureName => FargoTexture.Content.Achievements.GameplayAchievements.KEY;
+        Achievement.SetCategory(Terraria.Achievements.AchievementCategory.Challenger);
 
-        public override int Index => 1;
+        Condition = AddCondition("PerfectParryAchievementCondition");
+    }
 
-        public CustomFlagCondition Condition { get; private set; }
-
-        public override void SetStaticDefaults()
-        {
-            Achievement.SetCategory(Terraria.Achievements.AchievementCategory.Challenger);
-
-            Condition = AddCondition("PerfectParryAchievementCondition");
-        }
-
-        public override Position GetDefaultPosition() => new Before("EYE_ON_YOU");
-        public override IEnumerable<Position> GetModdedConstraints()
-        {
-            yield return new After(ModContent.GetInstance<EnchantmentAchievement>());
-        }
+    public override Position GetDefaultPosition() => new Before("EYE_ON_YOU");
+    public override IEnumerable<Position> GetModdedConstraints()
+    {
+        yield return new After(ModContent.GetInstance<EnchantmentAchievement>());
     }
 }

@@ -6,159 +6,158 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
+namespace FargowiltasSouls.Content.Items.Accessories.Enchantments;
+
+public class PearlwoodEnchant : BaseEnchant
 {
-    public class PearlwoodEnchant : BaseEnchant
+    public override Color nameColor => new(173, 154, 95);
+
+
+    public override void SetDefaults()
     {
-        public override Color nameColor => new(173, 154, 95);
+        base.SetDefaults();
 
-
-        public override void SetDefaults()
-        {
-            base.SetDefaults();
-
-            Item.rare = ItemRarityID.Pink;
-            Item.value = 20000;
-        }
-
-        public override void UpdateAccessory(Player player, bool hideVisual)
-        {
-            player.AddEffect<PearlwoodEffect>(Item);
-            player.AddEffect<PearlwoodStarEffect>(Item);
-            player.AddEffect<PearlwoodManaEffect>(Item);
-            player.AddEffect<PearlwoodRainbowEffect>(Item);
-        }
-        public override void AddRecipes()
-        {
-            CreateRecipe()
-                .AddIngredient(ItemID.PearlwoodHelmet)
-                .AddIngredient(ItemID.PearlwoodBreastplate)
-                .AddIngredient(ItemID.PearlwoodGreaves)
-                .AddIngredient(ItemID.PearlwoodSword)
-                .AddIngredient(ItemID.LightningBug)
-                .AddRecipeGroup("FargowiltasSouls:StarfruitOrDragonfruit")
-
-                .AddTile<EnchantedTreeSheet>()
-                .Register();
-        }
-        public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
-        {
-            damageClass = DamageClass.Magic;
-            tooltipColor = null;
-            scaling = null;
-            return PearlwoodEffect.BaseDamage(Main.LocalPlayer);
-        }
+        Item.rare = ItemRarityID.Pink;
+        Item.value = 20000;
     }
-    public class PearlwoodEffect : AccessoryEffect
+
+    public override void UpdateAccessory(Player player, bool hideVisual)
     {
-        public override Header ToggleHeader => null;
-        public static int BaseDamage(Player player) => (int)((player.FargoSouls().ForceEffect<PearlwoodEnchant>() ? 120 : 60) * player.ActualClassDamage(DamageClass.Magic));
-        public override void PostUpdateEquips(Player player)
+        player.AddEffect<PearlwoodEffect>(Item);
+        player.AddEffect<PearlwoodStarEffect>(Item);
+        player.AddEffect<PearlwoodManaEffect>(Item);
+        player.AddEffect<PearlwoodRainbowEffect>(Item);
+    }
+    public override void AddRecipes()
+    {
+        CreateRecipe()
+            .AddIngredient(ItemID.PearlwoodHelmet)
+            .AddIngredient(ItemID.PearlwoodBreastplate)
+            .AddIngredient(ItemID.PearlwoodGreaves)
+            .AddIngredient(ItemID.PearlwoodSword)
+            .AddIngredient(ItemID.LightningBug)
+            .AddRecipeGroup("FargowiltasSouls:StarfruitOrDragonfruit")
+
+            .AddTile<EnchantedTreeSheet>()
+            .Register();
+    }
+    public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
+    {
+        damageClass = DamageClass.Magic;
+        tooltipColor = null;
+        scaling = null;
+        return PearlwoodEffect.BaseDamage(Main.LocalPlayer);
+    }
+}
+public class PearlwoodEffect : AccessoryEffect
+{
+    public override Header ToggleHeader => null;
+    public static int BaseDamage(Player player) => (int)((player.FargoSouls().ForceEffect<PearlwoodEnchant>() ? 120 : 60) * player.ActualClassDamage(DamageClass.Magic));
+    public override void PostUpdateEquips(Player player)
+    {
+        if (player.IncrementCooldownTowards<PearlwoodEffect>(-1, 0))
         {
-            if (player.IncrementCooldownTowards<PearlwoodEffect>(-1, 0))
+            if (player.HasEffect<PearlwoodRainbowEffect>())
             {
-                if (player.HasEffect<PearlwoodRainbowEffect>())
+                int p = Projectile.NewProjectile(player.GetSource_FromThis(), player.Center, player.velocity, ProjectileID.RainbowBack, 0, 1);
+                if (p != Main.maxProjectiles)
                 {
-                    int p = Projectile.NewProjectile(player.GetSource_FromThis(), player.Center, player.velocity, ProjectileID.RainbowBack, 0, 1);
-                    if (p != Main.maxProjectiles)
-                    {
-                        Main.projectile[p].friendly = false;
-                        Main.projectile[p].hostile = false;
-                        Main.projectile[p].FargoSouls().Rainbow = true;
-                        Main.projectile[p].Opacity /= 4;
-                    }
-                }
-            }
-
-        }
-        public override void ModifyHitNPCWithProj(Player player, Projectile proj, NPC target, ref NPC.HitModifiers modifiers)
-        {
-            PearlwoodCritReroll(player, ref modifiers, (int)player.ActualClassCrit(proj.DamageType), target);
-        }
-        public override void ModifyHitNPCWithItem(Player player, Item item, NPC target, ref NPC.HitModifiers modifiers)
-        {
-            PearlwoodCritReroll(player, ref modifiers, (int)player.ActualClassCrit(item.DamageType), target);
-        }
-        public static void PearlwoodCritReroll(Player player, ref NPC.HitModifiers modifiers, int critChance, NPC target)
-        {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-
-            if (player.GetCooldown<PearlwoodEffect>() <= 0 || critChance <= 0 || critChance >= 100)
-                return;
-
-            if (FargoExtensionMethods._critOverrideField?.GetValue(modifiers) as bool? is not null)
-                return;
-
-            int rerolls = modPlayer.ForceEffect<PearlwoodEnchant>() ? 2 : 1;
-            for (int i = 0; i < rerolls; i++)
-            {
-                if (Main.rand.Next(0, 100) < critChance)
-                {
-                    modifiers.SetCrit();
-                    break; // no need for this to run twice
+                    Main.projectile[p].friendly = false;
+                    Main.projectile[p].hostile = false;
+                    Main.projectile[p].FargoSouls().Rainbow = true;
+                    Main.projectile[p].Opacity /= 4;
                 }
             }
         }
-        public static void OnPickup(Player player)
-        {
-            if (!player.HasEffect<PearlwoodEffect>())
-                return;
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            player.SetCooldown<PearlwoodEffect>(60 * 3);
 
-            if (player.HasEffect<PearlwoodStarEffect>())
+    }
+    public override void ModifyHitNPCWithProj(Player player, Projectile proj, NPC target, ref NPC.HitModifiers modifiers)
+    {
+        PearlwoodCritReroll(player, ref modifiers, (int)player.ActualClassCrit(proj.DamageType), target);
+    }
+    public override void ModifyHitNPCWithItem(Player player, Item item, NPC target, ref NPC.HitModifiers modifiers)
+    {
+        PearlwoodCritReroll(player, ref modifiers, (int)player.ActualClassCrit(item.DamageType), target);
+    }
+    public static void PearlwoodCritReroll(Player player, ref NPC.HitModifiers modifiers, int critChance, NPC target)
+    {
+        FargoSoulsPlayer modPlayer = player.FargoSouls();
+
+        if (player.GetCooldown<PearlwoodEffect>() <= 0 || critChance <= 0 || critChance >= 100)
+            return;
+
+        if (FargoExtensionMethods._critOverrideField?.GetValue(modifiers) as bool? is not null)
+            return;
+
+        int rerolls = modPlayer.ForceEffect<PearlwoodEnchant>() ? 2 : 1;
+        for (int i = 0; i < rerolls; i++)
+        {
+            if (Main.rand.Next(0, 100) < critChance)
             {
-                SoundEngine.PlaySound(SoundID.Item105 with { Pitch = -0.3f }, player.Center);
-                Vector2 vel = -Vector2.UnitY * 7;
-                int nearestNPCID = FargoSoulsUtil.FindClosestHostileNPC(player.Center, 1000, true, true);
-                if (nearestNPCID.IsWithinBounds(Main.maxNPCs))
-                {
-                    NPC nearestNPC = Main.npc[nearestNPCID];
-                    if (nearestNPC.Alive())
-                        vel = player.DirectionTo(nearestNPC.Center) * 7;
-                }
-                Projectile.NewProjectile(player.GetSource_Misc("Pearlwood"), player.Center.X, player.Center.Y, vel.X, vel.Y, ProjectileID.FairyQueenMagicItemShot, BaseDamage(player), 0, player.whoAmI, 0f, 0);
+                modifiers.SetCrit();
+                break; // no need for this to run twice
             }
         }
     }
-    public class PearlwoodStarEffect : AccessoryEffect
+    public static void OnPickup(Player player)
     {
-        public override Header ToggleHeader => Header.GetHeader<TimberHeader>();
-        public override int ToggleItemType => ModContent.ItemType<PearlwoodEnchant>();
-        public override bool ExtraAttackEffect => true;
-    }
-    public class PearlwoodRainbowEffect : AccessoryEffect
-    {
-        public override Header ToggleHeader => Header.GetHeader<TimberHeader>();
-        public override int ToggleItemType => ModContent.ItemType<PearlwoodEnchant>();
-    }
-    public class PearlwoodManaEffect : AccessoryEffect
-    {
-        public override Header ToggleHeader => Header.GetHeader<TimberHeader>();
-        public override int ToggleItemType => ModContent.ItemType<PearlwoodEnchant>();
-        public override void PostUpdateEquips(Player player)
-        {
-            player.IncrementCooldownTowards<PearlwoodManaEffect>(-1, 0);
-        }
-        public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
-        {
-            if (player.GetCooldown<PearlwoodManaEffect>() <= 0 && !target.immortal)
-            {
-                player.SetCooldown<PearlwoodManaEffect>(60 * 6);
+        if (!player.HasEffect<PearlwoodEffect>())
+            return;
+        FargoSoulsPlayer modPlayer = player.FargoSouls();
+        player.SetCooldown<PearlwoodEffect>(60 * 3);
 
-                if (Main.netMode == NetmodeID.SinglePlayer)
-                {
-                    Item.NewItem(player.GetSource_OnHit(target), player.FargoSouls().TerrariaSoul ? player.Hitbox : target.Hitbox, ItemID.ManaCloakStar);
-                }
-                else if (Main.netMode == NetmodeID.MultiplayerClient)
-                {
-                    var netMessage = Mod.GetPacket();
-                    netMessage.Write((byte)FargowiltasSouls.PacketID.RequestPearlwoodStar);
-                    netMessage.Write((byte)player.whoAmI);
-                    netMessage.Write((byte)target.whoAmI);
-                    netMessage.Write(player.FargoSouls().TerrariaSoul);
-                    netMessage.Send();
-                }
+        if (player.HasEffect<PearlwoodStarEffect>())
+        {
+            SoundEngine.PlaySound(SoundID.Item105 with { Pitch = -0.3f }, player.Center);
+            Vector2 vel = -Vector2.UnitY * 7;
+            int nearestNPCID = FargoSoulsUtil.FindClosestHostileNPC(player.Center, 1000, true, true);
+            if (nearestNPCID.IsWithinBounds(Main.maxNPCs))
+            {
+                NPC nearestNPC = Main.npc[nearestNPCID];
+                if (nearestNPC.Alive())
+                    vel = player.DirectionTo(nearestNPC.Center) * 7;
+            }
+            Projectile.NewProjectile(player.GetSource_Misc("Pearlwood"), player.Center.X, player.Center.Y, vel.X, vel.Y, ProjectileID.FairyQueenMagicItemShot, BaseDamage(player), 0, player.whoAmI, 0f, 0);
+        }
+    }
+}
+public class PearlwoodStarEffect : AccessoryEffect
+{
+    public override Header ToggleHeader => Header.GetHeader<TimberHeader>();
+    public override int ToggleItemType => ModContent.ItemType<PearlwoodEnchant>();
+    public override bool ExtraAttackEffect => true;
+}
+public class PearlwoodRainbowEffect : AccessoryEffect
+{
+    public override Header ToggleHeader => Header.GetHeader<TimberHeader>();
+    public override int ToggleItemType => ModContent.ItemType<PearlwoodEnchant>();
+}
+public class PearlwoodManaEffect : AccessoryEffect
+{
+    public override Header ToggleHeader => Header.GetHeader<TimberHeader>();
+    public override int ToggleItemType => ModContent.ItemType<PearlwoodEnchant>();
+    public override void PostUpdateEquips(Player player)
+    {
+        player.IncrementCooldownTowards<PearlwoodManaEffect>(-1, 0);
+    }
+    public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
+    {
+        if (player.GetCooldown<PearlwoodManaEffect>() <= 0 && !target.immortal)
+        {
+            player.SetCooldown<PearlwoodManaEffect>(60 * 6);
+
+            if (Main.netMode == NetmodeID.SinglePlayer)
+            {
+                Item.NewItem(player.GetSource_OnHit(target), player.FargoSouls().TerrariaSoul ? player.Hitbox : target.Hitbox, ItemID.ManaCloakStar);
+            }
+            else if (Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                var netMessage = Mod.GetPacket();
+                netMessage.Write((byte)FargowiltasSouls.PacketID.RequestPearlwoodStar);
+                netMessage.Write((byte)player.whoAmI);
+                netMessage.Write((byte)target.whoAmI);
+                netMessage.Write(player.FargoSouls().TerrariaSoul);
+                netMessage.Send();
             }
         }
     }

@@ -8,62 +8,61 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Weapons.Misc
+namespace FargowiltasSouls.Content.Items.Weapons.Misc;
+
+public class WiffleBat : SoulsItem
 {
-    public class WiffleBat : SoulsItem
+    public override bool IsLoadingEnabled(Mod mod) => false;
+    public override string Texture => FargoTexture.Content.Items.Weapons.Misc.WiffleBat.KEY;
+
+    public override void SetDefaults()
     {
-        public override bool IsLoadingEnabled(Mod mod) => false;
-        public override string Texture => FargoTexture.Content.Items.Weapons.Misc.WiffleBat.KEY;
+        Item.damage = 25;
+        Item.DamageType = DamageClass.Melee;
+        Item.width = 40;
+        Item.height = 44;
+        Item.useTime = 30;
+        Item.useAnimation = 30;
+        Item.useStyle = ItemUseStyleID.Shoot;
+        Item.knockBack = 20;
+        Item.value = 10000;
+        Item.rare = ItemRarityID.Green;
+        //Item.UseSound = SoundID.Item1;
+        Item.autoReuse = true;
 
-        public override void SetDefaults()
+        Item.noMelee = true;
+        Item.noUseGraphic = true;
+        Item.channel = true;
+        Item.shoot = ModContent.ProjectileType<WiffleBatProj>();
+        Item.shootSpeed = 1f;
+    }
+    public override bool AltFunctionUse(Player player)
+    {
+        return true;
+    }
+
+    public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+    {
+        if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
         {
-            Item.damage = 25;
-            Item.DamageType = DamageClass.Melee;
-            Item.width = 40;
-            Item.height = 44;
-            Item.useTime = 30;
-            Item.useAnimation = 30;
-            Item.useStyle = ItemUseStyleID.Shoot;
-            Item.knockBack = 20;
-            Item.value = 10000;
-            Item.rare = ItemRarityID.Green;
-            //Item.UseSound = SoundID.Item1;
-            Item.autoReuse = true;
-
-            Item.noMelee = true;
-            Item.noUseGraphic = true;
-            Item.channel = true;
-            Item.shoot = ModContent.ProjectileType<WiffleBatProj>();
-            Item.shootSpeed = 1f;
-        }
-        public override bool AltFunctionUse(Player player)
-        {
-            return true;
-        }
-
-        public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
-        {
-            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
-            {
-                SoundEngine.PlaySound(SoundID.Item1, player.Center);
-                Vector2 vel = -Vector2.UnitY * 10;
-                int t = ModContent.ProjectileType<WiffleBall>();
-                Projectile.NewProjectile(source, position, vel, t, (int)(damage * 2f), knockback, player.whoAmI);
-                return false;
-            }
-
-
-            return base.Shoot(player, source, position, velocity, type, damage, knockback);
+            SoundEngine.PlaySound(SoundID.Item1, player.Center);
+            Vector2 vel = -Vector2.UnitY * 10;
+            int t = ModContent.ProjectileType<WiffleBall>();
+            Projectile.NewProjectile(source, position, vel, t, (int)(damage * 2f), knockback, player.whoAmI);
+            return false;
         }
 
-        public override void AddRecipes()
-        {
-            CreateRecipe()
-                .AddIngredient(ItemID.FallenStar, 5)
-                .AddRecipeGroup(RecipeGroups.AnyEvilBar, 15)
-                .AddIngredient(ModContent.ItemType<Planks>(), 40)
-                .AddTile(TileID.DemonAltar)
-                .Register();
-        }
+
+        return base.Shoot(player, source, position, velocity, type, damage, knockback);
+    }
+
+    public override void AddRecipes()
+    {
+        CreateRecipe()
+            .AddIngredient(ItemID.FallenStar, 5)
+            .AddRecipeGroup(RecipeGroups.AnyEvilBar, 15)
+            .AddIngredient(ModContent.ItemType<Planks>(), 40)
+            .AddTile(TileID.DemonAltar)
+            .Register();
     }
 }

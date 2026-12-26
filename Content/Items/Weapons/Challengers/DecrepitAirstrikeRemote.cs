@@ -8,66 +8,63 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Weapons.Challengers
+namespace FargowiltasSouls.Content.Items.Weapons.Challengers;
+
+public class DecrepitAirstrikeRemote : SoulsItem
 {
-    public class DecrepitAirstrikeRemote : SoulsItem
+    public override string Texture => FargoTexture.Content.Items.Weapons.Challengers.DecrepitAirstrikeRemote.KEY;
+
+    public override void SetStaticDefaults()
     {
-        public override string Texture => FargoTexture.Content.Items.Weapons.Challengers.DecrepitAirstrikeRemote.KEY;
+        ItemID.Sets.GamepadWholeScreenUseRange[Type] = true;
+    }
+    public override void SetDefaults()
+    {
+        Item.damage = 250;
+        Item.DamageType = DamageClass.Summon;
+        Item.mana = 50;
+        Item.width = 82;
+        Item.height = 24;
+        Item.useTime = 45;
+        Item.useAnimation = 45;
+        Item.useStyle = ItemUseStyleID.Shoot;
+        Item.knockBack = 15;
+        Item.value = Item.sellPrice(0, 5);
+        Item.rare = ItemRarityID.Pink;
+        Item.UseSound = SoundID.Item66;
+        Item.autoReuse = false;
+        Item.shoot = ModContent.ProjectileType<DecrepitAirstrike>();
+        Item.shootSpeed = 1f;
+        //Item.sentry = true;
+        Item.noMelee = true;
+    }
 
-        public override void SetStaticDefaults()
-        {
-            ItemID.Sets.GamepadWholeScreenUseRange[Type] = true;
-            FargoItemSets.HardmodeSacrifice[Type] = true;
-            FargoItemSets.SacrificeCountDefault[Type] = 1;
-        }
-        public override void SetDefaults()
-        {
-            Item.damage = 250;
-            Item.DamageType = DamageClass.Summon;
-            Item.mana = 50;
-            Item.width = 82;
-            Item.height = 24;
-            Item.useTime = 45;
-            Item.useAnimation = 45;
-            Item.useStyle = ItemUseStyleID.Shoot;
-            Item.knockBack = 15;
-            Item.value = Item.sellPrice(0, 5);
-            Item.rare = ItemRarityID.Pink;
-            Item.UseSound = SoundID.Item66;
-            Item.autoReuse = false;
-            Item.shoot = ModContent.ProjectileType<DecrepitAirstrike>();
-            Item.shootSpeed = 1f;
-            //Item.sentry = true;
-            Item.noMelee = true;
-        }
+    public override bool CanUseItem(Player player) => player.ownedProjectileCounts[Item.shoot] < 1;
 
-        public override bool CanUseItem(Player player) => player.ownedProjectileCounts[Item.shoot] < 1;
-
-        public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+    public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+    {
+        Vector2 mouse = Main.MouseWorld;
+        //int CurrentSentries = 0;
+        for (int i = 0; i < Main.maxProjectiles; i++)
         {
-            Vector2 mouse = Main.MouseWorld;
-            //int CurrentSentries = 0;
-            for (int i = 0; i < Main.maxProjectiles; i++)
+            Projectile proj = Main.projectile[i];
+            if (proj.active && proj.owner == player.whoAmI && proj.sentry)
             {
-                Projectile proj = Main.projectile[i];
-                if (proj.active && proj.owner == player.whoAmI && proj.sentry)
-                {
-                    proj.active = false;
-                    proj.Kill();
-                }
+                proj.active = false;
+                proj.Kill();
             }
-            for (int i = 0; i < player.maxTurrets; i++)
-            {
-                Projectile.NewProjectile(source, mouse.X, mouse.Y, 0f, 0f, type, damage, knockback, player.whoAmI, i == 0 ? 0 : 1, ai2: player.maxTurrets); //ai0 sets first turret as the real one
-            }
-            Projectile.NewProjectile(source, mouse.X, mouse.Y, 0f, 0f, ModContent.ProjectileType<HazardCircle>(), damage, knockback, player.whoAmI, 14, 60 * 2 + 60);
-            player.UpdateMaxTurrets();
-            return false;
         }
-
-        public override void AddRecipes()
+        for (int i = 0; i < player.maxTurrets; i++)
         {
-            CreateRecipe().AddIngredient<BanishedBaronBag>(2).AddTile(TileID.Solidifier).DisableDecraft().Register();
+            Projectile.NewProjectile(source, mouse.X, mouse.Y, 0f, 0f, type, damage, knockback, player.whoAmI, i == 0 ? 0 : 1, ai2: player.maxTurrets); //ai0 sets first turret as the real one
         }
+        Projectile.NewProjectile(source, mouse.X, mouse.Y, 0f, 0f, ModContent.ProjectileType<HazardCircle>(), damage, knockback, player.whoAmI, 14, 60 * 2 + 60);
+        player.UpdateMaxTurrets();
+        return false;
+    }
+
+    public override void AddRecipes()
+    {
+        CreateRecipe().AddIngredient<BanishedBaronBag>(2).AddTile(TileID.Solidifier).DisableDecraft().Register();
     }
 }

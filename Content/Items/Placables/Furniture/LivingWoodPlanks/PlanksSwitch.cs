@@ -8,97 +8,96 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
-{
-    public class PlanksSwitch : SoulsItem
-    {
-        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksSwitch.KEY;
-        public override void SetStaticDefaults()
-        {
-            ItemID.Sets.SortingPriorityWiring[Type] = 538;
-        }
-        public override void SetDefaults()
-        {
-            Item.rare = ItemRarityID.White;
-            Item.mech = true;
-            Item.value = 2000;
-            Item.DefaultToPlaceableTile(ModContent.TileType<PlanksSwitchTile>(), Item.placeStyle);
-        }
+namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
 
-        public override void AddRecipes()
-        {
-            CreateRecipe()
-                .AddIngredient(ModContent.ItemType<Materials.Planks>(), 5)
-                .AddIngredient(ItemID.Wire, 4)
-                .AddTile(TileID.Anvils)
-                .DisableDecraft()
-                .Register();
-        }
+public class PlanksSwitch : SoulsItem
+{
+    public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksSwitch.KEY;
+    public override void SetStaticDefaults()
+    {
+        ItemID.Sets.SortingPriorityWiring[Type] = 538;
+    }
+    public override void SetDefaults()
+    {
+        Item.rare = ItemRarityID.White;
+        Item.mech = true;
+        Item.value = 2000;
+        Item.DefaultToPlaceableTile(ModContent.TileType<PlanksSwitchTile>(), Item.placeStyle);
     }
 
-    public class PlanksSwitchTile : ModTile
+    public override void AddRecipes()
     {
-        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksSwitchTile.KEY;
-        public override void SetStaticDefaults()
-        {
-            Main.tileFrameImportant[Type] = true;
-            Main.tileSolid[Type] = false;
-            Main.tileObsidianKill[Type] = true;
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<Materials.Planks>(), 5)
+            .AddIngredient(ItemID.Wire, 4)
+            .AddTile(TileID.Anvils)
+            .DisableDecraft()
+            .Register();
+    }
+}
 
-            TileID.Sets.HasOutlines[Type] = true;
-            TileID.Sets.FramesOnKillWall[Type] = true;
-            TileID.Sets.IsATrigger[Type] = true;
+public class PlanksSwitchTile : ModTile
+{
+    public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksSwitchTile.KEY;
+    public override void SetStaticDefaults()
+    {
+        Main.tileFrameImportant[Type] = true;
+        Main.tileSolid[Type] = false;
+        Main.tileObsidianKill[Type] = true;
 
-            TileObjectData.newTile.CopyFrom(TileObjectData.StyleSwitch);
-            TileObjectData.newTile.AnchorBottom = new AnchorData(AnchorType.SolidTile | AnchorType.SolidSide, TileObjectData.newTile.Width, 0);
+        TileID.Sets.HasOutlines[Type] = true;
+        TileID.Sets.FramesOnKillWall[Type] = true;
+        TileID.Sets.IsATrigger[Type] = true;
 
-            TileObjectData.newAlternate.CopyFrom(TileObjectData.StyleSwitch);
-            TileObjectData.newAlternate.AnchorLeft = new AnchorData(AnchorType.SolidTile | AnchorType.SolidSide | AnchorType.Tree | AnchorType.AlternateTile, TileObjectData.newTile.Height, 0);
-            TileObjectData.newAlternate.AnchorAlternateTiles = TileID.Sets.IsBeam.GetTrueIndexes().ToArray();
-            TileObjectData.newAlternate.DrawXOffset = 2;
-            TileObjectData.addAlternate(1);
+        TileObjectData.newTile.CopyFrom(TileObjectData.StyleSwitch);
+        TileObjectData.newTile.AnchorBottom = new AnchorData(AnchorType.SolidTile | AnchorType.SolidSide, TileObjectData.newTile.Width, 0);
 
-            TileObjectData.newAlternate.CopyFrom(TileObjectData.StyleSwitch);
-            TileObjectData.newAlternate.AnchorRight = new AnchorData(AnchorType.SolidTile | AnchorType.SolidSide | AnchorType.Tree | AnchorType.AlternateTile, TileObjectData.newTile.Height, 0);
-            TileObjectData.newAlternate.AnchorAlternateTiles = TileID.Sets.IsBeam.GetTrueIndexes().ToArray();
-            TileObjectData.newAlternate.DrawXOffset = -2;
-            TileObjectData.addAlternate(2);
+        TileObjectData.newAlternate.CopyFrom(TileObjectData.StyleSwitch);
+        TileObjectData.newAlternate.AnchorLeft = new AnchorData(AnchorType.SolidTile | AnchorType.SolidSide | AnchorType.Tree | AnchorType.AlternateTile, TileObjectData.newTile.Height, 0);
+        TileObjectData.newAlternate.AnchorAlternateTiles = TileID.Sets.IsBeam.GetTrueIndexes().ToArray();
+        TileObjectData.newAlternate.DrawXOffset = 2;
+        TileObjectData.addAlternate(1);
 
-            TileObjectData.newAlternate.CopyFrom(TileObjectData.StyleSwitch);
-            TileObjectData.newAlternate.AnchorWall = true;
-            TileObjectData.addAlternate(3);
+        TileObjectData.newAlternate.CopyFrom(TileObjectData.StyleSwitch);
+        TileObjectData.newAlternate.AnchorRight = new AnchorData(AnchorType.SolidTile | AnchorType.SolidSide | AnchorType.Tree | AnchorType.AlternateTile, TileObjectData.newTile.Height, 0);
+        TileObjectData.newAlternate.AnchorAlternateTiles = TileID.Sets.IsBeam.GetTrueIndexes().ToArray();
+        TileObjectData.newAlternate.DrawXOffset = -2;
+        TileObjectData.addAlternate(2);
 
-            TileObjectData.addTile(Type);
+        TileObjectData.newAlternate.CopyFrom(TileObjectData.StyleSwitch);
+        TileObjectData.newAlternate.AnchorWall = true;
+        TileObjectData.addAlternate(3);
 
-            DustType = DustID.WoodFurniture;
-            RegisterItemDrop(ModContent.ItemType<PlanksSwitch>());
-            AddMapEntry(new Color(191, 142, 111), Language.GetText("ItemName.Switch"));
-        }
-        public override void MouseOver(int i, int j)
-        {
-            Player player = Main.LocalPlayer;
-            player.noThrow = 2;
-            player.cursorItemIconEnabled = true;
-            player.cursorItemIconID = ModContent.ItemType<PlanksSwitch>();
-        }
-        public override bool RightClick(int i, int j)
-        {
-            Wiring.HitSwitchAndSync(i, j);
-            return true;
-        }
-        public override bool HasSmartInteract(int i, int j, SmartInteractScanSettings settings)
-        {
-            return true;
-        }
-        public override void HitSwitch(int i, int j)
-        {
-            SoundEngine.PlaySound(SoundID.Mech, new Vector2(i * 16, j * 16));
-            Wiring.TripWire(i, j, 1, 1);
+        TileObjectData.addTile(Type);
 
-            Tile tile = Main.tile[i, j];
-            short frameAdjustment = (short)(tile.TileFrameY >= 18 ? -18 : 18);
+        DustType = DustID.WoodFurniture;
+        RegisterItemDrop(ModContent.ItemType<PlanksSwitch>());
+        AddMapEntry(new Color(191, 142, 111), Language.GetText("ItemName.Switch"));
+    }
+    public override void MouseOver(int i, int j)
+    {
+        Player player = Main.LocalPlayer;
+        player.noThrow = 2;
+        player.cursorItemIconEnabled = true;
+        player.cursorItemIconID = ModContent.ItemType<PlanksSwitch>();
+    }
+    public override bool RightClick(int i, int j)
+    {
+        Wiring.HitSwitchAndSync(i, j);
+        return true;
+    }
+    public override bool HasSmartInteract(int i, int j, SmartInteractScanSettings settings)
+    {
+        return true;
+    }
+    public override void HitSwitch(int i, int j)
+    {
+        SoundEngine.PlaySound(SoundID.Mech, new Vector2(i * 16, j * 16));
+        Wiring.TripWire(i, j, 1, 1);
 
-            Main.tile[i, j].TileFrameY += frameAdjustment;
-        }
+        Tile tile = Main.tile[i, j];
+        short frameAdjustment = (short)(tile.TileFrameY >= 18 ? -18 : 18);
+
+        Main.tile[i, j].TileFrameY += frameAdjustment;
     }
 }

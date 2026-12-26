@@ -4,37 +4,36 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Armor.BrambleBattlemage
+namespace FargowiltasSouls.Content.Items.Armor.BrambleBattlemage;
+
+[AutoloadEquip(EquipType.Legs)]
+public class BrambleBattlemageLeggings : SoulsItem
 {
-    [AutoloadEquip(EquipType.Legs)]
-    public class BrambleBattlemageLeggings : SoulsItem
+    public override string Texture => FargoTexture.Content.Items.Armor.BrambleBattlemage.BrambleBattlemageLeggings.KEY;
+
+    public override void SetDefaults()
     {
-        public override string Texture => FargoTexture.Content.Items.Armor.BrambleBattlemage.BrambleBattlemageLeggings.KEY;
+        Item.width = 18;
+        Item.height = 18;
+        Item.rare = ItemRarityID.Green;
+        Item.value = Item.sellPrice(0, 0, 50);
+        Item.defense = 5;
+    }
 
-        public override void SetDefaults()
-        {
-            Item.width = 18;
-            Item.height = 18;
-            Item.rare = ItemRarityID.Green;
-            Item.value = Item.sellPrice(0, 0, 50);
-            Item.defense = 5;
-        }
+    public override void UpdateEquip(Player player)
+    {
+        player.GetDamage(DamageClass.Melee) += 0.04f;
+        player.GetDamage(DamageClass.Magic) += 0.04f;
+    }
 
-        public override void UpdateEquip(Player player)
-        {
-            player.GetDamage(DamageClass.Melee) += 0.04f;
-            player.GetDamage(DamageClass.Magic) += 0.04f;
-        }
+    public override void AddRecipes()
+    {
+        CreateRecipe()
+        .AddIngredient<Planks>(25)
+        .AddRecipeGroup("FargowiltasSouls:AnyDemoniteBar", 12)
+        .AddIngredient(ItemID.Silk, 12)
+        .AddTile(TileID.Anvils)
 
-        public override void AddRecipes()
-        {
-            CreateRecipe()
-            .AddIngredient<Planks>(25)
-            .AddRecipeGroup("FargowiltasSouls:AnyDemoniteBar", 12)
-            .AddIngredient(ItemID.Silk, 12)
-            .AddTile(TileID.Anvils)
-
-            .Register();
-        }
+        .Register();
     }
 }

@@ -3,35 +3,34 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Buffs.Souls
+namespace FargowiltasSouls.Content.Buffs.Souls;
+
+public class TitaniumDRBuff : ModBuff
 {
-    public class TitaniumDRBuff : ModBuff
+    public override string Texture => FargoTexture.Content.Buffs.Souls.TitaniumDRBuff.KEY;
+    public override void SetStaticDefaults()
     {
-        public override string Texture => FargoTexture.Content.Buffs.Souls.TitaniumDRBuff.KEY;
-        public override void SetStaticDefaults()
-        {
-            Main.buffNoSave[Type] = true;
-        }
+        Main.buffNoSave[Type] = true;
+    }
 
-        public override void Update(Player player, ref int buffIndex)
-        {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            modPlayer.TitaniumDR = true;
+    public override void Update(Player player, ref int buffIndex)
+    {
+        FargoSoulsPlayer modPlayer = player.FargoSouls();
+        modPlayer.TitaniumDR = true;
 
-            //kill all shards before running out
-            if (player.buffTime[buffIndex] == 2 && player.HasBuff<TitaniumCDBuff>())
+        //kill all shards before running out
+        if (player.buffTime[buffIndex] == 2 && player.HasBuff<TitaniumCDBuff>())
+        {
+            for (int i = 0; i < Main.maxProjectiles; i++)
             {
-                for (int i = 0; i < Main.maxProjectiles; i++)
-                {
-                    Projectile proj = Main.projectile[i];
+                Projectile proj = Main.projectile[i];
 
-                    if (proj.active && proj.type == ProjectileID.TitaniumStormShard && proj.owner == player.whoAmI)
-                    {
-                        proj.Kill();
-                    }
+                if (proj.active && proj.type == ProjectileID.TitaniumStormShard && proj.owner == player.whoAmI)
+                {
+                    proj.Kill();
                 }
             }
-
         }
+
     }
 }

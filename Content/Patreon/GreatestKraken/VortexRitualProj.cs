@@ -7,262 +7,261 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Patreon.GreatestKraken
+namespace FargowiltasSouls.Content.Patreon.GreatestKraken;
+
+public class VortexRitualProj : ModProjectile
 {
-    public class VortexRitualProj : ModProjectile
+    public override string Texture => "Terraria/Images/Projectile_465";
+
+    public override void SetStaticDefaults()
     {
-        public override string Texture => "Terraria/Images/Projectile_465";
+        base.SetStaticDefaults();
+        Main.projFrames[Projectile.type] = 4;
+        ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
+        ProjectileID.Sets.HeldProjDoesNotUsePlayerGfxOffY[Type] = true;
+    }
 
-        public override void SetStaticDefaults()
+    const int baseDimension = 70;
+
+    public override void SetDefaults()
+    {
+        Projectile.width = Projectile.height = baseDimension;
+        Projectile.aiStyle = -1;
+        Projectile.alpha = 255;
+        Projectile.friendly = true;
+        Projectile.DamageType = DamageClass.Magic;
+        Projectile.ignoreWater = true;
+        Projectile.tileCollide = false;
+        Projectile.penetrate = -1;
+        Projectile.scale = 0.5f;
+        Projectile.hide = true;
+
+        Projectile.FargoSouls().CanSplit = false;
+        Projectile.FargoSouls().DeletionImmuneRank = 2;
+        Projectile.FargoSouls().TimeFreezeImmune = true;
+
+        Projectile.usesIDStaticNPCImmunity = true;
+        Projectile.idStaticNPCHitCooldown = 10;
+    }
+
+    public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
+    {
+        int clampedX = projHitbox.Center.X - targetHitbox.Center.X;
+        int clampedY = projHitbox.Center.Y - targetHitbox.Center.Y;
+
+        if (Math.Abs(clampedX) > targetHitbox.Width / 2)
+            clampedX = targetHitbox.Width / 2 * Math.Sign(clampedX);
+        if (Math.Abs(clampedY) > targetHitbox.Height / 2)
+            clampedY = targetHitbox.Height / 2 * Math.Sign(clampedY);
+
+        int dX = projHitbox.Center.X - targetHitbox.Center.X - clampedX;
+        int dY = projHitbox.Center.Y - targetHitbox.Center.Y - clampedY;
+
+        return Math.Sqrt(dX * dX + dY * dY) <= Projectile.width / 2;
+    }
+
+    public override void SendExtraAI(BinaryWriter writer)
+    {
+        writer.Write(Projectile.width);
+        writer.Write(Projectile.height);
+        writer.Write(Projectile.scale);
+    }
+
+    public override void ReceiveExtraAI(BinaryReader reader)
+    {
+        Projectile.width = reader.ReadInt32();
+        Projectile.height = reader.ReadInt32();
+        Projectile.scale = reader.ReadSingle();
+    }
+
+    public override void AI()
+    {
+        Projectile.timeLeft = 2;
+
+        //kill me if player is not holding
+        Player player = Main.player[Projectile.owner];
+
+        if (player.dead || !player.active || !(player.HeldItem.type == ModContent.ItemType<VortexMagnetRitual>() && player.channel && player.CheckMana(player.HeldItem)))
         {
-            base.SetStaticDefaults();
-            Main.projFrames[Projectile.type] = 4;
-            ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
-            ProjectileID.Sets.HeldProjDoesNotUsePlayerGfxOffY[Type] = true;
+            Projectile.Kill();
+            return;
         }
 
-        const int baseDimension = 70;
+        Projectile.damage = player.GetWeaponDamage(player.HeldItem);
+        Projectile.CritChance = player.GetWeaponCrit(player.HeldItem);
+        Projectile.knockBack = player.GetWeaponKnockback(player.HeldItem, player.HeldItem.knockBack);
 
-        public override void SetDefaults()
+        Projectile.alpha -= 10;
+        if (Projectile.alpha < 0)
+            Projectile.alpha = 0;
+
+        if (Projectile.scale < 5f) //grow
+            Projectile.scale *= 1.007f;
+        else
+            Projectile.scale = 5f;
+
+        Projectile.position = Projectile.Center;
+        Projectile.width = (int)(baseDimension * Projectile.scale);
+        Projectile.height = (int)(baseDimension * Projectile.scale);
+        Projectile.Center = Projectile.position;
+
+        float maxDistance = Projectile.width * 2f;
+        if (++Projectile.localAI[0] > 6)
         {
-            Projectile.width = Projectile.height = baseDimension;
-            Projectile.aiStyle = -1;
-            Projectile.alpha = 255;
-            Projectile.friendly = true;
-            Projectile.DamageType = DamageClass.Magic;
-            Projectile.ignoreWater = true;
-            Projectile.tileCollide = false;
-            Projectile.penetrate = -1;
-            Projectile.scale = 0.5f;
-            Projectile.hide = true;
-
-            Projectile.FargoSouls().CanSplit = false;
-            Projectile.FargoSouls().DeletionImmuneRank = 2;
-            Projectile.FargoSouls().TimeFreezeImmune = true;
-
-            Projectile.usesIDStaticNPCImmunity = true;
-            Projectile.idStaticNPCHitCooldown = 10;
-        }
-
-        public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
-        {
-            int clampedX = projHitbox.Center.X - targetHitbox.Center.X;
-            int clampedY = projHitbox.Center.Y - targetHitbox.Center.Y;
-
-            if (Math.Abs(clampedX) > targetHitbox.Width / 2)
-                clampedX = targetHitbox.Width / 2 * Math.Sign(clampedX);
-            if (Math.Abs(clampedY) > targetHitbox.Height / 2)
-                clampedY = targetHitbox.Height / 2 * Math.Sign(clampedY);
-
-            int dX = projHitbox.Center.X - targetHitbox.Center.X - clampedX;
-            int dY = projHitbox.Center.Y - targetHitbox.Center.Y - clampedY;
-
-            return Math.Sqrt(dX * dX + dY * dY) <= Projectile.width / 2;
-        }
-
-        public override void SendExtraAI(BinaryWriter writer)
-        {
-            writer.Write(Projectile.width);
-            writer.Write(Projectile.height);
-            writer.Write(Projectile.scale);
-        }
-
-        public override void ReceiveExtraAI(BinaryReader reader)
-        {
-            Projectile.width = reader.ReadInt32();
-            Projectile.height = reader.ReadInt32();
-            Projectile.scale = reader.ReadSingle();
-        }
-
-        public override void AI()
-        {
-            Projectile.timeLeft = 2;
-
-            //kill me if player is not holding
-            Player player = Main.player[Projectile.owner];
-
-            if (player.dead || !player.active || !(player.HeldItem.type == ModContent.ItemType<VortexMagnetRitual>() && player.channel && player.CheckMana(player.HeldItem)))
+            Projectile.localAI[0] = 0;
+            if (Projectile.owner == Main.myPlayer)
             {
-                Projectile.Kill();
-                return;
-            }
-
-            Projectile.damage = player.GetWeaponDamage(player.HeldItem);
-            Projectile.CritChance = player.GetWeaponCrit(player.HeldItem);
-            Projectile.knockBack = player.GetWeaponKnockback(player.HeldItem, player.HeldItem.knockBack);
-
-            Projectile.alpha -= 10;
-            if (Projectile.alpha < 0)
-                Projectile.alpha = 0;
-
-            if (Projectile.scale < 5f) //grow
-                Projectile.scale *= 1.007f;
-            else
-                Projectile.scale = 5f;
-
-            Projectile.position = Projectile.Center;
-            Projectile.width = (int)(baseDimension * Projectile.scale);
-            Projectile.height = (int)(baseDimension * Projectile.scale);
-            Projectile.Center = Projectile.position;
-
-            float maxDistance = Projectile.width * 2f;
-            if (++Projectile.localAI[0] > 6)
-            {
-                Projectile.localAI[0] = 0;
-                if (Projectile.owner == Main.myPlayer)
+                int maxShots = 8;
+                for (int i = 0; i < Main.maxNPCs; i++)
                 {
-                    int maxShots = 8;
-                    for (int i = 0; i < Main.maxNPCs; i++)
+                    NPC npc = Main.npc[i];
+                    if (npc.CanBeChasedBy() && Projectile.Distance(npc.Center) < maxDistance)
                     {
-                        NPC npc = Main.npc[i];
-                        if (npc.CanBeChasedBy() && Projectile.Distance(npc.Center) < maxDistance)
+                        Vector2 spawnPos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 4, Projectile.height / 4);
+                        if (Collision.CanHitLine(spawnPos, 0, 0, npc.Center, 0, 0))
                         {
-                            Vector2 spawnPos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 4, Projectile.height / 4);
-                            if (Collision.CanHitLine(spawnPos, 0, 0, npc.Center, 0, 0))
-                            {
-                                if (--maxShots < 0)
-                                    break;
+                            if (--maxShots < 0)
+                                break;
 
-                                Vector2 baseVel = Vector2.Normalize(npc.Center - spawnPos);
-                                Projectile.NewProjectile(Projectile.GetSource_FromThis(), spawnPos, 6f * baseVel, ProjectileID.MagnetSphereBolt,
-                                    Projectile.damage / 2, Projectile.knockBack, Projectile.owner);
-                                int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), spawnPos, 21f * baseVel, ModContent.ProjectileType<VortexBolt>(),
-                                    Projectile.damage, Projectile.knockBack, Projectile.owner, baseVel.ToRotation(), Main.rand.Next(80));
-                                if (p != Main.maxProjectiles)
-                                    Main.projectile[p].DamageType = DamageClass.Magic;
-                            }
+                            Vector2 baseVel = Vector2.Normalize(npc.Center - spawnPos);
+                            Projectile.NewProjectile(Projectile.GetSource_FromThis(), spawnPos, 6f * baseVel, ProjectileID.MagnetSphereBolt,
+                                Projectile.damage / 2, Projectile.knockBack, Projectile.owner);
+                            int p = Projectile.NewProjectile(Projectile.GetSource_FromThis(), spawnPos, 21f * baseVel, ModContent.ProjectileType<VortexBolt>(),
+                                Projectile.damage, Projectile.knockBack, Projectile.owner, baseVel.ToRotation(), Main.rand.Next(80));
+                            if (p != Main.maxProjectiles)
+                                Main.projectile[p].DamageType = DamageClass.Magic;
                         }
                     }
                 }
             }
-
-            const float speed = 2f;
-            if (Projectile.Distance(player.FargoSouls().GetLocalMousePosition()) <= speed)
-            {
-                Projectile.Center = player.FargoSouls().GetLocalMousePosition();
-                Projectile.velocity = Vector2.Zero;
-            }
-            else
-            {
-                Projectile.velocity = Projectile.SafeDirectionTo(player.FargoSouls().GetLocalMousePosition());
-                bool tooFar = Projectile.Center.Distance(Main.player[Projectile.owner].Center) > 1200;
-                Projectile.velocity *= tooFar ? 30f : 5f; // drastically faster if offscreen
-            }
-
-            Lighting.AddLight(Projectile.Center, 0.4f, 0.85f, 0.9f);
-            Projectile.frameCounter++;
-            if (Projectile.frameCounter > 3)
-            {
-                Projectile.frameCounter = 0;
-                Projectile.frame++;
-                if (Projectile.frame > 3)
-                    Projectile.frame = 0;
-            }
-
-            Projectile.rotation -= MathHelper.TwoPi / 300;
-            Projectile.localAI[1] += MathHelper.TwoPi / 300 + MathHelper.TwoPi / 120;
-            if (Projectile.rotation < MathHelper.TwoPi)
-                Projectile.rotation += MathHelper.TwoPi;
-            if (Projectile.localAI[1] > MathHelper.TwoPi)
-                Projectile.localAI[1] -= MathHelper.TwoPi;
         }
 
-        public override void OnKill(int timeLeft)
+        const float speed = 2f;
+        if (Projectile.Distance(player.FargoSouls().GetLocalMousePosition()) <= speed)
         {
-            for (int index1 = 0; index1 < 25; ++index1)
+            Projectile.Center = player.FargoSouls().GetLocalMousePosition();
+            Projectile.velocity = Vector2.Zero;
+        }
+        else
+        {
+            Projectile.velocity = Projectile.SafeDirectionTo(player.FargoSouls().GetLocalMousePosition());
+            bool tooFar = Projectile.Center.Distance(Main.player[Projectile.owner].Center) > 1200;
+            Projectile.velocity *= tooFar ? 30f : 5f; // drastically faster if offscreen
+        }
+
+        Lighting.AddLight(Projectile.Center, 0.4f, 0.85f, 0.9f);
+        Projectile.frameCounter++;
+        if (Projectile.frameCounter > 3)
+        {
+            Projectile.frameCounter = 0;
+            Projectile.frame++;
+            if (Projectile.frame > 3)
+                Projectile.frame = 0;
+        }
+
+        Projectile.rotation -= MathHelper.TwoPi / 300;
+        Projectile.localAI[1] += MathHelper.TwoPi / 300 + MathHelper.TwoPi / 120;
+        if (Projectile.rotation < MathHelper.TwoPi)
+            Projectile.rotation += MathHelper.TwoPi;
+        if (Projectile.localAI[1] > MathHelper.TwoPi)
+            Projectile.localAI[1] -= MathHelper.TwoPi;
+    }
+
+    public override void OnKill(int timeLeft)
+    {
+        for (int index1 = 0; index1 < 25; ++index1)
+        {
+            int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Electric, 0f, 0f, 100, new Color(), 1.5f);
+            Main.dust[index2].noGravity = true;
+            Main.dust[index2].velocity *= 7f * Projectile.scale;
+            Main.dust[index2].noLight = true;
+            int index3 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Electric, 0f, 0f, 100, new Color(), 1f);
+            Main.dust[index3].velocity *= 4f * Projectile.scale;
+            Main.dust[index3].noGravity = true;
+            Main.dust[index3].noLight = true;
+        }
+
+        int max = 30 * (int)Projectile.scale;
+        for (int i = 0; i < max; i++) //warning dust ring
+        {
+            Vector2 vector6 = Vector2.UnitY * 10f * Projectile.scale;
+            vector6 = vector6.RotatedBy((i - (80 / 2 - 1)) * max) + Projectile.Center;
+            Vector2 vector7 = vector6 - Projectile.Center;
+            int d = Dust.NewDust(vector6 + vector7, 0, 0, DustID.Frost, 0f, 0f, 0, default, 2f);
+            Main.dust[d].noGravity = true;
+            Main.dust[d].velocity = vector7;
+        }
+
+        for (int a = 0; a < (int)Projectile.scale; a++)
+        {
+            for (int index1 = 0; index1 < 10; ++index1)
             {
-                int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Electric, 0f, 0f, 100, new Color(), 1.5f);
+                int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0.0f, 0.0f, 0, new Color(), 2.5f);
+                Main.dust[index2].position = new Vector2((float)(Projectile.width / 2), 0.0f).RotatedBy(6.28318548202515 * Main.rand.NextDouble(), new Vector2()) * (float)Main.rand.NextDouble() + Projectile.Center;
                 Main.dust[index2].noGravity = true;
-                Main.dust[index2].velocity *= 7f * Projectile.scale;
+                Dust dust1 = Main.dust[index2];
+                dust1.velocity *= 1f;
+                int index3 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0.0f, 0.0f, 100, new Color(), 1.5f);
+                Main.dust[index3].position = new Vector2((float)(Projectile.width / 2), 0.0f).RotatedBy(6.28318548202515 * Main.rand.NextDouble(), new Vector2()) * (float)Main.rand.NextDouble() + Projectile.Center;
+                Dust dust2 = Main.dust[index3];
+                dust2.velocity *= 1f;
+                Main.dust[index3].noGravity = true;
+            }
+
+            for (int index1 = 0; index1 < 10; ++index1)
+            {
+                int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0f, 0f, 100, new Color(), 2f);
+                Main.dust[index2].noGravity = true;
+                Main.dust[index2].velocity *= 21f * Projectile.scale;
                 Main.dust[index2].noLight = true;
-                int index3 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Electric, 0f, 0f, 100, new Color(), 1f);
-                Main.dust[index3].velocity *= 4f * Projectile.scale;
+                int index3 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0f, 0f, 100, new Color(), 1f);
+                Main.dust[index3].velocity *= 12f;
                 Main.dust[index3].noGravity = true;
                 Main.dust[index3].noLight = true;
             }
-
-            int max = 30 * (int)Projectile.scale;
-            for (int i = 0; i < max; i++) //warning dust ring
-            {
-                Vector2 vector6 = Vector2.UnitY * 10f * Projectile.scale;
-                vector6 = vector6.RotatedBy((i - (80 / 2 - 1)) * max) + Projectile.Center;
-                Vector2 vector7 = vector6 - Projectile.Center;
-                int d = Dust.NewDust(vector6 + vector7, 0, 0, DustID.Frost, 0f, 0f, 0, default, 2f);
-                Main.dust[d].noGravity = true;
-                Main.dust[d].velocity = vector7;
-            }
-
-            for (int a = 0; a < (int)Projectile.scale; a++)
-            {
-                for (int index1 = 0; index1 < 10; ++index1)
-                {
-                    int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0.0f, 0.0f, 0, new Color(), 2.5f);
-                    Main.dust[index2].position = new Vector2((float)(Projectile.width / 2), 0.0f).RotatedBy(6.28318548202515 * Main.rand.NextDouble(), new Vector2()) * (float)Main.rand.NextDouble() + Projectile.Center;
-                    Main.dust[index2].noGravity = true;
-                    Dust dust1 = Main.dust[index2];
-                    dust1.velocity *= 1f;
-                    int index3 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0.0f, 0.0f, 100, new Color(), 1.5f);
-                    Main.dust[index3].position = new Vector2((float)(Projectile.width / 2), 0.0f).RotatedBy(6.28318548202515 * Main.rand.NextDouble(), new Vector2()) * (float)Main.rand.NextDouble() + Projectile.Center;
-                    Dust dust2 = Main.dust[index3];
-                    dust2.velocity *= 1f;
-                    Main.dust[index3].noGravity = true;
-                }
-
-                for (int index1 = 0; index1 < 10; ++index1)
-                {
-                    int index2 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0f, 0f, 100, new Color(), 2f);
-                    Main.dust[index2].noGravity = true;
-                    Main.dust[index2].velocity *= 21f * Projectile.scale;
-                    Main.dust[index2].noLight = true;
-                    int index3 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0f, 0f, 100, new Color(), 1f);
-                    Main.dust[index3].velocity *= 12f;
-                    Main.dust[index3].noGravity = true;
-                    Main.dust[index3].noLight = true;
-                }
-            }
         }
+    }
 
-        private int GetDamage(int damage)
-        {
-            return (int)(damage * Projectile.scale / 5f);
-        }
+    private int GetDamage(int damage)
+    {
+        return (int)(damage * Projectile.scale / 5f);
+    }
 
-        public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
-        {
-            modifiers.FinalDamage.Base = GetDamage((int)modifiers.FinalDamage.Base);
-        }
+    public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
+    {
+        modifiers.FinalDamage.Base = GetDamage((int)modifiers.FinalDamage.Base);
+    }
 
-        public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
-        {
-            modifiers.FinalDamage.Base = GetDamage((int)modifiers.FinalDamage.Base);
-        }
+    public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
+    {
+        modifiers.FinalDamage.Base = GetDamage((int)modifiers.FinalDamage.Base);
+    }
 
-        public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
-        {
-            behindNPCs.Add(index);
-        }
+    public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
+    {
+        behindNPCs.Add(index);
+    }
 
-        public override Color? GetAlpha(Color lightColor)
-        {
-            return new Color(255, 255, 255, 0) * (1f - Projectile.alpha / 255f);
-        }
+    public override Color? GetAlpha(Color lightColor)
+    {
+        return new Color(255, 255, 255, 0) * (1f - Projectile.alpha / 255f);
+    }
 
-        public override bool PreDraw(ref Color lightColor)
-        {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
+    public override bool PreDraw(ref Color lightColor)
+    {
+        Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
+        int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
+        int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
+        Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
+        Vector2 origin2 = rectangle.Size() / 2f;
+        Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
 
-            Texture2D texture2D14 = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Patreon/GreatestKraken/VortexRitualRing", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
-            Rectangle ringRect = texture2D14.Bounds;
-            Vector2 origin = ringRect.Size() / 2f;
-            float scale = Projectile.scale / 360f * 96f;
-            float rotation = Projectile.rotation + Projectile.localAI[1];
-            Main.EntitySpriteDraw(texture2D14, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(ringRect), Projectile.GetAlpha(lightColor), rotation, origin, scale, SpriteEffects.None, 0);
-            return false;
-        }
+        Texture2D texture2D14 = ModContent.Request<Texture2D>("FargowiltasSouls/Content/Patreon/GreatestKraken/VortexRitualRing", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
+        Rectangle ringRect = texture2D14.Bounds;
+        Vector2 origin = ringRect.Size() / 2f;
+        float scale = Projectile.scale / 360f * 96f;
+        float rotation = Projectile.rotation + Projectile.localAI[1];
+        Main.EntitySpriteDraw(texture2D14, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(ringRect), Projectile.GetAlpha(lightColor), rotation, origin, scale, SpriteEffects.None, 0);
+        return false;
     }
 }

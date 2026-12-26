@@ -10,117 +10,116 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Bosses.Lifelight
+namespace FargowiltasSouls.Content.Bosses.Lifelight;
+
+public class LifeRuneExplosion : ModProjectile
 {
-    public class LifeRuneExplosion : ModProjectile
+    public override string Texture => FargoSoulsUtil.EmptyTexture;
+
+    public override void SetDefaults()
     {
-        public override string Texture => FargoSoulsUtil.EmptyTexture;
-
-        public override void SetDefaults()
+        Projectile.width = 18;
+        Projectile.height = 18;
+        Projectile.aiStyle = 0;
+        Projectile.hostile = true;
+        Projectile.penetrate = 1;
+        Projectile.tileCollide = false;
+        Projectile.ignoreWater = true;
+        Projectile.scale = 1;
+        Projectile.timeLeft = 6000;
+    }
+    public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
+    {
+        return Projectile.Distance(FargoSoulsUtil.ClosestPointInHitbox(targetHitbox, Projectile.Center)) < projHitbox.Width / 2;
+    }
+    private Color GetColor()
+    {
+        int i = (int)Projectile.ai[1];
+        if (i % 3 == 0) //cyan
         {
-            Projectile.width = 18;
-            Projectile.height = 18;
-            Projectile.aiStyle = 0;
-            Projectile.hostile = true;
-            Projectile.penetrate = 1;
-            Projectile.tileCollide = false;
-            Projectile.ignoreWater = true;
-            Projectile.scale = 1;
-            Projectile.timeLeft = 6000;
+            return Color.Cyan;
         }
-        public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
+        else if (i % 3 == 1) //yellow
         {
-            return Projectile.Distance(FargoSoulsUtil.ClosestPointInHitbox(targetHitbox, Projectile.Center)) < projHitbox.Width / 2;
+            return Color.Goldenrod;
         }
-        private Color GetColor()
+        else //pink
         {
-            int i = (int)Projectile.ai[1];
-            if (i % 3 == 0) //cyan
-            {
-                return Color.Cyan;
-            }
-            else if (i % 3 == 1) //yellow
-            {
-                return Color.Goldenrod;
-            }
-            else //pink
-            {
-                return Color.DeepPink;
-            }
+            return Color.DeepPink;
         }
-        public int Timer = 0;
-        public const int ExplosionSize = 200;
-        public override void AI()
+    }
+    public int Timer = 0;
+    public const int ExplosionSize = 200;
+    public override void AI()
+    {
+
+        int i = (int)Projectile.ai[1];
+        float explosionTime = Projectile.ai[2];
+
+        if (Timer < explosionTime)
         {
+            Projectile.Opacity = Timer / explosionTime;
+        }
+        if (Timer == explosionTime)
+        {
+            Projectile.position = Projectile.Center;
+            Projectile.width = Projectile.height = ExplosionSize;
+            Projectile.Center = Projectile.position;
+            SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
+            SoundEngine.PlaySound(Lifelight.RuneSound1 with { PitchRange = (-0.6f, -0.4f) }, Projectile.Center);
 
-            int i = (int)Projectile.ai[1];
-            float explosionTime = Projectile.ai[2];
-
-            if (Timer < explosionTime)
+            for (int j = 0; j < 32; j++)
             {
-                Projectile.Opacity = Timer / explosionTime;
-            }
-            if (Timer == explosionTime)
-            {
-                Projectile.position = Projectile.Center;
-                Projectile.width = Projectile.height = ExplosionSize;
-                Projectile.Center = Projectile.position;
-                SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
-                SoundEngine.PlaySound(Lifelight.RuneSound1 with { PitchRange = (-0.6f, -0.4f) }, Projectile.Center);
-
-                for (int j = 0; j < 32; j++)
-                {
-                    Vector2 offset = Main.rand.NextVector2Circular(Projectile.width / 2, Projectile.height / 2);
-                    ParticleSpawnSettings settings = new() { SpawnPosition = Projectile.Center + offset, Velocity = Vector2.Zero, DrawColor = GetColor(), Scale = Vector2.One, Lifetime = Main.rand.Next(20, 80), Rotation = 0 };
-                    SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: Main.rand.NextFloat(-MathHelper.Pi / 8, MathHelper.Pi / 8));
-                }
-
+                Vector2 offset = Main.rand.NextVector2Circular(Projectile.width / 2, Projectile.height / 2);
+                ParticleSpawnSettings settings = new() { SpawnPosition = Projectile.Center + offset, Velocity = Vector2.Zero, DrawColor = GetColor(), Scale = Vector2.One, Lifetime = Main.rand.Next(20, 80), Rotation = 0 };
+                SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: Main.rand.NextFloat(-MathHelper.Pi / 8, MathHelper.Pi / 8));
             }
 
-            if (Timer > explosionTime + 10)
-                Projectile.Kill();
-
-            Timer++;
-        }
-        public override void OnHitPlayer(Player target, Player.HurtInfo info)
-        {
-            if (ModeHandler.EternityMode)
-                target.AddBuff(ModContent.BuffType<SmiteBuff>(), 60 * 4);
         }
 
-        public float WidthFunction(float progress) => Projectile.scale * 2 * ExplosionSize;
+        if (Timer > explosionTime + 10)
+            Projectile.Kill();
 
-        public Color ColorFunction(float progress)
-        {
-            return GetColor() * MathF.Sqrt(Projectile.Opacity) * 0.75f;
-        }
+        Timer++;
+    }
+    public override void OnHitPlayer(Player target, Player.HurtInfo info)
+    {
+        if (ModeHandler.EternityMode)
+            target.AddBuff(ModContent.BuffType<SmiteBuff>(), 60 * 4);
+    }
 
-        public static Matrix GetWorldViewProjectionMatrix()
-        {
-            Matrix view = Matrix.CreateLookAt(Vector3.Zero, Vector3.UnitZ, Vector3.Up) * Matrix.CreateTranslation(Main.graphics.GraphicsDevice.Viewport.Width / 2, Main.graphics.GraphicsDevice.Viewport.Height / -2, 0) * Matrix.CreateRotationZ(MathHelper.Pi) * Matrix.CreateScale(Main.GameViewMatrix.Zoom.X, Main.GameViewMatrix.Zoom.Y, 1f);
-            Matrix projection = Matrix.CreateOrthographic(Main.graphics.GraphicsDevice.Viewport.Width, Main.graphics.GraphicsDevice.Viewport.Height, 0, 1000);
-            return view * projection;
-        }
-        public override bool PreDraw(ref Color lightColor)
-        {
-            if (Timer >= Projectile.ai[2])
-                return false;
+    public float WidthFunction(float progress) => Projectile.scale * 2 * ExplosionSize;
 
-            //draw glow ring
-            Color RingColor = ColorFunction(1);
-            Texture2D ringTexture = FargoTexture.Content.Projectiles.GlowRing.Asset.Value;
-            float RingScale = Projectile.scale * (1f / 0.7f) * ExplosionSize / ringTexture.Height;
-            Rectangle ringrect = new(0, 0, ringTexture.Width, ringTexture.Height);
-            Vector2 ringorigin = ringrect.Size() / 2f;
-            Main.EntitySpriteDraw(ringTexture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(ringrect), RingColor, Projectile.rotation, ringorigin, RingScale, SpriteEffects.None, 0);
+    public Color ColorFunction(float progress)
+    {
+        return GetColor() * MathF.Sqrt(Projectile.Opacity) * 0.75f;
+    }
 
-            RingColor = Color.White * MathF.Sqrt(Projectile.Opacity) * 0.25f;
-            ringTexture = ringTexture = FargoTexture.Content.Projectiles.GlowRingHollow.Asset.Value;
-            RingScale = Projectile.scale * 1f * ExplosionSize / ringTexture.Height;
-            ringrect = new(0, 0, ringTexture.Width, ringTexture.Height);
-            ringorigin = ringrect.Size() / 2f;
-            Main.EntitySpriteDraw(ringTexture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(ringrect), RingColor, Projectile.rotation, ringorigin, RingScale, SpriteEffects.None, 0);
+    public static Matrix GetWorldViewProjectionMatrix()
+    {
+        Matrix view = Matrix.CreateLookAt(Vector3.Zero, Vector3.UnitZ, Vector3.Up) * Matrix.CreateTranslation(Main.graphics.GraphicsDevice.Viewport.Width / 2, Main.graphics.GraphicsDevice.Viewport.Height / -2, 0) * Matrix.CreateRotationZ(MathHelper.Pi) * Matrix.CreateScale(Main.GameViewMatrix.Zoom.X, Main.GameViewMatrix.Zoom.Y, 1f);
+        Matrix projection = Matrix.CreateOrthographic(Main.graphics.GraphicsDevice.Viewport.Width, Main.graphics.GraphicsDevice.Viewport.Height, 0, 1000);
+        return view * projection;
+    }
+    public override bool PreDraw(ref Color lightColor)
+    {
+        if (Timer >= Projectile.ai[2])
             return false;
-        }
+
+        //draw glow ring
+        Color RingColor = ColorFunction(1);
+        Texture2D ringTexture = FargoTexture.Content.Projectiles.GlowRing.Asset.Value;
+        float RingScale = Projectile.scale * (1f / 0.7f) * ExplosionSize / ringTexture.Height;
+        Rectangle ringrect = new(0, 0, ringTexture.Width, ringTexture.Height);
+        Vector2 ringorigin = ringrect.Size() / 2f;
+        Main.EntitySpriteDraw(ringTexture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(ringrect), RingColor, Projectile.rotation, ringorigin, RingScale, SpriteEffects.None, 0);
+
+        RingColor = Color.White * MathF.Sqrt(Projectile.Opacity) * 0.25f;
+        ringTexture = ringTexture = FargoTexture.Content.Projectiles.GlowRingHollow.Asset.Value;
+        RingScale = Projectile.scale * 1f * ExplosionSize / ringTexture.Height;
+        ringrect = new(0, 0, ringTexture.Width, ringTexture.Height);
+        ringorigin = ringrect.Size() / 2f;
+        Main.EntitySpriteDraw(ringTexture, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Rectangle?(ringrect), RingColor, Projectile.rotation, ringorigin, RingScale, SpriteEffects.None, 0);
+        return false;
     }
 }

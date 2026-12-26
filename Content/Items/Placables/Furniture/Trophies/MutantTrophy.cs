@@ -1,30 +1,29 @@
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Placables.Furniture.Trophies
+namespace FargowiltasSouls.Content.Items.Placables.Furniture.Trophies;
+
+public class MutantTrophy : BaseTrophy, IFloatingLootItem
 {
-    public class MutantTrophy : BaseTrophy, IFloatingLootItem
+    protected override int TileType => ModContent.TileType<MutantTrophyTile>();
+}
+[LegacyName("MutantTrophy")]
+public class MutantTrophyTile : BaseTrophyTile
+{
+    protected override int ItemType => ModContent.ItemType<MutantTrophy>();
+
+    public override void SetStaticDefaults()
     {
-        protected override int TileType => ModContent.TileType<MutantTrophyTile>();
+        base.SetStaticDefaults();
+        AnimationFrameHeight = 54;
     }
-    [LegacyName("MutantTrophy")]
-    public class MutantTrophyTile : BaseTrophyTile
+
+    public override void AnimateTile(ref int frame, ref int frameCounter)
     {
-        protected override int ItemType => ModContent.ItemType<MutantTrophy>();
-
-        public override void SetStaticDefaults()
+        if (++frameCounter >= 6)
         {
-            base.SetStaticDefaults();
-            AnimationFrameHeight = 54;
-        }
-
-        public override void AnimateTile(ref int frame, ref int frameCounter)
-        {
-            if (++frameCounter >= 6)
-            {
-                frameCounter = 0;
-                frame++;
-                frame %= 5;
-            }
+            frameCounter = 0;
+            frame++;
+            frame %= 5;
         }
     }
 }

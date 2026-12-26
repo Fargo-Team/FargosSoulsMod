@@ -18,7 +18,7 @@ EyeOfCthulhuEntry: {
 
 CursedCoffinEntry: {
 	// EntryName: "{$Mods.FargowiltasSouls.NPCs.CursedCoffin.DisplayName}"
-	// DeviTip: Forbidden artifact this, Cursed Coffin that, they all try to give you the heebee-jeebies and it all falls flat when you realize you can touch and walk past them without a scratch! I will warn you stagehand, the chamber looks very shoddy; this coffer's slams could send rubble right down on that 'noggin of yours.
+	// DeviTip: Forbidden artifact this, Cursed Coffin that, they all try to give you the heebee-jeebies! I will warn you stagehand, the chamber looks very shoddy; this coffer's slams could send rubble right down on that 'noggin of yours.
 	// SummonMethod: ""
 }
 
@@ -36,7 +36,7 @@ EaterOfWorldsEntry: {
 
 QueenBeeEntry: {
 	// EntryName: "{$NPCName.QueenBee}"
-	// DeviTip: Poisoned? Swim around in the honey pools with your mouth open to counteract it, most giant beehives are full of the stuff, even if you have to coax it out with explosives. As for the monarch herself, she’s fragile but nightmarishly evasive. Either lead your shots, or try to slap her with a sword while she’s dashing by!
+	// DeviTip: Poisoned? Swim around in the honey pools with your mouth open to counteract it! Most giant beehives are full of the stuff, even if you have to coax it out with explosives. As for the monarch herself, she’s fragile but nightmarishly evasive. Either lead your shots, or try to slap her with a sword while she’s dashing by!
 	// SummonMethod: Spawn by destroying a larva in the underground Jungle, or spawn by using [i:1133]
 }
 

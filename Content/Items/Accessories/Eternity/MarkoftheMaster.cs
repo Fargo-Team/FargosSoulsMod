@@ -13,122 +13,121 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Accessories.Eternity
+namespace FargowiltasSouls.Content.Items.Accessories.Eternity;
+
+[LegacyName("HeartoftheMasochist")]
+public class MarkoftheMaster : SoulsItem
 {
-    [LegacyName("HeartoftheMasochist")]
-    public class MarkoftheMaster : SoulsItem
+    public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.MarkoftheMaster.KEY;
+    public override bool Eternity => true;
+
+    public override List<AccessoryEffect> ActiveSkillTooltips =>
+        [AccessoryEffectLoader.GetEffect<BetsyDashEffect>(),
+         AccessoryEffectLoader.GetEffect<ParryEffect>(),
+         AccessoryEffectLoader.GetEffect<IceShieldEffect>(),
+         AccessoryEffectLoader.GetEffect<AmmoCycleEffect>()];
+
+    public override void SetStaticDefaults()
     {
-        public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.MarkoftheMaster.KEY;
-        public override bool Eternity => true;
+        Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 32));
+        ItemID.Sets.AnimatesAsSoul[Item.type] = true;
+        ItemID.Sets.ItemNoGravity[Item.type] = true;
+        SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
 
-        public override List<AccessoryEffect> ActiveSkillTooltips =>
-            [AccessoryEffectLoader.GetEffect<BetsyDashEffect>(),
-             AccessoryEffectLoader.GetEffect<ParryEffect>(),
-             AccessoryEffectLoader.GetEffect<IceShieldEffect>(),
-             AccessoryEffectLoader.GetEffect<AmmoCycleEffect>()];
+        FargoItemSets.DuplicatableItems[Type] = DupeType.Dupable;
+    }
 
-        public override void SetStaticDefaults()
-        {
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 32));
-            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
-            ItemID.Sets.ItemNoGravity[Item.type] = true;
-            SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
+    public override void SetDefaults()
+    {
+        Item.width = 20;
+        Item.height = 20;
+        Item.accessory = true;
+        Item.rare = ModContent.RarityType<ZenithRarity>();
+        Item.value = Item.sellPrice(0, 9);
+        //Item.defense = 10;
+    }
 
-            FargoItemSets.DuplicatableItems[Type] = DupeType.Dupable;
-        }
+    public override void UpdateInventory(Player player)
+    {
+        player.AddEffect<AmmoCycleEffect>(Item);
+        player.AddEffect<ChalicePotionEffect>(Item);
+    }
 
-        public override void SetDefaults()
-        {
-            Item.width = 20;
-            Item.height = 20;
-            Item.accessory = true;
-            Item.rare = ModContent.RarityType<ZenithRarity>();
-            Item.value = Item.sellPrice(0, 9);
-            //Item.defense = 10;
-        }
+    public override void UpdateVanity(Player player)
+    {
+        player.AddEffect<AmmoCycleEffect>(Item);
+        player.AddEffect<ChalicePotionEffect>(Item);
+    }
 
-        public override void UpdateInventory(Player player)
-        {
-            player.AddEffect<AmmoCycleEffect>(Item);
-            player.AddEffect<ChalicePotionEffect>(Item);
-        }
+    public override void UpdateAccessory(Player player, bool hideVisual)
+    {
+        player.AddEffect<AmmoCycleEffect>(Item);
 
-        public override void UpdateVanity(Player player)
-        {
-            player.AddEffect<AmmoCycleEffect>(Item);
-            player.AddEffect<ChalicePotionEffect>(Item);
-        }
+        FargoSoulsPlayer fargoPlayer = player.FargoSouls();
+        player.GetDamage(DamageClass.Generic) += 0.08f;
+        player.GetCritChance(DamageClass.Generic) += 8;
+        fargoPlayer.HeartofTheMaster = true;
+        player.endurance += 0.05f;
 
-        public override void UpdateAccessory(Player player, bool hideVisual)
-        {
-            player.AddEffect<AmmoCycleEffect>(Item);
+        //pumpking's cape
+        player.AddEffect<PumpkingsCapeEffect>(Item);
+        player.AddEffect<ParryEffect>(Item);
 
-            FargoSoulsPlayer fargoPlayer = player.FargoSouls();
-            player.GetDamage(DamageClass.Generic) += 0.08f;
-            player.GetCritChance(DamageClass.Generic) += 8;
-            fargoPlayer.HeartofTheMaster = true;
-            player.endurance += 0.05f;
+        //ice queen's crown
+        player.buffImmune[BuffID.Frozen] = true;
+        IceQueensTiara.AddEffects(player, Item);
 
-            //pumpking's cape
-            player.AddEffect<PumpkingsCapeEffect>(Item);
-            player.AddEffect<ParryEffect>(Item);
+        //saucer control console
+        player.buffImmune[BuffID.VortexDebuff] = true;
+        player.buffImmune[ModContent.BuffType<UnstableBuff>()] = true;
+        //player.AddEffect<UfoMinionEffect>(Item);
+        player.AddEffect<AmmoCycleEffect>(Item);
 
-            //ice queen's crown
-            player.buffImmune[BuffID.Frozen] = true;
-            IceQueensTiara.AddEffects(player, Item);
+        //betsy's heart
+        player.buffImmune[BuffID.OgreSpit] = true;
+        player.buffImmune[BuffID.WitheredWeapon] = true;
+        player.buffImmune[BuffID.WitheredArmor] = true;
+        fargoPlayer.BetsysHeartItem = Item;
+        player.AddEffect<BetsyDashEffect>(Item);
 
-            //saucer control console
-            player.buffImmune[BuffID.VortexDebuff] = true;
-            player.buffImmune[ModContent.BuffType<UnstableBuff>()] = true;
-            //player.AddEffect<UfoMinionEffect>(Item);
-            player.AddEffect<AmmoCycleEffect>(Item);
+        //mutant antibodies
+        player.buffImmune[ModContent.BuffType<OceanicMaulBuff>()] = true;
+        fargoPlayer.MutantAntibodies = true;
+        if (player.mount.Active && player.mount.Type == MountID.CuteFishron)
+            player.dripping = true;
 
-            //betsy's heart
-            player.buffImmune[BuffID.OgreSpit] = true;
-            player.buffImmune[BuffID.WitheredWeapon] = true;
-            player.buffImmune[BuffID.WitheredArmor] = true;
-            fargoPlayer.BetsysHeartItem = Item;
-            player.AddEffect<BetsyDashEffect>(Item);
+        //chalice of the moon
+        player.buffImmune[ModContent.BuffType<CurseoftheMoonBuff>()] = true;
+        //player.buffImmune[BuffID.ChaosState] = true;
+        player.AddEffect<ChalicePotionEffect>(Item);
+        player.AddEffect<MasoTrueEyeMinion>(Item);
+        fargoPlayer.ChaliceofTheMoonItem = Item;
 
-            //mutant antibodies
-            player.buffImmune[ModContent.BuffType<OceanicMaulBuff>()] = true;
-            fargoPlayer.MutantAntibodies = true;
-            if (player.mount.Active && player.mount.Type == MountID.CuteFishron)
-                player.dripping = true;
+        //precision seal
+        player.buffImmune[ModContent.BuffType<SmiteBuff>()] = true;
+        fargoPlayer.PrecisionSeal = true;
+        player.AddEffect<PrecisionSealHurtbox>(Item);
 
-            //chalice of the moon
-            player.buffImmune[ModContent.BuffType<CurseoftheMoonBuff>()] = true;
-            //player.buffImmune[BuffID.ChaosState] = true;
-            player.AddEffect<ChalicePotionEffect>(Item);
-            player.AddEffect<MasoTrueEyeMinion>(Item);
-            fargoPlayer.ChaliceofTheMoonItem = Item;
+        //heart of maso
+        player.buffImmune[BuffID.MoonLeech] = true;
+        //player.buffImmune[ModContent.BuffType<PoweroftheCosmosBuff>()] = true;
+    }
 
-            //precision seal
-            player.buffImmune[ModContent.BuffType<SmiteBuff>()] = true;
-            fargoPlayer.PrecisionSeal = true;
-            player.AddEffect<PrecisionSealHurtbox>(Item);
+    public override void AddRecipes()
+    {
+        CreateRecipe()
 
-            //heart of maso
-            player.buffImmune[BuffID.MoonLeech] = true;
-            //player.buffImmune[ModContent.BuffType<PoweroftheCosmosBuff>()] = true;
-        }
+        .AddIngredient<PumpkingsCape>()
+        .AddIngredient<IceQueensTiara>()
+        .AddIngredient<SaucerControlConsole>()
+        .AddIngredient<BetsysHeart>()
+        .AddIngredient<MutantAntibodies>()
+        .AddIngredient<PrecisionSeal>()
+        .AddIngredient<ChaliceofTheMoon>()
+        .AddIngredient(ItemID.LunarBar, 15)
+        .AddIngredient<DeviatingEnergy>(10)
 
-        public override void AddRecipes()
-        {
-            CreateRecipe()
-
-            .AddIngredient<PumpkingsCape>()
-            .AddIngredient<IceQueensTiara>()
-            .AddIngredient<SaucerControlConsole>()
-            .AddIngredient<BetsysHeart>()
-            .AddIngredient<MutantAntibodies>()
-            .AddIngredient<PrecisionSeal>()
-            .AddIngredient<ChaliceofTheMoon>()
-            .AddIngredient(ItemID.LunarBar, 15)
-            .AddIngredient<DeviatingEnergy>(10)
-
-            .AddTile<LuminiteOmniforgeTile>()
-            .Register();
-        }
+        .AddTile<LuminiteOmniforgeTile>()
+        .Register();
     }
 }

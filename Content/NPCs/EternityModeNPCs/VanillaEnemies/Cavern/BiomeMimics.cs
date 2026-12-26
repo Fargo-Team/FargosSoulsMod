@@ -8,130 +8,129 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
-namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
+namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
+
+public abstract class BiomeMimics : EModeNPCBehaviour
 {
-    public abstract class BiomeMimics : EModeNPCBehaviour
+    public int AttackCycleTimer;
+    public int IndividualAttackTimer;
+
+    public bool DoStompAttack;
+    public bool CanDoAttack;
+
+
+    public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
     {
-        public int AttackCycleTimer;
-        public int IndividualAttackTimer;
+        base.SendExtraAI(npc, bitWriter, binaryWriter);
 
-        public bool DoStompAttack;
-        public bool CanDoAttack;
+        binaryWriter.Write(AttackCycleTimer);
+        binaryWriter.Write(IndividualAttackTimer);
+        bitWriter.WriteBit(DoStompAttack);
+        bitWriter.WriteBit(CanDoAttack);
+    }
 
+    public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
+    {
+        base.ReceiveExtraAI(npc, bitReader, binaryReader);
 
-        public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
+        AttackCycleTimer = binaryReader.ReadInt32();
+        IndividualAttackTimer = binaryReader.ReadInt32();
+        DoStompAttack = bitReader.ReadBit();
+        CanDoAttack = bitReader.ReadBit();
+    }
+
+    public override void OnFirstTick(NPC npc)
+    {
+        base.OnFirstTick(npc);
+    }
+
+    public override void AI(NPC npc)
+    {
+        base.AI(npc);
+
+        if (DoStompAttack)
         {
-            base.SendExtraAI(npc, bitWriter, binaryWriter);
-
-            binaryWriter.Write(AttackCycleTimer);
-            binaryWriter.Write(IndividualAttackTimer);
-            bitWriter.WriteBit(DoStompAttack);
-            bitWriter.WriteBit(CanDoAttack);
-        }
-
-        public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
-        {
-            base.ReceiveExtraAI(npc, bitReader, binaryReader);
-
-            AttackCycleTimer = binaryReader.ReadInt32();
-            IndividualAttackTimer = binaryReader.ReadInt32();
-            DoStompAttack = bitReader.ReadBit();
-            CanDoAttack = bitReader.ReadBit();
-        }
-
-        public override void OnFirstTick(NPC npc)
-        {
-            base.OnFirstTick(npc);
-        }
-
-        public override void AI(NPC npc)
-        {
-            base.AI(npc);
-
-            if (DoStompAttack)
+            if (npc.velocity.Y == 0f) //spawn smash
             {
-                if (npc.velocity.Y == 0f) //spawn smash
+                DoStompAttack = false;
+                SoundEngine.PlaySound(SoundID.Item14, npc.Center);
+                if (FargoSoulsUtil.HostCheck)
                 {
-                    DoStompAttack = false;
-                    SoundEngine.PlaySound(SoundID.Item14, npc.Center);
-                    if (FargoSoulsUtil.HostCheck)
+                    for (int i = -1; i <= 1; i++)
                     {
-                        for (int i = -1; i <= 1; i++)
-                        {
-                            Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Bottom + new Vector2(i * 16 * 4, -48), Vector2.Zero, ModContent.ProjectileType<BigMimicExplosion>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0, Main.myPlayer);
-                        }
+                        Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Bottom + new Vector2(i * 16 * 4, -48), Vector2.Zero, ModContent.ProjectileType<BigMimicExplosion>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0, Main.myPlayer);
                     }
                 }
             }
-            else if (npc.velocity.Y > 0 && npc.noTileCollide) //mega jump
-            {
-                DoStompAttack = true;
-            }
+        }
+        else if (npc.velocity.Y > 0 && npc.noTileCollide) //mega jump
+        {
+            DoStompAttack = true;
         }
     }
+}
 
-    public class CorruptMimic : BiomeMimics
+public class CorruptMimic : BiomeMimics
+{
+    public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.BigMimicCorruption);
+
+    public override void AI(NPC npc)
     {
-        public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.BigMimicCorruption);
-
-        public override void AI(NPC npc)
-        {
-            base.AI(npc);
-        }
-
-        public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
-        {
-            base.OnHitPlayer(npc, target, hurtInfo);
-            target.AddBuff(BuffID.CursedInferno, 180);
-        }
+        base.AI(npc);
     }
 
-    public class CrimsonMimic : BiomeMimics
+    public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
     {
-        public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.BigMimicCrimson);
+        base.OnHitPlayer(npc, target, hurtInfo);
+        target.AddBuff(BuffID.CursedInferno, 180);
+    }
+}
 
-        public override void AI(NPC npc)
-        {
-            base.AI(npc);
-        }
+public class CrimsonMimic : BiomeMimics
+{
+    public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.BigMimicCrimson);
 
-        public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
-        {
-            base.OnHitPlayer(npc, target, hurtInfo);
-
-            target.AddBuff(BuffID.Ichor, 180);
-        }
+    public override void AI(NPC npc)
+    {
+        base.AI(npc);
     }
 
-    public class HallowMimic : BiomeMimics
+    public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
     {
-        public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.BigMimicHallow);
+        base.OnHitPlayer(npc, target, hurtInfo);
 
-        public override void AI(NPC npc)
-        {
-            base.AI(npc);
-        }
+        target.AddBuff(BuffID.Ichor, 180);
+    }
+}
 
-        public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
-        {
-            base.OnHitPlayer(npc, target, hurtInfo);
+public class HallowMimic : BiomeMimics
+{
+    public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.BigMimicHallow);
 
-            target.AddBuff(BuffID.Confused, 180);
-        }
+    public override void AI(NPC npc)
+    {
+        base.AI(npc);
     }
 
-    public class JungleMimic : BiomeMimics
+    public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
     {
-        public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.BigMimicJungle);
+        base.OnHitPlayer(npc, target, hurtInfo);
 
-        public override void AI(NPC npc)
-        {
-            base.AI(npc);
-        }
+        target.AddBuff(BuffID.Confused, 180);
+    }
+}
 
-        public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
-        {
-            base.OnHitPlayer(npc, target, hurtInfo);
-        }
+public class JungleMimic : BiomeMimics
+{
+    public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.BigMimicJungle);
+
+    public override void AI(NPC npc)
+    {
+        base.AI(npc);
+    }
+
+    public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
+    {
+        base.OnHitPlayer(npc, target, hurtInfo);
     }
 }

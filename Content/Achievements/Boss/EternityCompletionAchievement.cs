@@ -5,41 +5,40 @@ using Terraria;
 using Terraria.GameContent.Achievements;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Achievements
+namespace FargowiltasSouls.Content.Achievements;
+
+public class EternityCompletionAchievement : ModAchievement
 {
-    public class EternityCompletionAchievement : ModAchievement
+    public override string TextureName => FargoTexture.Content.Achievements.BossAchievements.KEY;
+
+    public override int Index => 11;
+
+    public CustomFlagCondition Condition { get; private set; }
+
+    public override void SetStaticDefaults()
     {
-        public override string TextureName => FargoTexture.Content.Achievements.BossAchievements.KEY;
+        Achievement.SetCategory(Terraria.Achievements.AchievementCategory.Challenger);
+        Condition = AddCondition("EternityCompletionCondition");
 
-        public override int Index => 11;
+        AchievementsHelper.OnNPCKilled += NPCKilledListener;
+    }
 
-        public CustomFlagCondition Condition { get; private set; }
+    public override void Unload()
+    {
+        AchievementsHelper.OnNPCKilled -= NPCKilledListener;
+    }
 
-        public override void SetStaticDefaults()
+    private void NPCKilledListener(Player player, short npcId)
+    {
+        if (player.whoAmI != Main.myPlayer)
+            return;
+
+        if (!ModeHandler.EternityMode)
+            return;
+
+        if (npcId == ModContent.NPCType<MutantBoss>())
         {
-            Achievement.SetCategory(Terraria.Achievements.AchievementCategory.Challenger);
-            Condition = AddCondition("EternityCompletionCondition");
-
-            AchievementsHelper.OnNPCKilled += NPCKilledListener;
-        }
-
-        public override void Unload()
-        {
-            AchievementsHelper.OnNPCKilled -= NPCKilledListener;
-        }
-
-        private void NPCKilledListener(Player player, short npcId)
-        {
-            if (player.whoAmI != Main.myPlayer)
-                return;
-
-            if (!ModeHandler.EternityMode)
-                return;
-
-            if (npcId == ModContent.NPCType<MutantBoss>())
-            {
-                Condition.Complete();
-            }
+            Condition.Complete();
         }
     }
 }

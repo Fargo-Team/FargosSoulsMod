@@ -3,17 +3,16 @@ using FargowiltasSouls.Core.NPCMatching;
 using Terraria;
 using Terraria.ID;
 
-namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
+namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern;
+
+public class Medusa : EModeNPCBehaviour
 {
-    public class Medusa : EModeNPCBehaviour
+    public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.Medusa);
+
+    public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
     {
-        public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.Medusa);
+        base.OnHitPlayer(npc, target, hurtInfo);
 
-        public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
-        {
-            base.OnHitPlayer(npc, target, hurtInfo);
-
-            //target.AddBuff(ModContent.BuffType<UnstableBuff>(), 60);
-        }
+        //target.AddBuff(ModContent.BuffType<UnstableBuff>(), 60);
     }
 }

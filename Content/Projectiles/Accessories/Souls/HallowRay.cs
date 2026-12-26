@@ -5,108 +5,107 @@ using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls
+namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls;
+
+public class HallowRay : ModProjectile
 {
-    public class HallowRay : ModProjectile
+    public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.CrystalLeafShot);
+    public override void SetStaticDefaults()
     {
-        public override string Texture => FargoSoulsUtil.VanillaTextureProjectile(ProjectileID.CrystalLeafShot);
-        public override void SetStaticDefaults()
+        ProjectileID.Sets.CultistIsResistantTo[Type] = true;
+    }
+    public override void SetDefaults()
+    {
+        Projectile.CloneDefaults(ProjectileID.CrystalLeafShot);
+        Projectile.DamageType = DamageClass.Generic;
+        AIType = ProjectileID.None;
+        Projectile.aiStyle = -1;
+    }
+    public override void AI()
+    {
+        Projectile.rotation = (float)Math.Atan2(Projectile.velocity.Y, Projectile.velocity.X) + 3.14f;
+        if (Projectile.soundDelay == 0)
         {
-            ProjectileID.Sets.CultistIsResistantTo[Type] = true;
-        }
-        public override void SetDefaults()
-        {
-            Projectile.CloneDefaults(ProjectileID.CrystalLeafShot);
-            Projectile.DamageType = DamageClass.Generic;
-            AIType = ProjectileID.None;
-            Projectile.aiStyle = -1;
-        }
-        public override void AI()
-        {
-            Projectile.rotation = (float)Math.Atan2(Projectile.velocity.Y, Projectile.velocity.X) + 3.14f;
-            if (Projectile.soundDelay == 0)
+            Projectile.soundDelay = -1;
+            //SoundEngine.PlaySound(SoundID., Projectile.Center);
+            for (int num345 = 0; num345 < 8; num345++)
             {
-                Projectile.soundDelay = -1;
-                //SoundEngine.PlaySound(SoundID., Projectile.Center);
-                for (int num345 = 0; num345 < 8; num345++)
-                {
-                    int num346 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, Projectile.ai[0] == 1 ? DustID.RedTorch : DustID.BlueTorch);
-                    Main.dust[num346].noGravity = true;
-                    Dust dust2 = Main.dust[num346];
-                    dust2.velocity *= 3f;
-                    Main.dust[num346].scale = 1.5f;
-                    dust2 = Main.dust[num346];
-                    dust2.velocity += Projectile.velocity * Main.rand.NextFloat();
-                }
-            }
-            float num347 = 1f - (float)Projectile.timeLeft / 180f;
-            float num348 = ((num347 * -6f * 0.85f + 0.33f) % 1f + 1f) % 1f;
-            Color value3 = Color.White;
-            byte color = Projectile.ai[0] == 1 ? (byte)(Main.rgbToHsl(value3 with { G = 60 }).X * 255f) : (byte)(Main.rgbToHsl(value3 with { R = 0 }).X * 255f);
-            if (Projectile.frameCounter++ >= 1)
-            {
-                Projectile.frameCounter = 0;
-                ParticleOrchestrator.RequestParticleSpawn(clientOnly: true, ParticleOrchestraType.ChlorophyteLeafCrystalShot, new ParticleOrchestraSettings
-                {
-                    PositionInWorld = Projectile.Center,
-                    MovementVector = Projectile.velocity,
-                    UniqueInfoPiece = color
-                });
-            }
-            Lighting.AddLight(Projectile.Center, new Vector3(1f, 1f, 1f) * 1f);
-            if (Main.rand.NextBool(5))
-            {
-                Dust dust12 = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, Projectile.ai[0] == 1 ? DustID.RedTorch : DustID.BlueTorch);
-                dust12.noGravity = true;
-                Dust dust2 = dust12;
-                dust2.velocity *= 0.1f;
-                dust12.scale = 1.5f;
-                dust2 = dust12;
+                int num346 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, Projectile.ai[0] == 1 ? DustID.RedTorch : DustID.BlueTorch);
+                Main.dust[num346].noGravity = true;
+                Dust dust2 = Main.dust[num346];
+                dust2.velocity *= 3f;
+                Main.dust[num346].scale = 1.5f;
+                dust2 = Main.dust[num346];
                 dust2.velocity += Projectile.velocity * Main.rand.NextFloat();
-                dust12.color = value3;
-                dust12.color.A /= 4;
-                dust12.alpha = 100;
-                dust12.noLight = true;
             }
         }
-        public override void OnKill(int timeLeft)
+        float num347 = 1f - (float)Projectile.timeLeft / 180f;
+        float num348 = ((num347 * -6f * 0.85f + 0.33f) % 1f + 1f) % 1f;
+        Color value3 = Color.White;
+        byte color = Projectile.ai[0] == 1 ? (byte)(Main.rgbToHsl(value3 with { G = 60 }).X * 255f) : (byte)(Main.rgbToHsl(value3 with { R = 0 }).X * 255f);
+        if (Projectile.frameCounter++ >= 1)
         {
-            for (int num506 = 0; num506 < 15; num506++)
+            Projectile.frameCounter = 0;
+            ParticleOrchestrator.RequestParticleSpawn(clientOnly: true, ParticleOrchestraType.ChlorophyteLeafCrystalShot, new ParticleOrchestraSettings
             {
-                int num507 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, Projectile.ai[0] == 1 ? DustID.RedTorch : DustID.BlueTorch);
-                Main.dust[num507].noGravity = true;
-                Dust dust2 = Main.dust[num507];
-                dust2.velocity += Projectile.oldVelocity * Main.rand.NextFloat();
-                Main.dust[num507].scale = 1.5f;
-            }
+                PositionInWorld = Projectile.Center,
+                MovementVector = Projectile.velocity,
+                UniqueInfoPiece = color
+            });
         }
-        public override Color? GetAlpha(Color lightColor)
+        Lighting.AddLight(Projectile.Center, new Vector3(1f, 1f, 1f) * 1f);
+        if (Main.rand.NextBool(5))
         {
-            int r;
-            int g;
-            int b;
-            r = (g = (b = 255));
-            float num9 = (float)(int)Main.mouseTextColor / 100f - 1.6f;
-            r = (int)((float)r * num9);
-            g = (int)((float)g * num9);
-            b = (int)((float)b * num9);
-            int a4 = (int)(100f * num9);
-            r += 50;
-            if (r > 255)
-            {
-                r = 255;
-            }
-            g += 50;
-            if (g > 255)
-            {
-                g = 255;
-            }
-            b += 50;
-            if (b > 255)
-            {
-                b = 255;
-            }
-            return new Color(r, g, b, a4);
+            Dust dust12 = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, Projectile.ai[0] == 1 ? DustID.RedTorch : DustID.BlueTorch);
+            dust12.noGravity = true;
+            Dust dust2 = dust12;
+            dust2.velocity *= 0.1f;
+            dust12.scale = 1.5f;
+            dust2 = dust12;
+            dust2.velocity += Projectile.velocity * Main.rand.NextFloat();
+            dust12.color = value3;
+            dust12.color.A /= 4;
+            dust12.alpha = 100;
+            dust12.noLight = true;
         }
+    }
+    public override void OnKill(int timeLeft)
+    {
+        for (int num506 = 0; num506 < 15; num506++)
+        {
+            int num507 = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, Projectile.ai[0] == 1 ? DustID.RedTorch : DustID.BlueTorch);
+            Main.dust[num507].noGravity = true;
+            Dust dust2 = Main.dust[num507];
+            dust2.velocity += Projectile.oldVelocity * Main.rand.NextFloat();
+            Main.dust[num507].scale = 1.5f;
+        }
+    }
+    public override Color? GetAlpha(Color lightColor)
+    {
+        int r;
+        int g;
+        int b;
+        r = (g = (b = 255));
+        float num9 = (float)(int)Main.mouseTextColor / 100f - 1.6f;
+        r = (int)((float)r * num9);
+        g = (int)((float)g * num9);
+        b = (int)((float)b * num9);
+        int a4 = (int)(100f * num9);
+        r += 50;
+        if (r > 255)
+        {
+            r = 255;
+        }
+        g += 50;
+        if (g > 255)
+        {
+            g = 255;
+        }
+        b += 50;
+        if (b > 255)
+        {
+            b = 255;
+        }
+        return new Color(r, g, b, a4);
     }
 }

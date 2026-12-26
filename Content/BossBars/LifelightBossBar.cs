@@ -5,21 +5,20 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.BossBars
+namespace FargowiltasSouls.Content.BossBars;
+
+public class LifelightBossBar : ModBossBar
 {
-    public class LifelightBossBar : ModBossBar
+    public override bool PreDraw(SpriteBatch spriteBatch, NPC npc, ref BossBarDrawParams drawParams)
     {
-        public override bool PreDraw(SpriteBatch spriteBatch, NPC npc, ref BossBarDrawParams drawParams)
-        {
-            int headTextureIndex = npc.GetBossHeadTextureIndex();
-            if (headTextureIndex == -1)
-                headTextureIndex = NPCID.Sets.BossHeadTextures[npc.type];
+        int headTextureIndex = npc.GetBossHeadTextureIndex();
+        if (headTextureIndex == -1)
+            headTextureIndex = NPCID.Sets.BossHeadTextures[npc.type];
 
-            Texture2D icon = TextureAssets.NpcHeadBoss[headTextureIndex].Value;
-            drawParams.IconTexture = icon;
-            drawParams.IconFrame = icon.Frame();
+        Texture2D icon = TextureAssets.NpcHeadBoss[headTextureIndex].Value;
+        drawParams.IconTexture = icon;
+        drawParams.IconFrame = icon.Frame();
 
-            return true;
-        }
+        return true;
     }
 }

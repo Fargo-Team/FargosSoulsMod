@@ -7,108 +7,108 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
-{
-    public class PlanksSofa : SoulsItem
-    {
-        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksSofa.KEY;
-        public override void SetDefaults()
-        {
-            Item.DefaultToPlaceableTile(ModContent.TileType<PlanksSofaTile>(), Item.placeStyle);
-        }
-        public override void HoldItem(Player player)
-        {
-            Item.placeStyle = Player.FlexibleWandCycleOffset.ModulusPositive(2);
-        }
+namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
 
-        public override void AddRecipes()
-        {
-            CreateRecipe()
-                .AddIngredient(ModContent.ItemType<Materials.Planks>(), 5)
-                .AddIngredient(ItemID.Silk, 2)
-                .AddTile(TileID.Sawmill)
-                .Register();
-        }
+public class PlanksSofa : SoulsItem
+{
+    public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksSofa.KEY;
+    public override void SetDefaults()
+    {
+        Item.DefaultToPlaceableTile(ModContent.TileType<PlanksSofaTile>(), Item.placeStyle);
+    }
+    public override void HoldItem(Player player)
+    {
+        Item.placeStyle = Player.FlexibleWandCycleOffset.ModulusPositive(2);
     }
 
-    public class PlanksSofaTile : ModTile
+    public override void AddRecipes()
     {
-        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksSofaTile.KEY;
-        public override void SetStaticDefaults()
-        {
-            Main.tileLighted[Type] = true;
-            Main.tileFrameImportant[Type] = true;
-            Main.tileWaterDeath[Type] = false;
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<Materials.Planks>(), 5)
+            .AddIngredient(ItemID.Silk, 2)
+            .AddTile(TileID.Sawmill)
+            .Register();
+    }
+}
 
-            TileID.Sets.HasOutlines[Type] = true;
-            TileID.Sets.CanBeSatOnForPlayers[Type] = true;
+public class PlanksSofaTile : ModTile
+{
+    public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksSofaTile.KEY;
+    public override void SetStaticDefaults()
+    {
+        Main.tileLighted[Type] = true;
+        Main.tileFrameImportant[Type] = true;
+        Main.tileWaterDeath[Type] = false;
 
-            TileObjectData.newTile.CopyFrom(TileObjectData.Style3x2);
-            TileObjectData.newTile.StyleHorizontal = false;
-            TileObjectData.newTile.CoordinateWidth = 16;
-            TileObjectData.newTile.CoordinateHeights = [16, 16];
+        TileID.Sets.HasOutlines[Type] = true;
+        TileID.Sets.CanBeSatOnForPlayers[Type] = true;
 
-            TileObjectData.newAlternate.CopyFrom(TileObjectData.newTile);
-            TileObjectData.addAlternate(1);
-            TileObjectData.addTile(Type);
+        TileObjectData.newTile.CopyFrom(TileObjectData.Style3x2);
+        TileObjectData.newTile.StyleHorizontal = false;
+        TileObjectData.newTile.CoordinateWidth = 16;
+        TileObjectData.newTile.CoordinateHeights = [16, 16];
+        TileObjectData.newTile.DrawYOffset = 2;
 
-            DustType = DustID.WoodFurniture;
-            VanillaFallbackOnModDeletion = TileID.Benches;
+        TileObjectData.newAlternate.CopyFrom(TileObjectData.newTile);
+        TileObjectData.addAlternate(1);
+        TileObjectData.addTile(Type);
 
-            RegisterItemDrop(ModContent.ItemType<PlanksSofa>());
-            AddToArray(ref TileID.Sets.RoomNeeds.CountsAsChair);
-            AddMapEntry(new Color(191, 142, 111), Language.GetText("ItemName.Sofa"));
+        DustType = DustID.WoodFurniture;
+        VanillaFallbackOnModDeletion = TileID.Benches;
+
+        RegisterItemDrop(ModContent.ItemType<PlanksSofa>());
+        AddToArray(ref TileID.Sets.RoomNeeds.CountsAsChair);
+        AddMapEntry(new Color(191, 142, 111), Language.GetText("ItemName.Sofa"));
+    }
+
+    public override void ModifySittingTargetInfo(int i, int j, ref TileRestingInfo info)
+    {
+        Tile tile = Framing.GetTileSafely(i, j);
+
+        info.DirectionOffset = 0;
+        int offset = 0;
+        if (tile.TileFrameX >= 30)
+            offset = 4;
+        else if (tile.TileFrameX <= 23)
+            offset = -4;
+        else
+            offset = 0;
+
+        info.VisualOffset = new(offset, 0);
+        info.TargetDirection = Main.LocalPlayer.direction;
+
+        info.AnchorTilePosition.X = i;
+        info.AnchorTilePosition.Y = j;
+    }
+
+    public override bool HasSmartInteract(int i, int j, SmartInteractScanSettings settings)
+    {
+        return settings.player.IsWithinSnappngRangeToTile(i, j, PlayerSittingHelper.ChairSittingMaxDistance); // Avoid being able to trigger it from long range
+    }
+    public override bool RightClick(int i, int j)
+    {
+        Player player = Main.LocalPlayer;
+
+        if (player.IsWithinSnappngRangeToTile(i, j, PlayerSittingHelper.ChairSittingMaxDistance))
+        { // Avoid being able to trigger it from long range
+            player.GamepadEnableGrappleCooldown();
+            player.sitting.SitDown(player, i, j);
         }
 
-        public override void ModifySittingTargetInfo(int i, int j, ref TileRestingInfo info)
-        {
-            Tile tile = Framing.GetTileSafely(i, j);
+        return true;
+    }
 
-            info.DirectionOffset = 0;
-            int offset = 0;
-            if (tile.TileFrameX >= 30)
-                offset = 4;
-            else if (tile.TileFrameX <= 23)
-                offset = -4;
-            else
-                offset = 0;
+    public override void MouseOver(int i, int j)
+    {
+        Player player = Main.LocalPlayer;
 
-            info.VisualOffset = new(offset, 0);
-            info.TargetDirection = Main.LocalPlayer.direction;
-
-            info.AnchorTilePosition.X = i;
-            info.AnchorTilePosition.Y = j;
+        if (!player.IsWithinSnappngRangeToTile(i, j, PlayerSittingHelper.ChairSittingMaxDistance))
+        { // Match condition in RightClick. Interaction should only show if clicking it does something
+            return;
         }
 
-        public override bool HasSmartInteract(int i, int j, SmartInteractScanSettings settings)
-        {
-            return settings.player.IsWithinSnappngRangeToTile(i, j, PlayerSittingHelper.ChairSittingMaxDistance); // Avoid being able to trigger it from long range
-        }
-        public override bool RightClick(int i, int j)
-        {
-            Player player = Main.LocalPlayer;
-
-            if (player.IsWithinSnappngRangeToTile(i, j, PlayerSittingHelper.ChairSittingMaxDistance))
-            { // Avoid being able to trigger it from long range
-                player.GamepadEnableGrappleCooldown();
-                player.sitting.SitDown(player, i, j);
-            }
-
-            return true;
-        }
-
-        public override void MouseOver(int i, int j)
-        {
-            Player player = Main.LocalPlayer;
-
-            if (!player.IsWithinSnappngRangeToTile(i, j, PlayerSittingHelper.ChairSittingMaxDistance))
-            { // Match condition in RightClick. Interaction should only show if clicking it does something
-                return;
-            }
-
-            player.noThrow = 2;
-            player.cursorItemIconEnabled = true;
-            player.cursorItemIconID = ModContent.ItemType<PlanksSofa>();
-        }
+        player.noThrow = 2;
+        player.cursorItemIconEnabled = true;
+        player.cursorItemIconID = ModContent.ItemType<PlanksSofa>();
     }
 }

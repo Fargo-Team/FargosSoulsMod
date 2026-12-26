@@ -8,33 +8,32 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Buffs.Souls
+namespace FargowiltasSouls.Content.Buffs.Souls;
+
+public class FossilReviveCDBuff : ModBuff
 {
-    public class FossilReviveCDBuff : ModBuff
+    public override string Texture => FargoTexture.Content.Buffs.Souls.FossilReviveCDBuff.KEY;
+    public override void SetStaticDefaults()
     {
-        public override string Texture => FargoTexture.Content.Buffs.Souls.FossilReviveCDBuff.KEY;
-        public override void SetStaticDefaults()
-        {
 
-            Main.buffNoSave[Type] = true;
-            BuffID.Sets.NurseCannotRemoveDebuff[Type] = true;
-            Main.debuff[Type] = true;
-        }
-        public override bool PreDraw(SpriteBatch spriteBatch, int buffIndex, ref BuffDrawParams drawParams)
+        Main.buffNoSave[Type] = true;
+        BuffID.Sets.NurseCannotRemoveDebuff[Type] = true;
+        Main.debuff[Type] = true;
+    }
+    public override bool PreDraw(SpriteBatch spriteBatch, int buffIndex, ref BuffDrawParams drawParams)
+    {
+        if (Main.LocalPlayer.HasEffect<SpectreEffect>())
         {
-            if (Main.LocalPlayer.HasEffect<SpectreEffect>())
-            {
-                Texture2D tex = FargoTexture.Content.Buffs.Souls.SpectreReviveCDBuff.Asset.Value;
-                drawParams.Texture = tex;
-            }
-            return base.PreDraw(spriteBatch, buffIndex, ref drawParams);
+            Texture2D tex = FargoTexture.Content.Buffs.Souls.SpectreReviveCDBuff.Asset.Value;
+            drawParams.Texture = tex;
         }
+        return base.PreDraw(spriteBatch, buffIndex, ref drawParams);
+    }
 
-        public override void Update(Player player, ref int buffIndex)
-        {
-            ReviveAchievementPlayer p = player.GetModPlayer<ReviveAchievementPlayer>();
-            if (Main.CurrentFrameFlags.AnyActiveBossNPC)
-                p.hasRevived = true;
-        }
+    public override void Update(Player player, ref int buffIndex)
+    {
+        ReviveAchievementPlayer p = player.GetModPlayer<ReviveAchievementPlayer>();
+        if (Main.CurrentFrameFlags.AnyActiveBossNPC)
+            p.hasRevived = true;
     }
 }

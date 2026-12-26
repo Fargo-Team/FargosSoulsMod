@@ -8,29 +8,28 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries
+namespace FargowiltasSouls.Content.UI.EModeAdvisor.AdvisorEntries;
+
+internal class EridanusEntry : AdvisorEntry
 {
-    internal class EridanusEntry : AdvisorEntry
+    public override void SetStaticDefaults()
     {
-        public override void SetStaticDefaults()
-        {
-            OverrideSummonMethodText = "Mods.FargowiltasSouls.NPCs.CosmosChampion.BossChecklistIntegration.SpawnInfo";
-        }
+        OverrideSummonMethodText = "Mods.FargowiltasSouls.NPCs.CosmosChampion.BossChecklistIntegration.SpawnInfo";
+    }
 
-        public override float Priority => PriorityID("Eridanus");
-        public override int NPCType => ModContent.NPCType<CosmosChampion>();
+    public override float Priority => PriorityID("Eridanus");
+    public override int NPCType => ModContent.NPCType<CosmosChampion>();
 
-        public override bool IsDowned() => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CosmosChampion];
-        public override bool UnlockCondition() => NPC.downedMoonlord;
-        public override void SetupCategories()
-        {
+    public override bool IsDowned() => WorldSavingSystem.DownedBoss[(int)WorldSavingSystem.Downed.CosmosChampion];
+    public override bool UnlockCondition() => NPC.downedMoonlord;
+    public override void SetupCategories()
+    {
 
-            AddAccessoriesToCategory("Movement", [[ModContent.ItemType<FlightMasterySoul>(), ModContent.ItemType<LifeForce>()], [ModContent.ItemType<SupersonicSoul>(), ModContent.ItemType<DeathForce>()]]);
-            AddAccessoriesToCategory("Combat", [ModContent.ItemType<ColossusSoul>(), ModContent.ItemType<TimberForce>(), ModContent.ItemType<EarthForce>(), ModContent.ItemType<TerraForce>(), ModContent.ItemType<SpiritForce>(), ModContent.ItemType<WillForce>()]);
-            AddAccessoriesToCategory("Melee", [ModContent.ItemType<BerserkerSoul>(), ModContent.ItemType<SolarEnchant>()]);
-            AddAccessoriesToCategory("Ranged", [ModContent.ItemType<SnipersSoul>(), ModContent.ItemType<VortexEnchant>()]);
-            AddAccessoriesToCategory("Magic", [ModContent.ItemType<ArchWizardsSoul>(), ModContent.ItemType<NebulaEnchant>()]);
-            AddAccessoriesToCategory("Summon", [ModContent.ItemType<ConjuristsSoul>(), ModContent.ItemType<StardustEnchant>()]);
-        }
+        AddAccessoriesToCategory("Movement", [[ModContent.ItemType<FlightMasterySoul>(), ModContent.ItemType<LifeForce>()], [ModContent.ItemType<SupersonicSoul>(), ModContent.ItemType<DeathForce>()]]);
+        AddAccessoriesToCategory("Combat", [ModContent.ItemType<ColossusSoul>(), ModContent.ItemType<TimberForce>(), ModContent.ItemType<EarthForce>(), ModContent.ItemType<TerraForce>(), ModContent.ItemType<SpiritForce>(), ModContent.ItemType<WillForce>()]);
+        AddAccessoriesToCategory("Melee", [ModContent.ItemType<BerserkerSoul>(), ModContent.ItemType<SolarEnchant>()]);
+        AddAccessoriesToCategory("Ranged", [ModContent.ItemType<SnipersSoul>(), ModContent.ItemType<VortexEnchant>()]);
+        AddAccessoriesToCategory("Magic", [ModContent.ItemType<ArchWizardsSoul>(), ModContent.ItemType<NebulaEnchant>()]);
+        AddAccessoriesToCategory("Summon", [ModContent.ItemType<ConjuristsSoul>(), ModContent.ItemType<StardustEnchant>()]);
     }
 }

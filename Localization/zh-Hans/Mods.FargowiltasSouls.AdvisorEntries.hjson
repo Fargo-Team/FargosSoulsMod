@@ -18,7 +18,7 @@ EyeOfCthulhuEntry: {
 
 CursedCoffinEntry: {
 	// EntryName: "{$Mods.FargowiltasSouls.NPCs.CursedCoffin.DisplayName}"
-	DeviTip: 「诅咒工艺品」啊，「咒缚灵棺」啊，都想唬得你心里发毛；可等你发现碰得、擦身走过也毫发无伤，这套把戏都是哄小孩的！我可得提醒你，搭台的：这密室看着就不结实，这口棺材一记记砸下来，碎石瓦砾说不准正落在你那脑瓜上。
+	DeviTip: 「诅咒工艺品」啊，「咒缚灵棺」啊，都想唬得你心里发毛！我可得提醒你，搭台的：这密室看着就不结实，这口棺材一记记砸下来，碎石瓦砾说不准正落在你那脑瓜上。
 	// SummonMethod: ""
 }
 

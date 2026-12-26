@@ -3,49 +3,48 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Dusts
+namespace FargowiltasSouls.Content.Dusts;
+
+public class OrichalcumPoisonDust : ModDust
 {
-    public class OrichalcumPoisonDust : ModDust
+    public override string Texture => null;
+    public override void OnSpawn(Dust dust)
     {
-        public override string Texture => null;
-        public override void OnSpawn(Dust dust)
+        dust.noGravity = true;
+        dust.SetDustTexture(DustID.PinkTorch);
+    }
+    public override bool Update(Dust dust)
+    {
+        //dusts dont have fields so fadein acts as a timer for the pendulum effect
+        dust.fadeIn++;
+        if (Math.Round(dust.fadeIn) % 50 >= 25)
         {
-            dust.noGravity = true;
-            dust.SetDustTexture(DustID.PinkTorch);
+            if (dust.velocity.X < 2)
+                dust.velocity.X += 0.1f;
+            else dust.velocity.X = 2;
         }
-        public override bool Update(Dust dust)
+        else
         {
-            //dusts dont have fields so fadein acts as a timer for the pendulum effect
-            dust.fadeIn++;
-            if (Math.Round(dust.fadeIn) % 50 >= 25)
-            {
-                if (dust.velocity.X < 2)
-                    dust.velocity.X += 0.1f;
-                else dust.velocity.X = 2;
-            }
-            else
-            {
-                if (dust.velocity.X > -2)
-                    dust.velocity.X -= 0.1f;
-                else dust.velocity.X = -2;
-            }
-
-            dust.alpha -= 50;
-            dust.rotation -= dust.velocity.X * 0.4f;
-            dust.scale *= 0.95f;
-            if (dust.scale < 0.1f)
-                dust.active = false;
-
-            dust.position += dust.velocity;
-
-            return false;
+            if (dust.velocity.X > -2)
+                dust.velocity.X -= 0.1f;
+            else dust.velocity.X = -2;
         }
 
-        public override Color? GetAlpha(Dust dust, Color lightColor) => new Color(255, 255, 255, 0) * ((255f - dust.alpha) / 255f);
+        dust.alpha -= 50;
+        dust.rotation -= dust.velocity.X * 0.4f;
+        dust.scale *= 0.95f;
+        if (dust.scale < 0.1f)
+            dust.active = false;
 
-        public override bool PreDraw(Dust dust)
-        {
-            return base.PreDraw(dust);
-        }
+        dust.position += dust.velocity;
+
+        return false;
+    }
+
+    public override Color? GetAlpha(Dust dust, Color lightColor) => new Color(255, 255, 255, 0) * ((255f - dust.alpha) / 255f);
+
+    public override bool PreDraw(Dust dust)
+    {
+        return base.PreDraw(dust);
     }
 }

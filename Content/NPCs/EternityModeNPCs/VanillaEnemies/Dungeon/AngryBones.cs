@@ -271,7 +271,7 @@ public class AngryBones : ArmedFighter
             armrotvec.Y *= npc.spriteDirection;
             float armrot = armrotvec.ToRotation();
 
-            int frame = npc.frame.Y / npc.frame.Height;
+            int frame = npc.frame.Height > 0 ? npc.frame.Y / npc.frame.Height : 0;
             int[] upframes = [2, 3, 4, 9, 10, 11];
             Rectangle armRect = (Rectangle)armSource;
             Vector2 armPos = npc.Center - new Vector2(ShoulderOffset.X * npc.scale * npc.spriteDirection, ShoulderOffset.Y * npc.scale + (upframes.Contains(frame) ? 2 : 0)).RotatedBy(npc.rotation);

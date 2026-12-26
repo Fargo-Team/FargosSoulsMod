@@ -23,8 +23,8 @@ MiningHelmet: 提高不死矿工的刷新率
 MoonsDrops: Boss和迷你Boss在{0}波前不会掉落物品
 MoonsWaves: 死亡会降低当前波数
 WhipStack: 标记伤害堆叠时效果降低
-DefensePrefix: 词缀效果调整：困难模式前从词缀获得的防御减少
-// DefensePrefix2: Adjusted prefix stats: reduced defense before Hardmode and Moon Lord
+DefensePrefix: 词缀效果调整：困难模式前词缀提供的防御降低
+DefensePrefix2: 词缀效果调整：击败月亮领主前，词缀提供的防御降低，困难模式前进一步降低
 ArmoredPrefix: 前缀数值调整：以防御换取伤害减免
 ViolentPrefix: 词缀效果调整：不再增加近战攻速，但增加全职业攻速
 Ironskin: 在困难模式前防御加成降低至4点

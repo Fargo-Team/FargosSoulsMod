@@ -20,11 +20,7 @@ public class Mimics : EModeNPCBehaviour // Exclude Shadow Mimic
     public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchTypeRange(
         NPCID.Mimic,
         NPCID.PresentMimic,
-        NPCID.IceMimic,
-        NPCID.BigMimicCorruption,
-        NPCID.BigMimicCrimson,
-        NPCID.BigMimicHallow,
-        NPCID.BigMimicJungle
+        NPCID.IceMimic
     );
 
     public int InvulFrameTimer;
@@ -98,6 +94,10 @@ public class Mimics : EModeNPCBehaviour // Exclude Shadow Mimic
 
     public override void FindFrame(NPC npc, int frameHeight)
     {
+        if (npc.type != NPCID.Mimic && npc.type != NPCID.PresentMimic && npc.type != NPCID.IceMimic)
+        {
+            return;
+        }
         if (!RunEmodeAI)
             return;
         //pretending to be chest

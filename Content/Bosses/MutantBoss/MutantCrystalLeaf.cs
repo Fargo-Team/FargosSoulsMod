@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss;
 
 public class MutantCrystalLeaf : ModProjectile
 {
-    public override string Texture => FargoTexture.Content.NPCs.EternityModeNPCs.BossMinions.CrystalLeaf.KEY;
+    public override string Texture => FargoTexture.Content.Bosses.VanillaEternity.Plantera.CrystalLeaf.KEY;
 
     public override void SetStaticDefaults()
     {

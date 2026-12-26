@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity.Plantera;
 
 public class CrystalLeaf : ModNPC
 {
-    public override string Texture => FargoTexture.Content.NPCs.EternityModeNPCs.BossMinions.CrystalLeaf.KEY;
+    public override string Texture => FargoTexture.Content.Bosses.VanillaEternity.Plantera.CrystalLeaf.KEY;
 
     public override void SetStaticDefaults()
     {

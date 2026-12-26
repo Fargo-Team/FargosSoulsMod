@@ -33,6 +33,8 @@ public class DeviFrostStaff : ModProjectile
         Projectile.hostile = true;
         Projectile.penetrate = -1;
         Projectile.scale = 0f;
+
+        Projectile.FargoSouls().DeletionImmuneRank = 2;
     }
     public ref float NPCIndex => ref Projectile.ai[0];
     public ref float ItemTime => ref Projectile.ai[1];

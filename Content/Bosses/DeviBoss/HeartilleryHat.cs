@@ -33,6 +33,8 @@ public class HeartilleryHat : ModProjectile
         Projectile.hostile = true;
         Projectile.penetrate = -1;
         Projectile.scale = 1f;
+
+        Projectile.FargoSouls().DeletionImmuneRank = 2;
     }
     public ref float NPCIndex => ref Projectile.ai[0];
     public ref float Timer => ref Projectile.ai[1];

@@ -14,8 +14,14 @@ using Terraria.ModLoader;
 
 namespace FargowiltasSouls.Content.Items;
 
+/// <summary>
+/// Interface that handles the implementation of sprite variants for items dropped as loot
+/// </summary>
 public interface IVariants
-{
+{   
+    /// <summary>
+    /// How many unique sprite variants this item will have.
+    /// </summary>
     public virtual int VariantCount => 0;
 }
 

@@ -389,13 +389,14 @@ public class Retinazer : EModeNPCBehaviour
                         {
                             LockedRotation = player.DirectionTo(npc.Center).ToRotation();
                             int dir = Main.rand.NextBool() ? 1 : -1;
-                            // rotate away from spazmatism
-                            if (spazmatism != null && spazmatism.TypeAlive(NPCID.Spazmatism))
+                            // rotate away from spazmatism if same target
+                            if (spazmatism != null && spazmatism.TypeAlive(NPCID.Spazmatism) && spazmatism.HasPlayerTarget && spazmatism.target == npc.target)
                             {
                                 float spazmatism_Angle = player.DirectionTo(spazmatism.Center).ToRotation();
                                 dir = MathF.Sign(LockedRotation - spazmatism_Angle);
                             }
                             LockedRotation += dir * MathHelper.PiOver2 * (0.25f + Main.rand.NextFloat(0.2f));
+                            npc.netUpdate = true;
                         }
 
                         // lock on to spot next to player
@@ -408,10 +409,16 @@ public class Retinazer : EModeNPCBehaviour
                         TwinDefaultMovement(npc, desiredX, desiredY, accel, 4);
                         TwinManageRotation(npc);
 
-                        bool waitForSpaz = spazmatism.ai[1] == npc.ai[1];
-                        Vector2 spazDesiredPos = player.Center + spazmatism.GetGlobalNPC<Spazmatism>().LockedRotation.ToRotationVector2() * distance;
-                        if (spazmatism.Distance(spazDesiredPos) <= 300)
-                            waitForSpaz = false;
+                        bool waitForSpaz = false;
+                        if (spazmatism != null && spazmatism.HasPlayerTarget)
+                        {
+                            waitForSpaz = spazmatism.ai[1] == npc.ai[1];
+                            var spazmatismTarget = Main.player[spazmatism.target];
+                            Vector2 spazDesiredPos = spazmatismTarget.Center + spazmatism.GetGlobalNPC<Spazmatism>().LockedRotation.ToRotationVector2() * distance;
+                            if (spazmatism.Distance(spazDesiredPos) <= 300)
+                                waitForSpaz = false;
+                        }
+                        
 
                         if (ai_StateTimer < prepTime - 30 && (npc.Distance(desiredPos) > 300 || waitForSpaz))
                             ai_StateTimer--;
@@ -1165,7 +1172,7 @@ public class Spazmatism : EModeNPCBehaviour
                             LockedRotation = player.DirectionTo(npc.Center).ToRotation();
                             int dir = Main.rand.NextBool() ? 1 : -1;
                             // rotate away from spazmatism
-                            if (retinazer != null && retinazer.TypeAlive(NPCID.Spazmatism))
+                            if (retinazer != null && retinazer.TypeAlive(NPCID.Spazmatism) && retinazer.HasPlayerTarget && retinazer.target == npc.target)
                             {
                                 float spazmatism_Angle = player.DirectionTo(retinazer.Center).ToRotation();
                                 dir = MathF.Sign(LockedRotation - spazmatism_Angle);
@@ -1185,11 +1192,12 @@ public class Spazmatism : EModeNPCBehaviour
                         Retinazer.TwinManageRotation(npc);
 
                         bool waitForReti = false;
-                        if (retinazer != null)
+                        if (retinazer != null && retinazer.HasPlayerTarget)
                         {
+                            var retiTarget = Main.player[retinazer.target];
                             waitForReti = retinazer.ai[1] == npc.ai[1];
 
-                            Vector2 spazDesiredPos = player.Center + retinazer.GetGlobalNPC<Retinazer>().LockedRotation.ToRotationVector2() * distance;
+                            Vector2 spazDesiredPos = retiTarget.Center + retinazer.GetGlobalNPC<Retinazer>().LockedRotation.ToRotationVector2() * distance;
                             if (retinazer.Distance(spazDesiredPos) <= 300)
                                 waitForReti = false;
                         }

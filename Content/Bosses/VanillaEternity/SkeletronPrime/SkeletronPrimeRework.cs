@@ -40,11 +40,11 @@ public class SkeletronPrimeRework : EModeNPCBehaviour
 
     public int limbTimer = 0; //1.4.4 used npc.ai[3] for managing mechdusa whoAmI, so this has to be moved to own variable
 
-    /*
-    public bool Spinning;
-    public bool SpecialAttack;
-    public int AttackTimer = 0;
-
+    
+    //public bool Spinning;
+    //public bool SpecialAttack;
+    //public int AttackTimer = 0;
+    
     public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
     {
         base.SendExtraAI(npc, bitWriter, binaryWriter);
@@ -55,9 +55,7 @@ public class SkeletronPrimeRework : EModeNPCBehaviour
         bitWriter.WriteBit(HaveShotGuardians);
         bitWriter.WriteBit(EndSpin);
 
-        bitWriter.WriteBit(Spinning);
-        bitWriter.WriteBit(SpecialAttack);
-        binaryWriter.Write(AttackTimer);
+
     }
 
     public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
@@ -69,12 +67,8 @@ public class SkeletronPrimeRework : EModeNPCBehaviour
         FullySpawnedLimbs = bitReader.ReadBit();
         HaveShotGuardians = bitReader.ReadBit();
         EndSpin = bitReader.ReadBit();
-
-        Spinning = bitReader.ReadBit();
-        SpecialAttack = bitReader.ReadBit();
-        AttackTimer = binaryReader.ReadInt32();
     }
-    */
+    
 
     public override void SetDefaults(NPC npc)
     {
@@ -94,11 +88,6 @@ public class SkeletronPrimeRework : EModeNPCBehaviour
 
         EModeGlobalNPC.primeBoss = npc.whoAmI;
 
-        if (Main.netMode != NetmodeID.SinglePlayer)
-        {
-            EModeUtils.DropSummon(npc, ItemID.MechanicalSkull, NPC.downedMechBoss3, ref DroppedSummon, Main.hardMode);
-            return true;
-        }
 
 
         if (npc.ai[1] == 3) //despawn faster
@@ -269,8 +258,10 @@ public class SkeletronPrimeRework : EModeNPCBehaviour
                 }
 
                 limbTimer++;
-                if (limbTimer == 60f) //first set of limb management
+                if (limbTimer == 60f && FargoSoulsUtil.HostCheck) //first set of limb management
                 {
+                    npc.netUpdate = true;
+
                     int[] limbs = [NPCID.PrimeCannon, NPCID.PrimeLaser, NPCID.PrimeSaw, NPCID.PrimeVice];
 
                     foreach (NPC l in Main.npc.Where(l => l.active && l.ai[1] == npc.whoAmI && limbs.Contains(l.type)))
@@ -310,7 +301,7 @@ public class SkeletronPrimeRework : EModeNPCBehaviour
 
                         foreach (NPC l in Main.npc.Where(l => l.active && l.ai[1] == npc.whoAmI && limbs.Contains(l.type) && !l.GetGlobalNPC<PrimeLimb>().IsSwipeLimb))
                         {
-                            l.GetGlobalNPC<PrimeLimb>().RangedAttackMode = !(npc.type == rangedArm || npc.type == meleeArm);
+                            l.GetGlobalNPC<PrimeLimb>().RangedAttackMode = !(l.type == rangedArm || l.type == meleeArm);
 
                             int heal = l.lifeMax;
                             l.life = Math.Min(l.life + l.lifeMax / 2, l.lifeMax);
@@ -352,8 +343,6 @@ public class SkeletronPrimeRework : EModeNPCBehaviour
     }
     public override void SafePostAI(NPC npc)
     {
-        if (Main.netMode != NetmodeID.SinglePlayer)
-            return;
         // this is here because if you go phase 2 before AI on first frame, his hands won't spawn lol
         // it's also kept for structural reasons, and since phase 1 still exists in masomode
         if (npc.ai[0] != 2f) //go phase 2 instantly
@@ -411,7 +400,7 @@ public class PrimeLimb : EModeNPCBehaviour
     public bool CardinalSwipe;
 
     public int DontActWhenSpawnedTimer = 180;
-    /*
+    
 
     public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
     {
@@ -449,13 +438,11 @@ public class PrimeLimb : EModeNPCBehaviour
         npc.localAI[2] = binaryReader.ReadSingle();
         npc.localAI[3] = binaryReader.ReadSingle();
     }
-    */
+    
 
     public override void SetDefaults(NPC npc)
     {
         base.SetDefaults(npc);
-        if (Main.netMode != NetmodeID.SinglePlayer)
-            return;
 
         npc.damage = (int)(npc.damage * 1.2f);
         if (ModeHandler.MasochistMode)
@@ -469,8 +456,6 @@ public class PrimeLimb : EModeNPCBehaviour
 
     public override bool SafePreAI(NPC npc)
     {
-        if (Main.netMode != NetmodeID.SinglePlayer)
-            return true;
         if (NoContactDamageTimer > 0)
             NoContactDamageTimer--;
 
@@ -850,9 +835,12 @@ public class PrimeLimb : EModeNPCBehaviour
                         if (NoContactDamageTimer == 60) //indicate we're the active limbs
                         {
                             if (FargoSoulsUtil.HostCheck)
+                            {
                                 Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<GlowRing>(), 0, 0f, Main.myPlayer, npc.whoAmI, npc.type);
 
-                            Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<PrimeTrail>(), 0, 0f, Main.myPlayer, npc.whoAmI, 2);
+                                Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<PrimeTrail>(), 0, 0f, Main.myPlayer, npc.whoAmI, 2);
+                            }
+                                
                         }
 
                         if (++AttackTimer < 90) //try to relocate to near player
@@ -999,8 +987,6 @@ public class PrimeLimb : EModeNPCBehaviour
 
     public override bool CheckDead(NPC npc)
     {
-        if (Main.netMode != NetmodeID.SinglePlayer)
-            return base.CheckDead(npc);
         NPC head = FargoSoulsUtil.NPCExists(npc.ai[1], NPCID.SkeletronPrime);
         if (head != null && head.ai[1] != 2)
         {

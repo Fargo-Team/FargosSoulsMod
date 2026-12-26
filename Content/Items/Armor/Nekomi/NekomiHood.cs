@@ -150,7 +150,7 @@ public class NekomiHood : SoulsItem
     {
         player.TryGetModPlayer<NekomiPlayer>(out NekomiPlayer np);
         if (np.NekomiSet)
-            np.NekomiTimer = Math.Clamp(np.NekomiTimer + 60, 0, 420);
+            np.NekomiTimer = Math.Clamp(np.NekomiTimer + 90, 0, 460);
 
         if (!Main.dedServ)
         {

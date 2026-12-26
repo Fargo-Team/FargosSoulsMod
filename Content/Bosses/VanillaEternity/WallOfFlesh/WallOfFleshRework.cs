@@ -48,7 +48,7 @@ public class WallOfFleshRework : EModeNPCBehaviour
 
     public Vector2 AuraCenter = Vector2.Zero;
 
-    internal const float HealthMultiplier = 1.9f;
+    internal const float HealthMultiplier = 2f;
     public int MouthAnimationType = 0;
     public enum FrameType
     {
@@ -64,7 +64,7 @@ public class WallOfFleshRework : EModeNPCBehaviour
 
     public int HungryTimer;
 
-    public static int HungryFrequency(NPC npc) => (int)MathHelper.Lerp(60, 120, npc.GetLifePercent());
+    public static int HungryFrequency(NPC npc) => (int)MathHelper.Lerp(60, 90, npc.GetLifePercent());
 
     public override void OnSpawn(NPC npc, IEntitySource source)
     {
@@ -170,23 +170,28 @@ public class WallOfFleshRework : EModeNPCBehaviour
         HungryTimer++;
         if (HungryTimer >= HungryFrequency(npc))
         {
-            var hungries = Main.npc.Where(n => n.TypeAlive(NPCID.TheHungry));
-            if (hungries.Count() < 4)
+            int amt = npc.GetLifePercent() <= 0.6f ? 2 : 1;
+            for (int i = 0; i < amt; i++)
             {
-                float num389 = npc.Center.Y;
-                SoundEngine.PlaySound(SoundID.NPCDeath13, npc.Center);
-                if (FargoSoulsUtil.HostCheck)
-                    NPC.NewNPC(npc.GetSource_FromAI(), (int)npc.Center.X, (int)num389, NPCID.TheHungry, npc.whoAmI, (float)Main.rand.Next(11) * 0.1f - 0.05f);
-            }
-            else if (FargoSoulsUtil.HostCheck)
-            {
-                // find oldest and kill it
-                var hungry = hungries.OrderByDescending(n => (n.TryGetGlobalNPC(out Hungry h) ? h.timer : 0)).First();
-                if (hungry != null && hungry.TypeAlive(NPCID.TheHungry))
+                var hungries = Main.npc.Where(n => n.TypeAlive(NPCID.TheHungry));
+                if (hungries.Count() < 7)
                 {
-                    hungry.StrikeInstantKill();
+                    float num389 = npc.Center.Y;
+                    SoundEngine.PlaySound(SoundID.NPCDeath13, npc.Center);
+                    if (FargoSoulsUtil.HostCheck)
+                        NPC.NewNPC(npc.GetSource_FromAI(), (int)npc.Center.X, (int)num389, NPCID.TheHungry, npc.whoAmI, (float)Main.rand.Next(11) * 0.1f - 0.05f);
+                }
+                else if (FargoSoulsUtil.HostCheck)
+                {
+                    // find oldest and kill it
+                    var hungry = hungries.OrderByDescending(n => (n.TryGetGlobalNPC(out Hungry h) ? h.timer : 0)).First();
+                    if (hungry != null && hungry.TypeAlive(NPCID.TheHungry))
+                    {
+                        hungry.StrikeInstantKill();
+                    }
                 }
             }
+            
             HungryTimer = 0;
         }
 
@@ -259,7 +264,7 @@ public class WallOfFleshRework : EModeNPCBehaviour
                         
                         float xDistance = (2500f - 1800f * WorldEvilAttackCycleTimer / 240f) * Math.Sign(npc.velocity.X);
                         Vector2 spawnPos = new(npc.Center.X + xDistance, npc.Center.Y);
-                        Projectile.NewProjectile(npc.GetSource_FromThis(), spawnPos + Vector2.UnitY, Vector2.Zero, ModContent.ProjectileType<CursedFlamewall>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer, ai0: npc.whoAmI);
+                        Projectile.NewProjectile(npc.GetSource_FromThis(), spawnPos + Vector2.UnitY, Vector2.Zero, ModContent.ProjectileType<CursedFlamewall>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 1f), 0f, Main.myPlayer, ai0: npc.whoAmI);
                     }
                 }
                 else //ichor attack
@@ -350,7 +355,7 @@ public class WallOfFleshRework : EModeNPCBehaviour
                                 spawnPos.Y = (Main.maxTilesY - 200) * 16;
                             if (spawnPos.Y / 16 >= Main.maxTilesY)
                                 spawnPos.Y = Main.maxTilesY * 16 - 16;
-                            Projectile.NewProjectile(npc.GetSource_FromThis(), spawnPos, Vector2.Zero, ModContent.ProjectileType<WOFReticle>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 4f / 6), 0f, Main.myPlayer);
+                            Projectile.NewProjectile(npc.GetSource_FromThis(), spawnPos, Vector2.Zero, ModContent.ProjectileType<WOFReticle>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0f, Main.myPlayer);
                         }
                     }
                 }
@@ -869,6 +874,11 @@ public class Hungry : EModeNPCBehaviour
             NPCID.Sets.TrailCacheLength[NPCID.TheHungryII] = 6;
         NPCID.Sets.CantTakeLunchMoney[NPCID.TheHungryII] = true;
     }
+    public override void SetDefaults(NPC npc)
+    {
+        if (npc.damage < 60)
+            npc.damage = 60;
+    }
     public override void OnFirstTick(NPC npc)
     {
         base.OnFirstTick(npc);
@@ -876,6 +886,7 @@ public class Hungry : EModeNPCBehaviour
         npc.buffImmune[BuffID.OnFire] = true;
         if (npc.type == NPCID.TheHungryII)
         {
+            npc.defense += 10;
             npc.TargetClosest(false);
             if (npc.HasValidTarget)
             {

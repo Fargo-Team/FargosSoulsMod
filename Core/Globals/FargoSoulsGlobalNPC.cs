@@ -327,7 +327,7 @@ public class FargoSoulsGlobalNPC : GlobalNPC
             SqueakyToyTimer--;
 
         if (!npc.friendly && npc.damage > 0
-            && Main.LocalPlayer.active && !Main.LocalPlayer.dead && !(ModeHandler.EternityMode && npc.type is NPCID.TheHungry))
+            && Main.LocalPlayer.active && !Main.LocalPlayer.dead)
         {
             if (--GrazeCD < 0) //managed by the npc itself so worm segments dont make it count down faster
                 GrazeCD = 6;
@@ -350,7 +350,10 @@ public class FargoSoulsGlobalNPC : GlobalNPC
                         npcForGrazeCD.GrazeCD = 30;
 
                         if (fargoPlayer.DeviGraze)
+                        {
                             SparklingAdoration.OnGraze(Main.LocalPlayer, fargoPlayer, npc.damage);
+                        }
+                            
                     }
                 }
             }

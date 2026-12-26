@@ -101,7 +101,7 @@ public class BloodScythe : ModProjectile
             randomize += Main.rand.Next(1, 4);
             Projectile.netUpdate = true;
         }
-        Texture2D texture = recolor ? ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Content/Bosses/VanillaEternity/EyeOfCthulhu/" + "BloodScythe" + randomize).Value : ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Content/Projectiles/Eternity/Bosses/EyeOfCthulhu/" + "BloodScytheVanilla" + randomize).Value;
+        Texture2D texture = recolor ? ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Content/Bosses/VanillaEternity/EyeOfCthulhu/" + "BloodScythe" + randomize).Value : ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Bosses/VanillaEternity/EyeOfCthulhu/" + "BloodScytheVanilla" + randomize).Value;
         Texture2D glowTexture = FargoTexture.Content.Projectiles.GlowRing.Asset.Value;
 
         Vector2 glowDrawPosition = Projectile.Center + Projectile.velocity / 10f;

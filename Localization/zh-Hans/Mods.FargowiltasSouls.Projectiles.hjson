@@ -203,7 +203,8 @@ WillTyphoon.DisplayName: 意志台风
 TopHatSquirrelLaser.DisplayName: 松鼠审判
 TopHatSquirrelProj.DisplayName: 高顶礼帽松鼠
 ChainDeathrayWOFS.DisplayName: 神圣死亡射线
-CursedDeathrayWOFS.DisplayName: 诅咒死亡射线
+// CursedFlamewallTelegraph.DisplayName: Cursed Flamewall
+// CursedFlamewall.DisplayName: Cursed Flamewall
 DeerclopsDeathray.DisplayName: 冰冻光束
 DeviBigDeathray.DisplayName: 爱之光
 DeviDeathray.DisplayName: 爱之光
@@ -212,8 +213,8 @@ DeviLightBeam.DisplayName: 光束
 GolemBeam.DisplayName: 金属粉碎墙
 StardustDeathrayML.DisplayName: 幻影死亡射线II
 StardustDeathrayMLSmall.DisplayName: 幻影死亡射线II
-PhantasmalDeathrayWOF.DisplayName: 神圣死亡射线
-PhantasmalDeathrayWOFS.DisplayName: 神圣死亡射线
+// BloodDeathray.DisplayName: Bloodbeam
+// BloodDeathrayTelegraph.DisplayName: Bloodbeam
 DeviAxe.DisplayName: 闪闪发光的爱
 DeviBigMimic.DisplayName: 群系宝箱怪
 DeviButterfly.DisplayName: 蛾

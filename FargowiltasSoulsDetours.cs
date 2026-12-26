@@ -4,6 +4,7 @@ using System.Reflection;
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Bosses.CursedCoffin.Drops;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
+using FargowiltasSouls.Content.Bosses.VanillaEternity.Deerclops;
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Dusts;
 using FargowiltasSouls.Content.Items;
@@ -686,7 +687,7 @@ int x, int y)
 
     private static void SpawnPassiveShadowHands(On_NPC.orig_SpawnPassiveShadowHands orig, NPC self, float lifePercent, int shadowHandDamage)
     {
-        if (self.TryGetGlobalNPC(out Deerclops clops) && clops.RunEmodeAI)
+        if (self.TryGetGlobalNPC(out DeerclopsRework clops) && clops.RunEmodeAI)
             return;
         orig(self, lifePercent, shadowHandDamage);
     }

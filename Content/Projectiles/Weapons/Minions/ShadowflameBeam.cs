@@ -15,7 +15,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 
 public class ShadowflameBeam : BaseDeathray
 {
-    public override string Texture => FargoTexture.Content.Projectiles.Deathrays.PhantasmalDeathrayWOF.KEY;
+    public override string Texture => FargoTexture.Content.Projectiles.Empty.KEY;
     public ShadowflameBeam() : base(120) { }
 
     public override void SetStaticDefaults()

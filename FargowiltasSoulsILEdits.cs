@@ -1,4 +1,4 @@
-using FargowiltasSouls.Content.Bosses.VanillaEternity;
+using FargowiltasSouls.Content.Bosses.VanillaEternity.Deerclops;
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Items.Armor.BrambleBattlemage;
@@ -158,7 +158,7 @@ internal static class ILEditUtils_Souls
     {
         if (!ModeHandler.EternityMode || !ModeHandler.EternityVanillaBehaviour)
             return false;
-        return deerclops.TryGetGlobalNPC(out Deerclops emodeClops) && emodeClops.RunEmodeAI;
+        return deerclops.TryGetGlobalNPC(out DeerclopsRework emodeClops) && emodeClops.RunEmodeAI;
     }
     public static int GuaranteeLivingWoodTrees(int _, int treeCount)
     {// Discarded parameter is important to fool the previous label in the IL

@@ -15,8 +15,8 @@ using Terraria.ModLoader;
 namespace FargowiltasSouls.Content.Bosses.MutantBoss;
 
 public class MutantWofDeathray : BaseDeathray
-{
-    public override string Texture => FargoTexture.Content.Projectiles.Deathrays.PhantasmalDeathrayWOF.KEY;
+{   
+    public override string Texture => FargoTexture.Content.Projectiles.Empty.KEY;
     public MutantWofDeathray() : base(1200) { }
     public override void SetDefaults()
     {

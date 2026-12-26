@@ -4,7 +4,7 @@ using Fargowiltas.Content.NPCs.DevianttNPC.Vanity;
 using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
 using FargowiltasSouls.Content.Bosses.CursedCoffin.Drops;
-using FargowiltasSouls.Content.Bosses.VanillaEternity;
+using FargowiltasSouls.Content.Bosses.VanillaEternity.EaterOfWorlds;
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
@@ -60,7 +60,7 @@ public partial class FargoSoulsPlayer
             }
         }
 
-        EaterofWorlds.CheckReset();
+        EaterOfWorldsRework.CheckReset();
 
         if (Player.CCed)
         {

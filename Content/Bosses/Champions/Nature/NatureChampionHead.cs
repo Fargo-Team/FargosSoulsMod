@@ -1,5 +1,5 @@
-﻿using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.WallOfFlesh;
+﻿using FargowiltasSouls.Content.Bosses.VanillaEternity.WallOfFlesh;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;

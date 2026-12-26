@@ -9,7 +9,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
 
 public class BigSting22 : ModProjectile
 {
-    public override string Texture => "FargowiltasSouls/Content/NPCs/EternityModeNPCs/BossMinions/RoyalSubject";
+    public override string Texture => FargoTexture.Content.Bosses.VanillaEternity.QueenBee.RoyalSubject.KEY;
 
     public override void SetStaticDefaults()
     {

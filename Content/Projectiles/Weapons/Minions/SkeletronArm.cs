@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 
 public class SkeletronArm : ModProjectile
 {
-    public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.Skeletron.SkeletronPunch.KEY;
+    public override string Texture => FargoTexture.Content.Bosses.VanillaEternity.Skeletron.SkeletronPunch.KEY;
 
     public override void SetStaticDefaults()
     {

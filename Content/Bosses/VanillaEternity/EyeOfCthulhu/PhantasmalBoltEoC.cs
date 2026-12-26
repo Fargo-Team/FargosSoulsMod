@@ -1,0 +1,95 @@
+using FargowiltasSouls.Core.Globals;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Terraria;
+using Terraria.GameContent;
+using Terraria.ID;
+using Terraria.ModLoader;
+using static FargowiltasSouls.Content.Bosses.VanillaEternity.EyeOfCthulhu.EyeOfCthulhuRework;
+
+namespace FargowiltasSouls.Content.Bosses.VanillaEternity.EyeOfCthulhu;
+
+public class PhantasmalBoltEoC : ModProjectile
+{
+    public override string Texture => "Terraria/Images/Projectile_462";
+
+    public override void SetStaticDefaults()
+    {
+        Main.projFrames[Projectile.type] = 5;
+    }
+
+    public override void SetDefaults()
+    {
+        Projectile.width = 8;
+        Projectile.height = 8;
+        Projectile.tileCollide = false;
+        Projectile.ignoreWater = true;
+        Projectile.aiStyle = -1;
+        Projectile.penetrate = -1;
+        Projectile.alpha = 255;
+        Projectile.hostile = true;
+        Projectile.extraUpdates = 3;
+
+        Projectile.timeLeft = 1200;
+        CooldownSlot = ImmunityCooldownID.Bosses;
+    }
+
+    public override void AI()
+    {
+        int index = Dust.NewDust(Projectile.Center, 0, 0, DustType, 0.0f, 0.0f, 100, new Color(), 1f);
+        Main.dust[index].noLight = true;
+        Main.dust[index].noGravity = true;
+        Main.dust[index].velocity = Projectile.velocity;
+        Main.dust[index].position -= Vector2.One * 4f;
+        Main.dust[index].scale = 0.8f;
+        if (++Projectile.frameCounter >= 6 * 4) //projectile extra updates + 1
+        {
+            Projectile.frameCounter = 0;
+            if (++Projectile.frame >= 5)
+                Projectile.frame = 0;
+        }
+        Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
+
+        if (Projectile.timeLeft % Projectile.MaxUpdates == 0) //only run once per tick
+        {
+            Projectile.alpha -= 20;
+            if (Projectile.alpha < 0)
+                Projectile.alpha = 0;
+
+            if (++Projectile.localAI[1] > 20)
+            {
+                if (Projectile.localAI[1] < 120) //accelerate
+                {
+                    Projectile.velocity *= 1.025f;
+                }
+
+                if (Projectile.localAI[1] < 120
+                    && Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.eyeBoss, NPCID.EyeofCthulhu)
+                    && Main.npc[EModeGlobalNPC.eyeBoss].HasValidTarget) //home
+                {
+                    float rotation = Projectile.velocity.ToRotation();
+                    Vector2 vel = Main.player[Main.npc[EModeGlobalNPC.eyeBoss].target].Center - Projectile.Center;
+                    float targetAngle = vel.ToRotation();
+                    Projectile.velocity = new Vector2(Projectile.velocity.Length(), 0f).RotatedBy(rotation.AngleLerp(targetAngle, 0.012f));
+                }
+            }
+        }
+    }
+
+    public override void OnHitPlayer(Player target, Player.HurtInfo info)
+    {
+        target.AddBuff(BuffID.Bleeding, 180);
+    }
+
+    public override Color? GetAlpha(Color lightColor)
+    {
+        return new Color(255, 255, 255, 128) * (1f - Projectile.alpha / 255f);
+    }
+
+    public override bool PreDraw(ref Color lightColor)
+    {
+        Texture2D texture = !FargoSoulsUtil.EModeRespritesActive ? FargoTexture.Content.Bosses.VanillaEternity.EyeOfCthulhu.PhantasmalBoltEoC_Vanilla.Asset.Value : TextureAssets.Projectile[Type].Value;
+        FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, texture: texture);
+        return false;
+    }
+}

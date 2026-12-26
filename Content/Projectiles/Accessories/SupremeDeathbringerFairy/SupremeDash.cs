@@ -11,7 +11,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFa
 
 public class SupremeDash : ModProjectile
 {
-    public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.Skeletron.SkeletronPunch.KEY;
+    public override string Texture => FargoTexture.Content.Bosses.VanillaEternity.Skeletron.SkeletronPunch.KEY;
     public override void SetStaticDefaults()
     {
         ProjectileID.Sets.TrailCacheLength[Type] = 10;

@@ -1,5 +1,5 @@
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
-using FargowiltasSouls.Content.Bosses.VanillaEternity;
+using FargowiltasSouls.Content.Bosses.VanillaEternity.WallOfFlesh;
 using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;

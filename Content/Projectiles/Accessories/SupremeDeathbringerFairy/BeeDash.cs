@@ -1,4 +1,5 @@
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
+using Fargowiltas.Content.UI;
+using FargowiltasSouls.Content.Bosses.VanillaEternity.QueenBee;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
@@ -11,7 +12,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.SupremeDeathbringerFa
 
 public class BeeDash : ModProjectile
 {
-    public override string Texture => "FargowiltasSouls/Content/NPCs/EternityModeNPCs/BossMinions/RoyalSubject";
+    public override string Texture => FargoTexture.Content.Bosses.VanillaEternity.QueenBee.RoyalSubject.KEY;
 
     public override void SetStaticDefaults()
     {

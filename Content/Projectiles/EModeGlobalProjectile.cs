@@ -8,6 +8,8 @@ using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
+using FargowiltasSouls.Content.Bosses.VanillaEternity.Deerclops;
+using FargowiltasSouls.Content.Bosses.VanillaEternity.QueenBee;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items;
@@ -505,9 +507,9 @@ public class EModeGlobalProjectile : GlobalProjectile
                     if (Main.npc[EModeGlobalNPC.deerBoss].ai[0] == 4) //double walls
                     {
                         projectile.ai[0] -= 30;
-                        if (Main.npc[EModeGlobalNPC.deerBoss].GetGlobalNPC<Deerclops>().EnteredPhase2)
+                        if (Main.npc[EModeGlobalNPC.deerBoss].GetGlobalNPC<DeerclopsRework>().EnteredPhase2)
                             projectile.ai[0] -= 30;
-                        if (Main.npc[EModeGlobalNPC.deerBoss].GetGlobalNPC<Deerclops>().EnteredPhase3)
+                        if (Main.npc[EModeGlobalNPC.deerBoss].GetGlobalNPC<DeerclopsRework>().EnteredPhase3)
                             projectile.ai[0] -= 120;
                     }
                 }
@@ -517,7 +519,7 @@ public class EModeGlobalProjectile : GlobalProjectile
                     altBehaviour = true;
 
                     //is a final spike of the attack
-                    if (npc.ai[0] == 1 && npc.ai[1] == 52 || npc.ai[0] == 4 && npc.ai[1] == 70 && !npc.GetGlobalNPC<Deerclops>().DoLaserAttack)
+                    if (npc.ai[0] == 1 && npc.ai[1] == 52 || npc.ai[0] == 4 && npc.ai[1] == 70 && !npc.GetGlobalNPC<DeerclopsRework>().DoLaserAttack)
                     {
                         bool isSingleWaveAttack = npc.ai[0] == 1;
                         bool shouldSplit = projectile.ai[1] < 1.3f;
@@ -538,7 +540,7 @@ public class EModeGlobalProjectile : GlobalProjectile
                         if (shouldSplit)
                         {
                             float ai1 = 1.3f;
-                            if (npc.TryGetGlobalNPC<Deerclops>(out var dcgnc) && dcgnc.EnteredPhase2)
+                            if (npc.TryGetGlobalNPC<DeerclopsRework>(out var dcgnc) && dcgnc.EnteredPhase2)
                                 ai1 = 1.35f; //triggers recursive ai
                             Vector2 spawnPos = projectile.Center + 200 * projectile.velocity.SafeNormalize(Vector2.Zero);
 
@@ -2257,7 +2259,7 @@ public class EModeGlobalProjectile : GlobalProjectile
 
             case ProjectileID.QueenBeeStinger:
                 {
-                    if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.beeBoss, NPCID.QueenBee) && Main.npc[EModeGlobalNPC.beeBoss] is NPC n && n.TryGetGlobalNPC(out QueenBee qb) && qb.RunEmodeAI)
+                    if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.beeBoss, NPCID.QueenBee) && Main.npc[EModeGlobalNPC.beeBoss] is NPC n && n.TryGetGlobalNPC(out QueenBeeRework qb) && qb.RunEmodeAI)
                     {
                         FargoSoulsUtil.ProjectileWithGlowDraw(projectile, lightColor, glowColor: Color.Goldenrod, glowRadius: 2f);
                         return false;

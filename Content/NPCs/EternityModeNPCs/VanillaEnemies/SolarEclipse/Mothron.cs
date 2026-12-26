@@ -1,5 +1,5 @@
 ﻿using FargowiltasSouls.Common.Graphics.Verlet;
-using FargowiltasSouls.Content.Bosses.VanillaEternity;
+using FargowiltasSouls.Content.Bosses.VanillaEternity.QueenBee;
 using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.SolarEclipse;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
@@ -63,7 +63,7 @@ public class Mothron : EModeNPCBehaviour
                 {
                     npc.knockBackResist = 0;
                     npc.velocity = npc.DirectionTo(target.Center) * 25;
-                    SoundEngine.PlaySound(QueenBee.DashSound, npc.Center);
+                    SoundEngine.PlaySound(QueenBeeRework.DashSound, npc.Center);
                 }else if (npc.ai[1] < dashWindupTime+dashTime) //while dashing, increase trail length
                 {
                     if (npc.localAI[0] < 10) npc.localAI[0] += 0.5f;

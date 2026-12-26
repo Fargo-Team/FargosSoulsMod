@@ -128,14 +128,15 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Cavern
                 return base.PreAI(npc);
             }
             if (!npc.HasValidTarget)
-            { // does not use TargetClosest as it causes a strange bug when in chest form
+                npc.TargetClosest();
+            /*{ // does not use TargetClosest as it causes a strange bug when in chest form
                 int p = Player.FindClosest(npc.position, npc.width, npc.height);
                 if (p.IsWithinBounds(Main.maxPlayers) && Main.player[p].Alive() && Main.player[p].DistanceSQ(npc.Center) < 600 * 6000)
                 {
                     npc.target = p;
                 }
                 else return base.PreAI(npc);
-            }
+            }*/
             Player player = Main.player[npc.target];
 
             if (player.active && player.Center.DistanceSQ(npc.Center) > 600 * 600)

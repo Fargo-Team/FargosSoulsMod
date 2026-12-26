@@ -163,7 +163,7 @@ public class EModeGlobalItem : GlobalItem
             EmodeItemBalance.BalanceTooltips(item, ref tooltips);
             int defenseAdjust = item.prefix switch
             {
-                PrefixID.Warding => Main.hardMode ? 0 : 2,
+                PrefixID.Warding => Main.hardMode ? NPC.downedMoonlord ? 0 : 1 : 2,
                 PrefixID.Guarding => Main.hardMode ? 0 : 1,
                 PrefixID.Hard => 1,
                 PrefixID.Armored => 3,

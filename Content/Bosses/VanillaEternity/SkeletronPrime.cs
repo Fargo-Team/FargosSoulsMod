@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -303,7 +304,9 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     }
 
                     limbTimer++;
-                    if (limbTimer == 60f) //first set of limb management
+                    // A client can receive the replacement limbs before its own timer reaches 60.
+                    // Only the host knows which limbs existed before this batch was spawned.
+                    if (limbTimer == 60 && FargoSoulsUtil.HostCheck)
                     {
                         int[] limbs = [NPCID.PrimeCannon, NPCID.PrimeLaser, NPCID.PrimeSaw, NPCID.PrimeVice];
 
@@ -318,8 +321,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 l.HealEffect(heal);
                             l.dontTakeDamage = false;
 
-                            l.netUpdate = true;
-                            NetSync(l);
+                            PrimeLimbSync.Queue(l);
                         }
 
                         FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromAI(), npc.Center, NPCID.PrimeLaser, npc.whoAmI, -1f, npc.whoAmI, 0f, 150f, npc.target);
@@ -344,7 +346,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                             foreach (NPC l in Main.npc.Where(l => l.active && l.ai[1] == npc.whoAmI && limbs.Contains(l.type) && !l.GetGlobalNPC<PrimeLimb>().IsSwipeLimb))
                             {
-                                l.GetGlobalNPC<PrimeLimb>().RangedAttackMode = !(npc.type == rangedArm || npc.type == meleeArm);
+                                l.GetGlobalNPC<PrimeLimb>().RangedAttackMode = l.type != rangedArm && l.type != meleeArm;
 
                                 int heal = l.lifeMax;
                                 l.life = Math.Min(l.life + l.lifeMax / 2, l.lifeMax);
@@ -354,8 +356,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                                 l.dontTakeDamage = false;
 
-                                l.netUpdate = true;
-                                NetSync(l);
+                                PrimeLimbSync.Queue(l);
                             }
                         }
                     }
@@ -417,6 +418,33 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             LoadSpecial(recolor, ref TextureAssets.BoneEyes, ref FargowiltasSouls.TextureBuffer.BoneEyes, "Bone_Eyes");
         }
     }
+
+    // Flush critical transitions after all arms have moved. netUpdate alone can
+    // be throttled, and sending from the head's loop can capture a partial step.
+    internal sealed class PrimeLimbSync : ModSystem
+    {
+        private static readonly HashSet<NPC> pending = [];
+
+        internal static void Queue(NPC limb)
+        {
+            if (Main.netMode == NetmodeID.Server)
+                pending.Add(limb);
+        }
+
+        public override void PostUpdateNPCs()
+        {
+            foreach (NPC limb in pending)
+            {
+                if (limb.active && Main.npc[limb.whoAmI] == limb && limb.TryGetGlobalNPC(out PrimeLimb _))
+                    NetMessage.SendData(MessageID.SyncNPC, number: limb.whoAmI);
+            }
+
+            pending.Clear();
+        }
+
+        public override void OnWorldUnload() => pending.Clear();
+    }
+
     public class PrimeLimbGlobal : GlobalNPC
     {
         public override bool AppliesToEntity(NPC entity, bool lateInstantiation) => entity.type is NPCID.PrimeCannon or NPCID.PrimeLaser or NPCID.PrimeSaw or NPCID.PrimeVice;
@@ -455,6 +483,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             binaryWriter.Write(AttackTimer);
             binaryWriter.Write(NoContactDamageTimer);
             binaryWriter.Write(SpinRotation);
+            binaryWriter.Write(DontActWhenSpawnedTimer);
+            binaryWriter.Write(dir);
             bitWriter.WriteBit(RangedAttackMode);
             bitWriter.WriteBit(IsSwipeLimb);
             bitWriter.WriteBit(InSpinningMode);
@@ -471,6 +501,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
             AttackTimer = binaryReader.ReadInt32();
             NoContactDamageTimer = binaryReader.ReadInt32();
             SpinRotation = binaryReader.ReadSingle();
+            DontActWhenSpawnedTimer = binaryReader.ReadInt32();
+            dir = binaryReader.ReadSingle();
             RangedAttackMode = bitReader.ReadBit();
             IsSwipeLimb = bitReader.ReadBit();
             InSpinningMode = bitReader.ReadBit();
@@ -785,7 +817,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                                 IdleOffsetX = 300;
                             SpinRotation = head.SafeDirectionTo(npc.Center).ToRotation();
 
-                            npc.netUpdate = true;
+                            PrimeLimbSync.Queue(npc);
                         }
                     }
                     else //spinning
@@ -825,7 +857,7 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
 
                         NoContactDamageTimer = 100; //disable contact damage for a bit after spin is over
 
-                        npc.netUpdate = true;
+                        PrimeLimbSync.Queue(npc);
                     }
 
                     if (RangedAttackMode)
@@ -921,9 +953,10 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                             if (NoContactDamageTimer == 60) //indicate we're the active limbs
                             {
                                 if (FargoSoulsUtil.HostCheck)
+                                {
                                     Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<GlowRing>(), 0, 0f, Main.myPlayer, npc.whoAmI, npc.type);
-
-                                Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<PrimeTrail>(), 0, 0f, Main.myPlayer, npc.whoAmI, 2);
+                                    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<PrimeTrail>(), 0, 0f, Main.myPlayer, npc.whoAmI, 2);
+                                }
                             }
 
                             if (++AttackTimer < 90) //try to relocate to near player
@@ -1032,13 +1065,8 @@ namespace FargowiltasSouls.Content.Bosses.VanillaEternity
                     }
                 }
 
-                if (npc.netUpdate)
-                {
-                    npc.netUpdate = false;
-                    if (Main.netMode == NetmodeID.Server)
-                        NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npc.whoAmI);
-                    NetSync(npc);
-                }
+                // Vanilla AI can still clamp the cannon's velocity after PreAI.
+                // Leave ordinary netUpdate requests for Terraria to process.
                 return useNormalAi;
             }
             return true;

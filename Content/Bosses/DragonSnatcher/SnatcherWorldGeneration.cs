@@ -194,11 +194,12 @@ public class DragonSnatcherDenGenPass : GenPass
             return;
         progress.Message = Language.GetTextValue("Mods.FargowiltasSouls.Message.WorldGen.SnatcherDen");
         int numDens = 0;
-        int attempts = 2000;
+        int attempts = 50000;
         Logging.PublicLogger.Debug("attempting snatchers");
         int size = WorldGen.GetWorldSize();
+        int amt = 4 + size;
         //4 on large worlds 3 otherwise
-        while (numDens < (size == 2 ? 4 : 3) && attempts > 0)
+        while (numDens < amt && attempts > 0)
         {
             attempts--;
             int x = WorldGen.genRand.Next(0, Main.maxTilesX);
@@ -226,6 +227,15 @@ public class DragonSnatcherDenGenPass : GenPass
                             inJungle = true;
                         }
                     }
+                }
+            }
+            int minDistance = 250 * 16;
+            foreach (var pos in SnatcherWorldGeneration.SnatcherPos)
+            {
+                if (pos.DistanceSQ(new Vector2(x * 16, y * 16)) < minDistance * minDistance)
+                {
+                    canGen = false;
+                    break;
                 }
             }
             if (canGen && inJungle)

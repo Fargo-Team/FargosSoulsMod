@@ -33,9 +33,9 @@ public class DragonSnatcher : ModNPC
     {
         NPC.aiStyle = -1;
         NPC.width = NPC.height = 40;
-        NPC.lifeMax = 2000;
+        NPC.lifeMax = 2800;
         NPC.defense = 5;
-        NPC.damage = 40;
+        NPC.damage = 43;
         NPC.knockBackResist = 0;
         NPC.lavaImmune = true;
         NPC.noTileCollide = true;

@@ -4,28 +4,27 @@ using Fargowiltas.Common.Systems.Collections;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Buffs.Boss
+namespace FargowiltasSouls.Content.Buffs.Boss;
+
+public class GrabbedHarmlessBuff : ModBuff
 {
-    public class GrabbedHarmlessBuff : ModBuff
+    public override string Texture => FargoTexture.Content.Buffs.Boss.GrabbedBuff.KEY;
+    public override void SetStaticDefaults()
     {
-        public override string Texture => FargoTexture.Content.Buffs.Boss.GrabbedBuff.KEY;
-        public override void SetStaticDefaults()
-        {
-            Main.debuff[Type] = true;
-            Main.buffNoSave[Type] = true;
-            Terraria.ID.BuffID.Sets.NurseCannotRemoveDebuff[Type] = true;
+        Main.debuff[Type] = true;
+        Main.buffNoSave[Type] = true;
+        Terraria.ID.BuffID.Sets.NurseCannotRemoveDebuff[Type] = true;
 
-            FargoBuffSets.BuffDisplayBlacklist[Type] = true;
-        }
+        FargoBuffSets.BuffDisplayBlacklist[Type] = true;
+    }
 
-        public override void Update(Player player, ref int buffIndex)
-        {
-            FargoSoulsPlayer fargoPlayer = player.FargoSouls();
+    public override void Update(Player player, ref int buffIndex)
+    {
+        FargoSoulsPlayer fargoPlayer = player.FargoSouls();
 
-            fargoPlayer.Mash = true;
+        fargoPlayer.Mash = true;
 
-            player.Incapacitate();
-            player.SetCCed();
-        }
+        player.Incapacitate();
+        player.SetCCed();
     }
 }

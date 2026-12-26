@@ -6,164 +6,163 @@ using Terraria;
 using Terraria.Localization;
 using Terraria.UI;
 
-namespace FargowiltasSouls.Content.UI.EModeAdvisor
+namespace FargowiltasSouls.Content.UI.EModeAdvisor;
+
+public class EModeAdvisorUI : FargoUI
 {
-    public class EModeAdvisorUI : FargoUI
+    public static string GetText(string suffix) => Language.GetTextValue($"Mods.FargowiltasSouls.UI.EModeAdvisor.{suffix}");
+
+    const float topHeight = 250;
+    public override bool MenuToggleSound => true;
+    public int BackWidth = 708;
+    public int BackHeight = (int)(650 * 0.75f);
+
+    public AdvisorBackPanel BackPanel;
+    public UICloseButton CloseButton;
+    public AdvisorAccessoryPanel accPanel;
+    public AdvisorArrowPanel arrowPanel;
+    public AdvisorPortraitPanel portraitPanel;
+    public AdvisorSummonPanel summonPanel;
+    public AdvisorTipsPanel tipPanel;
+
+    internal IReadOnlyList<AdvisorEntry> entries = [];
+    internal int entryIndex = 0;
+    public AdvisorEntry Entry => entries[entryIndex];
+
+    public override void OnInitialize()
     {
-        public static string GetText(string suffix) => Language.GetTextValue($"Mods.FargowiltasSouls.UI.EModeAdvisor.{suffix}");
+        RemoveAllChildren();
 
-        const float topHeight = 250;
-        public override bool MenuToggleSound => true;
-        public int BackWidth = 708;
-        public int BackHeight = (int)(650 * 0.75f);
+        Vector2 baseOffset = Main.ScreenSize.ToVector2() / 2f;
+        Vector2 offset = new(baseOffset.X - BackWidth / 2, baseOffset.Y - BackHeight / 2);
 
-        public AdvisorBackPanel BackPanel;
-        public UICloseButton CloseButton;
-        public AdvisorAccessoryPanel accPanel;
-        public AdvisorArrowPanel arrowPanel;
-        public AdvisorPortraitPanel portraitPanel;
-        public AdvisorSummonPanel summonPanel;
-        public AdvisorTipsPanel tipPanel;
+        BackPanel = new AdvisorBackPanel(2, 15);
+        BackPanel.Left.Set(offset.X, 0f);
+        BackPanel.Top.Set(offset.Y, 0f);
+        BackPanel.Width.Set(BackWidth - 1, 0f);
+        BackPanel.Height.Set(BackHeight, 0f);
+        BackPanel.PaddingLeft = BackPanel.PaddingRight = BackPanel.PaddingTop = BackPanel.PaddingBottom = 0;
+        BackPanel.BackgroundColor = new Color(29, 33, 70) * 0.7f;
+        Append(BackPanel);
 
-        internal IReadOnlyList<AdvisorEntry> entries = [];
-        internal int entryIndex = 0;
-        public AdvisorEntry Entry => entries[entryIndex];
 
-        public override void OnInitialize()
+        base.OnInitialize();
+    }
+
+    public override void OnOpen()
+    {
+        AdvisorEntryManager.RecalculateHighestEntry();
+        if (entries.Count == 0)
         {
-            RemoveAllChildren();
-
-            Vector2 baseOffset = Main.ScreenSize.ToVector2() / 2f;
-            Vector2 offset = new(baseOffset.X - BackWidth / 2, baseOffset.Y - BackHeight / 2);
-
-            BackPanel = new AdvisorBackPanel(2, 15);
-            BackPanel.Left.Set(offset.X, 0f);
-            BackPanel.Top.Set(offset.Y, 0f);
-            BackPanel.Width.Set(BackWidth - 1, 0f);
-            BackPanel.Height.Set(BackHeight, 0f);
-            BackPanel.PaddingLeft = BackPanel.PaddingRight = BackPanel.PaddingTop = BackPanel.PaddingBottom = 0;
-            BackPanel.BackgroundColor = new Color(29, 33, 70) * 0.7f;
-            Append(BackPanel);
-
-
-            base.OnInitialize();
+            entries = AdvisorEntryManager.AdvisorEntries;
+            //Main.NewText($"[BETA]: Eternity Advisor is not populated with data yet. Expect a lot of missing information!"); // TODO: REMOVE
+            RebuildEntryPanel();
         }
-
-        public override void OnOpen()
+        else if (entryIndex > AdvisorEntryManager.HighestIndex) // force back if too far
         {
-            AdvisorEntryManager.RecalculateHighestEntry();
-            if (entries.Count == 0)
-            {
-                entries = AdvisorEntryManager.AdvisorEntries;
-                //Main.NewText($"[BETA]: Eternity Advisor is not populated with data yet. Expect a lot of missing information!"); // TODO: REMOVE
-                RebuildEntryPanel();
-            }
-            else if (entryIndex > AdvisorEntryManager.HighestIndex) // force back if too far
-            {
-                ChangeIndex(AdvisorEntryManager.HighestIndex, false);
-            }
-            else
-            {
-                moveNext = null;
-                RebuildEntryPanel();
-            }
-
-            base.OnOpen();
+            ChangeIndex(AdvisorEntryManager.HighestIndex, false);
         }
-
-        bool? moveNext = null;
-        void ChangeIndex(int newIndex, bool next)
+        else
         {
-            moveNext = next;
-            entryIndex = newIndex;
+            moveNext = null;
             RebuildEntryPanel();
         }
 
-        public override void Update(GameTime gameTime)
+        base.OnOpen();
+    }
+
+    bool? moveNext = null;
+    void ChangeIndex(int newIndex, bool next)
+    {
+        moveNext = next;
+        entryIndex = newIndex;
+        RebuildEntryPanel();
+    }
+
+    public override void Update(GameTime gameTime)
+    {
+        base.Update(gameTime);
+
+        // always center the back panel
+        if (BackPanel != null)
         {
-            base.Update(gameTime);
+            Vector2 baseOffset = Main.ScreenSize.ToVector2() / 2f;
+            Vector2 offset = new(baseOffset.X - BackPanel.GetDimensions().Width / 2f, baseOffset.Y - BackPanel.GetDimensions().Height / 2f);
 
-            // always center the back panel
-            if (BackPanel != null)
-            {
-                Vector2 baseOffset = Main.ScreenSize.ToVector2() / 2f;
-                Vector2 offset = new(baseOffset.X - BackPanel.GetDimensions().Width / 2f, baseOffset.Y - BackPanel.GetDimensions().Height / 2f);
-
-                BackPanel.Left.Set(offset.X, 0f);
-                BackPanel.Top.Set(offset.Y, 0f);
-            }
-
-            if (BackPanel.ContainsPoint(Main.MouseScreen))
-                Main.LocalPlayer.mouseInterface = true;
+            BackPanel.Left.Set(offset.X, 0f);
+            BackPanel.Top.Set(offset.Y, 0f);
         }
 
-        void RebuildAccPanel()
-        {
-            if (accPanel != null)
-                BackPanel.RemoveChild(accPanel);
+        if (BackPanel.ContainsPoint(Main.MouseScreen))
+            Main.LocalPlayer.mouseInterface = true;
+    }
 
-            accPanel = new AdvisorAccessoryPanel(Entry);
-            accPanel.Top.Set(8, 0);
-            accPanel.Left.Set(16, 0);
-            accPanel.Width.Set(300 + 6 + 120, 0);
-            accPanel.Height.Set(250, 0);
-            BackPanel.Append(accPanel);
-        }
+    void RebuildAccPanel()
+    {
+        if (accPanel != null)
+            BackPanel.RemoveChild(accPanel);
 
-        void RebuildArrows()
-        {
-            if (arrowPanel != null)
-                BackPanel.RemoveChild(arrowPanel);
+        accPanel = new AdvisorAccessoryPanel(Entry);
+        accPanel.Top.Set(8, 0);
+        accPanel.Left.Set(16, 0);
+        accPanel.Width.Set(300 + 6 + 120, 0);
+        accPanel.Height.Set(250, 0);
+        BackPanel.Append(accPanel);
+    }
 
-            arrowPanel = new AdvisorArrowPanel(entryIndex, ChangeIndex, moveNext);
-            arrowPanel.Top.Set(topHeight + 18 + 4 + 150 + 6, 0);
-            arrowPanel.Left.Set(0, 0);
-            arrowPanel.Width.Set(BackWidth - 40, 0);
-            arrowPanel.Height.Set(50, 0);
-            arrowPanel.HAlign = 0.5f;
-            BackPanel.Append(arrowPanel);
-        }
+    void RebuildArrows()
+    {
+        if (arrowPanel != null)
+            BackPanel.RemoveChild(arrowPanel);
 
-        internal void RebuildEntryPanel()
-        {
+        arrowPanel = new AdvisorArrowPanel(entryIndex, ChangeIndex, moveNext);
+        arrowPanel.Top.Set(topHeight + 18 + 4 + 150 + 6, 0);
+        arrowPanel.Left.Set(0, 0);
+        arrowPanel.Width.Set(BackWidth - 40, 0);
+        arrowPanel.Height.Set(50, 0);
+        arrowPanel.HAlign = 0.5f;
+        BackPanel.Append(arrowPanel);
+    }
 
-            if (Entry == null)
-                return;
+    internal void RebuildEntryPanel()
+    {
 
-            BackPanel.RemoveAllChildren();
+        if (Entry == null)
+            return;
 
-            RebuildAccPanel();
+        BackPanel.RemoveAllChildren();
 
-            portraitPanel = new AdvisorPortraitPanel(Entry);
-            BackPanel.Append(portraitPanel);
-            portraitPanel.CreatePortrait();
+        RebuildAccPanel();
 
-            RebuildArrows();
+        portraitPanel = new AdvisorPortraitPanel(Entry);
+        BackPanel.Append(portraitPanel);
+        portraitPanel.CreatePortrait();
 
-            summonPanel = new AdvisorSummonPanel(Entry);
-            summonPanel.Top.Set(topHeight - 80 + 14 + 6, 0);
-            summonPanel.Left.Set(4 + 300 + 26 + 120 + 6, 0);
-            summonPanel.Width.Set(230, 0);
-            summonPanel.Height.Set(230, 0);
-            BackPanel.Append(summonPanel);
+        RebuildArrows();
 
-            tipPanel = new AdvisorTipsPanel(Entry.DeviTip.Value, Entry.IsUnlocked(), Entry.HeadVariant);
-            tipPanel.Top.Set(250 + 14 + 4, 0);
-            tipPanel.Left.Set(16, 0);
-            tipPanel.Width.Set(300 + 6 + 120, 0);
-            tipPanel.Height.Set(150, 0);
-            BackPanel.Append(tipPanel);
+        summonPanel = new AdvisorSummonPanel(Entry);
+        summonPanel.Top.Set(topHeight - 80 + 14 + 6, 0);
+        summonPanel.Left.Set(4 + 300 + 26 + 120 + 6, 0);
+        summonPanel.Width.Set(230, 0);
+        summonPanel.Height.Set(230, 0);
+        BackPanel.Append(summonPanel);
 
-            CloseButton = new UICloseButton();
-            CloseButton.Left.Set(-24, 1f);
-            CloseButton.Top.Set(2, 0);
-            CloseButton.OnLeftClick += CloseButton_OnLeftClick;
-            BackPanel.Append(CloseButton);
-        }
+        tipPanel = new AdvisorTipsPanel(Entry.DeviTip.Value, Entry.IsUnlocked(), Entry.HeadVariant);
+        tipPanel.Top.Set(250 + 14 + 4, 0);
+        tipPanel.Left.Set(16, 0);
+        tipPanel.Width.Set(300 + 6 + 120, 0);
+        tipPanel.Height.Set(150, 0);
+        BackPanel.Append(tipPanel);
 
-        private void CloseButton_OnLeftClick(UIMouseEvent evt, UIElement listeningElement)
-        {
-            FargoUIManager.Close<EModeAdvisorUI>();
-        }
+        CloseButton = new UICloseButton();
+        CloseButton.Left.Set(-24, 1f);
+        CloseButton.Top.Set(2, 0);
+        CloseButton.OnLeftClick += CloseButton_OnLeftClick;
+        BackPanel.Append(CloseButton);
+    }
+
+    private void CloseButton_OnLeftClick(UIMouseEvent evt, UIElement listeningElement)
+    {
+        FargoUIManager.Close<EModeAdvisorUI>();
     }
 }

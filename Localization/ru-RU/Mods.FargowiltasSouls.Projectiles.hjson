@@ -203,7 +203,8 @@ WillTyphoon.DisplayName: Тайфун Воли
 TopHatSquirrelLaser.DisplayName: Беличий суд
 TopHatSquirrelProj.DisplayName: Белка в цилиндре
 ChainDeathrayWOFS.DisplayName: Святой луч смерти
-CursedDeathrayWOFS.DisplayName: Проклятый луч смерти
+// CursedFlamewallTelegraph.DisplayName: Cursed Flamewall
+// CursedFlamewall.DisplayName: Cursed Flamewall
 DeerclopsDeathray.DisplayName: Ледяной луч
 DeviBigDeathray.DisplayName: Луч любви
 DeviDeathray.DisplayName: Луч любви
@@ -212,8 +213,8 @@ DeviLightBeam.DisplayName: Луч света
 GolemBeam.DisplayName: Металлический крушитель
 StardustDeathrayML.DisplayName: Фантазматический луч смерти II
 StardustDeathrayMLSmall.DisplayName: Фантазматический луч смерти  II
-PhantasmalDeathrayWOF.DisplayName: Святой луч смерти
-PhantasmalDeathrayWOFS.DisplayName: Святой луч смерти
+// BloodDeathray.DisplayName: Bloodbeam
+// BloodDeathrayTelegraph.DisplayName: Bloodbeam
 DeviAxe.DisplayName: Сверкающая любовь
 DeviBigMimic.DisplayName: Биомный мимик
 DeviButterfly.DisplayName: Моль

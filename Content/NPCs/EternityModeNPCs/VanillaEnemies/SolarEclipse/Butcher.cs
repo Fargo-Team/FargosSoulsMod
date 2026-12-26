@@ -5,25 +5,24 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SolarEclipse
+namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SolarEclipse;
+
+public class Butcher : EModeNPCBehaviour
 {
-    public class Butcher : EModeNPCBehaviour
+    public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.Butcher);
+
+    public override void AI(NPC npc)
     {
-        public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.Butcher);
+        base.AI(npc);
 
-        public override void AI(NPC npc)
-        {
-            base.AI(npc);
+        npc.position.X += npc.velocity.X;
+    }
 
-            npc.position.X += npc.velocity.X;
-        }
+    public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
+    {
+        base.OnHitPlayer(npc, target, hurtInfo);
 
-        public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
-        {
-            base.OnHitPlayer(npc, target, hurtInfo);
-
-            target.AddBuff(ModContent.BuffType<BerserkedBuff>(), 240);
-            target.AddBuff(BuffID.Bleeding, 600);
-        }
+        target.AddBuff(ModContent.BuffType<BerserkedBuff>(), 240);
+        target.AddBuff(BuffID.Bleeding, 600);
     }
 }

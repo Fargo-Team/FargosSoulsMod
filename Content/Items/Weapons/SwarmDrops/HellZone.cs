@@ -10,99 +10,98 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
+namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
+
+public class HellZone : SoulsItem
 {
-    public class HellZone : SoulsItem
+    public override string Texture => FargoTexture.Content.Items.Weapons.SwarmDrops.HellZone.KEY;
+    public int skullTimer;
+
+    public override void SetStaticDefaults()
     {
-        public override string Texture => FargoTexture.Content.Items.Weapons.SwarmDrops.HellZone.KEY;
-        public int skullTimer;
+        ItemID.Sets.IsRangedSpecialistWeapon[Item.type] = true;
+    }
+    private static readonly int[] RiffVariants = [1, 2, 3, 4];
+    private static readonly SoundStyle badtothebone = new SoundStyle("FargowiltasSouls/Assets/Sounds/Boneriff/boneriff") with { Variants = RiffVariants, Volume = 0.2f, MaxInstances = 10, SoundLimitBehavior = SoundLimitBehavior.IgnoreNew };
+    public override void SetDefaults()
+    {
+        Item.damage = 85;
+        Item.knockBack = 4f;
+        Item.shootSpeed = 12f;
 
-        public override void SetStaticDefaults()
+        Item.useStyle = ItemUseStyleID.Shoot;
+        Item.autoReuse = true;
+        Item.useAnimation = 4;
+        Item.useTime = 4;
+        Item.width = 54;
+        Item.height = 14;
+        Item.shoot = ModContent.ProjectileType<HellSkull2>();
+        Item.UseSound = badtothebone;//SoundID.Item38;//SoundID.Item34;
+
+        Item.noMelee = true;
+        Item.value = Item.sellPrice(0, 20);
+        Item.rare = ModContent.RarityType<CosmosRarity>();
+        Item.DamageType = DamageClass.Ranged;
+    }
+
+    public override bool AltFunctionUse(Player player) => true;
+
+    public override float UseTimeMultiplier(Player player) => player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed ? 10 : 1;
+    public override float UseAnimationMultiplier(Player player) => player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed ? 10 : 1;
+    private int counter;
+    public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
+    {
+        position += Vector2.Normalize(velocity) * 40f;
+        if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
         {
-            ItemID.Sets.IsRangedSpecialistWeapon[Item.type] = true;
+            type = ModContent.ProjectileType<HellGuardian>();
+            damage *= 4;
         }
-        private static readonly int[] RiffVariants = [1, 2, 3, 4];
-        private static readonly SoundStyle badtothebone = new SoundStyle("FargowiltasSouls/Assets/Sounds/Boneriff/boneriff") with { Variants = RiffVariants, Volume = 0.2f, MaxInstances = 10, SoundLimitBehavior = SoundLimitBehavior.IgnoreNew };
-        public override void SetDefaults()
+    }
+    public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+    {
+        if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
+            return true;
+
+        int max = Main.rand.Next(1, 4);
+        float rotation = MathHelper.Pi / 4f / max * Main.rand.NextFloat(0.25f, 0.75f) * 0.75f;
+        counter++;
+        for (int i = -max; i <= max; i++)
         {
-            Item.damage = 85;
-            Item.knockBack = 4f;
-            Item.shootSpeed = 12f;
-
-            Item.useStyle = ItemUseStyleID.Shoot;
-            Item.autoReuse = true;
-            Item.useAnimation = 4;
-            Item.useTime = 4;
-            Item.width = 54;
-            Item.height = 14;
-            Item.shoot = ModContent.ProjectileType<HellSkull2>();
-            Item.UseSound = badtothebone;//SoundID.Item38;//SoundID.Item34;
-
-            Item.noMelee = true;
-            Item.value = Item.sellPrice(0, 20);
-            Item.rare = ModContent.RarityType<CosmosRarity>();
-            Item.DamageType = DamageClass.Ranged;
-        }
-
-        public override bool AltFunctionUse(Player player) => true;
-
-        public override float UseTimeMultiplier(Player player) => player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed ? 10 : 1;
-        public override float UseAnimationMultiplier(Player player) => player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed ? 10 : 1;
-        private int counter;
-        public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
-        {
-            position += Vector2.Normalize(velocity) * 40f;
-            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
+            var newType = Main.rand.Next(3) switch
             {
-                type = ModContent.ProjectileType<HellGuardian>();
-                damage *= 4;
-            }
+                0 => ModContent.ProjectileType<HellBone>(),
+                1 => ModContent.ProjectileType<HellBonez>(),
+                _ => ModContent.ProjectileType<HellSkeletron>(),
+            };
+            Projectile.NewProjectile(source, position, Main.rand.NextFloat(0.8f, 1.2f) * velocity.RotatedBy(rotation * i + Main.rand.NextFloat(-rotation, rotation)), newType, damage, knockback, player.whoAmI);
         }
-        public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+        if (counter > 4)
         {
-            if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
-                return true;
-
-            int max = Main.rand.Next(1, 4);
-            float rotation = MathHelper.Pi / 4f / max * Main.rand.NextFloat(0.25f, 0.75f) * 0.75f;
-            counter++;
-            for (int i = -max; i <= max; i++)
+            for (int j = -1; j <= 1; j += 2)
             {
-                var newType = Main.rand.Next(3) switch
-                {
-                    0 => ModContent.ProjectileType<HellBone>(),
-                    1 => ModContent.ProjectileType<HellBonez>(),
-                    _ => ModContent.ProjectileType<HellSkeletron>(),
-                };
-                Projectile.NewProjectile(source, position, Main.rand.NextFloat(0.8f, 1.2f) * velocity.RotatedBy(rotation * i + Main.rand.NextFloat(-rotation, rotation)), newType, damage, knockback, player.whoAmI);
+                Projectile.NewProjectile(source, position, velocity * 1.25f, ModContent.ProjectileType<HellSkull2>(), damage, knockback, player.whoAmI, 0, j);
             }
-            if (counter > 4)
-            {
-                for (int j = -1; j <= 1; j += 2)
-                {
-                    Projectile.NewProjectile(source, position, velocity * 1.25f, ModContent.ProjectileType<HellSkull2>(), damage, knockback, player.whoAmI, 0, j);
-                }
-                counter = 0;
-            }
-            return false;
+            counter = 0;
         }
+        return false;
+    }
 
-        //make them hold it different
-        public override Vector2? HoldoutOffset()
-        {
-            return new Vector2(-30, -5);
-        }
+    //make them hold it different
+    public override Vector2? HoldoutOffset()
+    {
+        return new Vector2(-30, -5);
+    }
 
-        public override void AddRecipes()
-        {
-            CreateRecipe()
-            .AddIngredient<BoneZone>()
-            .AddIngredient<EnergizerSkele>()
-            .AddIngredient(ItemID.LunarBar, 10)
+    public override void AddRecipes()
+    {
+        CreateRecipe()
+        .AddIngredient<BoneZone>()
+        .AddIngredient<EnergizerSkele>()
+        .AddIngredient(ItemID.LunarBar, 10)
 
-            .AddTile<LuminiteOmniforgeTile>()
+        .AddTile<LuminiteOmniforgeTile>()
 
-            .Register();
-        }
+        .Register();
     }
 }

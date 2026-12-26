@@ -2,13 +2,12 @@
 using Terraria;
 using Terraria.ID;
 
-namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEvents.Vortex
+namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEvents.Vortex;
+
+public class LunarTowerVortex : LunarTowers
 {
-    public class LunarTowerVortex : LunarTowers
-    {
-        public override NPCMatcher CreateMatcher() =>
-            new NPCMatcher().MatchType(NPCID.LunarTowerVortex);
-        public override int ShieldStrength { get => NPC.ShieldStrengthTowerVortex; set => NPC.ShieldStrengthTowerVortex = value; }
-        public override int MaxShieldStrength => LunarTowerHealthbars.VortexPillarHealth;
-    }
+    public override NPCMatcher CreateMatcher() =>
+        new NPCMatcher().MatchType(NPCID.LunarTowerVortex);
+    public override int ShieldStrength { get => NPC.ShieldStrengthTowerVortex; set => NPC.ShieldStrengthTowerVortex = value; }
+    public override int MaxShieldStrength => LunarTowerHealthbars.VortexPillarHealth;
 }

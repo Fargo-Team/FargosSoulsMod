@@ -2,18 +2,17 @@
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Dusts
+namespace FargowiltasSouls.Content.Dusts;
+
+public class SoulDust : ModDust
 {
-    public class SoulDust : ModDust
+    public override void SetStaticDefaults()
     {
-        public override void SetStaticDefaults()
-        {
-            UpdateType = DustID.ShimmerSpark;
-        }
-        public override bool Update(Dust dust)
-        {
-            return true;
-        }
-        public override Color? GetAlpha(Dust dust, Color lightColor) => Color.White;
+        UpdateType = DustID.ShimmerSpark;
     }
+    public override bool Update(Dust dust)
+    {
+        return true;
+    }
+    public override Color? GetAlpha(Dust dust, Color lightColor) => Color.White;
 }

@@ -11,138 +11,137 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Accessories.Souls
+namespace FargowiltasSouls.Content.Items.Accessories.Souls;
+
+[AutoloadEquip(EquipType.Back, EquipType.HandsOn, EquipType.HandsOff)]
+public class WorldShaperSoul : BaseSoul
 {
-    [AutoloadEquip(EquipType.Back, EquipType.HandsOn, EquipType.HandsOff)]
-    public class WorldShaperSoul : BaseSoul
+    public override float DrawScaleMultiplier => 1.1f;
+    public override List<AccessoryEffect> ActiveSkillTooltips => [AccessoryEffectLoader.GetEffect<DCUEffect>()];
+
+    public override void SetStaticDefaults()
     {
-        public override float DrawScaleMultiplier => 1.1f;
-        public override List<AccessoryEffect> ActiveSkillTooltips => [AccessoryEffectLoader.GetEffect<DCUEffect>()];
+        base.SetStaticDefaults();
+        Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 36));
+        ItemID.Sets.AnimatesAsSoul[Item.type] = true;
+    }
 
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 36));
-            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
-        }
+    public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
+    {
+        Texture2D glow = ModContent.Request<Texture2D>(equipTexture.Texture + "Glow", AssetRequestMode.ImmediateLoad).Value;
+        drawInfo.DrawDataCache.Add(drawData);
+        drawInfo.DrawDataCache.Add(drawData with { texture = glow, color = drawInfo.drawPlayer.GetImmuneAlpha(Color.White, drawInfo.shadow) });
+        return false;
+    }
+    public override void SetDefaults()
+    {
+        base.SetDefaults();
 
-        public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
-        {
-            Texture2D glow = ModContent.Request<Texture2D>(equipTexture.Texture + "Glow", AssetRequestMode.ImmediateLoad).Value;
-            drawInfo.DrawDataCache.Add(drawData);
-            drawInfo.DrawDataCache.Add(drawData with { texture = glow, color = drawInfo.drawPlayer.GetImmuneAlpha(Color.White, drawInfo.shadow) });
-            return false;
-        }
-        public override void SetDefaults()
-        {
-            base.SetDefaults();
+        Item.value = 750000;
+    }
+    public override void UpdateInventory(Player player)
+    {
+        //hand of creation
+        player.autoPaint = true;
+        //spectre goggles
+        player.CanSeeInvisibleBlocks = true;
+        //fpv sight
+        player.remoteVisionForDrone = true;
+    }
 
-            Item.value = 750000;
-        }
-        public override void UpdateInventory(Player player)
-        {
-            //hand of creation
-            player.autoPaint = true;
-            //spectre goggles
-            player.CanSeeInvisibleBlocks = true;
-            //fpv sight
-            player.remoteVisionForDrone = true;
-        }
+    public override void UpdateAccessory(Player player, bool hideVisual)
+    {
+        AddEffects(player, Item, hideVisual);
+    }
+    public static void AddEffects(Player player, Item item, bool hideVisual)
+    {
+        player.FargoSouls().WorldShaperSoul = true;
+        //mining speed, spelunker, dangersense, light, hunter
+        ProspectorEnchant.AddEffects(player, .75f, item);
+        //hand of creation
+        player.autoPaint = true;
+        player.equippedAnyWallSpeedAcc = true;
+        player.equippedAnyTileSpeedAcc = true;
+        player.autoPaint = true;
+        player.equippedAnyTileRangeAcc = true;
+        player.treasureMagnet = true;
+        player.chiselSpeed = true;
+        player.portableStoolInfo.SetStats(26, 26, 26);
+        //placing speed up MORE
+        player.tileSpeed += 0.5f;
+        player.wallSpeed += 0.5f;
+       
+        //presserator
+        player.autoActuator = true;
+        //hand of creation
+        player.autoPaint = true;
+        //spectre goggles
+        player.CanSeeInvisibleBlocks = true;
+        //fpv sight
+        player.remoteVisionForDrone = true;
+        //dcu
+        player.AddEffect<DCUEffect>(item);
 
-        public override void UpdateAccessory(Player player, bool hideVisual)
-        {
-            AddEffects(player, Item, hideVisual);
-        }
-        public static void AddEffects(Player player, Item item, bool hideVisual)
-        {
-            player.FargoSouls().WorldShaperSoul = true;
-            //mining speed, spelunker, dangersense, light, hunter
-            ProspectorEnchant.AddEffects(player, .75f, item);
-            //hand of creation
-            player.autoPaint = true;
-            player.equippedAnyWallSpeedAcc = true;
-            player.equippedAnyTileSpeedAcc = true;
-            player.autoPaint = true;
-            player.equippedAnyTileRangeAcc = true;
-            player.treasureMagnet = true;
-            player.chiselSpeed = true;
-            player.portableStoolInfo.SetStats(26, 26, 26);
-            //placing speed up MORE
-            player.tileSpeed += 0.5f;
-            player.wallSpeed += 0.5f;
-           
-            //presserator
-            player.autoActuator = true;
-            //hand of creation
-            player.autoPaint = true;
-            //spectre goggles
-            player.CanSeeInvisibleBlocks = true;
-            //fpv sight
-            player.remoteVisionForDrone = true;
-            //dcu
-            player.AddEffect<DCUEffect>(item);
+        player.AddEffect<BuilderEffect>(item);
+    }
+    public override void UpdateItemDye(Player player, int dye, bool hideVisual)
+    {
+        player.cPortableStool = dye; //zero clue how this works but vanilla does this so may as well throw here
+    }
 
-            player.AddEffect<BuilderEffect>(item);
-        }
-        public override void UpdateItemDye(Player player, int dye, bool hideVisual)
-        {
-            player.cPortableStool = dye; //zero clue how this works but vanilla does this so may as well throw here
-        }
+    public override void AddRecipes()
+    {
+        CreateRecipe()
 
-        public override void AddRecipes()
-        {
-            CreateRecipe()
+        .AddIngredient<ProspectorEnchant>()
+        .AddIngredient(ItemID.HandOfCreation)
+        .AddIngredient(ItemID.Toolbelt)
+        //.AddIngredient(ItemID.Toolbox)
+        .AddIngredient(ItemID.ActuationAccessory)
+        .AddIngredient(ItemID.SpectreGoggles)
+        .AddIngredient(ItemID.JimsDroneVisor)
+        .AddRecipeGroup("FargowiltasSouls:AnyDrax")
+        .AddIngredient(ItemID.DrillContainmentUnit)
+        .AddTile<LuminiteOmniforgeTile>()
+        .Register();
+    }
+}
+public class BuilderEffect : AccessoryEffect
+{
+    public override Header ToggleHeader => Header.GetHeader<WorldShaperHeader>();
+    public override int ToggleItemType => ModContent.ItemType<WorldShaperSoul>();
+    public override void PostUpdateEquips(Player player)
+    {
+        if (player.whoAmI != Main.myPlayer)
+            return;
+        player.FargoSouls().BuilderMode = true;
+    }
+}
+public class DCUEffect : AccessoryEffect
+{
+    public override Header ToggleHeader => null;
+    public override int ToggleItemType => ModContent.ItemType<WorldShaperSoul>();
+    public override bool ActiveSkill => true;
 
-            .AddIngredient<ProspectorEnchant>()
-            .AddIngredient(ItemID.HandOfCreation)
-            .AddIngredient(ItemID.Toolbelt)
-            //.AddIngredient(ItemID.Toolbox)
-            .AddIngredient(ItemID.ActuationAccessory)
-            .AddIngredient(ItemID.SpectreGoggles)
-            .AddIngredient(ItemID.JimsDroneVisor)
-            .AddRecipeGroup("FargowiltasSouls:AnyDrax")
-            .AddIngredient(ItemID.DrillContainmentUnit)
-            .AddTile<LuminiteOmniforgeTile>()
-            .Register();
+    public override void PostUpdateEquips(Player player)
+    {
+        if (player.mount.Active && player.mount.Type == MountID.Drill && player.whoAmI == Main.myPlayer && player.HasEffect<DCUEffect>())
+        {
+            Mount.amountOfBeamsAtOnce = 5; //2.5x speed increase
         }
     }
-    public class BuilderEffect : AccessoryEffect
+    public override void ActiveSkillJustPressed(Player player, bool stunned)
     {
-        public override Header ToggleHeader => Header.GetHeader<WorldShaperHeader>();
-        public override int ToggleItemType => ModContent.ItemType<WorldShaperSoul>();
-        public override void PostUpdateEquips(Player player)
-        {
-            if (player.whoAmI != Main.myPlayer)
-                return;
-            player.FargoSouls().BuilderMode = true;
-        }
-    }
-    public class DCUEffect : AccessoryEffect
-    {
-        public override Header ToggleHeader => null;
-        public override int ToggleItemType => ModContent.ItemType<WorldShaperSoul>();
-        public override bool ActiveSkill => true;
+        if (stunned) return;
 
-        public override void PostUpdateEquips(Player player)
+        if (player.mount.Active && player.mount.Type == MountID.Drill)
         {
-            if (player.mount.Active && player.mount.Type == MountID.Drill && player.whoAmI == Main.myPlayer && player.HasEffect<DCUEffect>())
-            {
-                Mount.amountOfBeamsAtOnce = 5; //2.5x speed increase
-            }
+            player.mount.Dismount(player);
         }
-        public override void ActiveSkillJustPressed(Player player, bool stunned)
+        else
         {
-            if (stunned) return;
-
-            if (player.mount.Active && player.mount.Type == MountID.Drill)
-            {
-                player.mount.Dismount(player);
-            }
-            else
-            {
-                player.mount.SetMount(MountID.Drill, player);
-                if (!Main.dedServ) SoundEngine.PlaySound(SoundID.Item25, player.Center);
-            }
+            player.mount.SetMount(MountID.Drill, player);
+            if (!Main.dedServ) SoundEngine.PlaySound(SoundID.Item25, player.Center);
         }
     }
 }

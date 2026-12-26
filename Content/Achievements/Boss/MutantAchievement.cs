@@ -4,27 +4,26 @@ using System.Collections.Generic;
 using Terraria.Achievements;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Achievements.Boss
+namespace FargowiltasSouls.Content.Achievements.Boss;
+
+public class MutantAchievement : ModAchievement
 {
-    public class MutantAchievement : ModAchievement
+    public override string TextureName => FargoTexture.Content.Achievements.BossAchievements.KEY;
+
+    public override int Index => 10;
+
+    public override void SetStaticDefaults()
     {
-        public override string TextureName => FargoTexture.Content.Achievements.BossAchievements.KEY;
+        Achievement.SetCategory(Terraria.Achievements.AchievementCategory.Slayer);
 
-        public override int Index => 10;
+        AddNPCKilledCondition("MutantKillCondition", ModContent.NPCType<MutantBoss>());
+    }
 
-        public override void SetStaticDefaults()
-        {
-            Achievement.SetCategory(Terraria.Achievements.AchievementCategory.Slayer);
+    public override Position GetDefaultPosition() => new After("CHAMPION_OF_TERRARIA");
+    public override Position GetAdvisorPosition() => new After("CHAMPION_OF_TERRARIA");
 
-            AddNPCKilledCondition("MutantKillCondition", ModContent.NPCType<MutantBoss>());
-        }
-
-        public override Position GetDefaultPosition() => new After("CHAMPION_OF_TERRARIA");
-        public override Position GetAdvisorPosition() => new After("CHAMPION_OF_TERRARIA");
-
-        public override IEnumerable<Position> GetModdedConstraints()
-        {
-            yield return new After(ModContent.GetInstance<AbominationnAchievement>());
-        }
+    public override IEnumerable<Position> GetModdedConstraints()
+    {
+        yield return new After(ModContent.GetInstance<AbominationnAchievement>());
     }
 }

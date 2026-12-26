@@ -5,32 +5,31 @@ using Terraria.Graphics.Effects;
 using Terraria.Graphics.Shaders;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Assets.Effects.ScreenFilters
+namespace FargowiltasSouls.Assets.Effects.ScreenFilters;
+
+public class FilterManager : ModSystem
 {
-    public class FilterManager : ModSystem
+    void Register(string name)
     {
-        void Register(string name)
-        {
-            Asset<Effect> shader = Mod.Assets.Request<Effect>("Assets/Effects/ScreenFilters/" + name);
+        Asset<Effect> shader = Mod.Assets.Request<Effect>("Assets/Effects/ScreenFilters/" + name);
 
-            Filters.Scene["FargowiltasSouls:" + name] = new Filter(
-                new ScreenShaderData(shader, "AutoloadPass"),
-                EffectPriority.Medium
-            );
-        }
-        public override void Load()
-        {
-            if (Main.dedServ)
-                return;
+        Filters.Scene["FargowiltasSouls:" + name] = new Filter(
+            new ScreenShaderData(shader, "AutoloadPass"),
+            EffectPriority.Medium
+        );
+    }
+    public override void Load()
+    {
+        if (Main.dedServ)
+            return;
 
-            Register("Darkness");
-            Register("Scream");
-            Register("FinalSpark");
-            Register("Invert");
-            Register("LifelightColor");
-            Register("Shockwave");
-            Register("ShockwaveDistort");
-            Register("BlackHoleDistortion");
-        }
+        Register("Darkness");
+        Register("Scream");
+        Register("FinalSpark");
+        Register("Invert");
+        Register("LifelightColor");
+        Register("Shockwave");
+        Register("ShockwaveDistort");
+        Register("BlackHoleDistortion");
     }
 }

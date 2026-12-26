@@ -9,63 +9,62 @@ using Terraria.GameContent.Achievements;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Achievements.Gameplay
+namespace FargowiltasSouls.Content.Achievements.Gameplay;
+
+public class FarceAchievement : ModAchievement
 {
-    public class FarceAchievement : ModAchievement
+    public override string TextureName => FargoTexture.Content.Achievements.GameplayAchievements.KEY;
+
+    public override int Index => 3;
+
+    public CustomFlagCondition Condition { get; private set; } = new(string.Empty);
+
+    public override void SetStaticDefaults()
     {
-        public override string TextureName => FargoTexture.Content.Achievements.GameplayAchievements.KEY;
+        Achievement.SetCategory(AchievementCategory.Challenger);
 
-        public override int Index => 3;
-
-        public CustomFlagCondition Condition { get; private set; } = new(string.Empty);
-
-        public override void SetStaticDefaults()
-        {
-            Achievement.SetCategory(AchievementCategory.Challenger);
-
-            Condition = AddCondition("FarceAchievementCondition");
-        }
-
-        public override Position GetDefaultPosition() => new Before("CHAMPION_OF_TERRARIA");
+        Condition = AddCondition("FarceAchievementCondition");
     }
 
-    public class FarceGlobalItem : GlobalItem
+    public override Position GetDefaultPosition() => new Before("CHAMPION_OF_TERRARIA");
+}
+
+public class FarceGlobalItem : GlobalItem
+{
+    public static int[] EquippedEnchantArray = ItemID.Sets.Factory.CreateIntSet();
+    public override void UpdateAccessory(Item item, Player player, bool hideVisual)
     {
-        public static int[] EquippedEnchantArray = ItemID.Sets.Factory.CreateIntSet();
-        public override void UpdateAccessory(Item item, Player player, bool hideVisual)
+        if (player.whoAmI != Main.myPlayer)
+            return;
+        var farce = ModContent.GetInstance<FarceAchievement>();
+        if (!farce.Condition.IsCompleted) // break if achievement is already obtained
         {
-            if (player.whoAmI != Main.myPlayer)
-                return;
-            var farce = ModContent.GetInstance<FarceAchievement>();
-            if (!farce.Condition.IsCompleted) // break if achievement is already obtained
+            if (item.ModItem is BaseEnchant)
             {
-                if (item.ModItem is BaseEnchant)
-                {
-                    int forceID = BaseEnchant.Force[item.type];
-                    if (forceID == -1)
-                        return;
-                    int[] enchants = BaseForce.Enchants[forceID];
-                    int forceLength = enchants.Length;
-                    if (enchants.Contains(item.type))
-                        EquippedEnchantArray[forceID]++;
+                int forceID = BaseEnchant.Force[item.type];
+                if (forceID == -1)
+                    return;
+                int[] enchants = BaseForce.Enchants[forceID];
+                int forceLength = enchants.Length;
+                if (enchants.Contains(item.type))
+                    EquippedEnchantArray[forceID]++;
 
-                    //now, why, on God's beautiful green earth, would you do that..
-                    if (EquippedEnchantArray[forceID] >= forceLength)
-                        farce.Condition.Complete();
+                //now, why, on God's beautiful green earth, would you do that..
+                if (EquippedEnchantArray[forceID] >= forceLength)
+                    farce.Condition.Complete();
 
-                }
             }
         }
     }
+}
 
-    public class FarceModPlayer : ModPlayer
+public class FarceModPlayer : ModPlayer
+{
+    public override void ResetEffects()
     {
-        public override void ResetEffects()
-        {
-            if (Player.whoAmI != Main.myPlayer || FarceGlobalItem.EquippedEnchantArray == null)
-                return;
+        if (Player.whoAmI != Main.myPlayer || FarceGlobalItem.EquippedEnchantArray == null)
+            return;
 
-            Array.Clear(FarceGlobalItem.EquippedEnchantArray, 0, FarceGlobalItem.EquippedEnchantArray.Length);
-        }
+        Array.Clear(FarceGlobalItem.EquippedEnchantArray, 0, FarceGlobalItem.EquippedEnchantArray.Length);
     }
 }

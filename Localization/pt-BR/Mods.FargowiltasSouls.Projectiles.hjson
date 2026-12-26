@@ -203,7 +203,8 @@ WillTyphoon.DisplayName: Tufão da Vontade
 TopHatSquirrelLaser.DisplayName: Julgamento do Esquilo
 TopHatSquirrelProj.DisplayName: Esquilo com Cartola
 ChainDeathrayWOFS.DisplayName: Raio da Morte Divino
-CursedDeathrayWOFS.DisplayName: Raio da Morte Amaldiçoado
+// CursedFlamewallTelegraph.DisplayName: Cursed Flamewall
+// CursedFlamewall.DisplayName: Cursed Flamewall
 DeerclopsDeathray.DisplayName: Feixe de Gelo
 DeviBigDeathray.DisplayName: Raio do Amor
 DeviDeathray.DisplayName: Raio do Amor
@@ -212,8 +213,8 @@ DeviLightBeam.DisplayName: Raio de Luz
 GolemBeam.DisplayName: Raio da Morte Ardente
 // StardustDeathrayML.DisplayName: Phantasmal Deathray II
 // StardustDeathrayMLSmall.DisplayName: Phantasmal Deathray II
-PhantasmalDeathrayWOF.DisplayName: Raio da Morte Divino
-PhantasmalDeathrayWOFS.DisplayName: Raio da Morte Divino
+// BloodDeathray.DisplayName: Bloodbeam
+// BloodDeathrayTelegraph.DisplayName: Bloodbeam
 DeviAxe.DisplayName: Amor Cintilante
 DeviBigMimic.DisplayName: Mímico de Bioma
 DeviButterfly.DisplayName: Mariposa

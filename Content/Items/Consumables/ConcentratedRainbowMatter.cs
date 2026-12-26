@@ -6,48 +6,47 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Consumables
+namespace FargowiltasSouls.Content.Items.Consumables;
+
+public class ConcentratedRainbowMatter : SoulsItem
 {
-    public class ConcentratedRainbowMatter : SoulsItem
+    public override string Texture => FargoTexture.Content.Items.Consumables.ConcentratedRainbowMatter.KEY;
+    public override bool Eternity => true;
+
+    public override void SetDefaults()
     {
-        public override string Texture => FargoTexture.Content.Items.Consumables.ConcentratedRainbowMatter.KEY;
-        public override bool Eternity => true;
+        Item.width = 22;
+        Item.height = 26;
+        Item.rare = ModContent.RarityType<EternityRarity>();
+        Item.maxStack = Item.CommonMaxStack;
+        Item.useStyle = ItemUseStyleID.EatFood;
+        Item.useAnimation = 17;
+        Item.useTime = 17;
+        Item.consumable = true;
+        Item.UseSound = SoundID.Item2;
 
-        public override void SetDefaults()
-        {
-            Item.width = 22;
-            Item.height = 26;
-            Item.rare = ModContent.RarityType<EternityRarity>();
-            Item.maxStack = Item.CommonMaxStack;
-            Item.useStyle = ItemUseStyleID.EatFood;
-            Item.useAnimation = 17;
-            Item.useTime = 17;
-            Item.consumable = true;
-            Item.UseSound = SoundID.Item2;
-
-            Item.value = Item.sellPrice(0, 4);
-        }
-        public override bool CanUseItem(Player player)
-        {
-            if (player.FargoSouls().ConcentratedRainbowMatter)
-            {
-                return false;
-            }
-            else return base.CanUseItem(player);
-        }
-        public override bool? UseItem(Player player)
-        {
-            if (player.itemAnimation > 0 && player.itemTime == 0)
-            {
-                player.FargoSouls().ConcentratedRainbowMatter = true;
-            }
-            return true;
-        }
+        Item.value = Item.sellPrice(0, 4);
     }
-    public class RainbowHealEffect : AccessoryEffect
+    public override bool CanUseItem(Player player)
     {
-        public override Header ToggleHeader => Header.GetHeader<DeviEnergyHeader>();
-        public override int ToggleItemType => ModContent.ItemType<ConcentratedRainbowMatter>();
-
+        if (player.FargoSouls().ConcentratedRainbowMatter)
+        {
+            return false;
+        }
+        else return base.CanUseItem(player);
     }
+    public override bool? UseItem(Player player)
+    {
+        if (player.itemAnimation > 0 && player.itemTime == 0)
+        {
+            player.FargoSouls().ConcentratedRainbowMatter = true;
+        }
+        return true;
+    }
+}
+public class RainbowHealEffect : AccessoryEffect
+{
+    public override Header ToggleHeader => Header.GetHeader<DeviEnergyHeader>();
+    public override int ToggleItemType => ModContent.ItemType<ConcentratedRainbowMatter>();
+
 }

@@ -11,56 +11,55 @@ using Terraria.UI;
 
 
 
-namespace FargowiltasSouls.Core.Systems
+namespace FargowiltasSouls.Core.Systems;
+
+public class WorldBorderSystem : ModSystem
 {
-    public class WorldBorderSystem : ModSystem
+    private static Asset<Texture2D> mutantBorder;
+
+    public override void OnModLoad()
     {
-        private static Asset<Texture2D> mutantBorder;
-
-        public override void OnModLoad()
+        Main.QueueMainThreadAction(() =>
         {
-            Main.QueueMainThreadAction(() =>
-            {
-                On_UIWorldListItem.ctor += UseCustomBorder;
-            });
+            On_UIWorldListItem.ctor += UseCustomBorder;
+        });
 
-            mutantBorder = FargoTexture.UI.MutantWorldBorder.Asset;
-        }
+        mutantBorder = FargoTexture.UI.MutantWorldBorder.Asset;
+    }
 
-        private static void UseCustomBorder(On_UIWorldListItem.orig_ctor orig, UIWorldListItem self, WorldFileData data, int orderInList, bool canBePlayed)
+    private static void UseCustomBorder(On_UIWorldListItem.orig_ctor orig, UIWorldListItem self, WorldFileData data, int orderInList, bool canBePlayed)
+    {
+        orig(self, data, orderInList, canBePlayed);
+
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_worldIcon")]
+        extern static ref UIElement GetWorldIcon(UIWorldListItem item);
+        UIElement worldIcon = GetWorldIcon(self);
+
+        if (data.TryGetHeaderData<WorldBorderSystem>(out TagCompound tag))
         {
-            orig(self, data, orderInList, canBePlayed);
-
-            [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_worldIcon")]
-            extern static ref UIElement GetWorldIcon(UIWorldListItem item);
-            UIElement worldIcon = GetWorldIcon(self);
-
-            if (data.TryGetHeaderData<WorldBorderSystem>(out TagCompound tag))
+            if (tag.ContainsKey("DownedMutant"))
             {
-                if (tag.ContainsKey("DownedMutant"))
+                worldIcon.RemoveAllChildren();
+
+                Asset<Texture2D> MutantBorder = mutantBorder;
+                UIImage border = new UIImage(MutantBorder)
                 {
-                    worldIcon.RemoveAllChildren();
-
-                    Asset<Texture2D> MutantBorder = mutantBorder;
-                    UIImage border = new UIImage(MutantBorder)
-                    {
-                        HAlign = 0.5f,
-                        VAlign = 0.5f,
-                        Top = new StyleDimension(-10f, 0),
-                        Left = new StyleDimension(-3f, 0f),
-                        IgnoresMouseInteraction = true
-                    };
-                    worldIcon.Append(border);
-                }
-
+                    HAlign = 0.5f,
+                    VAlign = 0.5f,
+                    Top = new StyleDimension(-10f, 0),
+                    Left = new StyleDimension(-3f, 0f),
+                    IgnoresMouseInteraction = true
+                };
+                worldIcon.Append(border);
             }
 
         }
 
-        public override void SaveWorldHeader(TagCompound tag)
-        {
-            if (WorldSavingSystem.DownedMutant)
-                tag["DownedMutant"] = true;
-        }
+    }
+
+    public override void SaveWorldHeader(TagCompound tag)
+    {
+        if (WorldSavingSystem.DownedMutant)
+            tag["DownedMutant"] = true;
     }
 }

@@ -6,46 +6,45 @@ using Terraria.GameContent;
 using Terraria.GameContent.UI.BigProgressBar;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.BossBars
+namespace FargowiltasSouls.Content.BossBars;
+
+public class CompositeBossBar : ModBossBar
 {
-    public class CompositeBossBar : ModBossBar
+    private int bossHeadIndex = -1;
+
+    public override Asset<Texture2D> GetIconTexture(ref Rectangle? iconFrame)
     {
-        private int bossHeadIndex = -1;
+        if (bossHeadIndex != -1)
+            return TextureAssets.NpcHeadBoss[bossHeadIndex];
 
-        public override Asset<Texture2D> GetIconTexture(ref Rectangle? iconFrame)
+        return base.GetIconTexture(ref iconFrame);
+    }
+    public override bool? ModifyInfo(ref BigProgressBarInfo info, ref float life, ref float lifeMax, ref float shield, ref float shieldMax)
+    {
+        NPC npc = FargoSoulsUtil.NPCExists(info.npcIndexToAimAt);
+
+        if (npc == null || !npc.active)
+            return false;
+
+        bossHeadIndex = npc.GetBossHeadTextureIndex();
+
+        bool retval = true;
+        if (npc.ModNPC is TrojanSquirrel trojanSquirrel)
         {
-            if (bossHeadIndex != -1)
-                return TextureAssets.NpcHeadBoss[bossHeadIndex];
-
-            return base.GetIconTexture(ref iconFrame);
+            float lifeSegments = 0;
+            if (trojanSquirrel.head != null)
+                lifeSegments += trojanSquirrel.head.life;
+            if (trojanSquirrel.arms != null)
+                lifeSegments += trojanSquirrel.arms.life;
+            life = npc.life + lifeSegments;
+            lifeMax = npc.lifeMax + trojanSquirrel.lifeMaxHead + trojanSquirrel.lifeMaxArms;
         }
-        public override bool? ModifyInfo(ref BigProgressBarInfo info, ref float life, ref float lifeMax, ref float shield, ref float shieldMax)
+        else
         {
-            NPC npc = FargoSoulsUtil.NPCExists(info.npcIndexToAimAt);
-
-            if (npc == null || !npc.active)
-                return false;
-
-            bossHeadIndex = npc.GetBossHeadTextureIndex();
-
-            bool retval = true;
-            if (npc.ModNPC is TrojanSquirrel trojanSquirrel)
-            {
-                float lifeSegments = 0;
-                if (trojanSquirrel.head != null)
-                    lifeSegments += trojanSquirrel.head.life;
-                if (trojanSquirrel.arms != null)
-                    lifeSegments += trojanSquirrel.arms.life;
-                life = npc.life + lifeSegments;
-                lifeMax = npc.lifeMax + trojanSquirrel.lifeMaxHead + trojanSquirrel.lifeMaxArms;
-            }
-            else
-            {
-                retval = false;
-            }
-
-
-            return retval;
+            retval = false;
         }
+
+
+        return retval;
     }
 }

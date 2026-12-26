@@ -2,10 +2,9 @@
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Common.Collections
+namespace FargowiltasSouls.Common.Collections;
+
+internal class SoulsBuffSets
 {
-    internal class SoulsBuffSets
-    {
-        public static bool[] Debuffs = BuffID.Sets.Factory.CreateBoolSet(false, [.. FargowiltasSouls.DebuffIDs]);
-    }
+    public static bool[] Debuffs = BuffID.Sets.Factory.CreateBoolSet(false, [.. FargowiltasSouls.DebuffIDs]);
 }

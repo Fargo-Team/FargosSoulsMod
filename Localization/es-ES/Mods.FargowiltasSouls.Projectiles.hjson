@@ -203,7 +203,8 @@
 // TopHatSquirrelLaser.DisplayName: Squirrel's Judgement
 // TopHatSquirrelProj.DisplayName: Top Hat Squirrel
 // ChainDeathrayWOFS.DisplayName: Divine Deathray
-// CursedDeathrayWOFS.DisplayName: Cursed Deathray
+// CursedFlamewallTelegraph.DisplayName: Cursed Flamewall
+// CursedFlamewall.DisplayName: Cursed Flamewall
 // DeerclopsDeathray.DisplayName: Ice Beam
 // DeviBigDeathray.DisplayName: Love Ray
 // DeviDeathray.DisplayName: Love Ray
@@ -212,8 +213,8 @@
 // GolemBeam.DisplayName: Metal Crusher
 // StardustDeathrayML.DisplayName: Phantasmal Deathray II
 // StardustDeathrayMLSmall.DisplayName: Phantasmal Deathray II
-// PhantasmalDeathrayWOF.DisplayName: Divine Deathray
-// PhantasmalDeathrayWOFS.DisplayName: Divine Deathray
+// BloodDeathray.DisplayName: Bloodbeam
+// BloodDeathrayTelegraph.DisplayName: Bloodbeam
 // DeviAxe.DisplayName: Sparkling Love
 // DeviBigMimic.DisplayName: Biome Mimic
 // DeviButterfly.DisplayName: Moth

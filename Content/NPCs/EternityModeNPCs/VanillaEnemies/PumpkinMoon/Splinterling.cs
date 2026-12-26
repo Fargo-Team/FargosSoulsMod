@@ -4,17 +4,17 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 
-namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PumpkinMoon
+namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PumpkinMoon;
+
+public class Splinterling : EModeNPCBehaviour
 {
-    public class Splinterling : EModeNPCBehaviour
+    public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.Splinterling);
+
+    public int Counter;
+
+    public override void AI(NPC npc)
     {
-        public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.Splinterling);
-
-        public int Counter;
-
-        public override void AI(NPC npc)
-        {
-            base.AI(npc);
+        base.AI(npc);
 
             if (++Counter >= 300)
             {
@@ -30,17 +30,16 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.PumpkinM
             }
         }
 
-        public override bool CheckDead(NPC npc)
+    public override bool CheckDead(NPC npc)
+    {
+        if (!NPC.downedPlantBoss)
         {
-            if (!NPC.downedPlantBoss)
-            {
-                npc.active = false;
-                if (npc.DeathSound != null)
-                    SoundEngine.PlaySound(npc.DeathSound.Value, npc.Center);
-                return false;
-            }
-
-            return base.CheckDead(npc);
+            npc.active = false;
+            if (npc.DeathSound != null)
+                SoundEngine.PlaySound(npc.DeathSound.Value, npc.Center);
+            return false;
         }
+
+        return base.CheckDead(npc);
     }
 }

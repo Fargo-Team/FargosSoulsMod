@@ -12,146 +12,145 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Bosses.MutantBoss
+namespace FargowiltasSouls.Content.Bosses.MutantBoss;
+
+public class MutantEye : ModProjectile
 {
-    public class MutantEye : ModProjectile
+    public override string Texture => FargoTexture.Content.Bosses.MutantBoss.MutantEye.KEY;
+
+    public virtual int TrailAdditive => 0;
+
+    protected bool DieOutsideArena;
+
+    public override void SetStaticDefaults()
     {
-        public override string Texture => FargoTexture.Content.Bosses.MutantBoss.MutantEye.KEY;
+        Main.projFrames[Type] = 5;
+        ProjectileID.Sets.TrailCacheLength[Projectile.type] = 10;
+        ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+    }
 
-        public virtual int TrailAdditive => 0;
+    public override void SetDefaults()
+    {
+        Projectile.width = 12;
+        Projectile.height = 12;
+        Projectile.aiStyle = -1;
+        Projectile.hostile = true;
+        Projectile.penetrate = 1;
+        Projectile.timeLeft = 300;
+        Projectile.ignoreWater = true;
+        Projectile.tileCollide = false;
+        Projectile.hide = true;
+        Projectile.alpha = 0;
+        CooldownSlot = ImmunityCooldownID.Bosses;
 
-        protected bool DieOutsideArena;
+        //dont let others inherit this behaviour
+        DieOutsideArena = Projectile.type == ModContent.ProjectileType<MutantEye>();
+    }
 
-        public override void SetStaticDefaults()
+    public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
+    {
+        behindProjectiles.Add(index);
+    }
+
+    private int ritualID = -1;
+
+    public override void AI()
+    {
+        Projectile.rotation = Projectile.velocity.ToRotation() + (float)Math.PI / 2;
+
+        if (Projectile.localAI[0] < ProjectileID.Sets.TrailCacheLength[Projectile.type])
         {
-            Main.projFrames[Type] = 5;
-            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 10;
-            ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+            Projectile.localAI[0] += 0.1f;
         }
+        else
+            Projectile.localAI[0] = ProjectileID.Sets.TrailCacheLength[Projectile.type];
 
-        public override void SetDefaults()
+        Projectile.localAI[1] += 0.25f;
+
+        if (DieOutsideArena)
         {
-            Projectile.width = 12;
-            Projectile.height = 12;
-            Projectile.aiStyle = -1;
-            Projectile.hostile = true;
-            Projectile.penetrate = 1;
-            Projectile.timeLeft = 300;
-            Projectile.ignoreWater = true;
-            Projectile.tileCollide = false;
-            Projectile.hide = true;
-            Projectile.alpha = 0;
-            CooldownSlot = ImmunityCooldownID.Bosses;
-
-            //dont let others inherit this behaviour
-            DieOutsideArena = Projectile.type == ModContent.ProjectileType<MutantEye>();
-        }
-
-        public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
-        {
-            behindProjectiles.Add(index);
-        }
-
-        private int ritualID = -1;
-
-        public override void AI()
-        {
-            Projectile.rotation = Projectile.velocity.ToRotation() + (float)Math.PI / 2;
-
-            if (Projectile.localAI[0] < ProjectileID.Sets.TrailCacheLength[Projectile.type])
+            if (ritualID == -1) //identify the ritual CLIENT SIDE
             {
-                Projectile.localAI[0] += 0.1f;
-            }
-            else
-                Projectile.localAI[0] = ProjectileID.Sets.TrailCacheLength[Projectile.type];
+                ritualID = -2; //if cant find it, give up and dont try every tick
 
-            Projectile.localAI[1] += 0.25f;
-
-            if (DieOutsideArena)
-            {
-                if (ritualID == -1) //identify the ritual CLIENT SIDE
+                for (int i = 0; i < Main.maxProjectiles; i++)
                 {
-                    ritualID = -2; //if cant find it, give up and dont try every tick
-
-                    for (int i = 0; i < Main.maxProjectiles; i++)
+                    if (Main.projectile[i].active && Main.projectile[i].type == ModContent.ProjectileType<MutantRitual>())
                     {
-                        if (Main.projectile[i].active && Main.projectile[i].type == ModContent.ProjectileType<MutantRitual>())
-                        {
-                            ritualID = i;
-                            break;
-                        }
+                        ritualID = i;
+                        break;
                     }
                 }
-
-                Projectile ritual = FargoSoulsUtil.ProjectileExists(ritualID, ModContent.ProjectileType<MutantRitual>());
-                if (ritual != null && Projectile.Distance(ritual.Center) > 1200f) //despawn faster
-                    Projectile.timeLeft = 0;
             }
 
-            if (++Projectile.frameCounter >= 6)
-            {
-                Projectile.frameCounter = 0;
-                if (++Projectile.frame >= Main.projFrames[Type])
-                    Projectile.frame = 0;
-            }
-            MetaballVisuals();
+            Projectile ritual = FargoSoulsUtil.ProjectileExists(ritualID, ModContent.ProjectileType<MutantRitual>());
+            if (ritual != null && Projectile.Distance(ritual.Center) > 1200f) //despawn faster
+                Projectile.timeLeft = 0;
         }
 
-        public virtual void MetaballVisuals()
+        if (++Projectile.frameCounter >= 6)
         {
-            bool homing = Projectile.velocity.SafeNormalize(Vector2.Zero) != Projectile.oldVelocity.SafeNormalize(Vector2.Zero);
-            MutantEyeMetaballParticle.SpawnParticle(Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width * 0.8f, homing ? Vector2.Zero : Projectile.velocity, 0.08125f * (homing ? 0.5f : 1f), 0.2675f * (homing ? 0.5f : 1f));
+            Projectile.frameCounter = 0;
+            if (++Projectile.frame >= Main.projFrames[Type])
+                Projectile.frame = 0;
         }
-        public override void OnHitPlayer(Player target, Player.HurtInfo info)
+        MetaballVisuals();
+    }
+
+    public virtual void MetaballVisuals()
+    {
+        bool homing = Projectile.velocity.SafeNormalize(Vector2.Zero) != Projectile.oldVelocity.SafeNormalize(Vector2.Zero);
+        MutantEyeMetaballParticle.SpawnParticle(Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.Zero) * Projectile.width * 0.8f, homing ? Vector2.Zero : Projectile.velocity, 0.08125f * (homing ? 0.5f : 1f), 0.2675f * (homing ? 0.5f : 1f));
+    }
+    public override void OnHitPlayer(Player target, Player.HurtInfo info)
+    {
+        target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
+        if (ModeHandler.EternityMode)
+            target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
+        Projectile.timeLeft = 0;
+    }
+
+    public override void OnKill(int timeleft)
+    {
+        SoundEngine.PlaySound(SoundID.Zombie103, Projectile.Center);
+        MutantDust.ExplosionDust(5, Projectile.position, Projectile.width, Projectile.height, 1.5f, 5, blue: true);
+        Projectile.position = Projectile.Center;
+        Projectile.width = Projectile.height = 144;
+        Projectile.position.X -= Projectile.width / 2;
+        Projectile.position.Y -= Projectile.height / 2;
+    }
+
+    public override Color? GetAlpha(Color lightColor)
+    {
+        return Color.White * Projectile.Opacity;
+    }
+    public override bool PreDraw(ref Color lightColor)
+    {
+        Texture2D texture = Projectile.GetTexture();
+        Vector2 drawPos = Projectile.GetDrawPosition() - (Projectile.rotation - MathHelper.PiOver2).ToRotationVector2() * (texture.Width / 2);
+        Rectangle frame = Projectile.GetDefaultFrame();
+        SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+
+
+        Main.spriteBatch.End();
+        Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
+        for (int j = 0; j < 12; j++)
         {
-            target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
-            if (ModeHandler.EternityMode)
-                target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
-            Projectile.timeLeft = 0;
-        }
+            Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 6f * Projectile.scale;
+            Color glowColor = Color.LightSkyBlue;
 
-        public override void OnKill(int timeleft)
-        {
-            SoundEngine.PlaySound(SoundID.Zombie103, Projectile.Center);
-            MutantDust.ExplosionDust(5, Projectile.position, Projectile.width, Projectile.height, 1.5f, 5, blue: true);
-            Projectile.position = Projectile.Center;
-            Projectile.width = Projectile.height = 144;
-            Projectile.position.X -= Projectile.width / 2;
-            Projectile.position.Y -= Projectile.height / 2;
-        }
-
-        public override Color? GetAlpha(Color lightColor)
-        {
-            return Color.White * Projectile.Opacity;
-        }
-        public override bool PreDraw(ref Color lightColor)
-        {
-            Texture2D texture = Projectile.GetTexture();
-            Vector2 drawPos = Projectile.GetDrawPosition() - (Projectile.rotation - MathHelper.PiOver2).ToRotationVector2() * (texture.Width / 2);
-            Rectangle frame = Projectile.GetDefaultFrame();
-            SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-
-
-            Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-            for (int j = 0; j < 12; j++)
-            {
-                Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 6f * Projectile.scale;
-                Color glowColor = Color.LightSkyBlue;
-
-                Main.EntitySpriteDraw(texture, drawPos + afterimageOffset, frame, Projectile.GetAlpha(glowColor), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
-
-            }
-
-            Main.spriteBatch.ResetToDefault();
-            Main.EntitySpriteDraw(texture, drawPos, frame, Projectile.GetAlpha(Color.White), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
-
-            return false;
-        }
-
-        public override void PostDraw(Color lightColor)
-        {
+            Main.EntitySpriteDraw(texture, drawPos + afterimageOffset, frame, Projectile.GetAlpha(glowColor), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
 
         }
+
+        Main.spriteBatch.ResetToDefault();
+        Main.EntitySpriteDraw(texture, drawPos, frame, Projectile.GetAlpha(Color.White), Projectile.rotation, frame.Size() / 2, Projectile.scale, spriteEffects);
+
+        return false;
+    }
+
+    public override void PostDraw(Color lightColor)
+    {
+
     }
 }

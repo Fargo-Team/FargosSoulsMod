@@ -2,28 +2,27 @@
 using Terraria;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Buffs
-{
-    public class BetsyDashBuff : ModBuff
-    {
-        public override string Texture => FargoTexture.Content.Buffs.BetsyDashBuff.KEY;
-        public override void SetStaticDefaults()
-        {
-            Main.buffNoSave[Type] = true;
-            Main.buffNoTimeDisplay[Type] = true;
-            Terraria.ID.BuffID.Sets.NurseCannotRemoveDebuff[Type] = true;
-        }
+namespace FargowiltasSouls.Content.Buffs;
 
-        public override void Update(Player player, ref int buffIndex)
-        {
-            player.FargoSouls().SpecialDash = true;
-            player.controlJump = false;
-            player.controlDown = false;
-            player.controlUseItem = false;
-            player.controlUseTile = false;
-            player.controlHook = false;
-            player.controlMount = false;
-            player.SetCCed();
-        }
+public class BetsyDashBuff : ModBuff
+{
+    public override string Texture => FargoTexture.Content.Buffs.BetsyDashBuff.KEY;
+    public override void SetStaticDefaults()
+    {
+        Main.buffNoSave[Type] = true;
+        Main.buffNoTimeDisplay[Type] = true;
+        Terraria.ID.BuffID.Sets.NurseCannotRemoveDebuff[Type] = true;
+    }
+
+    public override void Update(Player player, ref int buffIndex)
+    {
+        player.FargoSouls().SpecialDash = true;
+        player.controlJump = false;
+        player.controlDown = false;
+        player.controlUseItem = false;
+        player.controlUseTile = false;
+        player.controlHook = false;
+        player.controlMount = false;
+        player.SetCCed();
     }
 }

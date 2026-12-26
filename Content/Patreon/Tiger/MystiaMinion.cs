@@ -2,44 +2,43 @@
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Patreon.Tiger
+namespace FargowiltasSouls.Content.Patreon.Tiger;
+
+public class MystiaMinion : TouhouMinionBase
 {
-    public class MystiaMinion : TouhouMinionBase
+    public override int frameCount => 6;
+    public override int attackSpeed => 60;
+
+    public override void SetStaticDefaults()
     {
-        public override int frameCount => 6;
-        public override int attackSpeed => 60;
+        base.SetStaticDefaults();
+        Main.projFrames[Projectile.type] = 6;
+    }
 
-        public override void SetStaticDefaults()
+    public override void SetDefaults()
+    {
+        base.SetDefaults();
+        Projectile.width = 40;
+        Projectile.height = 40;
+    }
+
+    public override void PostAI()
+    {
+        if (Main.rand.NextBool(6))
         {
-            base.SetStaticDefaults();
-            Main.projFrames[Projectile.type] = 6;
+            Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.BoneTorch, Alpha: 100, Scale: 0.7f);
+            d.velocity *= 0.2f;
+            d.noGravity = true;
+            d.fadeIn = 1;
         }
+    }
 
-        public override void SetDefaults()
-        {
-            base.SetDefaults();
-            Projectile.width = 40;
-            Projectile.height = 40;
-        }
+    //-mystia shoots a music note that pulses and spreads smaller notes from it before going away
+    public override void MinionAttack(Vector2 target)
+    {
+        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center,
+            Projectile.SafeDirectionTo(target) * 3, ModContent.ProjectileType<MystiaNote>(),
+            Projectile.damage, Projectile.knockBack, Projectile.owner);
 
-        public override void PostAI()
-        {
-            if (Main.rand.NextBool(6))
-            {
-                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.BoneTorch, Alpha: 100, Scale: 0.7f);
-                d.velocity *= 0.2f;
-                d.noGravity = true;
-                d.fadeIn = 1;
-            }
-        }
-
-        //-mystia shoots a music note that pulses and spreads smaller notes from it before going away
-        public override void MinionAttack(Vector2 target)
-        {
-            Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center,
-                Projectile.SafeDirectionTo(target) * 3, ModContent.ProjectileType<MystiaNote>(),
-                Projectile.damage, Projectile.knockBack, Projectile.owner);
-
-        }
     }
 }

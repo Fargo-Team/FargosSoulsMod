@@ -9,82 +9,81 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Champions
+namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Champions;
+
+public class FuseBomb : ModProjectile
 {
-    public class FuseBomb : ModProjectile
+    public override string Texture => FargoSoulsUtil.EmptyTexture;
+
+    public override void SetDefaults()
     {
-        public override string Texture => FargoSoulsUtil.EmptyTexture;
+        Projectile.width = 300;
+        Projectile.height = 300;
+        Projectile.aiStyle = -1;
+        Projectile.friendly = false;
+        Projectile.hostile = true;
+        Projectile.penetrate = -1;
+        Projectile.timeLeft = 2;
+        Projectile.tileCollide = false;
+        Projectile.ignoreWater = true;
+        Projectile.hide = true;
+        Projectile.extraUpdates = 1;
 
-        public override void SetDefaults()
+        Projectile.FargoSouls().DeletionImmuneRank = 2;
+    }
+
+    public override void OnHitPlayer(Player target, Player.HurtInfo info)
+    {
+        if (NPC.golemBoss != -1 && Main.npc[NPC.golemBoss].active && Main.npc[NPC.golemBoss].type == NPCID.Golem) //during golem fight
         {
-            Projectile.width = 300;
-            Projectile.height = 300;
-            Projectile.aiStyle = -1;
-            Projectile.friendly = false;
-            Projectile.hostile = true;
-            Projectile.penetrate = -1;
-            Projectile.timeLeft = 2;
-            Projectile.tileCollide = false;
-            Projectile.ignoreWater = true;
-            Projectile.hide = true;
-            Projectile.extraUpdates = 1;
+            target.AddBuff(BuffID.OnFire, 600);
+            target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 600);
 
-            Projectile.FargoSouls().DeletionImmuneRank = 2;
+            if (Framing.GetTileSafely(Main.npc[NPC.golemBoss].Center).WallType != WallID.LihzahrdBrickUnsafe) //outside temple
+                target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
         }
 
-        public override void OnHitPlayer(Player target, Player.HurtInfo info)
+        if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<EarthChampion>()))
         {
-            if (NPC.golemBoss != -1 && Main.npc[NPC.golemBoss].active && Main.npc[NPC.golemBoss].type == NPCID.Golem) //during golem fight
-            {
-                target.AddBuff(BuffID.OnFire, 600);
-                target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 600);
+            target.AddBuff(BuffID.OnFire, 300);
+            target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);
+        }
+    }
 
-                if (Framing.GetTileSafely(Main.npc[NPC.golemBoss].Center).WallType != WallID.LihzahrdBrickUnsafe) //outside temple
-                    target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
-            }
+    public override void OnKill(int timeLeft)
+    {
+        SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
+        SoundEngine.PlaySound(SoundID.Item89, Projectile.Center);
+        SoundEngine.PlaySound(SoundID.DD2_OgreGroundPound, Projectile.Center);
 
-            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<EarthChampion>()))
+
+        Projectile.position.X = Projectile.position.X + Projectile.width / 2f;
+        Projectile.position.Y = Projectile.position.Y + Projectile.height / 2f;
+        Projectile.position.X = Projectile.position.X - Projectile.width / 2f;
+        Projectile.position.Y = Projectile.position.Y - Projectile.height / 2f;
+
+        int max = 4;
+        for (int i = 0; i < max; i++)
+        {
+            float rot = i * MathHelper.Pi / max;
+            SparkParticleEmitter.SpawnSpark(new()
             {
-                target.AddBuff(BuffID.OnFire, 300);
-                target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);
-            }
+                SpawnPosition = Projectile.Center,
+                Velocity = rot.ToRotationVector2() * 0.01f,
+                DrawColor = Color.OrangeRed,
+                Scale = new(3f),
+                Lifetime = 30
+            });
         }
 
-        public override void OnKill(int timeLeft)
+        AlphaBloomParticle.Spawn(Projectile.Center, Vector2.Zero, Color.Yellow, Vector2.One * 15f, Vector2.Zero, 30);
+
+        for (int i = 0; i < 120; i++)
         {
-            SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
-            SoundEngine.PlaySound(SoundID.Item89, Projectile.Center);
-            SoundEngine.PlaySound(SoundID.DD2_OgreGroundPound, Projectile.Center);
-
-
-            Projectile.position.X = Projectile.position.X + Projectile.width / 2f;
-            Projectile.position.Y = Projectile.position.Y + Projectile.height / 2f;
-            Projectile.position.X = Projectile.position.X - Projectile.width / 2f;
-            Projectile.position.Y = Projectile.position.Y - Projectile.height / 2f;
-
-            int max = 4;
-            for (int i = 0; i < max; i++)
-            {
-                float rot = i * MathHelper.Pi / max;
-                SparkParticleEmitter.SpawnSpark(new()
-                {
-                    SpawnPosition = Projectile.Center,
-                    Velocity = rot.ToRotationVector2() * 0.01f,
-                    DrawColor = Color.OrangeRed,
-                    Scale = new(3f),
-                    Lifetime = 30
-                });
-            }
-
-            AlphaBloomParticle.Spawn(Projectile.Center, Vector2.Zero, Color.Yellow, Vector2.One * 15f, Vector2.Zero, 30);
-
-            for (int i = 0; i < 120; i++)
-            {
-                Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.SolarFlare, Scale: 2f);
-                d.noGravity = true;
-                d.velocity = Main.rand.NextVector2CircularEdge(18, 18) * Main.rand.NextFloat(0.6f, 1f);
-                d.customData = 0;
-            }
+            Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.SolarFlare, Scale: 2f);
+            d.noGravity = true;
+            d.velocity = Main.rand.NextVector2CircularEdge(18, 18) * Main.rand.NextFloat(0.6f, 1f);
+            d.customData = 0;
         }
     }
 }

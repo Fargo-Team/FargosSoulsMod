@@ -9,125 +9,124 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks
+namespace FargowiltasSouls.Content.Items.Placables.Furniture.LivingWoodPlanks;
+
+public class PlanksToilet : SoulsItem
 {
-    public class PlanksToilet : SoulsItem
+    public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksToilet.KEY;
+    public override void SetDefaults()
     {
-        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksToilet.KEY;
-        public override void SetDefaults()
+        Item.DefaultToPlaceableTile(ModContent.TileType<PlanksToiletTile>(), Item.placeStyle);
+    }
+    public override void AddRecipes()
+    {
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<Materials.Planks>(), 6)
+            .AddTile(TileID.Sawmill)
+            .Register();
+    }
+}
+
+public class PlanksToiletTile : ModTile
+{
+    public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksToiletTile.KEY;
+    public override void SetStaticDefaults()
+    {
+        Main.tileFrameImportant[Type] = true;
+        Main.tileNoAttach[Type] = true;
+        Main.tileLavaDeath[Type] = true;
+
+        TileID.Sets.HasOutlines[Type] = true;
+        TileID.Sets.CanBeSatOnForNPCs[Type] = true;
+        TileID.Sets.CanBeSatOnForPlayers[Type] = true;
+        TileID.Sets.DisableSmartCursor[Type] = true;
+
+        DustType = DustID.WoodFurniture;
+        AdjTiles = [TileID.Toilets];
+
+
+        AddToArray(ref TileID.Sets.RoomNeeds.CountsAsChair);
+        AddMapEntry(new Color(174, 129, 92), Language.GetText("MapObject.Toilet"));
+
+        TileObjectData.newTile.CopyFrom(TileObjectData.Style1x1);
+        TileObjectData.newTile.CoordinateHeights = [18];
+        TileObjectData.newTile.Direction = TileObjectDirection.PlaceLeft;
+        TileObjectData.newTile.CoordinatePaddingFix = new Point16(0, 2);
+        TileObjectData.newTile.StyleWrapLimit = 2;
+        TileObjectData.newTile.StyleMultiplier = 2;
+        TileObjectData.newTile.StyleHorizontal = true;
+
+        TileObjectData.newAlternate.CopyFrom(TileObjectData.newTile);
+        TileObjectData.newAlternate.Direction = TileObjectDirection.PlaceRight;
+        TileObjectData.addAlternate(1);
+        TileObjectData.addTile(Type);
+    }
+
+    public override void NumDust(int i, int j, bool fail, ref int num)
+    {
+        num = fail ? 1 : 3;
+    }
+
+    public override bool HasSmartInteract(int i, int j, SmartInteractScanSettings settings)
+    {
+        return settings.player.IsWithinSnappngRangeToTile(i, j, PlayerSittingHelper.ChairSittingMaxDistance);
+    }
+
+    public override void ModifySittingTargetInfo(int i, int j, ref TileRestingInfo info)
+    {
+        Tile tile = Framing.GetTileSafely(i, j);
+
+        info.TargetDirection = -1;
+
+        if (tile.TileFrameX != 0)
         {
-            Item.DefaultToPlaceableTile(ModContent.TileType<PlanksToiletTile>(), Item.placeStyle);
+            info.TargetDirection = 1;
         }
-        public override void AddRecipes()
+        info.AnchorTilePosition.X = i;
+        info.AnchorTilePosition.Y = j;
+        info.ExtraInfo.IsAToilet = true;
+    }
+
+    public override bool RightClick(int i, int j)
+    {
+        Player player = Main.LocalPlayer;
+
+        if (player.IsWithinSnappngRangeToTile(i, j, PlayerSittingHelper.ChairSittingMaxDistance))
+        { // Avoid being able to trigger it from long range
+            player.GamepadEnableGrappleCooldown();
+            player.sitting.SitDown(player, i, j);
+        }
+
+        return true;
+    }
+
+    public override void MouseOver(int i, int j)
+    {
+        Player player = Main.LocalPlayer;
+
+        if (!player.IsWithinSnappngRangeToTile(i, j, PlayerSittingHelper.ChairSittingMaxDistance))
         {
-            CreateRecipe()
-                .AddIngredient(ModContent.ItemType<Materials.Planks>(), 6)
-                .AddTile(TileID.Sawmill)
-                .Register();
+            return;
+        }
+
+        player.noThrow = 2;
+        player.cursorItemIconEnabled = true;
+        player.cursorItemIconID = ModContent.ItemType<PlanksToilet>();
+
+        if (Main.tile[i, j].TileFrameX / 18 < 1)
+        {
+            player.cursorItemIconReversed = true;
         }
     }
 
-    public class PlanksToiletTile : ModTile
+    public override void HitWire(int i, int j)
     {
-        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.LivingWoodPlanks.PlanksToiletTile.KEY;
-        public override void SetStaticDefaults()
+        Wiring.SkipWire(i, j);
+        Wiring.SkipWire(i, j + 1);
+
+        if (Wiring.CheckMech(i, j, 60))
         {
-            Main.tileFrameImportant[Type] = true;
-            Main.tileNoAttach[Type] = true;
-            Main.tileLavaDeath[Type] = true;
-
-            TileID.Sets.HasOutlines[Type] = true;
-            TileID.Sets.CanBeSatOnForNPCs[Type] = true;
-            TileID.Sets.CanBeSatOnForPlayers[Type] = true;
-            TileID.Sets.DisableSmartCursor[Type] = true;
-
-            DustType = DustID.WoodFurniture;
-            AdjTiles = [TileID.Toilets];
-
-
-            AddToArray(ref TileID.Sets.RoomNeeds.CountsAsChair);
-            AddMapEntry(new Color(174, 129, 92), Language.GetText("MapObject.Toilet"));
-
-            TileObjectData.newTile.CopyFrom(TileObjectData.Style1x1);
-            TileObjectData.newTile.CoordinateHeights = [18];
-            TileObjectData.newTile.Direction = TileObjectDirection.PlaceLeft;
-            TileObjectData.newTile.CoordinatePaddingFix = new Point16(0, 2);
-            TileObjectData.newTile.StyleWrapLimit = 2;
-            TileObjectData.newTile.StyleMultiplier = 2;
-            TileObjectData.newTile.StyleHorizontal = true;
-
-            TileObjectData.newAlternate.CopyFrom(TileObjectData.newTile);
-            TileObjectData.newAlternate.Direction = TileObjectDirection.PlaceRight;
-            TileObjectData.addAlternate(1);
-            TileObjectData.addTile(Type);
-        }
-
-        public override void NumDust(int i, int j, bool fail, ref int num)
-        {
-            num = fail ? 1 : 3;
-        }
-
-        public override bool HasSmartInteract(int i, int j, SmartInteractScanSettings settings)
-        {
-            return settings.player.IsWithinSnappngRangeToTile(i, j, PlayerSittingHelper.ChairSittingMaxDistance);
-        }
-
-        public override void ModifySittingTargetInfo(int i, int j, ref TileRestingInfo info)
-        {
-            Tile tile = Framing.GetTileSafely(i, j);
-
-            info.TargetDirection = -1;
-
-            if (tile.TileFrameX != 0)
-            {
-                info.TargetDirection = 1;
-            }
-            info.AnchorTilePosition.X = i;
-            info.AnchorTilePosition.Y = j;
-            info.ExtraInfo.IsAToilet = true;
-        }
-
-        public override bool RightClick(int i, int j)
-        {
-            Player player = Main.LocalPlayer;
-
-            if (player.IsWithinSnappngRangeToTile(i, j, PlayerSittingHelper.ChairSittingMaxDistance))
-            { // Avoid being able to trigger it from long range
-                player.GamepadEnableGrappleCooldown();
-                player.sitting.SitDown(player, i, j);
-            }
-
-            return true;
-        }
-
-        public override void MouseOver(int i, int j)
-        {
-            Player player = Main.LocalPlayer;
-
-            if (!player.IsWithinSnappngRangeToTile(i, j, PlayerSittingHelper.ChairSittingMaxDistance))
-            {
-                return;
-            }
-
-            player.noThrow = 2;
-            player.cursorItemIconEnabled = true;
-            player.cursorItemIconID = ModContent.ItemType<PlanksToilet>();
-
-            if (Main.tile[i, j].TileFrameX / 18 < 1)
-            {
-                player.cursorItemIconReversed = true;
-            }
-        }
-
-        public override void HitWire(int i, int j)
-        {
-            Wiring.SkipWire(i, j);
-            Wiring.SkipWire(i, j + 1);
-
-            if (Wiring.CheckMech(i, j, 60))
-            {
-                Projectile.NewProjectile(Wiring.GetProjectileSource(i, j), i * 16 + 8, j * 16 + 12, 0f, 0f, ProjectileID.ToiletEffect, 0, 0f, Main.myPlayer);
-            }
+            Projectile.NewProjectile(Wiring.GetProjectileSource(i, j), i * 16 + 8, j * 16 + 12, 0f, 0f, ProjectileID.ToiletEffect, 0, 0f, Main.myPlayer);
         }
     }
 }

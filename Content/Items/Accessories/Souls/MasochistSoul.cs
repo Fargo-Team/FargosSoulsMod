@@ -14,259 +14,258 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Accessories.Souls
+namespace FargowiltasSouls.Content.Items.Accessories.Souls;
+
+[AutoloadEquip(EquipType.Shield)]
+public class MasochistSoul : BaseSoul
 {
-    [AutoloadEquip(EquipType.Shield)]
-    public class MasochistSoul : BaseSoul
+    public override float DrawScaleMultiplier => 1.35f;
+    public override bool Eternity => true;
+    public override List<AccessoryEffect> ActiveSkillTooltips =>
+        [AccessoryEffectLoader.GetEffect<BetsyDashEffect>(),
+         AccessoryEffectLoader.GetEffect<ParryEffect>(),
+         AccessoryEffectLoader.GetEffect<DiveEffect>(),
+         AccessoryEffectLoader.GetEffect<InstallLightningEffect>(),
+         AccessoryEffectLoader.GetEffect<FreezingLungsKeyEffect>(),
+         AccessoryEffectLoader.GetEffect<IceShieldEffect>(),
+         AccessoryEffectLoader.GetEffect<TimsInspectEffect>(),
+         AccessoryEffectLoader.GetEffect<BulbKeyEffect>(),
+         AccessoryEffectLoader.GetEffect<AmmoCycleEffect>()];
+
+    public override void SetStaticDefaults()
     {
-        public override float DrawScaleMultiplier => 1.35f;
-        public override bool Eternity => true;
-        public override List<AccessoryEffect> ActiveSkillTooltips =>
-            [AccessoryEffectLoader.GetEffect<BetsyDashEffect>(),
-             AccessoryEffectLoader.GetEffect<ParryEffect>(),
-             AccessoryEffectLoader.GetEffect<DiveEffect>(),
-             AccessoryEffectLoader.GetEffect<InstallLightningEffect>(),
-             AccessoryEffectLoader.GetEffect<FreezingLungsKeyEffect>(),
-             AccessoryEffectLoader.GetEffect<IceShieldEffect>(),
-             AccessoryEffectLoader.GetEffect<TimsInspectEffect>(),
-             AccessoryEffectLoader.GetEffect<BulbKeyEffect>(),
-             AccessoryEffectLoader.GetEffect<AmmoCycleEffect>()];
+        base.SetStaticDefaults();
+        Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 50));
+        ItemID.Sets.AnimatesAsSoul[Item.type] = true;
+        SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
 
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 50));
-            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
-            SoulsItemSets.HasPassiveInventoryEffects[Type] = true;
+        FargoItemSets.DuplicatableItems[Type] = DupeType.MaterialsDupable;
+    }
 
-            FargoItemSets.DuplicatableItems[Type] = DupeType.MaterialsDupable;
-        }
+    public override void SetDefaults()
+    {
+        base.SetDefaults();
 
-        public override void SetDefaults()
-        {
-            base.SetDefaults();
+        Item.value = 5000000;
+        Item.rare = ModContent.RarityType<AbominableRarity>();
+        Item.useAnimation = 20;
+        Item.useTime = 20;
+        Item.autoReuse = true;
+        Item.channel = true;
+        Item.useStyle = ItemUseStyleID.HoldUp;
+        Item.noUseGraphic = true;
+        Item.UseSound = SoundID.DD2_BetsyFlameBreath with { MaxInstances = 1, SoundLimitBehavior = Terraria.Audio.SoundLimitBehavior.IgnoreNew, Pitch = -1f, Volume = 2f };
+    }
+    public override bool CanUseItem(Player player) => SandsofTime.CanUse(player);
+    public override void UseItemFrame(Player player) => SandsofTime.Use(player);
+    public override bool? UseItem(Player player) => true;
 
-            Item.value = 5000000;
-            Item.rare = ModContent.RarityType<AbominableRarity>();
-            Item.useAnimation = 20;
-            Item.useTime = 20;
-            Item.autoReuse = true;
-            Item.channel = true;
-            Item.useStyle = ItemUseStyleID.HoldUp;
-            Item.noUseGraphic = true;
-            Item.UseSound = SoundID.DD2_BetsyFlameBreath with { MaxInstances = 1, SoundLimitBehavior = Terraria.Audio.SoundLimitBehavior.IgnoreNew, Pitch = -1f, Volume = 2f };
-        }
-        public override bool CanUseItem(Player player) => SandsofTime.CanUse(player);
-        public override void UseItemFrame(Player player) => SandsofTime.Use(player);
-        public override bool? UseItem(Player player) => true;
+    public static void PassiveEffect(Player player, Item item)
+    {
+        BionomicCluster.PassiveEffect(player, item);
+        LithosphericLantern.PassiveEffect(player, item);
 
-        public static void PassiveEffect(Player player, Item item)
-        {
-            BionomicCluster.PassiveEffect(player, item);
-            LithosphericLantern.PassiveEffect(player, item);
+        player.AddEffect<AmmoCycleEffect>(item);
+        player.AddEffect<ChalicePotionEffect>(item);
+    }
 
-            player.AddEffect<AmmoCycleEffect>(item);
-            player.AddEffect<ChalicePotionEffect>(item);
-        }
+    public override void UpdateInventory(Player player) => PassiveEffect(player, Item);
+    public override void UpdateVanity(Player player)
+    {
+        PassiveEffect(player, Item);
+        player.AddEffect<SpinDashVisual>(Item);
+    }
+    public override void UpdateAccessory(Player player, bool hideVisual)
+    {
+        FargoSoulsPlayer fargoPlayer = player.FargoSouls();
 
-        public override void UpdateInventory(Player player) => PassiveEffect(player, Item);
-        public override void UpdateVanity(Player player)
-        {
-            PassiveEffect(player, Item);
-            player.AddEffect<SpinDashVisual>(Item);
-        }
-        public override void UpdateAccessory(Player player, bool hideVisual)
-        {
-            FargoSoulsPlayer fargoPlayer = player.FargoSouls();
+        fargoPlayer.SoulofTheMaster = true;
+        player.AddEffect<MasoTrueEyeMinion>(Item);
 
-            fargoPlayer.SoulofTheMaster = true;
-            player.AddEffect<MasoTrueEyeMinion>(Item);
+        BionomicCluster.PassiveEffect(player, Item);
+        LithosphericLantern.PassiveEffect(player, Item);
 
-            BionomicCluster.PassiveEffect(player, Item);
-            LithosphericLantern.PassiveEffect(player, Item);
+        BionomicCluster.ActiveEffect(player, Item);
+        LithosphericLantern.ActiveEffect(player, Item, false);
 
-            BionomicCluster.ActiveEffect(player, Item);
-            LithosphericLantern.ActiveEffect(player, Item, false);
+        //stat modifiers
+        DamageClass damageClass = player.ProcessDamageTypeFromHeldItem();
+        player.GetDamage(damageClass) += 0.12f;
+        player.GetCritChance(damageClass) += 12f;
+        player.endurance += 0.05f;
+        player.statLifeMax2 += player.statLifeMax / 10;
+        fargoPlayer.WingTimeModifier += 0.5f;
+        player.moveSpeed += 0.1f;
 
-            //stat modifiers
-            DamageClass damageClass = player.ProcessDamageTypeFromHeldItem();
-            player.GetDamage(damageClass) += 0.12f;
-            player.GetCritChance(damageClass) += 12f;
-            player.endurance += 0.05f;
-            player.statLifeMax2 += player.statLifeMax / 10;
-            fargoPlayer.WingTimeModifier += 0.5f;
-            player.moveSpeed += 0.1f;
+        //slimy shield
+        player.buffImmune[BuffID.Slimed] = true;
+        player.AddEffect<SlimeFallEffect>(Item);
+        player.AddEffect<PlatformFallthroughEffect>(Item);
 
-            //slimy shield
-            player.buffImmune[BuffID.Slimed] = true;
-            player.AddEffect<SlimeFallEffect>(Item);
-            player.AddEffect<PlatformFallthroughEffect>(Item);
+        //agitating lens
+        player.AddEffect<LensDashBoost>(Item);
 
-            //agitating lens
-            player.AddEffect<LensDashBoost>(Item);
+        //queen stinger
+        player.npcTypeNoAggro[210] = true;
+        player.npcTypeNoAggro[211] = true;
+        player.npcTypeNoAggro[42] = true;
+        player.npcTypeNoAggro[176] = true;
+        player.npcTypeNoAggro[231] = true;
+        player.npcTypeNoAggro[232] = true;
+        player.npcTypeNoAggro[233] = true;
+        player.npcTypeNoAggro[234] = true;
+        player.npcTypeNoAggro[235] = true;
+        fargoPlayer.QueenStingerItem = Item;
 
-            //queen stinger
-            player.npcTypeNoAggro[210] = true;
-            player.npcTypeNoAggro[211] = true;
-            player.npcTypeNoAggro[42] = true;
-            player.npcTypeNoAggro[176] = true;
-            player.npcTypeNoAggro[231] = true;
-            player.npcTypeNoAggro[232] = true;
-            player.npcTypeNoAggro[233] = true;
-            player.npcTypeNoAggro[234] = true;
-            player.npcTypeNoAggro[235] = true;
-            fargoPlayer.QueenStingerItem = Item;
+        //necromantic brew
+        fargoPlayer.NecromanticBrewItem = Item;
 
-            //necromantic brew
-            fargoPlayer.NecromanticBrewItem = Item;
+        //deerclawps
+        player.buffImmune[BuffID.Slow] = true;
+        player.buffImmune[BuffID.Frozen] = true;
+        player.AddEffect<DeerclawpsEffect>(Item);
+        player.AddEffect<DeerclawpsDashDR>(Item);
+        player.AddEffect<SpinDashVisual>(Item);
 
-            //deerclawps
-            player.buffImmune[BuffID.Slow] = true;
-            player.buffImmune[BuffID.Frozen] = true;
-            player.AddEffect<DeerclawpsEffect>(Item);
-            player.AddEffect<DeerclawpsDashDR>(Item);
-            player.AddEffect<SpinDashVisual>(Item);
+        //supreme deathbringer fairy
+        fargoPlayer.SupremeDeathbringerFairy = true;
+        player.AddEffect<SupremeDashEffect>(Item);
 
-            //supreme deathbringer fairy
-            fargoPlayer.SupremeDeathbringerFairy = true;
-            player.AddEffect<SupremeDashEffect>(Item);
+        //pure heart
+        fargoPlayer.PureHeart = true;
 
-            //pure heart
-            fargoPlayer.PureHeart = true;
+        //rotting heart
+        fargoPlayer.RottingHeartItem = Item;
 
-            //rotting heart
-            fargoPlayer.RottingHeartItem = Item;
+        //gutted heart
+        player.AddEffect<GuttedHeartEffect>(Item);
 
-            //gutted heart
-            player.AddEffect<GuttedHeartEffect>(Item);
+        //gelic wings
+        player.FargoSouls().GelicWingsItem = Item;
 
-            //gelic wings
-            player.FargoSouls().GelicWingsItem = Item;
+        //mutant antibodies
+        player.buffImmune[BuffID.Wet] = true;
+        player.buffImmune[BuffID.Rabies] = true;
+        fargoPlayer.MutantAntibodies = true;
+        if (player.mount.Active && player.mount.Type == MountID.CuteFishron)
+            player.dripping = true;
 
-            //mutant antibodies
-            player.buffImmune[BuffID.Wet] = true;
-            player.buffImmune[BuffID.Rabies] = true;
-            fargoPlayer.MutantAntibodies = true;
-            if (player.mount.Active && player.mount.Type == MountID.CuteFishron)
-                player.dripping = true;
+        //lump of flesh
+        player.buffImmune[BuffID.Blackout] = true;
+        player.buffImmune[BuffID.Obstructed] = true;
+        player.buffImmune[BuffID.Dazed] = true;
+        fargoPlayer.CrystalSkull = true;
+        fargoPlayer.PungentEyeball = true;
+        player.AddEffect<PungentEyeballCursor>(Item);
+        player.buffImmune[ModContent.BuffType<CrystalSkullBuff>()] = true;
 
-            //lump of flesh
-            player.buffImmune[BuffID.Blackout] = true;
-            player.buffImmune[BuffID.Obstructed] = true;
-            player.buffImmune[BuffID.Dazed] = true;
-            fargoPlayer.CrystalSkull = true;
-            fargoPlayer.PungentEyeball = true;
-            player.AddEffect<PungentEyeballCursor>(Item);
-            player.buffImmune[ModContent.BuffType<CrystalSkullBuff>()] = true;
+        //sinister icon
+        //player.AddEffect<SinisterIconEffect>(Item);
+        //player.AddEffect<SinisterIconDropsEffect>(Item);
 
-            //sinister icon
-            //player.AddEffect<SinisterIconEffect>(Item);
-            //player.AddEffect<SinisterIconDropsEffect>(Item);
+        //dubious circuitry
+        player.buffImmune[BuffID.CursedInferno] = true;
+        player.buffImmune[BuffID.Ichor] = true;
+        player.buffImmune[BuffID.Electrified] = true;
+        fargoPlayer.DubiousCircuitry = fargoPlayer.DubiousCircuitryBuffer = true;
+        player.AddEffect<InstallLightningEffect>(Item);
+        player.AddEffect<FusedLensStats>(Item);
+        player.AddEffect<RemoteControlDR>(Item);
+        player.AddEffect<ReinforcedStats>(Item);
+        player.noKnockback = true;
 
-            //dubious circuitry
-            player.buffImmune[BuffID.CursedInferno] = true;
-            player.buffImmune[BuffID.Ichor] = true;
-            player.buffImmune[BuffID.Electrified] = true;
-            fargoPlayer.DubiousCircuitry = fargoPlayer.DubiousCircuitryBuffer = true;
-            player.AddEffect<InstallLightningEffect>(Item);
-            player.AddEffect<FusedLensStats>(Item);
-            player.AddEffect<RemoteControlDR>(Item);
-            player.AddEffect<ReinforcedStats>(Item);
-            player.noKnockback = true;
+        //magical bulb
+        player.buffImmune[BuffID.Venom] = true;
+        player.AddEffect<BulbKeyEffect>(Item);
+        player.AddEffect<BulbRegenEffect>(Item);
 
-            //magical bulb
-            player.buffImmune[BuffID.Venom] = true;
-            player.AddEffect<BulbKeyEffect>(Item);
-            player.AddEffect<BulbRegenEffect>(Item);
+        //ice queen's crown
+        IceQueensTiara.AddEffects(player, Item);
 
-            //ice queen's crown
-            IceQueensTiara.AddEffects(player, Item);
+        //lihzahrd treasure
+        player.buffImmune[ModContent.BuffType<DaybrokenBuff>()] = true;
+        fargoPlayer.LihzahrdTreasureBoxItem = Item;
+        player.AddEffect<LihzahrdGroundPound>(Item);
+        player.AddEffect<DiveEffect>(Item);
+        player.AddEffect<LihzahrdBoulders>(Item);
 
-            //lihzahrd treasure
-            player.buffImmune[ModContent.BuffType<DaybrokenBuff>()] = true;
-            fargoPlayer.LihzahrdTreasureBoxItem = Item;
-            player.AddEffect<LihzahrdGroundPound>(Item);
-            player.AddEffect<DiveEffect>(Item);
-            player.AddEffect<LihzahrdBoulders>(Item);
+        //saucer control console
+        player.AddEffect<AmmoCycleEffect>(Item);
 
-            //saucer control console
-            player.AddEffect<AmmoCycleEffect>(Item);
+        //betsy's heart
+        player.buffImmune[BuffID.OgreSpit] = true;
+        player.buffImmune[BuffID.WitheredWeapon] = true;
+        player.buffImmune[BuffID.WitheredArmor] = true;
+        fargoPlayer.BetsysHeartItem = Item;
+        player.AddEffect<SpecialDashEffect>(Item);
+        player.AddEffect<BetsyDashEffect>(Item);
 
-            //betsy's heart
-            player.buffImmune[BuffID.OgreSpit] = true;
-            player.buffImmune[BuffID.WitheredWeapon] = true;
-            player.buffImmune[BuffID.WitheredArmor] = true;
-            fargoPlayer.BetsysHeartItem = Item;
-            player.AddEffect<SpecialDashEffect>(Item);
-            player.AddEffect<BetsyDashEffect>(Item);
+        //pumpking's cape
+        player.AddEffect<PumpkingsCapeEffect>(Item);
+        player.AddEffect<ParryEffect>(Item);
 
-            //pumpking's cape
-            player.AddEffect<PumpkingsCapeEffect>(Item);
-            player.AddEffect<ParryEffect>(Item);
+        //celestial rune
+        //verdant doomsayer
+        //chalice of the moon
+        player.buffImmune[BuffID.VortexDebuff] = true;
+        //player.buffImmune[BuffID.ChaosState] = true;
+        fargoPlayer.ChaliceofTheMoonItem = Item;
+        player.AddEffect<ChalicePotionEffect>(Item);
 
-            //celestial rune
-            //verdant doomsayer
-            //chalice of the moon
-            player.buffImmune[BuffID.VortexDebuff] = true;
-            //player.buffImmune[BuffID.ChaosState] = true;
-            fargoPlayer.ChaliceofTheMoonItem = Item;
-            player.AddEffect<ChalicePotionEffect>(Item);
+        //heart of master
+        fargoPlayer.HeartofTheMaster = true;
+        player.buffImmune[BuffID.MoonLeech] = true;
 
-            //heart of master
-            fargoPlayer.HeartofTheMaster = true;
-            player.buffImmune[BuffID.MoonLeech] = true;
+        //precision seal
+        fargoPlayer.PrecisionSeal = true;
+        player.AddEffect<PrecisionSealHurtbox>(Item);
 
-            //precision seal
-            fargoPlayer.PrecisionSeal = true;
-            player.AddEffect<PrecisionSealHurtbox>(Item);
+        //dread shell
+        player.AddEffect<DreadShellEffect>(Item);
+        player.AddEffect<ParryEffect>(Item);
 
-            //dread shell
-            player.AddEffect<DreadShellEffect>(Item);
-            player.AddEffect<ParryEffect>(Item);
+        //sadism
+        player.buffImmune[ModContent.BuffType<AnticoagulationBuff>()] = true;
+        player.buffImmune[ModContent.BuffType<BerserkedBuff>()] = true;
+        player.buffImmune[ModContent.BuffType<BloodthirstyBuff>()] = true;
+        player.buffImmune[ModContent.BuffType<ClippedWingsBuff>()] = true;
+        player.buffImmune[ModContent.BuffType<CurseoftheMoonBuff>()] = true;
+        player.buffImmune[ModContent.BuffType<DefenselessBuff>()] = true;
+        player.buffImmune[ModContent.BuffType<FlamesoftheUniverseBuff>()] = true;
+        player.buffImmune[ModContent.BuffType<FusedBuff>()] = true;
+        player.buffImmune[ModContent.BuffType<HexedBuff>()] = true;
+        player.buffImmune[ModContent.BuffType<IvyVenomBuff>()] = true;
+        player.buffImmune[ModContent.BuffType<BoneFractureBuff>()] = true;
+        player.buffImmune[ModContent.BuffType<LightningRodBuff>()] = true;
+        player.buffImmune[ModContent.BuffType<MarkedforDeathBuff>()] = true;
+        player.buffImmune[ModContent.BuffType<MidasBuff>()] = true;
+        player.buffImmune[ModContent.BuffType<OiledBuff>()] = true;
+        player.buffImmune[ModContent.BuffType<OceanicMaulBuff>()] = true;
+        player.buffImmune[ModContent.BuffType<RottingBuff>()] = true;
+        player.buffImmune[ModContent.BuffType<ShadowflameBuff>()] = true;
+        player.buffImmune[ModContent.BuffType<SmiteBuff>()] = true;
+        player.buffImmune[ModContent.BuffType<SqueakyToyBuff>()] = true;
+        player.buffImmune[ModContent.BuffType<SwarmingBuff>()] = true;
+        player.buffImmune[ModContent.BuffType<StunnedBuff>()] = true;
+        player.buffImmune[ModContent.BuffType<UnluckyBuff>()] = true;
+        player.buffImmune[ModContent.BuffType<UnstableBuff>()] = true;
+    }
 
-            //sadism
-            player.buffImmune[ModContent.BuffType<AnticoagulationBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<BerserkedBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<BloodthirstyBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<ClippedWingsBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<CurseoftheMoonBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<DefenselessBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<FlamesoftheUniverseBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<FusedBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<HexedBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<IvyVenomBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<BoneFractureBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<LightningRodBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<MarkedforDeathBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<MidasBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<OiledBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<OceanicMaulBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<RottingBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<ShadowflameBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<SmiteBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<SqueakyToyBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<SwarmingBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<StunnedBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<UnluckyBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<UnstableBuff>()] = true;
-        }
+    public override void AddRecipes()
+    {
+        CreateRecipe()
 
-        public override void AddRecipes()
-        {
-            CreateRecipe()
-
-             // .AddIngredient<SinisterIcon>()
-            .AddIngredient<SupremeDeathbringerFairy>()
-            .AddIngredient<BionomicCluster>()
-            .AddIngredient<DubiousCircuitry>()
-            .AddIngredient<PureHeart>()
-            .AddRecipeGroup("FargowiltasSouls:AnyLithosphericLantern")
-            .AddIngredient<VerdantDoomsayerMask>()
-            .AddIngredient<MarkoftheMaster>()
-            .AddIngredient<DeviatingEnergy>(15)
-            .AddIngredient<AbomEnergy>(15)
-            .AddTile<CrucibleCosmosSheet>()
-            .Register();
-        }
+         // .AddIngredient<SinisterIcon>()
+        .AddIngredient<SupremeDeathbringerFairy>()
+        .AddIngredient<BionomicCluster>()
+        .AddIngredient<DubiousCircuitry>()
+        .AddIngredient<PureHeart>()
+        .AddRecipeGroup("FargowiltasSouls:AnyLithosphericLantern")
+        .AddIngredient<VerdantDoomsayerMask>()
+        .AddIngredient<MarkoftheMaster>()
+        .AddIngredient<DeviatingEnergy>(15)
+        .AddIngredient<AbomEnergy>(15)
+        .AddTile<CrucibleCosmosSheet>()
+        .Register();
     }
 }

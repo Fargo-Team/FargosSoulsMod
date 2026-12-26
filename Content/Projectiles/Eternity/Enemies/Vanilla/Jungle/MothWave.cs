@@ -8,125 +8,124 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle
+namespace FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Jungle;
+
+public class MothWave : ModProjectile
 {
-    public class MothWave : ModProjectile
+    public override string Texture => FargoSoulsUtil.EmptyTexture;
+    public override void SetDefaults()
     {
-        public override string Texture => FargoSoulsUtil.EmptyTexture;
-        public override void SetDefaults()
+        Projectile.width = Projectile.height = 12;
+        Projectile.hostile = true;
+        Projectile.penetrate = -1;
+        Projectile.timeLeft = 300;
+    }
+
+    public ref float AuraSize => ref Projectile.ai[0];
+    public ref float RandDebuff => ref Projectile.ai[1];
+
+    public override void AI()
+    {
+        AuraSize += 10;
+        if (AuraSize >= 300)
         {
-            Projectile.width = Projectile.height = 12;
-            Projectile.hostile = true;
-            Projectile.penetrate = -1;
-            Projectile.timeLeft = 300;
+            Projectile.alpha += 30;
+            if (Projectile.alpha >= 255)
+                Projectile.Kill();
         }
 
-        public ref float AuraSize => ref Projectile.ai[0];
-        public ref float RandDebuff => ref Projectile.ai[1];
-
-        public override void AI()
+        int debuff = 0;
+        float secs = 5;
+        switch (RandDebuff)
         {
-            AuraSize += 10;
-            if (AuraSize >= 300)
-            {
-                Projectile.alpha += 30;
-                if (Projectile.alpha >= 255)
-                    Projectile.Kill();
-            }
+            case 0: debuff = BuffID.Confused; secs = 7; break;
+            case 1: debuff = BuffID.Blackout; secs = 10; break;
+            case 2: debuff = BuffID.VortexDebuff; secs = 7; break;
+            case 3: debuff = BuffID.Cursed; secs = 3; break;
+            case 8: debuff = ModContent.BuffType<MarkedforDeathBuff>(); secs = 12; break;
+            case 9: debuff = ModContent.BuffType<BerserkedBuff>(); secs = 9; break;
+            default: break;
+        }
 
-            int debuff = 0;
-            float secs = 5;
-            switch (RandDebuff)
-            {
-                case 0: debuff = BuffID.Confused; secs = 7; break;
-                case 1: debuff = BuffID.Blackout; secs = 10; break;
-                case 2: debuff = BuffID.VortexDebuff; secs = 7; break;
-                case 3: debuff = BuffID.Cursed; secs = 3; break;
-                case 8: debuff = ModContent.BuffType<MarkedforDeathBuff>(); secs = 12; break;
-                case 9: debuff = ModContent.BuffType<BerserkedBuff>(); secs = 9; break;
-                default: break;
-            }
+        if (ModeHandler.MasochistMode)
+            secs *= 1.5f;
 
-            if (ModeHandler.MasochistMode)
-                secs *= 1.5f;
-
-            if (Projectile.alpha == 0 && debuff > 0)
+        if (Projectile.alpha == 0 && debuff > 0)
+        {
+            foreach (Player p in Main.ActivePlayers)
             {
-                foreach (Player p in Main.ActivePlayers)
+                if (p.Alive() && Projectile.Distance(p.Center) < AuraSize && (Projectile.Distance(p.Center) > AuraSize * 0.8f || AuraSize <= 30f) && !p.creativeGodMode && (!p.HasBuff(debuff) || debuff == BuffID.Shimmer))
                 {
-                    if (p.Alive() && Projectile.Distance(p.Center) < AuraSize && (Projectile.Distance(p.Center) > AuraSize * 0.8f || AuraSize <= 30f) && !p.creativeGodMode && (!p.HasBuff(debuff) || debuff == BuffID.Shimmer))
-                    {
-                        if (!p.HasBuff(debuff) && !p.buffImmune[debuff])
-                            PlayerDust(p);
+                    if (!p.HasBuff(debuff) && !p.buffImmune[debuff])
+                        PlayerDust(p);
 
-                        if (!p.HasBuff(debuff) || debuff == BuffID.Shimmer)
-                        {
-                            FargoSoulsUtil.AddDebuffFixedDuration(p, debuff, (int)(secs * 60));
-                            if (debuff == ModContent.BuffType<HexedBuff>() && Projectile.GetSourceNPC() is NPC npc && npc.Alive())
-                                p.FargoSouls().HexedInflictor = npc.whoAmI;
-                        }
+                    if (!p.HasBuff(debuff) || debuff == BuffID.Shimmer)
+                    {
+                        FargoSoulsUtil.AddDebuffFixedDuration(p, debuff, (int)(secs * 60));
+                        if (debuff == ModContent.BuffType<HexedBuff>() && Projectile.GetSourceNPC() is NPC npc && npc.Alive())
+                            p.FargoSouls().HexedInflictor = npc.whoAmI;
                     }
                 }
-
-                Dust d = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2CircularEdge(AuraSize, AuraSize), DustID.WitherLightning);
-                d.noGravity = true;
-                d.noLight = true;
-                d.velocity -= d.position.DirectionTo(Projectile.Center) * 8;
             }
+
+            Dust d = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2CircularEdge(AuraSize, AuraSize), DustID.WitherLightning);
+            d.noGravity = true;
+            d.noLight = true;
+            d.velocity -= d.position.DirectionTo(Projectile.Center) * 8;
         }
+    }
 
-        public static void PlayerDust(Player p)
+    public static void PlayerDust(Player p)
+    {
+        for (int i = 0; i < 20; i++)
         {
-            for (int i = 0; i < 20; i++)
-            {
-                Dust d = Dust.NewDustPerfect(p.Center + Main.rand.NextVector2CircularEdge(10, 10), DustID.WitherLightning);
-                d.noGravity = true;
-                d.noLight = true;
-                d.velocity -= d.position.DirectionTo(p.Center) * Main.rand.NextFloat(4, 12);
-            }
+            Dust d = Dust.NewDustPerfect(p.Center + Main.rand.NextVector2CircularEdge(10, 10), DustID.WitherLightning);
+            d.noGravity = true;
+            d.noLight = true;
+            d.velocity -= d.position.DirectionTo(p.Center) * Main.rand.NextFloat(4, 12);
         }
+    }
 
-        private static WrapperShaderData<ShaderEffect.Auras.GenericInnerAura.Parameters> Shader;
+    private static WrapperShaderData<ShaderEffect.Auras.GenericInnerAura.Parameters> Shader;
 
-        public override bool PreDraw(ref Color lightColor)
-        {
-            Color darkColor = Color.DarkViolet * Projectile.Opacity;
-            Color mediumColor = Color.Purple * Projectile.Opacity;
-            Color lightColor2 = Color.Magenta * Projectile.Opacity;
+    public override bool PreDraw(ref Color lightColor)
+    {
+        Color darkColor = Color.DarkViolet * Projectile.Opacity;
+        Color mediumColor = Color.Purple * Projectile.Opacity;
+        Color lightColor2 = Color.Magenta * Projectile.Opacity;
 
-            Vector2 auraPos = Projectile.Center;
-            var target = Main.LocalPlayer;
-            var blackTile = TextureAssets.MagicPixel;
-            var diagonalNoise = FargoTexture.Noise.WavyNoise.Asset;
-            if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
-                return false;
-            var maxOpacity = ModContent.GetInstance<FargoClientConfig>().TransparentFriendlyProjectiles;
-
-            Shader ??= ShaderEffect.Auras.GenericInnerAura.CreateAutoloadPass();
-            Shader.Parameters.colorMult = 7.35f;
-            Shader.Parameters.time = Main.GlobalTimeWrappedHourly;
-            Shader.Parameters.radius = (int)AuraSize;
-            Shader.Parameters.anchorPoint = auraPos;
-            Shader.Parameters.screenPosition = Main.screenPosition;
-            Shader.Parameters.screenSize = Main.ScreenSize.ToVector2();
-            Shader.Parameters.playerPosition = target.Center;
-            Shader.Parameters.maxOpacity = maxOpacity;
-            Shader.Parameters.darkColor = darkColor.ToVector4();
-            Shader.Parameters.midColor = mediumColor.ToVector4();
-            Shader.Parameters.lightColor = lightColor2.ToVector4();
-            Shader.Parameters.opacityAmp = 4f;
-
-            Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
-
-            Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Shader.Shader, Main.GameViewMatrix.TransformationMatrix);
-
-            Shader.Apply();
-            Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
-            Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
-            Main.spriteBatch.End();
-            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+        Vector2 auraPos = Projectile.Center;
+        var target = Main.LocalPlayer;
+        var blackTile = TextureAssets.MagicPixel;
+        var diagonalNoise = FargoTexture.Noise.WavyNoise.Asset;
+        if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
             return false;
-        }
+        var maxOpacity = ModContent.GetInstance<FargoClientConfig>().TransparentFriendlyProjectiles;
+
+        Shader ??= ShaderEffect.Auras.GenericInnerAura.CreateAutoloadPass();
+        Shader.Parameters.colorMult = 7.35f;
+        Shader.Parameters.time = Main.GlobalTimeWrappedHourly;
+        Shader.Parameters.radius = (int)AuraSize;
+        Shader.Parameters.anchorPoint = auraPos;
+        Shader.Parameters.screenPosition = Main.screenPosition;
+        Shader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+        Shader.Parameters.playerPosition = target.Center;
+        Shader.Parameters.maxOpacity = maxOpacity;
+        Shader.Parameters.darkColor = darkColor.ToVector4();
+        Shader.Parameters.midColor = mediumColor.ToVector4();
+        Shader.Parameters.lightColor = lightColor2.ToVector4();
+        Shader.Parameters.opacityAmp = 4f;
+
+        Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
+
+        Main.spriteBatch.End();
+        Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Shader.Shader, Main.GameViewMatrix.TransformationMatrix);
+
+        Shader.Apply();
+        Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
+        Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
+        Main.spriteBatch.End();
+        Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+        return false;
     }
 }

@@ -4,46 +4,45 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace FargowiltasSouls.Content.Items.Placables.Furniture.Paintings
+namespace FargowiltasSouls.Content.Items.Placables.Furniture.Paintings;
+
+public class WalkingRick : SoulsItem
 {
-    public class WalkingRick : SoulsItem
+    public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Paintings.WalkingRick.KEY;
+    public override void SetDefaults()
     {
-        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Paintings.WalkingRick.KEY;
-        public override void SetDefaults()
-        {
-            Item.width = 20;
-            Item.height = 20;
-            Item.maxStack = Item.CommonMaxStack;
-            Item.useTurn = true;
-            Item.autoReuse = true;
-            Item.useAnimation = 15;
-            Item.useTime = 10;
-            Item.useStyle = ItemUseStyleID.Swing;
-            Item.consumable = true;
-            Item.rare = ItemRarityID.Blue;
-            Item.createTile = ModContent.TileType<WalkingRickTile>();
-        }
+        Item.width = 20;
+        Item.height = 20;
+        Item.maxStack = Item.CommonMaxStack;
+        Item.useTurn = true;
+        Item.autoReuse = true;
+        Item.useAnimation = 15;
+        Item.useTime = 10;
+        Item.useStyle = ItemUseStyleID.Swing;
+        Item.consumable = true;
+        Item.rare = ItemRarityID.Blue;
+        Item.createTile = ModContent.TileType<WalkingRickTile>();
     }
+}
 
-    public class WalkingRickTile : ModTile
+public class WalkingRickTile : ModTile
+{
+    public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Paintings.WalkingRickTile.KEY;
+
+    public override void SetStaticDefaults()
     {
-        public override string Texture => FargoTexture.Content.Items.Placables.Furniture.Paintings.WalkingRickTile.KEY;
+        Main.tileFrameImportant[Type] = true;
+        Main.tileLavaDeath[Type] = true;
+        Main.tileSpelunker[Type] = true;
 
-        public override void SetStaticDefaults()
-        {
-            Main.tileFrameImportant[Type] = true;
-            Main.tileLavaDeath[Type] = true;
-            Main.tileSpelunker[Type] = true;
+        TileID.Sets.DisableSmartCursor[Type] = true;
 
-            TileID.Sets.DisableSmartCursor[Type] = true;
+        TileObjectData.newTile.CopyFrom(TileObjectData.Style3x3Wall);
+        TileObjectData.newTile.StyleHorizontal = true;
+        TileObjectData.newTile.StyleWrapLimit = 36;
+        TileObjectData.addTile(Type);
 
-            TileObjectData.newTile.CopyFrom(TileObjectData.Style3x3Wall);
-            TileObjectData.newTile.StyleHorizontal = true;
-            TileObjectData.newTile.StyleWrapLimit = 36;
-            TileObjectData.addTile(Type);
-
-            DustType = DustID.WoodFurniture;
-            AddMapEntry(new Color(99, 50, 30), Language.GetText("MapObject.Painting"));
-        }
+        DustType = DustID.WoodFurniture;
+        AddMapEntry(new Color(99, 50, 30), Language.GetText("MapObject.Painting"));
     }
 }

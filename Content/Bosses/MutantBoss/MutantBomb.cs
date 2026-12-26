@@ -9,101 +9,100 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Bosses.MutantBoss
+namespace FargowiltasSouls.Content.Bosses.MutantBoss;
+
+public class MutantBomb : ModProjectile
 {
-    public class MutantBomb : ModProjectile
+    public override string Texture => FargoTexture.Content.Bosses.MutantBoss.MutantBombSmall.KEY;
+
+    public override void SetStaticDefaults()
     {
-        public override string Texture => FargoTexture.Content.Bosses.MutantBoss.MutantBombSmall.KEY;
+        Main.projFrames[Projectile.type] = Main.projFrames[7];
+    }
 
-        public override void SetStaticDefaults()
+    public override void SetDefaults()
+    {
+        Projectile.width = 400;
+        Projectile.height = 400;
+        Projectile.aiStyle = -1;
+        Projectile.friendly = false;
+        Projectile.hostile = true;
+        Projectile.penetrate = -1;
+        Projectile.timeLeft = 60;
+        Projectile.tileCollide = false;
+        Projectile.ignoreWater = true;
+        CooldownSlot = ImmunityCooldownID.Bosses;
+        Projectile.FargoSouls().TimeFreezeImmune = true;
+        Projectile.FargoSouls().DeletionImmuneRank = 2;
+        Projectile.FargoSouls().GrazeCheck = projectile => { return false; };
+    }
+
+    public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
+    {
+        int clampedX = projHitbox.Center.X - targetHitbox.Center.X;
+        int clampedY = projHitbox.Center.Y - targetHitbox.Center.Y;
+
+        if (Math.Abs(clampedX) > targetHitbox.Width / 2)
+            clampedX = targetHitbox.Width / 2 * Math.Sign(clampedX);
+        if (Math.Abs(clampedY) > targetHitbox.Height / 2)
+            clampedY = targetHitbox.Height / 2 * Math.Sign(clampedY);
+
+        int dX = projHitbox.Center.X - targetHitbox.Center.X - clampedX;
+        int dY = projHitbox.Center.Y - targetHitbox.Center.Y - clampedY;
+
+        return Math.Sqrt(dX * dX + dY * dY) <= Projectile.width / 2;
+    }
+
+    public override bool CanHitPlayer(Player target)
+    {
+        return target.hurtCooldowns[1] == 0;
+    }
+
+    public override void AI()
+    {
+        if (Projectile.localAI[0] == 0)
         {
-            Main.projFrames[Projectile.type] = Main.projFrames[7];
+            Projectile.localAI[0] = 1;
+            Projectile.rotation = Main.rand.NextFloat(MathHelper.TwoPi);
+
+            SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
         }
 
-        public override void SetDefaults()
+        if (++Projectile.frameCounter >= 3)
         {
-            Projectile.width = 400;
-            Projectile.height = 400;
-            Projectile.aiStyle = -1;
-            Projectile.friendly = false;
-            Projectile.hostile = true;
-            Projectile.penetrate = -1;
-            Projectile.timeLeft = 60;
-            Projectile.tileCollide = false;
-            Projectile.ignoreWater = true;
-            CooldownSlot = ImmunityCooldownID.Bosses;
-            Projectile.FargoSouls().TimeFreezeImmune = true;
-            Projectile.FargoSouls().DeletionImmuneRank = 2;
-            Projectile.FargoSouls().GrazeCheck = projectile => { return false; };
-        }
-
-        public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
-        {
-            int clampedX = projHitbox.Center.X - targetHitbox.Center.X;
-            int clampedY = projHitbox.Center.Y - targetHitbox.Center.Y;
-
-            if (Math.Abs(clampedX) > targetHitbox.Width / 2)
-                clampedX = targetHitbox.Width / 2 * Math.Sign(clampedX);
-            if (Math.Abs(clampedY) > targetHitbox.Height / 2)
-                clampedY = targetHitbox.Height / 2 * Math.Sign(clampedY);
-
-            int dX = projHitbox.Center.X - targetHitbox.Center.X - clampedX;
-            int dY = projHitbox.Center.Y - targetHitbox.Center.Y - clampedY;
-
-            return Math.Sqrt(dX * dX + dY * dY) <= Projectile.width / 2;
-        }
-
-        public override bool CanHitPlayer(Player target)
-        {
-            return target.hurtCooldowns[1] == 0;
-        }
-
-        public override void AI()
-        {
-            if (Projectile.localAI[0] == 0)
+            Projectile.frameCounter = 0;
+            Projectile.frame++;
+            if (Projectile.frame > 7)
             {
-                Projectile.localAI[0] = 1;
-                Projectile.rotation = Main.rand.NextFloat(MathHelper.TwoPi);
-
-                SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
-            }
-
-            if (++Projectile.frameCounter >= 3)
-            {
-                Projectile.frameCounter = 0;
-                Projectile.frame++;
-                if (Projectile.frame > 7)
-                {
-                    Projectile.frame--;
-                    Projectile.Kill();
-                }
+                Projectile.frame--;
+                Projectile.Kill();
             }
         }
+    }
 
-        public override void OnHitPlayer(Player target, Player.HurtInfo info)
-        {
-            target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
-            if (ModeHandler.EternityMode)
-                target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
-        }
+    public override void OnHitPlayer(Player target, Player.HurtInfo info)
+    {
+        target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 240);
+        if (ModeHandler.EternityMode)
+            target.AddBuff(ModContent.BuffType<MutantFangBuff>(), 180);
+    }
 
-        public override Color? GetAlpha(Color lightColor)
-        {
-            return new Color(255, 255, 255, 127) * Projectile.Opacity;
-        }
+    public override Color? GetAlpha(Color lightColor)
+    {
+        return new Color(255, 255, 255, 127) * Projectile.Opacity;
+    }
 
-        public override bool PreDraw(ref Color lightColor)
-        {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int y3 = 250 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, 250);
-            Vector2 origin2 = rectangle.Size() / 2f;
-            Color color = Projectile.GetAlpha(lightColor);
-            color.A = 255;
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY),
-                new Rectangle?(rectangle), color, Projectile.rotation, origin2,
-                Projectile.scale * 2, SpriteEffects.None, 0);
-            return false;
-        }
+    public override bool PreDraw(ref Color lightColor)
+    {
+        Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
+        int y3 = 250 * Projectile.frame; //ypos of upper left corner of sprite to draw
+        Rectangle rectangle = new(0, y3, texture2D13.Width, 250);
+        Vector2 origin2 = rectangle.Size() / 2f;
+        Color color = Projectile.GetAlpha(lightColor);
+        color.A = 255;
+        Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY),
+            new Rectangle?(rectangle), color, Projectile.rotation, origin2,
+            Projectile.scale * 2, SpriteEffects.None, 0);
+        return false;
     }
 }

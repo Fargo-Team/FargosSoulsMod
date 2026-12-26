@@ -4,59 +4,58 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Bosses.Champions.Timber
+namespace FargowiltasSouls.Content.Bosses.Champions.Timber;
+
+public class TimberJumpMark : ModProjectile
 {
-    public class TimberJumpMark : ModProjectile
+    public override string Texture => FargoSoulsUtil.EmptyTexture;
+
+    public override void SetDefaults()
     {
-        public override string Texture => FargoSoulsUtil.EmptyTexture;
+        Projectile.width = 2;
+        Projectile.height = 2;
+        Projectile.aiStyle = -1;
+        Projectile.tileCollide = true;
+        Projectile.ignoreWater = true;
+        Projectile.penetrate = -1;
+    }
 
-        public override void SetDefaults()
+    public override bool? CanDamage()
+    {
+        return false;
+    }
+
+    public override void AI()
+    {
+        NPC npc = FargoSoulsUtil.NPCExists(Projectile.ai[0], ModContent.NPCType<TimberChampion>());
+        if (npc == null)
         {
-            Projectile.width = 2;
-            Projectile.height = 2;
-            Projectile.aiStyle = -1;
-            Projectile.tileCollide = true;
-            Projectile.ignoreWater = true;
-            Projectile.penetrate = -1;
+            Projectile.Kill();
+            return;
         }
 
-        public override bool? CanDamage()
+        if (++Projectile.localAI[0] > 4)
         {
-            return false;
-        }
+            Projectile.localAI[0] = 0;
 
-        public override void AI()
-        {
-            NPC npc = FargoSoulsUtil.NPCExists(Projectile.ai[0], ModContent.NPCType<TimberChampion>());
-            if (npc == null)
+            for (int i = -1; i <= 1; i += 2)
             {
-                Projectile.Kill();
-                return;
-            }
+                Vector2 spawnPos = Projectile.Center + Projectile.ai[1] * Projectile.localAI[1] * i * Vector2.UnitX;
 
-            if (++Projectile.localAI[0] > 4)
-            {
-                Projectile.localAI[0] = 0;
+                SoundEngine.PlaySound(SoundID.Item14, spawnPos);
 
-                for (int i = -1; i <= 1; i += 2)
+                if (FargoSoulsUtil.HostCheck)
                 {
-                    Vector2 spawnPos = Projectile.Center + Projectile.ai[1] * Projectile.localAI[1] * i * Vector2.UnitX;
-
-                    SoundEngine.PlaySound(SoundID.Item14, spawnPos);
-
-                    if (FargoSoulsUtil.HostCheck)
-                    {
-                        Projectile p = Projectile.NewProjectileDirect(npc.GetSource_FromThis(), spawnPos, Vector2.Zero, ProjectileID.DD2ExplosiveTrapT3Explosion, Projectile.damage, 0f, Main.myPlayer);
-                        p.friendly = false;
-                        p.hostile = true;
-                    }
-
+                    Projectile p = Projectile.NewProjectileDirect(npc.GetSource_FromThis(), spawnPos, Vector2.Zero, ProjectileID.DD2ExplosiveTrapT3Explosion, Projectile.damage, 0f, Main.myPlayer);
+                    p.friendly = false;
+                    p.hostile = true;
                 }
 
-                int max = ModeHandler.MasochistMode ? 18 : 6;
-                if (++Projectile.localAI[1] > max)
-                    Projectile.Kill();
             }
+
+            int max = ModeHandler.MasochistMode ? 18 : 6;
+            if (++Projectile.localAI[1] > max)
+                Projectile.Kill();
         }
     }
 }

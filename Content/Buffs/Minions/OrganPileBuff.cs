@@ -2,33 +2,32 @@
 using Terraria;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Buffs.Minions
+namespace FargowiltasSouls.Content.Buffs.Minions;
+
+public class OrganPileBuff : ModBuff
 {
-    public class OrganPileBuff : ModBuff
+    public override string Texture => FargoTexture.Content.Buffs.Minions.OrganPileBuff.KEY;
+    public override void SetStaticDefaults()
     {
-        public override string Texture => FargoTexture.Content.Buffs.Minions.OrganPileBuff.KEY;
-        public override void SetStaticDefaults()
+        Main.buffNoTimeDisplay[Type] = true;
+        Main.buffNoSave[Type] = true;
+    }
+
+    public override void Update(Player player, ref int buffIndex)
+    {
+        bool hasMinion = false;
+        foreach (int type in OrganPile.OrganTypes)
         {
-            Main.buffNoTimeDisplay[Type] = true;
-            Main.buffNoSave[Type] = true;
+            if (player.ownedProjectileCounts[type] > 0)
+            {
+                hasMinion = true;
+                break;
+            }
         }
 
-        public override void Update(Player player, ref int buffIndex)
+        if (hasMinion)
         {
-            bool hasMinion = false;
-            foreach (int type in OrganPile.OrganTypes)
-            {
-                if (player.ownedProjectileCounts[type] > 0)
-                {
-                    hasMinion = true;
-                    break;
-                }
-            }
-
-            if (hasMinion)
-            {
-                player.buffTime[buffIndex] = 2;
-            }
+            player.buffTime[buffIndex] = 2;
         }
     }
 }

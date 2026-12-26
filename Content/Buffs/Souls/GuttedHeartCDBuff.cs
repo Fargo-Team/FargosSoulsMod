@@ -2,38 +2,37 @@
 using Terraria;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Buffs.Souls
+namespace FargowiltasSouls.Content.Buffs.Souls;
+
+public class GuttedHeartCDBuff : ModBuff
 {
-    public class GuttedHeartCDBuff : ModBuff
+    public override string Texture => FargoTexture.Content.Buffs.Souls.GuttedHeartCDBuff.KEY;
+    public override void SetStaticDefaults()
     {
-        public override string Texture => FargoTexture.Content.Buffs.Souls.GuttedHeartCDBuff.KEY;
-        public override void SetStaticDefaults()
-        {
-            Main.buffNoSave[Type] = true;
-            Main.debuff[Type] = true;
-            Terraria.ID.BuffID.Sets.NurseCannotRemoveDebuff[Type] = true;
-        }
+        Main.buffNoSave[Type] = true;
+        Main.debuff[Type] = true;
+        Terraria.ID.BuffID.Sets.NurseCannotRemoveDebuff[Type] = true;
+    }
 
-        public override void Update(Player player, ref int buffIndex)
-        {
-            if (player.whoAmI != Main.myPlayer)
-                return;
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.noDodge)
-                return;
+    public override void Update(Player player, ref int buffIndex)
+    {
+        if (player.whoAmI != Main.myPlayer)
+            return;
+        FargoSoulsPlayer modPlayer = player.FargoSouls();
+        if (modPlayer.noDodge)
+            return;
 
-            if (!modPlayer.SoulofTheMaster)
+        if (!modPlayer.SoulofTheMaster)
+        {
+            Vector2 pos = player.Center;
+            Point tilePos = FargoSoulsUtil.FindGround(pos.ToTileCoordinates());
+            tilePos.Y += 1;
+            if (WorldGen.SolidTile(tilePos) || WorldGen.SolidTile(new Point(tilePos.X, tilePos.Y - 1)))
             {
-                Vector2 pos = player.Center;
-                Point tilePos = FargoSoulsUtil.FindGround(pos.ToTileCoordinates());
-                tilePos.Y += 1;
-                if (WorldGen.SolidTile(tilePos) || WorldGen.SolidTile(new Point(tilePos.X, tilePos.Y - 1)))
+                pos = tilePos.ToWorldCoordinates();
+                if (pos.Distance(player.Center) < 16 * 8)
                 {
-                    pos = tilePos.ToWorldCoordinates();
-                    if (pos.Distance(player.Center) < 16 * 8)
-                    {
-                        player.buffTime[buffIndex] -= 1;
-                    }
+                    player.buffTime[buffIndex] -= 1;
                 }
             }
         }

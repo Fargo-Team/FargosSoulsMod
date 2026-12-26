@@ -8,58 +8,57 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
+namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
+
+public class TheBigSting : SoulsItem
 {
-    public class TheBigSting : SoulsItem
+    public override string Texture => FargoTexture.Content.Items.Weapons.SwarmDrops.TheBigSting.KEY;
+
+    public override void SetDefaults()
     {
-        public override string Texture => FargoTexture.Content.Items.Weapons.SwarmDrops.TheBigSting.KEY;
+        Item.DamageType = DamageClass.Ranged;
+        Item.width = 22;
+        Item.height = 22;
+        Item.damage = (int)(22 * 22);
+        Item.crit = 18; //22 with 4% base crit
+        Item.useTime = (int)(22 * 1.5f);
+        Item.useAnimation = (int)(22 * 1.5f);
+        Item.useStyle = ItemUseStyleID.Shoot;
+        Item.noMelee = true;
+        Item.knockBack = 2.2f;
+        Item.value = Item.sellPrice(0, 20);
+        Item.rare = ModContent.RarityType<CosmosRarity>();
+        Item.autoReuse = true;
+        Item.shoot = ModContent.ProjectileType<BigStinger>();
+        Item.useAmmo = AmmoID.Dart;
+        Item.UseSound = SoundID.Item97;
+        Item.shootSpeed = 15f;
+    }
 
-        public override void SetDefaults()
+    public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
+    {
+        type = Item.shoot;
+        float multiplier = 1; //markiplier
+        if (player.strongBees)
         {
-            Item.DamageType = DamageClass.Ranged;
-            Item.width = 22;
-            Item.height = 22;
-            Item.damage = (int)(22 * 22);
-            Item.crit = 18; //22 with 4% base crit
-            Item.useTime = (int)(22 * 1.5f);
-            Item.useAnimation = (int)(22 * 1.5f);
-            Item.useStyle = ItemUseStyleID.Shoot;
-            Item.noMelee = true;
-            Item.knockBack = 2.2f;
-            Item.value = Item.sellPrice(0, 20);
-            Item.rare = ModContent.RarityType<CosmosRarity>();
-            Item.autoReuse = true;
-            Item.shoot = ModContent.ProjectileType<BigStinger>();
-            Item.useAmmo = AmmoID.Dart;
-            Item.UseSound = SoundID.Item97;
-            Item.shootSpeed = 15f;
+            multiplier += 0.1f;
         }
+        damage = (int)(damage * multiplier);
+        knockback = (int)(knockback * multiplier);
 
-        public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
-        {
-            type = Item.shoot;
-            float multiplier = 1; //markiplier
-            if (player.strongBees)
-            {
-                multiplier += 0.1f;
-            }
-            damage = (int)(damage * multiplier);
-            knockback = (int)(knockback * multiplier);
+    }
 
-        }
+    public override Vector2? HoldoutOffset() => new Vector2(-30, 0);
 
-        public override Vector2? HoldoutOffset() => new Vector2(-30, 0);
+    public override void AddRecipes()
+    {
+        CreateRecipe()
+        .AddIngredient<TheSmallSting>()
+        .AddIngredient<EnergizerBee>()
+        .AddIngredient(ItemID.LunarBar, 10)
 
-        public override void AddRecipes()
-        {
-            CreateRecipe()
-            .AddIngredient<TheSmallSting>()
-            .AddIngredient<EnergizerBee>()
-            .AddIngredient(ItemID.LunarBar, 10)
+        .AddTile<LuminiteOmniforgeTile>()
 
-            .AddTile<LuminiteOmniforgeTile>()
-
-            .Register();
-        }
+        .Register();
     }
 }

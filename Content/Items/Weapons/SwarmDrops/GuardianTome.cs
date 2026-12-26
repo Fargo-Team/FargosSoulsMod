@@ -10,48 +10,47 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
+namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
+
+public class GuardianTome : SoulsItem
 {
-    public class GuardianTome : SoulsItem
+    public override string Texture => FargoTexture.Content.Items.Weapons.SwarmDrops.GuardianTome.KEY;
+
+    public override void SetDefaults()
     {
-        public override string Texture => FargoTexture.Content.Items.Weapons.SwarmDrops.GuardianTome.KEY;
+        Item.damage = 1499;
+        Item.DamageType = DamageClass.Magic;
+        Item.width = 24;
+        Item.height = 28;
+        Item.useTime = 50;
+        Item.useAnimation = 50;
+        Item.useStyle = ItemUseStyleID.Shoot;
+        Item.useTurn = false;
+        Item.noMelee = true;
+        Item.knockBack = 2;
+        Item.value = Item.sellPrice(1);
+        Item.rare = ModContent.RarityType<EternitySoulRarity>();
+        Item.mana = 100;
+        Item.UseSound = SoundID.Item21;
+        Item.autoReuse = true;
+        Item.shoot = ModContent.ProjectileType<DungeonGuardian>();
+        Item.shootSpeed = 18f;
+    }
 
-        public override void SetDefaults()
-        {
-            Item.damage = 1499;
-            Item.DamageType = DamageClass.Magic;
-            Item.width = 24;
-            Item.height = 28;
-            Item.useTime = 50;
-            Item.useAnimation = 50;
-            Item.useStyle = ItemUseStyleID.Shoot;
-            Item.useTurn = false;
-            Item.noMelee = true;
-            Item.knockBack = 2;
-            Item.value = Item.sellPrice(1);
-            Item.rare = ModContent.RarityType<EternitySoulRarity>();
-            Item.mana = 100;
-            Item.UseSound = SoundID.Item21;
-            Item.autoReuse = true;
-            Item.shoot = ModContent.ProjectileType<DungeonGuardian>();
-            Item.shootSpeed = 18f;
-        }
+    public override void SafeModifyTooltips(List<TooltipLine> tooltips)
+    {
+        TooltipLine tooltipItemNameLine = tooltips.FirstOrDefault(line => line.Name == "ItemName" && line.Mod == "Terraria");
+        tooltipItemNameLine.OverrideColor = new Color(255, Main.DiscoG, 0);
+    }
 
-        public override void SafeModifyTooltips(List<TooltipLine> tooltips)
-        {
-            TooltipLine tooltipItemNameLine = tooltips.FirstOrDefault(line => line.Name == "ItemName" && line.Mod == "Terraria");
-            tooltipItemNameLine.OverrideColor = new Color(255, Main.DiscoG, 0);
-        }
+    public override void AddRecipes()
+    {
+        CreateRecipe()
 
-        public override void AddRecipes()
-        {
-            CreateRecipe()
+        .AddIngredient<EnergizerDG>()
+        .AddIngredient<EternalEnergy>(15)
+        .AddTile<CrucibleCosmosSheet>()
 
-            .AddIngredient<EnergizerDG>()
-            .AddIngredient<EternalEnergy>(15)
-            .AddTile<CrucibleCosmosSheet>()
-
-            .Register();
-        }
+        .Register();
     }
 }

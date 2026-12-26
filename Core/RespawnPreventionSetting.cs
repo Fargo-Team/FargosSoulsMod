@@ -1,9 +1,8 @@
-﻿namespace FargowiltasSouls.Core
+﻿namespace FargowiltasSouls.Core;
+
+public enum RespawnPreventionSetting
 {
-    public enum RespawnPreventionSetting
-    {
-        Eternity,
-        Masochist,
-        Disabled
-    }
+    Eternity,
+    Masochist,
+    Disabled
 }

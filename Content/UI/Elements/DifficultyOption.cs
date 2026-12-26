@@ -12,206 +12,205 @@ using Terraria.Localization;
 using Terraria.ModLoader.UI;
 using static Terraria.GameContent.Creative.CreativePowers;
 
-namespace FargowiltasSouls.Content.UI.Elements
+namespace FargowiltasSouls.Content.UI.Elements;
+
+public abstract class DifficultyOption : UIPanel
 {
-    public abstract class DifficultyOption : UIPanel
+    public static DynamicSpriteFont Font => Terraria.GameContent.FontAssets.ItemStack.Value;
+    public float Opacity = 1f;
+    public abstract string NameKey { get; }
+    public abstract string TooltipText();
+
+    public DifficultyOption()
     {
-        public static DynamicSpriteFont Font => Terraria.GameContent.FontAssets.ItemStack.Value;
-        public float Opacity = 1f;
-        public abstract string NameKey { get; }
-        public abstract string TooltipText();
-
-        public DifficultyOption()
-        {
-            // Better sub-pixel scaling for sprites; makes them not-blurry.
-            OverrideSamplerState = SamplerState.PointClamp;
-        }
-
-        public override void Update(GameTime gameTime)
-        {
-            base.Update(gameTime);
-        }
-        public abstract void OnClicked();
-        public virtual void PreDraw(SpriteBatch spriteBatch, Vector2 position, float scale) { }
-        public virtual void PostDraw(SpriteBatch spriteBatch, Vector2 position, float scale) { }
-        protected override void DrawSelf(SpriteBatch spriteBatch)
-        {
-            Vector2 position = GetDimensions().Position();
-            bool hovering = ContainsPoint(Main.MouseScreen);
-
-            float scale = 1f;
-            if (hovering)
-                scale = 1.2f;
-
-            PreDraw(spriteBatch, position, scale);
-            PostDraw(spriteBatch, position, scale);
-
-
-            if (hovering)
-            {
-                if (Main.mouseLeft && Main.mouseLeftRelease)
-                {
-                    OnClicked();
-                    FargoUIManager.Close<DifficultySelectionMenu>();
-                }
-                else
-                {
-                    string name = Language.GetTextValue(NameKey);
-                    string leftClick = Language.GetTextValue("Mods.FargowiltasSouls.UI.LeftClickEnable");
-
-                    string text = name;
-                    text += $"\n[c/787878:{leftClick}]";
-                    text += "\n" + TooltipText();
-
-                    UICommon.TooltipMouseText(text);
-                }
-            }
-
-        }
+        // Better sub-pixel scaling for sprites; makes them not-blurry.
+        OverrideSamplerState = SamplerState.PointClamp;
     }
 
-    public class VanillaDifficultyOption : DifficultyOption
+    public override void Update(GameTime gameTime)
     {
-        public static void DisableEternity() 
+        base.Update(gameTime);
+    }
+    public abstract void OnClicked();
+    public virtual void PreDraw(SpriteBatch spriteBatch, Vector2 position, float scale) { }
+    public virtual void PostDraw(SpriteBatch spriteBatch, Vector2 position, float scale) { }
+    protected override void DrawSelf(SpriteBatch spriteBatch)
+    {
+        Vector2 position = GetDimensions().Position();
+        bool hovering = ContainsPoint(Main.MouseScreen);
+
+        float scale = 1f;
+        if (hovering)
+            scale = 1.2f;
+
+        PreDraw(spriteBatch, position, scale);
+        PostDraw(spriteBatch, position, scale);
+
+
+        if (hovering)
         {
-            if (FargoUtils.AnyBossAlive())
-                return;
-            if (Main.netMode == NetmodeID.SinglePlayer)
+            if (Main.mouseLeft && Main.mouseLeftRelease)
             {
-                ModeHandler.HandleModeToggling(ModeHandler.ModeType.None, true);
+                OnClicked();
+                FargoUIManager.Close<DifficultySelectionMenu>();
             }
             else
             {
-                var netMessage = FargowiltasSouls.Instance.GetPacket();
-                netMessage.Write((byte)FargowiltasSouls.PacketID.ToggleEternityMode);
-                netMessage.Write((byte)Main.LocalPlayer.whoAmI);
-                netMessage.Write((byte)0); // 0 = disable emode              
-                netMessage.Send();
+                string name = Language.GetTextValue(NameKey);
+                string leftClick = Language.GetTextValue("Mods.FargowiltasSouls.UI.LeftClickEnable");
+
+                string text = name;
+                text += $"\n[c/787878:{leftClick}]";
+                text += "\n" + TooltipText();
+
+                UICommon.TooltipMouseText(text);
             }
         }
-        public override void OnClicked()
-        {
-            DisableEternity();
-        }
-        public override string NameKey => "Mods.FargowiltasSouls.UI.Standard";
-        public override string TooltipText()
-        {
-            return Language.GetTextValue("Mods.FargowiltasSouls.UI.ExpandedStandard");
-        }
 
-        public override void PostDraw(SpriteBatch spriteBatch, Vector2 position, float scale)
+    }
+}
+
+public class VanillaDifficultyOption : DifficultyOption
+{
+    public static void DisableEternity() 
+    {
+        if (FargoUtils.AnyBossAlive())
+            return;
+        if (Main.netMode == NetmodeID.SinglePlayer)
         {
-            var texture = FargoTexture.UI.InactiveDifficulty.Asset.Value;
-            Vector2 center = position + new Vector2(Width.Pixels / 2, Height.Pixels / 2) - scale * texture.Size() / 2;
-            spriteBatch.Draw(texture, center, texture.Bounds, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0);
+            ModeHandler.HandleModeToggling(ModeHandler.ModeType.None, true);
+        }
+        else
+        {
+            var netMessage = FargowiltasSouls.Instance.GetPacket();
+            netMessage.Write((byte)FargowiltasSouls.PacketID.ToggleEternityMode);
+            netMessage.Write((byte)Main.LocalPlayer.whoAmI);
+            netMessage.Write((byte)0); // 0 = disable emode              
+            netMessage.Send();
         }
     }
-    public class EternityDifficultyOption : DifficultyOption
+    public override void OnClicked()
     {
-        public static void EnableEternity()
-        {
-            if (FargoUtils.AnyBossAlive())
-                return;
-            if (Main.netMode == NetmodeID.SinglePlayer)
-            {
-                bool changed = false;
-                if (Main.GameModeInfo.IsJourneyMode)
-                {
-                    var slider = CreativePowerManager.Instance.GetPower<DifficultySliderPower>();
-                    DifficultySelectionMenu.JourneyMode_SetValue.Invoke(slider, [0.66f]);
-                }
-                else
-                {
-                    if (Main.GameMode != GameModeID.Expert)
-                        changed = true;
-                    Main.GameMode = GameModeID.Expert;
-                }
-                if (changed)
-                    FargoSoulsUtil.PrintLocalization("Mods.Fargowiltas.Items.ModeToggle.Expert", new Color(175, 75, 255));
+        DisableEternity();
+    }
+    public override string NameKey => "Mods.FargowiltasSouls.UI.Standard";
+    public override string TooltipText()
+    {
+        return Language.GetTextValue("Mods.FargowiltasSouls.UI.ExpandedStandard");
+    }
 
-                ModeHandler.HandleModeToggling(ModeHandler.ModeType.Eternity, true);
+    public override void PostDraw(SpriteBatch spriteBatch, Vector2 position, float scale)
+    {
+        var texture = FargoTexture.UI.InactiveDifficulty.Asset.Value;
+        Vector2 center = position + new Vector2(Width.Pixels / 2, Height.Pixels / 2) - scale * texture.Size() / 2;
+        spriteBatch.Draw(texture, center, texture.Bounds, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0);
+    }
+}
+public class EternityDifficultyOption : DifficultyOption
+{
+    public static void EnableEternity()
+    {
+        if (FargoUtils.AnyBossAlive())
+            return;
+        if (Main.netMode == NetmodeID.SinglePlayer)
+        {
+            bool changed = false;
+            if (Main.GameModeInfo.IsJourneyMode)
+            {
+                var slider = CreativePowerManager.Instance.GetPower<DifficultySliderPower>();
+                DifficultySelectionMenu.JourneyMode_SetValue.Invoke(slider, [0.66f]);
             }
             else
             {
-                var netMessage = FargowiltasSouls.Instance.GetPacket();
-                netMessage.Write((byte)FargowiltasSouls.PacketID.ToggleEternityMode);
-                netMessage.Write((byte)Main.LocalPlayer.whoAmI);
-                netMessage.Write((byte)1); // 1 = set to emode
-                netMessage.Send();
+                if (Main.GameMode != GameModeID.Expert)
+                    changed = true;
+                Main.GameMode = GameModeID.Expert;
             }
+            if (changed)
+                FargoSoulsUtil.PrintLocalization("Mods.Fargowiltas.Items.ModeToggle.Expert", new Color(175, 75, 255));
+
+            ModeHandler.HandleModeToggling(ModeHandler.ModeType.Eternity, true);
         }
-        public override void OnClicked()
+        else
         {
-            EnableEternity();
-        }
-        public const string LocPath = "Mods.FargowiltasSouls.UI.";
-        public override string NameKey => LocPath + "Eternity";
-        public override string TooltipText()
-        {
-            string text = Language.GetTextValue($"{LocPath}EternityOption");
-            text += $"\n{Language.GetTextValue($"{LocPath}ExpandedFeatures")}";
-            return text;
-        }
-        public override void PostDraw(SpriteBatch spriteBatch, Vector2 position, float scale)
-        {
-            var texture = FargoTexture.UI.EternityModeIcon.Asset.Value;
-            Vector2 center = position + new Vector2(Width.Pixels / 2, Height.Pixels / 2) - scale * texture.Size() / 2;
-            spriteBatch.Draw(texture, center, texture.Bounds, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0);
+            var netMessage = FargowiltasSouls.Instance.GetPacket();
+            netMessage.Write((byte)FargowiltasSouls.PacketID.ToggleEternityMode);
+            netMessage.Write((byte)Main.LocalPlayer.whoAmI);
+            netMessage.Write((byte)1); // 1 = set to emode
+            netMessage.Send();
         }
     }
-    public class MasoDifficultyOption : DifficultyOption
+    public override void OnClicked()
     {
-        public static void EnableMasochist()
+        EnableEternity();
+    }
+    public const string LocPath = "Mods.FargowiltasSouls.UI.";
+    public override string NameKey => LocPath + "Eternity";
+    public override string TooltipText()
+    {
+        string text = Language.GetTextValue($"{LocPath}EternityOption");
+        text += $"\n{Language.GetTextValue($"{LocPath}ExpandedFeatures")}";
+        return text;
+    }
+    public override void PostDraw(SpriteBatch spriteBatch, Vector2 position, float scale)
+    {
+        var texture = FargoTexture.UI.EternityModeIcon.Asset.Value;
+        Vector2 center = position + new Vector2(Width.Pixels / 2, Height.Pixels / 2) - scale * texture.Size() / 2;
+        spriteBatch.Draw(texture, center, texture.Bounds, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0);
+    }
+}
+public class MasoDifficultyOption : DifficultyOption
+{
+    public static void EnableMasochist()
+    {
+        if (FargoUtils.AnyBossAlive())
+            return;
+        if (Main.netMode == NetmodeID.SinglePlayer)
         {
-            if (FargoUtils.AnyBossAlive())
-                return;
-            if (Main.netMode == NetmodeID.SinglePlayer)
+            bool changed = false;
+            if (Main.GameModeInfo.IsJourneyMode)
             {
-                bool changed = false;
-                if (Main.GameModeInfo.IsJourneyMode)
-                {
-                    var slider = CreativePowerManager.Instance.GetPower<DifficultySliderPower>();
-                    DifficultySelectionMenu.JourneyMode_SetValue.Invoke(slider, [1f]);
-                }
-                else
-                {
-                    if (Main.GameMode != GameModeID.Master)
-                        changed = true;
-                    Main.GameMode = GameModeID.Master;
-                }
-                if (changed)
-                    FargoSoulsUtil.PrintLocalization("Mods.Fargowiltas.Items.ModeToggle.Master", new Color(175, 75, 255));
-
-                ModeHandler.HandleModeToggling(ModeHandler.ModeType.Masochist, true);
+                var slider = CreativePowerManager.Instance.GetPower<DifficultySliderPower>();
+                DifficultySelectionMenu.JourneyMode_SetValue.Invoke(slider, [1f]);
             }
             else
             {
-                var netMessage = FargowiltasSouls.Instance.GetPacket();
-                netMessage.Write((byte)FargowiltasSouls.PacketID.ToggleEternityMode);
-                netMessage.Write((byte)Main.LocalPlayer.whoAmI);
-                netMessage.Write((byte)2); // 2 = set to emode
-                netMessage.Send();
+                if (Main.GameMode != GameModeID.Master)
+                    changed = true;
+                Main.GameMode = GameModeID.Master;
             }
+            if (changed)
+                FargoSoulsUtil.PrintLocalization("Mods.Fargowiltas.Items.ModeToggle.Master", new Color(175, 75, 255));
+
+            ModeHandler.HandleModeToggling(ModeHandler.ModeType.Masochist, true);
         }
-        public override void OnClicked()
+        else
         {
-            EnableMasochist();
+            var netMessage = FargowiltasSouls.Instance.GetPacket();
+            netMessage.Write((byte)FargowiltasSouls.PacketID.ToggleEternityMode);
+            netMessage.Write((byte)Main.LocalPlayer.whoAmI);
+            netMessage.Write((byte)2); // 2 = set to emode
+            netMessage.Send();
         }
-        public const string LocPath = "Mods.FargowiltasSouls.UI.";
-        public override string NameKey => LocPath + "Masochist";
-        public override string TooltipText()
-        {
-            string text = Language.GetTextValue($"{LocPath}MasochistOption");
-            text += $"\n{Language.GetTextValue($"{LocPath}ExpandedFeatures")}";
-            if (Main.netMode != NetmodeID.SinglePlayer)
-                text += $"\n{Language.GetTextValue($"{LocPath}MasochistMultiplayer")}";
-            return text;
-        }
-        public override void PostDraw(SpriteBatch spriteBatch, Vector2 position, float scale)
-        {
-            var texture = FargoTexture.UI.MasochistModeIcon.Asset.Value;
-            Vector2 center = position + new Vector2(Width.Pixels / 2, Height.Pixels / 2) - scale * texture.Size() / 2;
-            spriteBatch.Draw(texture, center, texture.Bounds, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0);
-        }
+    }
+    public override void OnClicked()
+    {
+        EnableMasochist();
+    }
+    public const string LocPath = "Mods.FargowiltasSouls.UI.";
+    public override string NameKey => LocPath + "Masochist";
+    public override string TooltipText()
+    {
+        string text = Language.GetTextValue($"{LocPath}MasochistOption");
+        text += $"\n{Language.GetTextValue($"{LocPath}ExpandedFeatures")}";
+        if (Main.netMode != NetmodeID.SinglePlayer)
+            text += $"\n{Language.GetTextValue($"{LocPath}MasochistMultiplayer")}";
+        return text;
+    }
+    public override void PostDraw(SpriteBatch spriteBatch, Vector2 position, float scale)
+    {
+        var texture = FargoTexture.UI.MasochistModeIcon.Asset.Value;
+        Vector2 center = position + new Vector2(Width.Pixels / 2, Height.Pixels / 2) - scale * texture.Size() / 2;
+        spriteBatch.Draw(texture, center, texture.Bounds, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0);
     }
 }

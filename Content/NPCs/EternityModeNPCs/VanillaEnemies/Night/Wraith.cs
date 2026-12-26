@@ -5,16 +5,15 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
-{
-    public class Wraith : EModeNPCBehaviour
-    {
-        public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.Wraith);
+namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night;
 
-        public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
-        {
-            base.OnHitPlayer(npc, target, hurtInfo);
-            target.AddBuff(ModContent.BuffType<UnluckyBuff>(), 60 * 30);
-        }
+public class Wraith : EModeNPCBehaviour
+{
+    public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.Wraith);
+
+    public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
+    {
+        base.OnHitPlayer(npc, target, hurtInfo);
+        target.AddBuff(ModContent.BuffType<UnluckyBuff>(), 60 * 30);
     }
 }

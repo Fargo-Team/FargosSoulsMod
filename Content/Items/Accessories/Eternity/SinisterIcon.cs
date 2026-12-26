@@ -6,42 +6,41 @@ using FargowiltasSouls.Core.Toggler.Content;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Accessories.Eternity
+namespace FargowiltasSouls.Content.Items.Accessories.Eternity;
+
+public class SinisterIcon : SoulsItem
 {
-    public class SinisterIcon : SoulsItem
+    public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.SinisterIcon.KEY;
+    public override bool Eternity => true;
+
+
+    public override void SetDefaults()
     {
-        public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.SinisterIcon.KEY;
-        public override bool Eternity => true;
-
-
-        public override void SetDefaults()
-        {
-            Item.width = 20;
-            Item.height = 20;
-            Item.accessory = true;
-            Item.rare = ModContent.RarityType<EternityRarity>();
-            Item.value = Item.sellPrice(0, 3);
-        }
-
-        public override void UpdateAccessory(Player player, bool hideVisual)
-        {
-            player.buffImmune[ModContent.BuffType<UnluckyBuff>()] = true;
-            player.buffImmune[ModContent.BuffType<StunnedBuff>()] = true;
-
-            player.AddEffect<SinisterIconEffect>(Item);
-            player.AddEffect<SinisterIconDropsEffect>(Item);
-
-            //player.FargoSouls().Graze = true;
-        }
+        Item.width = 20;
+        Item.height = 20;
+        Item.accessory = true;
+        Item.rare = ModContent.RarityType<EternityRarity>();
+        Item.value = Item.sellPrice(0, 3);
     }
-    public class SinisterIconEffect : AccessoryEffect
+
+    public override void UpdateAccessory(Player player, bool hideVisual)
     {
-        public override Header ToggleHeader => Header.GetHeader<DeviEnergyHeader>();
-        public override int ToggleItemType => ModContent.ItemType<SinisterIcon>();
+        player.buffImmune[ModContent.BuffType<UnluckyBuff>()] = true;
+        player.buffImmune[ModContent.BuffType<StunnedBuff>()] = true;
+
+        player.AddEffect<SinisterIconEffect>(Item);
+        player.AddEffect<SinisterIconDropsEffect>(Item);
+
+        //player.FargoSouls().Graze = true;
     }
-    public class SinisterIconDropsEffect : AccessoryEffect
-    {
-        public override Header ToggleHeader => Header.GetHeader<DeviEnergyHeader>();
-        public override int ToggleItemType => ModContent.ItemType<SinisterIcon>();
-    }
+}
+public class SinisterIconEffect : AccessoryEffect
+{
+    public override Header ToggleHeader => Header.GetHeader<DeviEnergyHeader>();
+    public override int ToggleItemType => ModContent.ItemType<SinisterIcon>();
+}
+public class SinisterIconDropsEffect : AccessoryEffect
+{
+    public override Header ToggleHeader => Header.GetHeader<DeviEnergyHeader>();
+    public override int ToggleItemType => ModContent.ItemType<SinisterIcon>();
 }

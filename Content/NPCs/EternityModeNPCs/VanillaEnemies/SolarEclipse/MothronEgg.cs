@@ -3,17 +3,16 @@ using FargowiltasSouls.Core.NPCMatching;
 using Terraria;
 using Terraria.ID;
 
-namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SolarEclipse
+namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.SolarEclipse;
+
+public class MothronEgg : EModeNPCBehaviour
 {
-    public class MothronEgg : EModeNPCBehaviour
+    public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.MothronEgg);
+
+    public override void SetDefaults(NPC npc)
     {
-        public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.MothronEgg);
+        base.SetDefaults(npc);
 
-        public override void SetDefaults(NPC npc)
-        {
-            base.SetDefaults(npc);
-
-            npc.lifeMax *= 3;
-        }
+        npc.lifeMax *= 3;
     }
 }

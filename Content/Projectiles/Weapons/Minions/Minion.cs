@@ -1,17 +1,16 @@
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions
+namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions;
+
+public abstract class Minion : ModProjectile
 {
-    public abstract class Minion : ModProjectile
+    public override void AI()
     {
-        public override void AI()
-        {
-            CheckActive();
-            Behavior();
-        }
-
-        public abstract void CheckActive();
-
-        public abstract void Behavior();
+        CheckActive();
+        Behavior();
     }
+
+    public abstract void CheckActive();
+
+    public abstract void Behavior();
 }

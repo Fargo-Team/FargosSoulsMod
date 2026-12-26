@@ -2,36 +2,35 @@
 using Terraria;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons
+namespace FargowiltasSouls.Content.Projectiles.Weapons.BossWeapons;
+
+public class FishStickWhirlpool : FishStickProj
 {
-    public class FishStickWhirlpool : FishStickProj
+    public override string Texture => FargoTexture.Content.Items.Weapons.BossDrops.FishStick.KEY;
+
+    public const int TornadoHeight = 12;
+
+    public override void SetDefaults()
     {
-        public override string Texture => FargoTexture.Content.Items.Weapons.BossDrops.FishStick.KEY;
+        base.SetDefaults();
 
-        public const int TornadoHeight = 12;
+        Projectile.timeLeft = 30;
+    }
 
-        public override void SetDefaults()
+    public override void OnKill(int timeLeft)
+    {
+        base.OnKill(timeLeft);
+
+        if (Projectile.owner == Main.myPlayer)
         {
-            base.SetDefaults();
-
-            Projectile.timeLeft = 30;
-        }
-
-        public override void OnKill(int timeLeft)
-        {
-            base.OnKill(timeLeft);
-
-            if (Projectile.owner == Main.myPlayer)
+            foreach (Projectile tornado in Main.projectile.Where(p => p.active && p.ModProjectile is Whirlpool))
             {
-                foreach (Projectile tornado in Main.projectile.Where(p => p.active && p.ModProjectile is Whirlpool))
-                {
-                    tornado.Kill();
-                }
-
-                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero,
-                    ModContent.ProjectileType<WhirlpoolBase>(), Projectile.damage, Projectile.knockBack,
-                    Projectile.owner, 10, TornadoHeight);
+                tornado.Kill();
             }
+
+            Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero,
+                ModContent.ProjectileType<WhirlpoolBase>(), Projectile.damage, Projectile.knockBack,
+                Projectile.owner, 10, TornadoHeight);
         }
     }
 }

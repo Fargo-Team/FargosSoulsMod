@@ -40,8 +40,8 @@ public class CongregatingPixie : ModProjectile
     }
     public override void SetDefaults()
     {
-        Projectile.width = 48;
-        Projectile.height = 48;
+        Projectile.width = 24;
+        Projectile.height = 24;
         Projectile.aiStyle = 0;
         Projectile.hostile = true;
         AIType = ProjectileID.Bullet;

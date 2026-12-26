@@ -1,5 +1,5 @@
 ﻿
-using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.DukeFishron;
+using FargowiltasSouls.Content.Bosses.VanillaEternity.DukeFishron;
 using FargowiltasSouls.Core.Globals;
 using Terraria;
 using Terraria.ID;

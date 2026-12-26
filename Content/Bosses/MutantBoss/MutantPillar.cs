@@ -17,7 +17,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss;
 
 public class MutantPillar : ModProjectile
 {
-    public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.LunaticCultist.CelestialPillar.KEY;
+    public override string Texture => FargoTexture.Content.Bosses.VanillaEternity.LunaticCultist.CelestialPillar.KEY;
 
     private int target = -1;
 

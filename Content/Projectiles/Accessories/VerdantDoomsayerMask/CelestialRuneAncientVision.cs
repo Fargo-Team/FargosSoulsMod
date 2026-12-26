@@ -6,7 +6,7 @@ namespace FargowiltasSouls.Content.Projectiles.Accessories.VerdantDoomsayerMask;
 
 public class CelestialRuneAncientVision : ModProjectile
 {
-    public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.LunaticCultist.AncientVision.KEY;
+    public override string Texture => FargoTexture.Content.Bosses.VanillaEternity.LunaticCultist.AncientVision.KEY;
 
     public override void SetStaticDefaults()
     {

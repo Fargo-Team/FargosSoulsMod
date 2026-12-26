@@ -1,4 +1,4 @@
-using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
+using FargowiltasSouls.Content.Bosses.VanillaEternity.MoonLord;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;

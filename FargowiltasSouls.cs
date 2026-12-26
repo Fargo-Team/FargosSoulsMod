@@ -16,7 +16,7 @@ using FargowiltasSouls.Content.Bosses.CursedCoffin;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Bosses.DragonSnatcher;
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
-using FargowiltasSouls.Content.Bosses.VanillaEternity;
+using FargowiltasSouls.Content.Bosses.VanillaEternity.LunaticCultist;
 using FargowiltasSouls.Content.Bosses.VanillaEternity.Plantera;
 using FargowiltasSouls.Content.Bosses.VanillaEternity.QueenBee;
 using FargowiltasSouls.Content.Bosses.VanillaEternity.QueenSlime;
@@ -620,7 +620,7 @@ public partial class FargowiltasSouls : Mod
                     {
                         int cult = reader.ReadByte();
 
-                        LunaticCultist cultist = Main.npc[cult].GetGlobalNPC<LunaticCultist>();
+                        LunaticCultistRework cultist = Main.npc[cult].GetGlobalNPC<LunaticCultistRework>();
                         cultist.MeleeDamageCounter += reader.ReadInt32();
                         cultist.RangedDamageCounter += reader.ReadInt32();
                         cultist.MagicDamageCounter += reader.ReadInt32();

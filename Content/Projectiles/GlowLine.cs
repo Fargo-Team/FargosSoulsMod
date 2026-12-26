@@ -5,10 +5,9 @@ using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Bosses.VanillaEternity.Destroyer;
+using FargowiltasSouls.Content.Bosses.VanillaEternity.LunaticCultist;
+using FargowiltasSouls.Content.Bosses.VanillaEternity.MoonLord;
 using FargowiltasSouls.Content.Bosses.VanillaEternity.WallOfFlesh;
-using FargowiltasSouls.Content.Projectiles.Eternity;
-using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist;
-using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -529,7 +528,7 @@ public class GlowLine : ModProjectile
                         }
                         Projectile.rotation = -MathHelper.PiOver2;
 
-                        if (npc.GetGlobalNPC<MoonLordCore>().VulnerabilityState <= MoonLord.ClassState.Magic)
+                        if (npc.GetGlobalNPC<MoonLordCore>().VulnerabilityState <= MoonLordRework.ClassState.Magic)
                         {
                             if (counter > maxTime / 2)
                                 counter = maxTime / 2;

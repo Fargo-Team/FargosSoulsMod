@@ -1,6 +1,6 @@
+using FargowiltasSouls.Content.Bosses.VanillaEternity.MoonLord;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Dusts;
-using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
 using Terraria;
 using Terraria.ModLoader;
 

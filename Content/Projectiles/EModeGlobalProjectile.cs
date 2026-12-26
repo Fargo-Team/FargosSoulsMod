@@ -7,17 +7,19 @@ using FargowiltasSouls.Content.Bosses.Champions.Timber;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Bosses.TrojanSquirrel;
-using FargowiltasSouls.Content.Bosses.VanillaEternity;
+using FargowiltasSouls.Content.Bosses.VanillaEternity.Betsy;
 using FargowiltasSouls.Content.Bosses.VanillaEternity.Deerclops;
+using FargowiltasSouls.Content.Bosses.VanillaEternity.DukeFishron;
+using FargowiltasSouls.Content.Bosses.VanillaEternity.EmpressOfLight;
+using FargowiltasSouls.Content.Bosses.VanillaEternity.Golem;
+using FargowiltasSouls.Content.Bosses.VanillaEternity.LunaticCultist;
+using FargowiltasSouls.Content.Bosses.VanillaEternity.MoonLord;
 using FargowiltasSouls.Content.Bosses.VanillaEternity.Plantera;
 using FargowiltasSouls.Content.Bosses.VanillaEternity.QueenBee;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items;
 using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
-using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist;
-using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
-using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Snow;
 using FargowiltasSouls.Content.Projectiles.Weapons.Misc;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
@@ -624,7 +626,7 @@ public class EModeGlobalProjectile : GlobalProjectile
                     break;
 
                 case ProjectileID.SharknadoBolt:
-                    if (sourceNPC is NPC && sourceNPC.type == NPCID.DukeFishron && sourceNPC.GetGlobalNPC<DukeFishron>().IsEX)
+                    if (sourceNPC is NPC && sourceNPC.type == NPCID.DukeFishron && sourceNPC.GetGlobalNPC<DukeFishronRework>().IsEX)
                         projectile.extraUpdates++;
                     break;
 
@@ -650,11 +652,11 @@ public class EModeGlobalProjectile : GlobalProjectile
                         projectile.timeLeft += 60;
                         projectile.localAI[1] = projectile.velocity.ToRotation();
 
-                        if (sourceNPC.ai[0] == 7 && sourceNPC.ai[1] >= 255 && sourceNPC.GetGlobalNPC<EmpressofLight>().DoParallelSwordWalls)
+                        if (sourceNPC.ai[0] == 7 && sourceNPC.ai[1] >= 255 && sourceNPC.GetGlobalNPC<EmpressOfLightRework>().DoParallelSwordWalls)
                         {
                             altBehaviour = true;
                         }
-                        else if (sourceNPC.GetGlobalNPC<EmpressofLight>().AttackTimer == 1)
+                        else if (sourceNPC.GetGlobalNPC<EmpressOfLightRework>().AttackTimer == 1)
                         {
                             projectile.localAI[0] = 1f;
                         }
@@ -671,7 +673,7 @@ public class EModeGlobalProjectile : GlobalProjectile
                             projectile.position -= appearVel * 60f;
                             projectile.velocity = appearVel;
                         }
-                        else if (sourceNPC.GetGlobalNPC<EmpressofLight>().DoParallelSwordWalls)
+                        else if (sourceNPC.GetGlobalNPC<EmpressOfLightRework>().DoParallelSwordWalls)
                         {
                             altBehaviour = true;
                         }
@@ -890,7 +892,7 @@ public class EModeGlobalProjectile : GlobalProjectile
                 }
                 break;
             case ProjectileID.DD2BetsyFireball:
-                if (Main.netMode != NetmodeID.SinglePlayer && NPC.FindFirstNPC(NPCID.DD2Betsy) is int whoami && whoami >= 0 && Main.npc[whoami].GetGlobalNPC<Betsy>() is Betsy betsy && betsy.State == 8)
+                if (Main.netMode != NetmodeID.SinglePlayer && NPC.FindFirstNPC(NPCID.DD2Betsy) is int whoami && whoami >= 0 && Main.npc[whoami].GetGlobalNPC<BetsyRework>() is BetsyRework betsy && betsy.State == 8)
                 {
                     projectile.extraUpdates = 1;
                 }
@@ -1120,7 +1122,7 @@ public class EModeGlobalProjectile : GlobalProjectile
                             projectile.timeLeft = 0;
                         }
 
-                        if (npc.ai[0] == 6 && npc.GetGlobalNPC<EmpressofLight>().AttackCounter % 2 == 0)
+                        if (npc.ai[0] == 6 && npc.GetGlobalNPC<EmpressOfLightRework>().AttackCounter % 2 == 0)
                         {
                             projectile.scale *= Utils.Clamp(npc.ai[1] / 80f, 0f, 2.5f);
                         }
@@ -1244,7 +1246,7 @@ public class EModeGlobalProjectile : GlobalProjectile
                         {
                             if (Main.netMode == NetmodeID.MultiplayerClient)
                             {
-                                LunaticCultist cultistData = npc.GetGlobalNPC<LunaticCultist>();
+                                LunaticCultistRework cultistData = npc.GetGlobalNPC<LunaticCultistRework>();
 
                                 var netMessage = Mod.GetPacket(); //sync damage contribution (which is client side) to server
                                 netMessage.Write((byte)FargowiltasSouls.PacketID.SyncCultistDamageCounterToServer);
@@ -1318,7 +1320,7 @@ public class EModeGlobalProjectile : GlobalProjectile
                         {
                             float ai0 = Main.rand.Next(4);
 
-                            LunaticCultist cultistData = Main.npc[cult].GetGlobalNPC<LunaticCultist>();
+                            LunaticCultistRework cultistData = Main.npc[cult].GetGlobalNPC<LunaticCultistRework>();
                             int[] weight =
                             [
                                 cultistData.MagicDamageCounter,

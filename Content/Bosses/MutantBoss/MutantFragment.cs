@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Bosses.MutantBoss;
 
 public class MutantFragment : ModProjectile
 {
-    public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.LunaticCultist.CelestialFragment.KEY;
+    public override string Texture => FargoTexture.Content.Bosses.VanillaEternity.LunaticCultist.CelestialFragment.KEY;
 
     public override void SetStaticDefaults()
     {

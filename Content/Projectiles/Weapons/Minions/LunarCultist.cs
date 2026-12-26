@@ -1,6 +1,5 @@
-
-using FargowiltasSouls.Content.Bosses.VanillaEternity;
-using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist;
+using FargowiltasSouls.Content.Bosses.VanillaEternity.LunaticCultist;
+using FargowiltasSouls.Content.Bosses.VanillaEternity.MoonLord;
 using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -80,10 +79,10 @@ public class LunarCultist : ModProjectile
                     {
                         switch (moonLord.GetGlobalNPC<MoonLordCore>().VulnerabilityState)
                         {
-                            case MoonLord.ClassState.Melee: Projectile.ai[1] = 1; break;
-                            case MoonLord.ClassState.Ranged: Projectile.ai[1] = 3; break;
-                            case MoonLord.ClassState.Magic: Projectile.ai[1] = 5; break;
-                            case MoonLord.ClassState.Summon: Projectile.ai[1] = 7; break;
+                            case MoonLordRework.ClassState.Melee: Projectile.ai[1] = 1; break;
+                            case MoonLordRework.ClassState.Ranged: Projectile.ai[1] = 3; break;
+                            case MoonLordRework.ClassState.Magic: Projectile.ai[1] = 5; break;
+                            case MoonLordRework.ClassState.Summon: Projectile.ai[1] = 7; break;
                             default: break;
                         }
                     }

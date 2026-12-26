@@ -3,7 +3,7 @@ using System.Linq;
 using System.Reflection;
 using FargowiltasSouls.Common.Collections;
 using FargowiltasSouls.Content.Bosses.CursedCoffin.Drops;
-using FargowiltasSouls.Content.Bosses.VanillaEternity;
+using FargowiltasSouls.Content.Bosses.VanillaEternity.Betsy;
 using FargowiltasSouls.Content.Bosses.VanillaEternity.Deerclops;
 using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Dusts;
@@ -482,7 +482,7 @@ int x, int y)
     }
     public static void TargetClosestBetsy(On_NPCUtils.orig_TargetClosestBetsy orig, NPC searcher, bool faceTarget = true, Vector2? checkPosition = null)
     {
-        if (searcher.TypeAlive(NPCID.DD2Betsy) && searcher.TryGetGlobalNPC(out Betsy betsy) && betsy.TargetPlayer)
+        if (searcher.TypeAlive(NPCID.DD2Betsy) && searcher.TryGetGlobalNPC(out BetsyRework betsy) && betsy.TargetPlayer)
         {
             NPCUtils.TargetClosestCommon(searcher, faceTarget, checkPosition);
             return;

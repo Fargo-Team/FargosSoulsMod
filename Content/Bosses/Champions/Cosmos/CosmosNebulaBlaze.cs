@@ -12,7 +12,7 @@ namespace FargowiltasSouls.Content.Bosses.Champions.Cosmos;
 
 public class CosmosNebulaBlaze : ModProjectile
 {
-    public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.MoonLord.MoonLordNebulaBlaze.KEY;
+    public override string Texture => FargoTexture.Content.Bosses.VanillaEternity.MoonLord.MoonLordNebulaBlaze.KEY;
 
     public override void SetStaticDefaults()
     {

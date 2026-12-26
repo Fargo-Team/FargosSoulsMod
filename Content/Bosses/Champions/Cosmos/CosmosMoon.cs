@@ -1,6 +1,6 @@
 using FargowiltasSouls.Common.Graphics.Camera;
+using FargowiltasSouls.Content.Bosses.VanillaEternity.MoonLord;
 using FargowiltasSouls.Content.Buffs.Eternity;
-using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;

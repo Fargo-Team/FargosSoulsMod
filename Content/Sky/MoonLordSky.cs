@@ -1,4 +1,4 @@
-using FargowiltasSouls.Content.Bosses.VanillaEternity;
+using FargowiltasSouls.Content.Bosses.VanillaEternity.MoonLord;
 using FargowiltasSouls.Core.Globals;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -14,7 +14,7 @@ public class MoonLordSky : CustomSky
 
     public override void Update(GameTime gameTime)
     {
-        MoonLord.ClassState vulState = default;
+        MoonLordRework.ClassState vulState = default;
         int vulTimer = 0;
         bool bossAlive = false;
         if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.moonBoss, NPCID.MoonLordCore))
@@ -26,7 +26,7 @@ public class MoonLordSky : CustomSky
 
         if (!Main.dedServ && vulTimer % 30 == 0)
         {
-            bool HandleScene(string name, MoonLord.ClassState neededState)
+            bool HandleScene(string name, MoonLordRework.ClassState neededState)
             {
                 if (Filters.Scene[$"FargowiltasSouls:{name}"].IsActive())
                 {
@@ -38,8 +38,8 @@ public class MoonLordSky : CustomSky
                 return true;
             }
 
-            if (HandleScene("Solar", MoonLord.ClassState.Melee) & HandleScene("Vortex", MoonLord.ClassState.Ranged)
-                & HandleScene("Nebula", MoonLord.ClassState.Magic) & HandleScene("Stardust", MoonLord.ClassState.Summon) & !bossAlive)
+            if (HandleScene("Solar", MoonLordRework.ClassState.Melee) & HandleScene("Vortex", MoonLordRework.ClassState.Ranged)
+                & HandleScene("Nebula", MoonLordRework.ClassState.Magic) & HandleScene("Stardust", MoonLordRework.ClassState.Summon) & !bossAlive)
             {
                 Deactivate();
             }

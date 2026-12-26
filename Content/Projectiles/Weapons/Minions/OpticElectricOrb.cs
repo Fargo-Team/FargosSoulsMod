@@ -1,5 +1,5 @@
 
-using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses;
+using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -8,8 +8,6 @@ namespace FargowiltasSouls.Content.Projectiles.Weapons.Minions;
 
 public class OpticElectricOrb : MechElectricOrb
 {
-    public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.MechanicalBosses.MechElectricOrb.KEY;
-
     public override void SetStaticDefaults()
     {
         base.SetStaticDefaults();

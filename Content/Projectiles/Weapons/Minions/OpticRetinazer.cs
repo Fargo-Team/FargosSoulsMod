@@ -1,5 +1,5 @@
 ﻿
-using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses;
+using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Linq;

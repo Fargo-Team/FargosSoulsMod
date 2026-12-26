@@ -1,5 +1,4 @@
-﻿using FargowiltasSouls.Content.Bosses.MutantBoss;
-using FargowiltasSouls.Content.Buffs.Boss;
+﻿using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
@@ -11,11 +10,11 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera;
+namespace FargowiltasSouls.Content.Bosses.MutantBoss;
 
 public class MutantSpikevine : ModProjectile
 {
-    public override string Texture => FargoTexture.Content.Projectiles.Eternity.Bosses.Plantera.PlanteraSpikevine.KEY;
+    public override string Texture => FargoTexture.Content.Bosses.VanillaEternity.Plantera.PlanteraSpikevine.KEY;
     const int TrailSaveLength = 1000;
     Vector2[] Trail = new Vector2[TrailSaveLength];
     public int TrailLength = 800;

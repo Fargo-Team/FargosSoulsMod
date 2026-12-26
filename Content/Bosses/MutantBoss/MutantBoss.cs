@@ -6,8 +6,8 @@ using FargowiltasSouls.Assets.Sounds;
 using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.BossBars;
-using FargowiltasSouls.Content.Bosses.VanillaEternity;
 using FargowiltasSouls.Content.Bosses.VanillaEternity.BrainOfCthulhu;
+using FargowiltasSouls.Content.Bosses.VanillaEternity.Plantera;
 using FargowiltasSouls.Content.Buffs.Boss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Buffs.Souls;
@@ -19,7 +19,6 @@ using FargowiltasSouls.Content.Items.Placables.Furniture.Relics;
 using FargowiltasSouls.Content.Items.Placables.Furniture.Trophies;
 using FargowiltasSouls.Content.Items.Summons;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
-using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.Plantera;
 using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.ItemDropRules.Conditions;
@@ -3186,7 +3185,7 @@ public partial class MutantBoss : ModNPC
         if (timer == 1)
         {
             SoundEngine.PlaySound(SoundID.Item92, NPC.Center);
-            SoundEngine.PlaySound(Plantera.VineGrowth with { Volume = 3 }, NPC.Center);
+            SoundEngine.PlaySound(PlanteraRework.VineGrowth with { Volume = 3 }, NPC.Center);
             int areas = 6;
             if (FargoSoulsUtil.HostCheck)
             {

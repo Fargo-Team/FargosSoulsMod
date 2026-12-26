@@ -1,6 +1,6 @@
 using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Content.Bosses.VanillaEternity.QueenSlime;
 using FargowiltasSouls.Content.Bosses.VanillaEternity.WallOfFlesh;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.BossMinions;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;

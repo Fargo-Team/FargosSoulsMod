@@ -4,10 +4,10 @@ using FargowiltasSouls.Content.Bosses.AbomBoss;
 using FargowiltasSouls.Content.Bosses.DeviBoss;
 using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Bosses.VanillaEternity;
+using FargowiltasSouls.Content.Bosses.VanillaEternity.Destroyer;
 using FargowiltasSouls.Content.Bosses.VanillaEternity.WallOfFlesh;
 using FargowiltasSouls.Content.Projectiles.Eternity;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.LunaticCultist;
-using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MechanicalBosses;
 using FargowiltasSouls.Content.Projectiles.Eternity.Bosses.MoonLord;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
@@ -332,7 +332,7 @@ public class GlowLine : ModProjectile
                     }
 
                     NPC destroyer = FargoSoulsUtil.NPCExists(npc.realLife, NPCID.TheDestroyer);
-                    if (destroyer == null || destroyer.GetGlobalNPC<Destroyer>().IsCoiling)
+                    if (destroyer == null || destroyer.GetGlobalNPC<DestroyerRework>().IsCoiling)
                     {
                         Projectile.Kill();
                         return;

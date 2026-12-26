@@ -59,7 +59,7 @@ public static class SoulsItemSets
         ItemID.LucyTheAxe
     ]);
 
-    public static bool[] UsesBroadswordRework = ItemID.Sets.Factory.CreateNamedSet("UsesBroadSwordRework").RegisterBoolSet();
+    public static bool[] UsesBroadswordRework = ItemID.Sets.Factory.CreateNamedSet(nameof(UsesBroadswordRework)).RegisterBoolSet();
 
     public static bool[] AllowedSoulItemExceptions = ItemID.Sets.Factory.CreateBoolSet(false, [
         ModContent.ItemType<ParadoxWolfSoul>(),

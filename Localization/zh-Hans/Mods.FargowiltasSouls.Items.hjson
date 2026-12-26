@@ -3378,7 +3378,6 @@ Extra: {
 	SpaceBreathImmunity: 免疫永恒模式太空窒息效果
 	ConsumeBossSummon: 在BOSS被击败前不消耗
 	// ChlorophyteJoe: "[c/32CD32:Chlorophyte Joe]"
-	SkelePrimeMultiplayer: "[c/FF0000: 此BOSS目前在多人模式无法正常运行，所以先关闭永恒或受虐模式用原版AI吧！此BOSS将会很快重置！]"
 }
 
 GravityTestItem: {

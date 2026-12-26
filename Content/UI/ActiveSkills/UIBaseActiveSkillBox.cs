@@ -20,7 +20,11 @@ public abstract class UIBaseActiveSkillBox : UIFargoPanel
                 item = GetEffect().ToggleItemType;
             else if (GetEffect().EffectItem(Main.LocalPlayer) != null && GetEffect().EffectItem(Main.LocalPlayer).type > ItemID.None)
                 item = GetEffect().EffectItem(Main.LocalPlayer).type;
+
+            if (item > 0 && !Main.LocalPlayer.AccessoryEffects().Equipped(GetEffect()))
+                opacity *= 0.5f;
         }
+
 
         if (item > 0)
         {

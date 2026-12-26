@@ -1,4 +1,6 @@
-﻿using FargowiltasSouls.Content.Buffs.Eternity;
+﻿using System;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Terraria;
@@ -56,6 +58,23 @@ namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Hell
 
             target.AddBuff(ModContent.BuffType<OiledBuff>(), 900);
             target.AddBuff(BuffID.OnFire, 300);
+        }
+
+        public override void Load()
+        {
+            base.Load();
+            On_NPC.VanillaHitEffect += NoLava;
+        }
+
+        private void NoLava(On_NPC.orig_VanillaHitEffect orig, NPC self, int hitDirection, double dmg, bool instantKill)
+        {
+            if (ModeHandler.EternityMode && self.type == NPCID.LavaSlime && self.life <= 0 && !Main.remixWorld)
+            {
+                Main.remixWorld = true;
+                orig(self, hitDirection, dmg, instantKill);
+                Main.remixWorld = false;
+            }
+            else orig(self, hitDirection, dmg, instantKill);
         }
     }
 }

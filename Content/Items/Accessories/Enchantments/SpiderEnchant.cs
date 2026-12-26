@@ -68,7 +68,7 @@ public class SpiderEffect : AccessoryEffect
         bool summonCrit = damageClass.CountsAsClass(DamageClass.Summon) && hitInfo.Crit;
         bool otherCrit = !damageClass.CountsAsClass(DamageClass.Summon) && hitInfo.Crit && Main.rand.NextBool(5); // 20% chance
         if (player.HasEffectEnchant<SpiderEffect>() && (summonCrit || otherCrit)
-            && (projectile == null || projectile.type != spiderling) && FargoSoulsUtil.HostCheck && player.GetCooldown<SpiderEffect>() <= 0)
+            && (projectile == null || projectile.type != spiderling) && Main.myPlayer == player.whoAmI && player.GetCooldown<SpiderEffect>() <= 0)
         {
             if (Main.projectile.Count(p => p.TypeAlive(spiderling) && p.owner == player.whoAmI) >= 10)
                 return;

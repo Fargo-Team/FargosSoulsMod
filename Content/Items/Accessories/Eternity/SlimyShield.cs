@@ -69,15 +69,23 @@ public class SlimyShieldEffect : AccessoryEffect
     {
         float mult = player.oldPosition.Y - player.position.Y;
         float maxdist = 128;
-        foreach (NPC n in Main.npc.Where(n => n.Alive() && n.Hostile() && n.Distance(player.Bottom) < maxdist && Collision.CanHit(player.position + Vector2.UnitY * player.gfxOffY, player.width, player.height, n.position, n.width, n.height)))
+        foreach (NPC n in Main.ActiveNPCs)
         {
-            if (n.knockBackResist > 0f)
+            if (!n.active || n.dontTakeDamage || n.friendly || (n.aiStyle == NPCAIStyleID.Fairy && !(n.ai[2] <= 1f)) || !player.CanNPCBeHitByPlayerOrPlayerProjectile(n))
             {
-                float strength = 7f;
-                n.velocity = new Vector2(-n.DirectionTo(player.Bottom).X.NonZeroSign() * strength, -1.4f * strength) * MathHelper.Lerp(n.knockBackResist, 1f, 0.5f);
+                continue;
             }
-            n.SimpleStrikeNPC(BaseDamage(player), n.DirectionTo(player.Bottom).X.NonZeroSign(), damageVariation: true);
-            n.AddBuff(BuffID.Slimed, 300);
+            Rectangle rect = n.getRect();
+            if (player.CanHit(n) && n.Alive() && n.Hostile() && n.Distance(player.Bottom) < maxdist && Collision.CanHit(player.position + Vector2.UnitY * player.gfxOffY, player.width, player.height, n.position, n.width, n.height))
+            {
+                if (n.knockBackResist > 0f)
+                {
+                    float strength = 7f;
+                    n.velocity = new Vector2(-n.DirectionTo(player.Bottom).X.NonZeroSign() * strength, -1.4f * strength) * MathHelper.Lerp(n.knockBackResist, 1f, 0.5f);
+                }
+                n.SimpleStrikeNPC(BaseDamage(player), n.DirectionTo(player.Bottom).X.NonZeroSign(), damageVariation: true);
+                n.AddBuff(BuffID.Slimed, 300);
+            }
         }
 
         for (int i = -14; i <= 14; i++)

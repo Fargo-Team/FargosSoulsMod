@@ -84,7 +84,6 @@ public class BetsyWindVortex : ModProjectile
             Filters.Scene["CrystalDestructionVortex2"].GetShader().UseIntensity(5f).UseProgress(progress)
                 .UseTargetPosition(Projectile.Center).UseOpacity(0.1f);
         }
-        owner.GetGlobalNPC<BetsyRework>().heldProj = Projectile.whoAmI;
         if (Projectile.ai[1]++ % 14 == 0)
         {
             //SoundEngine.PlaySound(FargosSoundRegistry.DeviFallLoop, Projectile.Center);

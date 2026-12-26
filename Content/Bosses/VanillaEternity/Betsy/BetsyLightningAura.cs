@@ -58,7 +58,6 @@ internal class BetsyLightningAura : ModProjectile
             Projectile.Kill();
             return;
         }
-        betsy.GetGlobalNPC<Betsy.BetsyRework>().heldProj = Projectile.whoAmI;
         int timeToDet = ModeHandler.MasochistMode ? 120 : 180;
         if (Projectile.ai[1] == 1)
         {

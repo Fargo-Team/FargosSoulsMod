@@ -59,7 +59,6 @@ public class BetsyRework : EModeNPCBehaviour
     public int State = 0;
     public int PreviousState = 0;
     public int SubState = 0;
-    public int heldProj = -1;
     public int Timer = 0;
     public Vector2 AttackPosition = Vector2.Zero;
     public bool EndingMiniOOA = false;
@@ -74,7 +73,6 @@ public class BetsyRework : EModeNPCBehaviour
         binaryWriter.Write(PreviousState);
         binaryWriter.Write(SubState);
         binaryWriter.Write(Timer);
-        binaryWriter.Write(heldProj);
         binaryWriter.WriteVector2(AttackPosition);
         binaryWriter.Write(EndingMiniOOA);
         binaryWriter.Write(npc.dontTakeDamage);
@@ -90,7 +88,6 @@ public class BetsyRework : EModeNPCBehaviour
         PreviousState = binaryReader.ReadInt32();
         SubState = binaryReader.ReadInt32();
         Timer = binaryReader.ReadInt32();
-        heldProj = binaryReader.ReadInt32();
         AttackPosition = binaryReader.ReadVector2();
         EndingMiniOOA = binaryReader.ReadBoolean();
         npc.dontTakeDamage = binaryReader.ReadBoolean();
@@ -519,23 +516,18 @@ public class BetsyRework : EModeNPCBehaviour
                 ScreamParticle.EasySpawn(npc.Center, 40, 4, new ScreamParticle.BurstSettings(0.1f, 1, 0.5f));
 
                 if (FargoSoulsUtil.HostCheck)
-                    heldProj = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<BetsyWindVortex>(), 0, 0, ai0: npc.whoAmI);
+                    Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<BetsyWindVortex>(), 0, 0, ai0: npc.whoAmI);
                 //npc.rotation = 0;
                 npc.direction = npc.spriteDirection = -1;
                 NetSync(npc);
-                if (heldProj == Main.maxProjectiles)
-                {
-                    Timer = 0;
-                    return;
-                }
             }
-            else if (heldProj.IsWithinBounds(Main.maxProjectiles) && Main.projectile[heldProj].type == ModContent.ProjectileType<BetsyWindVortex>())
+            else if (Main.projectile.FirstOrDefault(p => p.TypeAlive<BetsyWindVortex>() && p.ai[0] == npc.whoAmI, null) is Projectile heldProj)
             {
                 float fullRotation = 88;
                 float maxRadius = 700;
                 float radius = MathHelper.Clamp(maxRadius * Timer / 120f, 0, maxRadius);
                 float rot = npc.direction * MathHelper.TwoPi * Timer / fullRotation;
-                npc.Center = Main.projectile[heldProj].Center + radius * Vector2.UnitX.RotatedBy(rot);
+                npc.Center = heldProj.Center + radius * Vector2.UnitX.RotatedBy(rot);
                 float rotLerp = MathHelper.Clamp(0.03f + 0.95f * Timer / 90f, 0, 1);
 
                 npc.rotation = MathHelper.Lerp(npc.rotation, rot + MathHelper.PiOver2, rotLerp);
@@ -746,7 +738,7 @@ public class BetsyRework : EModeNPCBehaviour
                 SoundEngine.PlaySound(SoundID.DD2_BetsyScream, npc.Center);
                 if (FargoSoulsUtil.HostCheck)
                 {
-                    heldProj = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<BetsyLightningAura>(),
+                    int heldProj = Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<BetsyLightningAura>(),
                         FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage, 0.8f), 0f, ai0: npc.whoAmI);
                     float initRot = npc.AngleTo(player.Center);
                     float count = 20;
@@ -812,7 +804,7 @@ public class BetsyRework : EModeNPCBehaviour
             int dir = SubState == 3 ? 1 : -1;
             float rotDir = SubState == 3 ? MathHelper.Pi : MathHelper.Pi;
 
-            Projectile p = FargoSoulsUtil.ProjectileExists(heldProj, ModContent.ProjectileType<BetsyLightningAura>());
+            Projectile p = Main.projectile.FirstOrDefault(p => p.TypeAlive<BetsyLightningAura>() && p.ai[0] == npc.whoAmI, null);
             //if (p == null)
             //{
             //    npc.rotation = 0;
@@ -849,7 +841,7 @@ public class BetsyRework : EModeNPCBehaviour
                 }
             }
 
-            if (Timer > 400 && npc.Distance(player.Center) > 150 && !Collision.SolidCollision(npc.position, npc.width, npc.height) && Main.rand.NextBool(30))
+            if (FargoSoulsUtil.HostCheck && Timer > 400 && npc.Distance(player.Center) > 150 && !Collision.SolidCollision(npc.position, npc.width, npc.height) && Main.rand.NextBool(30))
             {
                 npc.rotation = 0;
                 Timer = 0;
@@ -859,13 +851,14 @@ public class BetsyRework : EModeNPCBehaviour
                     p.ai[1] = 1; // start detonate
                     p.netUpdate = true;
                 }
-                SoundEngine.PlaySound(SoundID.Roar, npc.Center);
                 npc.netUpdate = true;
             }
         }
         else if (SubState == 5)
         {
-            Projectile p = FargoSoulsUtil.ProjectileExists(heldProj, ModContent.ProjectileType<BetsyLightningAura>());
+            if (Timer == 1)
+                SoundEngine.PlaySound(SoundID.Roar, npc.Center);
+            Projectile p = Main.projectile.FirstOrDefault(p => p.TypeAlive<BetsyLightningAura>() && p.ai[0] == npc.whoAmI, null);
             if (p == null)
             {
                 npc.rotation = 0;
@@ -1352,10 +1345,10 @@ public class BetsyRework : EModeNPCBehaviour
         npc.rotation = 0;
         SubState = 0;
         wingRate = 2;
-        if (heldProj != -1)
+        Projectile heldProj = Main.projectile.FirstOrDefault(p => (p.TypeAlive<BetsyLightningAura>() || p.TypeAlive<BetsyWindVortex>()) && p.ai[0] == npc.whoAmI, null);
+        if (heldProj != null)
         {
-            Main.projectile[heldProj].Kill();
-            heldProj = -1;
+            heldProj.Kill();
         }
         NetSync(npc);
         npc.netUpdate = true;

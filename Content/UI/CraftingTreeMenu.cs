@@ -499,9 +499,11 @@ public class CraftingTreeItem : UIPanel
         }
     }
     public virtual void PreDraw(SpriteBatch spriteBatch, Vector2 position) { }
+    public static bool CurrentlyDrawing;
     public static bool Drawing = false;
     protected override void DrawSelf(SpriteBatch spriteBatch)
     {
+        CurrentlyDrawing = true;
         Vector2 position = GetDimensions().Position();
         PreDraw(spriteBatch, position);
 
@@ -542,6 +544,7 @@ public class CraftingTreeItem : UIPanel
             Drawing = true;
             Main.instance.MouseTextHackZoom(item.Name, item.rare);
         }
+        CurrentlyDrawing = false;
     }
 
 

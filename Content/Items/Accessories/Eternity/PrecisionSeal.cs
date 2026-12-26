@@ -1,6 +1,7 @@
 ﻿
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Rarities;
+using FargowiltasSouls.Content.UI;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
 using Terraria;
@@ -23,7 +24,7 @@ public class PrecisionSeal : SoulsItem
         Item.value = Item.sellPrice(0, 8);
     }
 
-    public override Color? GetAlpha(Color lightColor) => Color.White;
+    public override Color? GetAlpha(Color lightColor) => CraftingTreeItem.CurrentlyDrawing ? base.GetAlpha(lightColor) : Color.White;
 
     public override void UpdateAccessory(Player player, bool hideVisual)
     {

@@ -3199,7 +3199,7 @@ PrismaRegalia: {
 
 MechLure: {
 	DisplayName: Mechanical Lure
-	Tooltip: Throw while underwater at the Ocean to lure out a shrouded creature
+	Tooltip: Use while underwater at the Ocean to lure out a shrouded creature
 	TooltipTravelingMerchant: Can be sold by the Travelling Merchant
 }
 

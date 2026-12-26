@@ -47,6 +47,7 @@ public class PlanksSofaTile : ModTile
         TileObjectData.newTile.StyleHorizontal = false;
         TileObjectData.newTile.CoordinateWidth = 16;
         TileObjectData.newTile.CoordinateHeights = [16, 16];
+        TileObjectData.newTile.DrawYOffset = 2;
 
         TileObjectData.newAlternate.CopyFrom(TileObjectData.newTile);
         TileObjectData.addAlternate(1);

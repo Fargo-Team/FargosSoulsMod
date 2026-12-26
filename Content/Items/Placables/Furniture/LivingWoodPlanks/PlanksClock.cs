@@ -50,6 +50,7 @@ public class PlanksClockTile : ModTile
         TileObjectData.newTile.Height = 5;
         TileObjectData.newTile.StyleHorizontal = false;
         TileObjectData.newTile.CoordinateHeights = [16, 16, 16, 16, 16];
+        TileObjectData.newTile.DrawYOffset = 2;
 
         TileObjectData.newAlternate.CopyFrom(TileObjectData.newTile);
         TileObjectData.addAlternate(1);

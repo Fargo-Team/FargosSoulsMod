@@ -61,6 +61,7 @@ public class PlanksBedTile : ModTile
         TileObjectData.newTile.CoordinateHeights = [16, 16];
         TileObjectData.newTile.CoordinateWidth = 16;
         TileObjectData.newTile.CoordinatePadding = 2;
+        TileObjectData.newTile.DrawYOffset = 2;
 
         TileObjectData.newAlternate.CopyFrom(TileObjectData.newTile);
         TileObjectData.newAlternate.Direction = TileObjectDirection.PlaceRight;

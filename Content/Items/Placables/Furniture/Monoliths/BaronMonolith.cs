@@ -86,6 +86,7 @@ public class BaronMonolithTile : ModTile
         TileObjectData.newTile.CoordinatePadding = 2;
         TileObjectData.newTile.UsesCustomCanPlace = true;
         TileObjectData.newTile.Origin = new(0, 2);
+        TileObjectData.newTile.DrawYOffset = 2;
         TileObjectData.newTile.AnchorBottom = new AnchorData(AnchorType.SolidTile | AnchorType.SolidSide | AnchorType.SolidWithTop, TileObjectData.newTile.Width, 0);
         TileObjectData.addTile(Type);
 
@@ -195,12 +196,12 @@ public class BaronMonolithTile : ModTile
         if (tile.TileFrameY < AnimationFrameHeight)
             frameOffset = 0;
         Rectangle rectangle = new(tile.TileFrameX, tile.TileFrameY + frameOffset, 16, 16);
-        Vector2 zero = new Vector2(Main.offScreenRange, Main.offScreenRange);
+        Vector2 zero = Main.drawToScreen? Vector2.Zero : new Vector2(Main.offScreenRange, Main.offScreenRange);
 
-        if (Main.drawToScreen)
-        {
-            zero = Vector2.Zero;
-        }
-        sb.Draw(ModContent.Request<Texture2D>(Texture + "_glow").Value, new Vector2(i * 16 - (int)Main.screenPosition.X, j * 16 - (int)Main.screenPosition.Y) + zero, new Rectangle?(rectangle), Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+        TileObjectData data = TileObjectData.GetTileData(tile);
+
+        Texture2D texture = FargoTexture.Content.Items.Placables.Furniture.Monoliths.BaronMonolithTile_glow.Asset.Value;
+        Vector2 position = new Vector2(i * 16 + data.DrawXOffset, j * 16 + data.DrawYOffset) - Main.screenPosition + zero;
+        sb.Draw(texture, position, rectangle, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
     }
 }

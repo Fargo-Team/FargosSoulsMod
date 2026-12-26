@@ -51,6 +51,7 @@ public class LifeRevitalizerTile : ModTile
         TileObjectData.newTile.LavaDeath = false;
         //TileObjectData.newTile.Origin = new Point16(0, 1);
         //TileObjectData.newTile.CoordinateHeights = new[] { 16, 18 };
+        TileObjectData.newTile.DrawYOffset = 2;
         TileObjectData.addTile(Type);
 
         LocalizedText name = CreateMapEntryName();

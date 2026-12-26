@@ -39,6 +39,7 @@ public class PlanksCandelabraTile : ModTile
         TileObjectData.newTile.CopyFrom(TileObjectData.Style2x2);
         TileObjectData.newTile.LavaDeath = true;
         TileObjectData.newTile.StyleLineSkip = 2;
+        TileObjectData.newTile.DrawYOffset = 2;
         TileObjectData.addTile(Type);
 
         AddToArray(ref TileID.Sets.RoomNeeds.CountsAsTorch);

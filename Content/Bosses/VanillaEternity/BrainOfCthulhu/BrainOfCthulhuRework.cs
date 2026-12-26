@@ -110,8 +110,8 @@ public class BrainOfCthulhuRework : EModeNPCBehaviour
     {
         base.SetDefaults(npc);
 
-        if (npc.damage < 37)
-            npc.damage = 37;
+        if (npc.damage < 40)
+            npc.damage = 40;
         npc.lifeMax = (int)Math.Round(npc.lifeMax * 1.35);
         npc.scale += 0.25f;
     }
@@ -955,6 +955,7 @@ public class Creeper : EModeNPCBehaviour
         base.SetDefaults(npc);
         if (npc.damage < 32)
             npc.damage = 32;
+        npc.knockBackResist = 0f;
         npc.lifeMax = (int)Math.Round(npc.lifeMax * 1.5);
     }
 

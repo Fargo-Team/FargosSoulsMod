@@ -747,10 +747,10 @@ public partial class FargoSoulsPlayer
         return false;
     }
 
-    public const int BASE_PARRY_WINDOW = 16;
-    public const int HARD_PARRY_WINDOW = 9;
-    public const int BASE_SHIELD_COOLDOWN = 100;
-    public const int LONG_SHIELD_COOLDOWN = 360;
+        public const int BASE_PARRY_WINDOW = 12;
+        public const int HARD_PARRY_WINDOW = 9;
+        public const int BASE_SHIELD_COOLDOWN = 100;
+        public const int LONG_SHIELD_COOLDOWN = 360;
 
     public static int ShieldCooldownBase(Player player) => player.HasEffect<SilverEffect>() ? BASE_SHIELD_COOLDOWN : LONG_SHIELD_COOLDOWN;
     public static int ShieldCooldown(Player player) => Math.Max(player.FargoSouls().ShieldCooldownMax, ShieldCooldownBase(player));
@@ -808,23 +808,24 @@ public partial class FargoSoulsPlayer
         GuardRaised = false;
         ModKeybind key = AccessoryEffectLoader.GetKeybind<ParryEffect>(this);
 
-        //no need when player has brand of inferno
-        if ((!silverEffect && !dreadEffect && !pumpkingEffect) || key == null)
-        {
-            shieldTimer = 0;
-            shieldHeldTime = 0;
-            wasHoldingShield = false;
-            return;
-        }
-        bool holdingKey = false;
-        if (key.GetAssignedKeys().Count != 0)
-            holdingKey = key.Current;
-        bool preventRightClick = Main.HoveringOverAnNPC || Main.SmartInteractShowingGenuine;
-        if (key != null)
-            preventRightClick = false;
-        Player.shieldRaised = (Player.selectedItem != 58 && FargoSoulsUtil.ActuallyClickingInGameplay(Player)
-            && !preventRightClick && holdingKey && Player.altFunctionUse != ItemAlternativeFunctionID.ActivatedAndUsed)
-            || (GuardRaised && shieldTimer > 0);
+            //no need when player has brand of inferno
+            if ((!silverEffect && !dreadEffect && !pumpkingEffect) || key == null)
+            {
+                shieldTimer = 0;
+                shieldHeldTime = 0;
+                wasHoldingShield = false;
+                return;
+            }
+            bool holdingKey = false;
+            if (key.GetAssignedKeys().Count != 0)
+                holdingKey = key.Current;
+            bool preventRightClick = Main.HoveringOverAnNPC || Main.SmartInteractShowingGenuine;
+            if (key != null)
+                preventRightClick = false;
+            Player.shieldRaised = WeaponUseTimer <= 0 && 
+                (Player.selectedItem != 58 && FargoSoulsUtil.ActuallyClickingInGameplay(Player)
+                && !preventRightClick && holdingKey && Player.altFunctionUse != ItemAlternativeFunctionID.ActivatedAndUsed)
+                || (GuardRaised && shieldTimer > 0);
 
         if (Player.shieldRaised)
         {

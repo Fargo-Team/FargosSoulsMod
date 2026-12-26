@@ -212,8 +212,8 @@ public class EaterofWorldsHead : EModeNPCBehaviour
     {
         base.SetDefaults(npc);
         //base damage is 22
-        if (npc.damage < 29)
-        npc.damage = 29;
+        if (npc.damage < 33)
+            npc.damage = 33;
     }
 
     public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)

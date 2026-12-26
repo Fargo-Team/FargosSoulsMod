@@ -3460,6 +3460,7 @@ Extra: {
 	// SpaceBreathImmunity: Grants immunity to suffocation in space on Eternity Mode
 	// ConsumeBossSummon: Non-consumable until boss is defeated
 	// ChlorophyteJoe: "[c/32CD32:Chlorophyte Joe]"
+	// SkelePrimeMultiplayer: "[c/FF0000: This boss currently does not work in multiplayer, so it uses Vanilla behavior instead! The boss will be reworked soon!]"
 }
 
 GravityTestItem: {

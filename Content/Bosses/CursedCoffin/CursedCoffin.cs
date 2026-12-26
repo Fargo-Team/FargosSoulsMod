@@ -121,23 +121,23 @@ public partial class CursedCoffin : ModNPC
             new FlavorTextBestiaryInfoElement($"Mods.FargowiltasSouls.Bestiary.{Name}")
         });
 
-    }
-    public static int BaseHP => 3500;
-    public override void SetDefaults()
-    {
-        NPC.aiStyle = -1;
-        NPC.lifeMax = BaseHP;
-        NPC.defense = 15;
-        NPC.damage = 33;
-        NPC.knockBackResist = 0f;
-        NPC.width = 90;
-        NPC.height = 150;
-        NPC.boss = true;
-        NPC.lavaImmune = true;
-        NPC.noGravity = true;
-        NPC.noTileCollide = true;
-        NPC.HitSound = CoffinHitSound with { Volume = 0.15f };
-        NPC.DeathSound = SoundID.NPCDeath6;
+        }
+        public static int BaseHP => 3500;
+        public override void SetDefaults()
+        {
+            NPC.aiStyle = -1;
+            NPC.lifeMax = BaseHP;
+            NPC.defense = 15;
+            NPC.damage = 35;
+            NPC.knockBackResist = 0f;
+            NPC.width = 90;
+            NPC.height = 150;
+            NPC.boss = true;
+            NPC.lavaImmune = true;
+            NPC.noGravity = true;
+            NPC.noTileCollide = true;
+            NPC.HitSound = CoffinHitSound with { Volume = 0.15f };
+            NPC.DeathSound = SoundID.NPCDeath6;
 
 
         NPC.BossBar = ModContent.GetInstance<CursedCoffinBossBar>();

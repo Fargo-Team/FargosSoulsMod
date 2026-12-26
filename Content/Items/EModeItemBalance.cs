@@ -444,7 +444,7 @@ public class EmodeItemBalance : ModSystem
 
             #endregion Weapons
 
-                #region Sword and Spear Reworks
+            #region Sword and Spear Reworks
                 case ItemID.CobaltNaginata:
                     balanceNumber = -1;
                     balanceTextKeys = ["CobaltNaginataRework"];
@@ -518,7 +518,7 @@ public class EmodeItemBalance : ModSystem
                     return EModeChange.Buff;
                 #endregion
 
-                #region Tools
+            #region Tools
 
                 case ItemID.RodofDiscord:
                     balanceTextKeys = ["RodofDiscord"];
@@ -529,7 +529,7 @@ public class EmodeItemBalance : ModSystem
 
                 #endregion Tools
 
-                #region Armor
+            #region Armor
 
                 case ItemID.HallowedGreaves:
                 case ItemID.HallowedHeadgear:
@@ -560,13 +560,13 @@ public class EmodeItemBalance : ModSystem
 
                 #endregion Armor
 
-                #region Events
+            #region Events
                 case ItemID.DD2ElderCrystal:
                     balanceTextKeys = ["OOAWaves"];
                     return EModeChange.Neutral;
                 #endregion Events
 
-                #region Potions
+            #region Potions
 
                 case ItemID.WarmthPotion:
                     balanceTextKeys = ["WarmthPotionNerf"];
@@ -605,7 +605,7 @@ public class EmodeItemBalance : ModSystem
 
                 #endregion Potions
 
-                #region Accessories
+            #region Accessories
 
                 case ItemID.JungleRose:
                     balanceTextKeys = ["JungleRose"];
@@ -625,25 +625,25 @@ public class EmodeItemBalance : ModSystem
 
                 #endregion Accessories
 
-                default:
-                    if (ContentSamples.ItemsByType[itemType] is Item item && item.ammo == AmmoID.Bullet && item.shoot == ProjectileID.ChlorophyteBullet)
-                    {
-                        balanceTextKeys = ["ChlorophyteBullet"];
-                        return EModeChange.Nerf;
-                    }
-                    else if (ContentSamples.ItemsByType[itemType].ModItem == null && (ItemID.Sets.IsDrill[itemType] || ItemID.Sets.IsChainsaw[itemType] || itemType == ItemID.ChlorophyteJackhammer))
-                    {
-                        balanceTextKeys = ["Speed"];
-                        balanceNumber = 1.25f;
-                        return EModeChange.Buff;
-                    }
-                    else if (ContentSamples.ItemsByType[itemType] is Item item2 && item2.buffType == BuffID.Tipsy)
-                    {
-                        balanceTextKeys = ["Tipsy"];
-                        return EModeChange.Nerf;
-                    }
-                    return EModeChange.None;
+            default:
+                if (ContentSamples.ItemsByType[itemType] is Item item && item.ammo == AmmoID.Bullet && item.shoot == ProjectileID.ChlorophyteBullet)
+                {
+                    balanceTextKeys = ["ChlorophyteBullet"];
+                    return EModeChange.Nerf;
                 }
+                else if (ContentSamples.ItemsByType[itemType].ModItem == null && (ItemID.Sets.IsDrill[itemType] || ItemID.Sets.IsChainsaw[itemType] || itemType == ItemID.ChlorophyteJackhammer))
+                {
+                    balanceTextKeys = ["Speed"];
+                    balanceNumber = 1.25f;
+                    return EModeChange.Buff;
+                }
+                else if (ContentSamples.ItemsByType[itemType] is Item item2 && item2.buffType == BuffID.Tipsy)
+                {
+                    balanceTextKeys = ["Tipsy"];
+                    return EModeChange.Nerf;
+                }
+                return EModeChange.None;
+        }
     }
 
     public static string[] HasEmodeChange(Player player, int itemID)
@@ -771,53 +771,57 @@ public class EmodeItemBalance : ModSystem
                     case "ScaleNoTooltip":
                         break;
 
-                    default:
-                        {
-                            EModeChange change = balance;
-                            if (balanceNumber != -1 && balanceTextKeys != null && i == 0)
+                        default:
                             {
-                                ItemBalance(tooltips, change, balanceTextKeys[i], (int)balanceNumber);
+                                EModeChange change = balance;
+                                if (balanceNumber != -1 && balanceTextKeys != null && i == 0)
+                                {
+                                    ItemBalance(tooltips, change, balanceTextKeys[i], (int)balanceNumber);
+                                }
+                                else if (extra != string.Empty && balanceTextKeys != null && i == 0 && !balanceTextKeys.Any(k => k == "Scale" || k == "ScaleNoTooltip"))
+                                {
+                                    ItemBalance(tooltips, change, balanceTextKeys[i], extra);
+                                }
+                                else
+                                {
+                                    ItemBalance(tooltips, change, balanceTextKeys[i]);
+                                }
+                                break;
                             }
-                            else if (extra != string.Empty && balanceTextKeys != null && i == 0 && !balanceTextKeys.Any(k => k == "Scale" || k == "ScaleNoTooltip"))
-                            {
-                                ItemBalance(tooltips, change, balanceTextKeys[i], extra);
-                            }
-                            else
-                            {
-                                ItemBalance(tooltips, change, balanceTextKeys[i]);
-                            }
-                            break;
                         }
                 }
             }
-        }
-        if (SwordRework.BroadswordRework(item))
-        {
-            ItemBalance(tooltips, EModeChange.Buff, "SwordRework");
-        }
-        if (SpearRework.Reworked(item.shoot) && !SpearRework.WorksOutsideEmode.Contains(item.shoot))
-        {
-            ItemBalance(tooltips, EModeChange.Buff, "SpearRework");
-        }
-        if (item.shoot > ProjectileID.None && ProjectileID.Sets.IsAWhip[item.shoot])
-        {
-            //no tooltip if its a vanilla/fargos whip without tag damage, assume other mod whips have tag since theres no way to know if they dont
-            if (((item.ModItem != null) || item.type != ItemID.FireWhip) && item.type != ModContent.ItemType<EgyptianFlail>() && item.type != ModContent.ItemType<ElectricWhip>())
+            if (SwordRework.BroadswordRework(item))
             {
-                ItemBalance(tooltips, EModeChange.Nerf, "WhipStack");
+                ItemBalance(tooltips, EModeChange.Buff, "SwordRework");
             }
-        }
-        if (item.prefix is PrefixID.Warding or PrefixID.Guarding && !Main.hardMode)
-        {
-            ItemBalance(tooltips, EModeChange.Nerf, "DefensePrefix");
-        }
-        if (item.prefix is PrefixID.Hard or PrefixID.Armored)
-        {
-            ItemBalance(tooltips, EModeChange.Neutral, "ArmoredPrefix");
-        }
-        if (item.prefix >= PrefixID.Wild && item.prefix <= PrefixID.Violent)
-        {
-            ItemBalance(tooltips, EModeChange.Neutral, "ViolentPrefix");
-        }
+            if (SpearRework.Reworked(item.shoot) && !SpearRework.WorksOutsideEmode.Contains(item.shoot))
+            {
+                ItemBalance(tooltips, EModeChange.Buff, "SpearRework");
+            }
+            if (item.shoot > ProjectileID.None && ProjectileID.Sets.IsAWhip[item.shoot])
+            {
+                //no tooltip if its a vanilla/fargos whip without tag damage, assume other mod whips have tag since theres no way to know if they dont
+                if (((item.ModItem != null) || item.type != ItemID.FireWhip) && item.type != ModContent.ItemType<EgyptianFlail>() && item.type != ModContent.ItemType<ElectricWhip>())
+                {
+                    ItemBalance(tooltips, EModeChange.Nerf, "WhipStack");
+                }
+            }
+            if (item.prefix is PrefixID.Guarding && !Main.hardMode)
+            {
+                ItemBalance(tooltips, EModeChange.Nerf, "DefensePrefix");
+            }
+            if (item.prefix is PrefixID.Warding && (!Main.hardMode || !NPC.downedMoonlord))
+            {
+                ItemBalance(tooltips, EModeChange.Nerf, "DefensePrefix2");
+            }
+            if (item.prefix is PrefixID.Hard or PrefixID.Armored)
+            {
+                ItemBalance(tooltips, EModeChange.Neutral, "ArmoredPrefix");
+            }
+            if (item.prefix >= PrefixID.Wild && item.prefix <= PrefixID.Violent)
+            {
+                ItemBalance(tooltips, EModeChange.Neutral, "ViolentPrefix");
+            }    
     }
 }

@@ -1,4 +1,6 @@
-﻿using FargowiltasSouls.Content.Buffs.Eternity;
+﻿using System;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
 using Terraria;
@@ -49,6 +51,24 @@ public class LavaSlime : EModeNPCBehaviour
             CanDoLavaJump = false;
         }
     }
+
+    public override void Load()
+    {
+        base.Load();
+        On_NPC.VanillaHitEffect += NoLava;
+    }
+    
+    private void NoLava(On_NPC.orig_VanillaHitEffect orig, NPC self, int hitDirection, double dmg, bool instantKill)
+    {
+        if (ModeHandler.EternityMode && self.type == NPCID.LavaSlime && self.life <= 0 && !Main.remixWorld)
+        {
+            Main.remixWorld = true;
+            orig(self, hitDirection, dmg, instantKill);
+            Main.remixWorld = false;
+        }
+        else orig(self, hitDirection, dmg, instantKill);
+    }
+    
 
     public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
     {

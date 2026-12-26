@@ -30,8 +30,8 @@ public class CrystalLeaf : ModNPC
         NPC.width = 28;
         NPC.height = 28;
         NPC.damage = 60;
-        NPC.defense = ModeHandler.MasochistMode ? 9999 : 20;
-        NPC.lifeMax = ModeHandler.MasochistMode ? 9999 : 800;
+        NPC.defense = ModeHandler.MasochistMode ? 9999 : 30;
+        NPC.lifeMax = ModeHandler.MasochistMode ? 9999 : 1150;
         NPC.HitSound = SoundID.NPCHit1;
         NPC.noGravity = true;
         NPC.noTileCollide = true;

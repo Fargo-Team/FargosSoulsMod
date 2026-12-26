@@ -463,12 +463,15 @@ public class FargoGlobalItem : GlobalItem
         if (item.type == ItemID.PiercingStarlight)
             tooltips.Add(new TooltipLine(Mod, "StarlightTungsten", Language.GetTextValue("Mods.FargowiltasSouls.Items.Extra.StarlightTungsten")));
 
-        if (item.type is ItemID.ChlorophyteHeadgear or ItemID.ChlorophyteHelmet or ItemID.ChlorophyteMask && player.armor[1]?.type == ItemID.ChlorophytePlateMail && player.armor[2]?.type == ItemID.ChlorophyteGreaves)
-        {
-            var modPlayer = player.FargoSouls();
-            if (modPlayer.ChlorophyteJoe[0] && modPlayer.ChlorophyteJoe[1] && modPlayer.ChlorophyteJoe[2])
-                tooltips.Add(new TooltipLine(Mod, "ChlorophyteJoe", Language.GetTextValue("Mods.FargowiltasSouls.Items.Extra.ChlorophyteJoe")));
-        }
+            if (item.type == ItemID.MechanicalSkull && ModeHandler.EternityMode && Main.netMode != NetmodeID.SinglePlayer)
+                tooltips.Add(new TooltipLine(Mod, "SkelePrimeMultiplayer", Language.GetTextValue("Mods.FargowiltasSouls.Items.Extra.SkelePrimeMultiplayer")));
+
+            if (item.type is ItemID.ChlorophyteHeadgear or ItemID.ChlorophyteHelmet or ItemID.ChlorophyteMask && player.armor[1]?.type == ItemID.ChlorophytePlateMail && player.armor[2]?.type == ItemID.ChlorophyteGreaves)
+            {
+                var modPlayer = player.FargoSouls();
+                if (modPlayer.ChlorophyteJoe[0] && modPlayer.ChlorophyteJoe[1] && modPlayer.ChlorophyteJoe[2])
+                    tooltips.Add(new TooltipLine(Mod, "ChlorophyteJoe", Language.GetTextValue("Mods.FargowiltasSouls.Items.Extra.ChlorophyteJoe")));
+            }
 
         if (item.potion || item.healLife > 0)
         {

@@ -1,6 +1,4 @@
-﻿
-using FargowiltasSouls.Content.Bosses.MutantBoss;
-using FargowiltasSouls.Content.Bosses.VanillaEternity.Plantera;
+﻿using FargowiltasSouls.Content.Bosses.MutantBoss;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
@@ -10,11 +8,11 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Projectiles.Eternity;
+namespace FargowiltasSouls.Content.Bosses.VanillaEternity.Plantera;
 
 public class PlanteraCrystalLeafRing : MutantCrystalLeaf
 {
-    public override string Texture => FargoTexture.Content.NPCs.EternityModeNPCs.BossMinions.CrystalLeaf.KEY;
+    public override string Texture => FargoTexture.Content.Bosses.VanillaEternity.Plantera.CrystalLeaf.KEY;
 
     public override void SetStaticDefaults()
     {
@@ -69,7 +67,7 @@ public class PlanteraCrystalLeafRing : MutantCrystalLeaf
 
         Projectile.rotation = Projectile.ai[1] + (float)Math.PI / 2f;
 
-        if (Projectile.localAI[0] > 20)
+        if (Projectile.localAI[0] > 28)
         {
             Projectile.localAI[0] = 1;
             NPC plantera = FargoSoulsUtil.NPCExists(NPC.plantBoss, NPCID.Plantera);
@@ -86,7 +84,7 @@ public class PlanteraCrystalLeafRing : MutantCrystalLeaf
     public override bool PreDraw(ref Color lightColor)
     {
         bool recolor = SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode;
-        Texture2D texture2D13 = recolor ? Terraria.GameContent.TextureAssets.Projectile[Type].Value : FargoTexture.Content.NPCs.EternityModeNPCs.BossMinions.CrystalLeafVanilla.Asset.Value;
+        Texture2D texture2D13 = recolor ? Terraria.GameContent.TextureAssets.Projectile[Type].Value : FargoTexture.Content.Bosses.VanillaEternity.Plantera.CrystalLeafVanilla.Asset.Value;
 
         int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
         int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw

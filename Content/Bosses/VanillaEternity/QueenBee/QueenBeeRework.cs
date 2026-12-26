@@ -117,8 +117,8 @@ public class QueenBeeRework : EModeNPCBehaviour
     public override void SetDefaults(NPC npc)
     {
         base.SetDefaults(npc);
-        if (npc.damage < 40)
-            npc.damage = 40;
+        if (npc.damage < 42)
+            npc.damage = 42;
         npc.lifeMax = (int)Math.Round(npc.lifeMax * 1f);
     }
 

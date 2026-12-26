@@ -32,174 +32,183 @@ public class EModeGlobalItem : GlobalItem
         On_Player.GrantPrefixBenefits += EModePrefixChanges;
     }
 
-    public override void Unload()
-    {
-        On_Player.GrantPrefixBenefits -= EModePrefixChanges;
-    }
-    const float newViolentBaseAttackSpeed = 0.005f;
-    public const int AdamantiteBuildupMax = 60 * 5;
-    public const string FavorablePrefixContext = "RollPrefixFavorably";
-    public override void SetDefaults(Item item)
-    {
-        if (item.type == ItemID.Cutlass)
+        public override void Unload()
         {
-            item.shoot = ModContent.ProjectileType<GhostCutlass>();
-            item.shootSpeed = 10;
+            On_Player.GrantPrefixBenefits -= EModePrefixChanges;
         }
-        base.SetDefaults(item);
-    }
-    public override void UpdateInventory(Item item, Player player)
-    {
-        if (item.type == ItemID.Cutlass)
+        const float newViolentBaseAttackSpeed = 0.005f;
+        public const int AdamantiteBuildupMax = 60 * 5;
+        public const string FavorablePrefixContext = "RollPrefixFavorably";
+        public override void SetDefaults(Item item)
         {
-            if (!ModeHandler.EternityMode)
-            {
-                item.shoot = 0;
-            }
-            else
+            if (item.type == ItemID.Cutlass)
             {
                 item.shoot = ModContent.ProjectileType<GhostCutlass>();
                 item.shootSpeed = 10;
             }
+            base.SetDefaults(item);
         }
-    }
-    public override void OnSpawn(Item item, IEntitySource source)
-    {
-        if (!ModeHandler.EternityMode)
-            return;
-        if (source != null && source.Context == FavorablePrefixContext)
+        public override void UpdateInventory(Item item, Player player)
         {
-            List<int> positives = FargoGlobalItem.PositivePrefixes(item);
-            int originalPrefix = item.prefix;
-            positives.RemoveAll(p => !item.Prefix(p));
-            item.ResetPrefix();
-            if (positives.Count > 0)
+            if (item.type == ItemID.Cutlass)
             {
-                if (positives.Count == 1)
+                if (!ModeHandler.EternityMode)
                 {
-                    item.Prefix(positives.First());
+                    item.shoot = 0;
                 }
                 else
                 {
-                    int prefix = Main.rand.Next(positives);
-                    item.Prefix(prefix);
+                    item.shoot = ModContent.ProjectileType<GhostCutlass>();
+                    item.shootSpeed = 10;
                 }
+            }
+        }
+        public override void OnSpawn(Item item, IEntitySource source)
+        {
+            if (!ModeHandler.EternityMode)
+                return;
+            if (source != null && source.Context == FavorablePrefixContext)
+            {
+                List<int> positives = FargoGlobalItem.PositivePrefixes(item);
+                int originalPrefix = item.prefix;
+                positives.RemoveAll(p => !item.Prefix(p));
+                item.ResetPrefix();
+                if (positives.Count > 0)
+                {
+                    if (positives.Count == 1)
+                    {
+                        item.Prefix(positives.First());
+                    }
+                    else
+                    {
+                        int prefix = Main.rand.Next(positives);
+                        item.Prefix(prefix);
+                    }
+                    return;
+                }
+                item.Prefix(originalPrefix);
+            }
+        }
+        private static void EModePrefixChanges(On_Player.orig_GrantPrefixBenefits orig, Player self, Item item)
+        {
+            orig(self, item);
+            if (!ModeHandler.EternityMode)
+                return;
+
+            // guarding: 1 prehm, 2 hm
+            // warding: 2 prehm, 3 hm, 4 postml
+            if (item.prefix == PrefixID.Guarding && !Main.hardMode)
+                self.statDefense -= 1;
+            if (item.prefix == PrefixID.Warding)
+            {
+                if (!Main.hardMode)
+                    self.statDefense -= 2;
+                else if (!NPC.downedMoonlord)
+                    self.statDefense -= 1;
+            }
+                
+            if (item.prefix == PrefixID.Hard)
+            {
+                self.statDefense -= 1;
+                self.endurance += 0.015f;
+            }
+            if (item.prefix == PrefixID.Armored)
+            {
+                self.statDefense -= 3;
+                self.endurance += 0.03f;
+            }
+            if (item.prefix >= PrefixID.Wild && item.prefix <= PrefixID.Violent)
+            {
+                int prefixMultiplier = item.prefix - PrefixID.Wild + 1;
+                self.GetAttackSpeed(DamageClass.Melee) -= 0.01f * prefixMultiplier;
+                self.FargoSouls().AttackSpeed += newViolentBaseAttackSpeed * prefixMultiplier;
+            }
+        }
+        public override void ModifyTooltips(Item item, List<TooltipLine> tooltips)
+        {
+            base.ModifyTooltips(item, tooltips);
+            if (!ModeHandler.EternityMode)
+            {
                 return;
             }
-            item.Prefix(originalPrefix);
-        }
-    }
-    private static void EModePrefixChanges(On_Player.orig_GrantPrefixBenefits orig, Player self, Item item)
-    {
-        orig(self, item);
-        if (!ModeHandler.EternityMode)
-            return;
-        if (item.prefix == PrefixID.Guarding && !Main.hardMode)
-            self.statDefense -= 1;
-        if (item.prefix == PrefixID.Warding && !Main.hardMode)
-            self.statDefense -= 2;
-        if (item.prefix == PrefixID.Hard)
-        {
-            self.statDefense -= 1;
-            self.endurance += 0.015f;
-        }
-        if (item.prefix == PrefixID.Armored)
-        {
-            self.statDefense -= 3;
-            self.endurance += 0.03f;
-        }
-        if (item.prefix >= PrefixID.Wild && item.prefix <= PrefixID.Violent)
-        {
-            int prefixMultiplier = item.prefix - PrefixID.Wild + 1;
-            self.GetAttackSpeed(DamageClass.Melee) -= 0.01f * prefixMultiplier;
-            self.FargoSouls().AttackSpeed += newViolentBaseAttackSpeed * prefixMultiplier;
-        }
-    }
-    public override void ModifyTooltips(Item item, List<TooltipLine> tooltips)
-    {
-        base.ModifyTooltips(item, tooltips);
-        if (!ModeHandler.EternityMode)
-        {
-            return;
-        }
-        if (item.type is ItemID.DivingHelmet or ItemID.DivingGear or ItemID.JellyfishDivingGear or ItemID.ArcticDivingGear)
-        {
-            string text = "\n" + Language.GetTextValue("Mods.FargowiltasSouls.Items.Extra.SpaceBreathImmunity");
-            foreach (var tooltip in tooltips)
+            if (item.type is ItemID.DivingHelmet or ItemID.DivingGear or ItemID.JellyfishDivingGear or ItemID.ArcticDivingGear)
             {
-                if (item.type == ItemID.DivingHelmet && tooltip.Name == $"Tooltip0")
+                string text = "\n" + Language.GetTextValue("Mods.FargowiltasSouls.Items.Extra.SpaceBreathImmunity");
+                foreach (var tooltip in tooltips)
                 {
-                    tooltip.Text += text;
-                }
-                if (item.type is ItemID.DivingGear or ItemID.JellyfishDivingGear && tooltip.Name == $"Tooltip1")
-                {
-                    tooltip.Text += text;
-                }
-                if (item.type == ItemID.ArcticDivingGear && tooltip.Name == $"Tooltip2")
-                {
-                    tooltip.Text += text;
-                }
-            }
-        }
-        if (item.type is ItemID.MeteorHelmet or ItemID.MeteorSuit or ItemID.MeteorLeggings)
-        {
-            foreach (var tooltip in tooltips)
-            {
-                if (tooltip.Name == "SetBonus")
-                {
-                    tooltip.Text += "\n" + Language.GetTextValue("Mods.FargowiltasSouls.Items.Extra.SpaceBreathImmunity");
-                }
-            }
-        }
-        EmodeItemBalance.BalanceTooltips(item, ref tooltips);
-        int defenseAdjust = item.prefix switch
-        {
-            PrefixID.Warding => Main.hardMode ? 0 : 2,
-            PrefixID.Guarding => Main.hardMode ? 0 : 1,
-            PrefixID.Hard => 1,
-            PrefixID.Armored => 3,
-            _ => 0
-        };
-        if (defenseAdjust > 0)
-        {
-            foreach (TooltipLine tooltip in tooltips)
-            {
-                if (tooltip.Name == "PrefixAccDefense")
-                {
-                    if (item.prefix == PrefixID.Hard || item.prefix == PrefixID.Armored)
+                    if (item.type == ItemID.DivingHelmet && tooltip.Name == $"Tooltip0")
                     {
-                        float damageReduction = item.prefix == PrefixID.Hard ? 1.5f : 3f;
-                        tooltip.Text = Language.GetTextValue("Mods.FargowiltasSouls.Items.Extra.ArmoredPrefix", damageReduction);
+                        tooltip.Text += text;
+                    }
+                    if (item.type is ItemID.DivingGear or ItemID.JellyfishDivingGear && tooltip.Name == $"Tooltip1")
+                    {
+                        tooltip.Text += text;
+                    }
+                    if (item.type == ItemID.ArcticDivingGear && tooltip.Name == $"Tooltip2")
+                    {
+                        tooltip.Text += text;
+                    }
+                }
+            }
+            if (item.type is ItemID.MeteorHelmet or ItemID.MeteorSuit or ItemID.MeteorLeggings)
+            {
+                foreach (var tooltip in tooltips)
+                {
+                    if (tooltip.Name == "SetBonus")
+                    {
+                        tooltip.Text += "\n" + Language.GetTextValue("Mods.FargowiltasSouls.Items.Extra.SpaceBreathImmunity");
+                    }
+                }
+            }
+            EmodeItemBalance.BalanceTooltips(item, ref tooltips);
+            int defenseAdjust = item.prefix switch
+            {
+                PrefixID.Warding => Main.hardMode ? 0 : 2,
+                PrefixID.Guarding => Main.hardMode ? 0 : 1,
+                PrefixID.Hard => 1,
+                PrefixID.Armored => 3,
+                _ => 0
+            };
+            if (defenseAdjust > 0)
+            {
+                foreach (TooltipLine tooltip in tooltips)
+                {
+                    if (tooltip.Name == "PrefixAccDefense")
+                    {
+                        if (item.prefix == PrefixID.Hard || item.prefix == PrefixID.Armored)
+                        {
+                            float damageReduction = item.prefix == PrefixID.Hard ? 1.5f : 3f;
+                            tooltip.Text = Language.GetTextValue("Mods.FargowiltasSouls.Items.Extra.ArmoredPrefix", damageReduction);
+                            break;
+                        }
+                        List<char> text = tooltip.Text.ToList();
+                        int newDefense = (int)text[1] - defenseAdjust;
+                        text[1] = (char)(newDefense);
+                        tooltip.Text = new string(text.ToArray());
                         break;
                     }
-                    List<char> text = tooltip.Text.ToList();
-                    int newDefense = (int)text[1] - defenseAdjust;
-                    text[1] = (char)(newDefense);
-                    tooltip.Text = new string(text.ToArray());
-                    break;
                 }
             }
-        }
-        if (item.prefix >= PrefixID.Wild && item.prefix <= PrefixID.Violent)
-        {
-            foreach (TooltipLine tooltip in tooltips)
+            if (item.prefix >= PrefixID.Wild && item.prefix <= PrefixID.Violent)
             {
-                if (tooltip.Name == "PrefixAccMeleeSpeed")
+                foreach (TooltipLine tooltip in tooltips)
                 {
-                    int prefixMultiplier = item.prefix - PrefixID.Wild + 1;
-                    float attackSpeed = (float)System.Math.Round(newViolentBaseAttackSpeed * prefixMultiplier * 100, 1);
-                    tooltip.Text = Language.GetTextValue("Mods.FargowiltasSouls.Items.Extra.ViolentPrefix", attackSpeed);
+                    if (tooltip.Name == "PrefixAccMeleeSpeed")
+                    {
+                        int prefixMultiplier = item.prefix - PrefixID.Wild + 1;
+                        float attackSpeed = (float)System.Math.Round(newViolentBaseAttackSpeed * prefixMultiplier * 100, 1);
+                        tooltip.Text = Language.GetTextValue("Mods.FargowiltasSouls.Items.Extra.ViolentPrefix", attackSpeed);
+                    }
                 }
             }
-        }
-        if (item.type == ItemID.AvengerEmblem)
-        {
-            foreach (TooltipLine tooltip in tooltips)
+            if (item.type == ItemID.AvengerEmblem)
             {
-                if (tooltip.Name == "Tooltip0" && tooltip.Text.Contains("12%"))
-                    tooltip.Text = tooltip.Text.Replace("12%", "15%");
+                foreach (TooltipLine tooltip in tooltips)
+                {
+                    if (tooltip.Name == "Tooltip0" && tooltip.Text.Contains("12%"))
+                        tooltip.Text = tooltip.Text.Replace("12%", "15%");
+                }
             }
-        }
 
         if (BossSummonConsumable.TryGetValue(item.type, out Func<bool> condition) && !condition())
         {

@@ -24,6 +24,7 @@ MoonsDrops: Bosses and minibosses drop no items until wave {0}
 MoonsWaves: Dying decreases wave progress
 WhipStack: Tag damage has reduced effect when stacked
 DefensePrefix: Adjusted prefix stats: reduced defense before Hardmode
+DefensePrefix2: Adjusted prefix stats: reduced defense before Hardmode and Moon Lord
 ArmoredPrefix: Adjusted prefix stats: exchanged defense for damage reduction
 ViolentPrefix: Adjusted prefix stats: grants attack speed, not melee speed
 Ironskin: Defense bonus reduced to 4 before Hardmode

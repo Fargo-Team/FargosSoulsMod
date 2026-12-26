@@ -84,7 +84,7 @@ public class KingSlimeRework : EModeNPCBehaviour
     {
         // base damage is 40
         if (!Fargowiltas.Fargowiltas.SwarmActive)
-            npc.damage = 35;
+            npc.damage = 37;
         else npc.damage = (int)MathF.Round(npc.damage * 0.875f);
     }
     public override bool SafePreAI(NPC npc)

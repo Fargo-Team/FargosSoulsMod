@@ -44,6 +44,7 @@ public class ReinforcedStats : AccessoryEffect
             {
                 player.statDefense += 8;
                 player.endurance += 0.04f;
+                break;
             }
         }
     }

@@ -121,13 +121,23 @@ public class Mimics : EModeNPCBehaviour // Exclude Shadow Mimic
         }
     }
 
-    public override bool SafePreAI(NPC npc)
-    {
-        if (npc.type != NPCID.Mimic && npc.type != NPCID.PresentMimic && npc.type != NPCID.IceMimic)
+        public override bool SafePreAI(NPC npc)
         {
-            return base.PreAI(npc);
-        }
-        Player player = Main.player[npc.target];
+            if (npc.type != NPCID.Mimic && npc.type != NPCID.PresentMimic && npc.type != NPCID.IceMimic)
+            {
+                return base.PreAI(npc);
+            }
+            if (!npc.HasValidTarget)
+                npc.TargetClosest();
+            /*{ // does not use TargetClosest as it causes a strange bug when in chest form
+                int p = Player.FindClosest(npc.position, npc.width, npc.height);
+                if (p.IsWithinBounds(Main.maxPlayers) && Main.player[p].Alive() && Main.player[p].DistanceSQ(npc.Center) < 600 * 6000)
+                {
+                    npc.target = p;
+                }
+                else return base.PreAI(npc);
+            }*/
+            Player player = Main.player[npc.target];
 
         if (player.active && player.Center.DistanceSQ(npc.Center) > 600 * 600)
         {

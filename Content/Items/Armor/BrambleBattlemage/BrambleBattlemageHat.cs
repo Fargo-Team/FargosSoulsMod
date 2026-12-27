@@ -25,7 +25,9 @@ public class BrambleBattlemageHat : SoulsItem
 
         int flip = drawInfo.playerEffect >= SpriteEffects.FlipVertically ? -1 : 1;
         float yOffset = Main.OffsetsPlayerHeadgear[player.bodyFrame.Y / player.bodyFrame.Height].Y * flip;
-        drawInfo.DrawDataCache.Add(drawData with { position = drawData.position + new Vector2(0, yOffset), sourceRect = rect, origin = rect.Size() / 2f });
+        float gravOffset = flip == -1 ? 11 : 0;
+        Vector2 position = drawData.position + new Vector2(0, yOffset + gravOffset);
+        drawInfo.DrawDataCache.Add(drawData with { position = position, sourceRect = rect, origin = rect.Size() / 2f });
         return false;
     }
     public override void SetStaticDefaults()

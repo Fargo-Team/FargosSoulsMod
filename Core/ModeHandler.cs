@@ -17,6 +17,7 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Terraria.UI;
 using static Terraria.GameContent.UI.States.UIWorldCreation;
+using Fargowiltas.Common;
 
 namespace FargowiltasSouls.Core;
 
@@ -460,11 +461,14 @@ public class ModeHandler : ModSystem
         if (FargoUtils.AnyBossAlive() || !(EternityMode || MasochistMode))
             return;
 
-        if (!HasHandledEternityIntro)
-            HandleEternityIntro();
+        if (!SubworldHelper.AnySubworld())
+        {
+            if (!HasHandledEternityIntro)
+                HandleEternityIntro();
 
-        if (WorldSavingSystem.deviUnconscious && !NPC.AnyNPCs(ModContent.NPCType<UnconsciousDeviantt>()) && FargoSoulsUtil.HostCheck)
-            NPC.NewNPC(NPC.GetSource_NaturalSpawn(), Main.spawnTileX * 16, (Main.spawnTileY - 1) * 16, ModContent.NPCType<UnconsciousDeviantt>());
+            if (WorldSavingSystem.deviUnconscious && !NPC.AnyNPCs(ModContent.NPCType<UnconsciousDeviantt>()) && FargoSoulsUtil.HostCheck)
+                NPC.NewNPC(NPC.GetSource_NaturalSpawn(), Main.spawnTileX * 16, (Main.spawnTileY - 1) * 16, ModContent.NPCType<UnconsciousDeviantt>());
+        }
     }
     public enum ModeType
     {   

@@ -1,4 +1,5 @@
 ﻿using Fargowiltas;
+using Fargowiltas.Common;
 using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Content.Projectiles.Eternity.Environment;
@@ -30,6 +31,9 @@ public partial class EModePlayer : ModPlayer
             return;
 
         if (FargoUtils.AnyBossAlive())
+            return;
+
+        if (SubworldHelper.AnySubworld())
             return;
 
         FargoSoulsPlayer fargoSoulsPlayer = Player.FargoSouls();
@@ -88,7 +92,7 @@ public partial class EModePlayer : ModPlayer
         }
 
         if (Player.Center.ToTileCoordinates().Y <= (Main.worldSurface * 0.25) && !fargoSoulsPlayer.PureHeart)
-        {
+        {   
             SpaceBreathMeter();
         }
 

@@ -1,4 +1,5 @@
 ﻿using Fargowiltas;
+using Fargowiltas.Common;
 using Fargowiltas.Content.NPCs.AbominationnNPC;
 using FargowiltasSouls.Common.Graphics.Camera;
 using FargowiltasSouls.Content.Bosses.AbomBoss;
@@ -389,7 +390,7 @@ public class WorldUpdatingSystem : ModSystem
             CrimsonWaterTimer--;
         }
 
-        if (NPC.downedBoss2 && !NPC.savedBartender)
+        if (NPC.downedBoss2 && !NPC.savedBartender && !SubworldHelper.AnySubworld())
         {
             Player? surfacePlayer = Main.player.FirstOrDefault(x => x.active && (x.ZoneOverworldHeight || (Main.remixWorld && x.ZoneUnderworldHeight)));
             if (surfacePlayer != null && TavernkeepPortal == -1)

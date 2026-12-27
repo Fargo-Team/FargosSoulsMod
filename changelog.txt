@@ -28,4 +28,5 @@ NEW UPDATE - V {ModVersion}
 - Fixed Warding tooltip in Hardmode not being updated
 - Lifelight: Fixed congregating crystal hitbox being twice as big
 - Fixed Precision Seal always drawing fullbright in Crafting Tree
+- Eridanus no longer tries to hit (invincible) Deviantt
 - Prevented Deviantt and the Tavernkeep from spawning in subworlds and disabled all environmental effects in subworlds

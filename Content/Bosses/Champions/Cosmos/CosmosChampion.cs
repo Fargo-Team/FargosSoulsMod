@@ -570,6 +570,7 @@ public class CosmosChampion : ModNPC
                     NPC.ai[3] = 0;
                     NPC.netUpdate = true;
 
+                    /*
                     if (!hitChildren)
                     {
                         for (int i = 0; i < Main.maxNPCs; i++) //look for deviantt to kill
@@ -584,6 +585,7 @@ public class CosmosChampion : ModNPC
                         }
 
                     }
+                    */
                 }
                 break;
 
@@ -699,6 +701,7 @@ public class CosmosChampion : ModNPC
                     NPC.ai[3] = 0;
                     NPC.netUpdate = true;
 
+                    /*
                     if (!hitChildren)
                     {
                         for (int i = 0; i < Main.maxNPCs; i++) //look for deviantt to kill
@@ -712,6 +715,7 @@ public class CosmosChampion : ModNPC
                             }
                         }
                     }
+                    */
                 }
                 break;
 

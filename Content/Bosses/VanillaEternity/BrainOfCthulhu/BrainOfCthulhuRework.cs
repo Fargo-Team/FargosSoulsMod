@@ -52,6 +52,7 @@ public class BrainOfCthulhuRework : EModeNPCBehaviour
     public int Creepers;
     public bool HasCreepers;
 
+    public int CreeperKillTimer;
     public int ConfusionCooldown;
 
     public static int TeleportTime => ModeHandler.MasochistMode ? 30 : 50;
@@ -197,6 +198,18 @@ public class BrainOfCthulhuRework : EModeNPCBehaviour
 
                     if (Creepers < 7)
                     {
+                        CreeperKillTimer++;
+                        if (CreeperKillTimer >= 120)
+                        {
+                            foreach (var other in Main.ActiveNPCs)
+                            {
+                                if (other.TypeAlive(NPCID.Creeper) && other.GetGlobalNPC<Creeper>() is Creeper c && c.BrainIndex == NPC.whoAmI)
+                                {
+                                    other.StrikeInstantKill();
+                                }
+
+                            }
+                        }
                         if (npc.Opacity < 1)
                             npc.Opacity += 0.1f;
                         else
@@ -726,6 +739,10 @@ public class BrainOfCthulhuRework : EModeNPCBehaviour
         }
         else if (teleTimer == teleDuration / 2)
         {
+            NPC.netUpdate = true;
+            if (!FargoSoulsUtil.HostCheck)
+                return;
+
             for (int i = 0; i < 30; i++)
             {
                 NPC.Center = destination.Invoke();
@@ -733,7 +750,6 @@ public class BrainOfCthulhuRework : EModeNPCBehaviour
                     break;
             }
 
-            NPC.netUpdate = true;
             foreach (var otherNPC in Main.ActiveNPCs)
             {
                 if (otherNPC.TypeAlive(NPCID.Creeper) && otherNPC.GetGlobalNPC<Creeper>().BrainIndex == NPC.whoAmI)
@@ -743,6 +759,7 @@ public class BrainOfCthulhuRework : EModeNPCBehaviour
                     otherNPC.netUpdate = true;
                 }
             }
+
         }
         else
         {

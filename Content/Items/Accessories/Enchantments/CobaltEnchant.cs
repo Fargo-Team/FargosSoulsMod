@@ -1,76 +1,76 @@
-using FargowiltasSouls.Content.Items.Accessories.Forces;
-using FargowiltasSouls.Content.Projectiles.Souls;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.ModPlayers;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
 using System.Linq;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
+namespace FargowiltasSouls.Content.Items.Accessories.Enchantments;
+
+public class CobaltEnchant : BaseEnchant
 {
-    public class CobaltEnchant : BaseEnchant
+    public override void SetStaticDefaults()
     {
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-        }
+        base.SetStaticDefaults();
+    }
 
-        public override Color nameColor => new(61, 164, 196);
+    public override Color nameColor => new(61, 164, 196);
 
-        public override void SetDefaults()
-        {
-            base.SetDefaults();
+    public override void SetDefaults()
+    {
+        base.SetDefaults();
 
-            Item.rare = ItemRarityID.Pink;
-            Item.value = 100000;
-        }
+        Item.rare = ItemRarityID.Pink;
+        Item.value = 100000;
+    }
 
-        public override void UpdateAccessory(Player player, bool hideVisual)
-        {
-            player.AddEffect<CobaltEffect>(Item);
-            player.AddEffect<AncientCobaltFallEffect>(Item);
-            player.AddEffect<AncientCobaltEffect>(Item);
-        }
+    public override void UpdateAccessory(Player player, bool hideVisual)
+    {
+        player.FargoSouls().CobaltEnchantActive = true;
+        player.AddEffect<CobaltEffect>(Item);
+        player.AddEffect<AncientCobaltFallEffect>(Item);
+        player.AddEffect<AncientCobaltEffect>(Item);
+    }
 
-        public override void AddRecipes()
-        {
-            CreateRecipe()
+    public override void AddRecipes()
+    {
+        CreateRecipe()
             .AddRecipeGroup("FargowiltasSouls:AnyCobaltHead")
             .AddIngredient(ItemID.CobaltBreastplate)
             .AddIngredient(ItemID.CobaltLeggings)
-            .AddIngredient(null, "AncientCobaltEnchant")
+            .AddIngredient<AncientCobaltEnchant>()
             .AddIngredient(ItemID.ScarabBomb, 10)
-            .AddIngredient(ItemID.DD2ExplosiveTrapT1Popper)
+            .AddIngredient(ItemID.ExplosivePowder, 50)
 
-            .AddTile(TileID.CrystalBall)
+            .AddTile<EnchantedTreeSheet>()
             .Register();
-        }
     }
-
-    public class CobaltEffect : AccessoryEffect
+    public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
     {
-        public override Header ToggleHeader => Header.GetHeader<EarthHeader>();
-        public override int ToggleItemType => ModContent.ItemType<CobaltEnchant>();
-        public override void PostUpdateEquips(Player player)
-        {
-            var modPlayer = player.FargoSouls();
+        damageClass = DamageClass.Melee;
+        tooltipColor = null;
+        scaling = null;
+        return (int)((Main.LocalPlayer.ForceEffect<AncientCobaltEffect>() ? 300 : 150) * Main.LocalPlayer.ActualClassDamage(DamageClass.Melee));
+    }
+}
 
-            if (modPlayer.CobaltJumpCooldown > 0)
-                modPlayer.CobaltJumpCooldown--;
-
-            if (modPlayer.CanCobaltJump || modPlayer.JustCobaltJumped && !player.ExtraJumps.ToArray().Any(j => j.Active) && !modPlayer.JungleJumping)
-            {
-                
-            }
-            else
-                player.jumpSpeedBoost += 3f;
-        }
-        public override void PostUpdate(Player player)
+public class CobaltEffect : AccessoryEffect
+{
+    public override Header ToggleHeader => Header.GetHeader<EarthHeader>();
+    public override int ToggleItemType => ModContent.ItemType<CobaltEnchant>();
+    public override void PostUpdateEquips(Player player)
+    {
+        var modPlayer = player.FargoSouls();
+        if (modPlayer.CanCobaltJump || modPlayer.JustCobaltJumped && !player.ExtraJumps.ToArray().Any(j => j.Active))
         {
-            //player.jump *= 2;
+
         }
+        else
+            player.jumpSpeedBoost += !player.controlDown ? 3.75f : 1f; //+75% / +20% when holding down
+    }
+    public override void PostUpdate(Player player)
+    {
+        //player.jump *= 2;
     }
 }

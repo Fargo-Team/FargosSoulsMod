@@ -3,89 +3,109 @@ using System.Runtime.Serialization;
 using Terraria;
 using Terraria.ModLoader.Config;
 
-namespace FargowiltasSouls.Core
+namespace FargowiltasSouls.Core;
+
+class ClientConfig : ModConfig
 {
-    class ClientConfig : ModConfig
+    public static ClientConfig Instance;
+
+    private const float max4kX = 3840f;
+    private const float max4kY = 2160f;
+    private const int maxParticles = 10000;
+    private const string ModName = "FargowiltasSouls";
+
+    public override ConfigScope Mode => ConfigScope.ClientSide;
+
+    public override void OnLoaded()
     {
-        public static ClientConfig Instance;
-        public override void OnLoaded()
-        {
-            Instance = this;
-        }
-        public override ConfigScope Mode => ConfigScope.ClientSide;
+        Instance = this;
+    }
 
-        private const string ModName = "FargowiltasSouls";
+    #region Graphics
+    [Header("Graphics")]
+    [DefaultValue(false)]
+    public bool PhotosensitivityMode;
 
-        [DefaultValue(true)]
-        public bool HideTogglerWhenInventoryIsClosed;
+    [Slider]
+    [Range(0, maxParticles)]
+    [DefaultValue(maxParticles / 2)]
+    public int ParticleLimit;
 
-        [DefaultValue(true)]
-        public bool ItemDisabledTooltip;
+    [Slider]
+    [Range(0f, 1f)]
+    [DefaultValue(1f)]
+    public float ScreenshakeStrength;
 
-        [DefaultValue(false)]
-        public bool ToggleSearchReset;
+    [DefaultValue(true)]
+    public bool AllowCameraEffects;
+    #endregion
 
-        private const float max4kX = 3840f;
+    #region UI 
+    [Header("UI")]
+    [DefaultValue(true)]
+    public bool ItemDisabledTooltip;
 
-        private const float max4kY = 2160f;
+    [DefaultValue(true)]
+    public bool ItemBalanceTooltip;
 
-        [DefaultValue(true)]
-        public bool CooldownBars;
+    [DefaultValue(true)]
+    public bool CooldownBars;
 
-        [Increment(1f)]
-        [Range(0f, max4kX)]
-        [DefaultValue(40f)]
-        public float CooldownBarsX;
+    [DefaultValue(CooldownInformationStyle.Ticks)]
+    public CooldownInformationStyle CooldownBarInformationStyle;
 
-        [Increment(1f)]
-        [Range(0f, max4kY)]
-        [DefaultValue(400f)]
-        public float CooldownBarsY;
+    [Increment(1f)]
+    [Range(0f, max4kX)]
+    [DefaultValue(40f)]
+    public float CooldownBarsX;
 
-        [Increment(1f)]
-        [Range(-max4kX, 0)]
-        [DefaultValue(0f)] // Set in ActiveSkillMenu.cs
-        public float SkillMenuX; // From the right of the screen
+    [Increment(1f)]
+    [Range(0f, max4kY)]
+    [DefaultValue(400f)]
+    public float CooldownBarsY;
 
+    [Increment(1f)]
+    [Range(0, max4kX)]
+    [DefaultValue(0f)] // Set in ActiveSkillMenu.cs
+    public float ActiveSkillMenuX; // From the right of the screen
 
-        [Increment(1f)]
-        [Range(0f, max4kY)]
-        [DefaultValue(0f)] // Set in ActiveSkillMenu.cs
-        public float SkillMenuY;
+    [Increment(1f)]
+    [Range(0f, max4kY)]
+    [DefaultValue(0f)] // Set in ActiveSkillMenu.cs
+    public float ActiveSkillMenuY;
 
-        #region maso
+    [Increment(1f)]
+    [Range(0f, max4kX)]
+    [DefaultValue(580f)]
+    public float EternityMutantX;
 
-        [Header("Maso")]
+    [Increment(1f)]
+    [Range(0f, max4kY)]
+    [DefaultValue(240f)]
+    public float EternityMutantY;
+    #endregion
 
-        [Increment(1)]
-        [Range(0, 100)]
-        [DefaultValue(50)]
-        public int RainbowHealThreshold;
+    #region Eternity Mode
+    [Header("Maso")]
+    [Increment(1)]
+    [Range(0, 100)]
+    [DefaultValue(50)]
+    public int RainbowHealThreshold;
 
-        [DefaultValue(true)]
-        public bool PrecisionSealIsHold;
+    [DefaultValue(true)]
+    public bool PrecisionSealIsHold;
+    #endregion
 
+    #region Misc
+    [Header("Misc")]
+    [DefaultValue(true)]
+    public bool WikiNotification;
+    #endregion
 
-        [Increment(1f)]
-        [Range(0f, max4kX)]
-        [DefaultValue(610f)]
-        public float OncomingMutantX;
-
-
-        [Increment(1f)]
-        [Range(0f, max4kY)]
-        [DefaultValue(250f)]
-        public float OncomingMutantY;
-
-        [DefaultValue(false)]
-        public bool PhotosensitivityMode;
-        #endregion
-
-        [OnDeserialized]
-        internal void OnDeserializedMethod(StreamingContext context)
-        {
-            OncomingMutantX = Utils.Clamp(OncomingMutantX, 0, max4kX);
-            OncomingMutantY = Utils.Clamp(OncomingMutantY, 0, max4kY);
-        }
+    [OnDeserialized]
+    internal void OnDeserializedMethod(StreamingContext context)
+    {
+        EternityMutantX = Utils.Clamp(EternityMutantX, 0, max4kX);
+        EternityMutantY = Utils.Clamp(EternityMutantY, 0, max4kY);
     }
 }

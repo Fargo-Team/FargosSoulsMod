@@ -1,9 +1,32 @@
 FMMBanner.MapEntry: Знамя
-MutantStatue.MapEntry: Статуя Мутанта
-MutantStatueGift.MapEntry: Статуя Мутанта
 SquidwardDoorClosed.MapEntry: Дверь-Сквидвард
 SquidwardDoorOpen.MapEntry: Дверь-Сквидвард
-LifeRevitalizerPlaced.MapEntry: Восстановитель жизни
-ChampionMusicBoxSheet.MapEntry: Музыкальная шкатулка
-MutantMusicBoxSheet.MapEntry: Музыкальная шкатулка
 CrackedSandstoneBricks.MapEntry: Треснувший песчаный кирпич
+CursedUrn.MapEntry: Скверная урна
+CursedUrnTile.MapEntry: Скверная урна
+BigBounshroomTile.MapEntry: Большой прыгогриб
+PlanksDresserTile.MapEntry: Комод из живых досок
+
+PlanksChestTile: {
+	MapEntry0: Сундук из мастерских досок
+	MapEntry1: Сундук из мастерских досок
+}
+
+MysteriousMonolithTile.MapEntry: Загадочный монолит
+MonolithofTheCosmosTile.MapEntry: Монолит Космоса
+EternalMonolithTile.MapEntry: Вечный монолит
+LifeRevitalizerTile.MapEntry: Восстановитель жизни
+MutantStatueGiftTile.MapEntry: Мутировавшая статуя
+MutantStatueTile.MapEntry: Статуя Мутанта
+TentTile.MapEntry: Навес
+ChimesTile.MapEntry: Ветряные колокольчики
+BoxLanternTile.MapEntry: Подвесной фонарь
+BoxLanternTileDefaults.MapEntry: НЕ БЛОК
+BoxLanternTileThree.MapEntry: Подвесной фонарь
+BoxLanternTileTwo.MapEntry: Подвесной фонарь
+BaronMonolithTile.MapEntry: Погодный радар
+AcornSignTile.MapEntry: Вывеска-жёлудь
+BeaconofLightTile.MapEntry: Маяк Света
+WorkshopForgeTile.MapEntry: Мастерская печь
+CoatOfArmsHolderEmptyTile.MapEntry: Беличий пьедестал (Пустой)
+CoatOfArmsHolderTile.MapEntry: Беличий пьедестал

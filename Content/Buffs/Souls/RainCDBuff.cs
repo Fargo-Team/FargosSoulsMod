@@ -1,15 +1,16 @@
-﻿using Terraria;
+﻿ 
+using Terraria;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Buffs.Souls
+namespace FargowiltasSouls.Content.Buffs.Souls;
+
+public class RainCDBuff : ModBuff
 {
-    public class RainCDBuff : ModBuff
+    public override string Texture => FargoTexture.Content.Buffs.Souls.RainCDBuff.KEY;
+    public override void SetStaticDefaults()
     {
-        public override void SetStaticDefaults()
-        {
-            Main.buffNoSave[Type] = true;
-            Main.debuff[Type] = true;
-            Terraria.ID.BuffID.Sets.NurseCannotRemoveDebuff[Type] = true;
-        }
+        Main.buffNoSave[Type] = true;
+        Main.debuff[Type] = true;
+        Terraria.ID.BuffID.Sets.NurseCannotRemoveDebuff[Type] = true;
     }
 }

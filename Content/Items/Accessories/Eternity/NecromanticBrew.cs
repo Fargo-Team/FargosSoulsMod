@@ -1,0 +1,52 @@
+﻿
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Buffs.Minions;
+using FargowiltasSouls.Content.Rarities;
+using FargowiltasSouls.Core.AccessoryEffectSystem;
+using FargowiltasSouls.Core.Toggler.Content;
+using Terraria;
+using Terraria.ModLoader;
+
+namespace FargowiltasSouls.Content.Items.Accessories.Eternity;
+
+public class NecromanticBrew : SoulsItem
+{
+    public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.NecromanticBrew.KEY;
+    public override bool Eternity => true;
+
+
+    public override void SetDefaults()
+    {
+        Item.width = 20;
+        Item.height = 20;
+        Item.accessory = true;
+        Item.rare = ModContent.RarityType<EternityRarity>();
+        Item.value = Item.sellPrice(0, 3);
+        Item.defense = 3;
+    }
+
+    public override void UpdateAccessory(Player player, bool hideVisual)
+    {
+        player.buffImmune[ModContent.BuffType<BoneFractureBuff>()] = true;
+        player.FargoSouls().NecromanticBrewItem = Item;
+        player.AddEffect<SkeleMinionEffect>(Item);
+    }
+    public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
+    {
+        damageClass = DamageClass.Summon;
+        tooltipColor = null;
+        scaling = null;
+        return (int)(SkeleMinionEffect.BaseDamage(Main.LocalPlayer) * Main.LocalPlayer.ActualClassDamage(DamageClass.Summon));
+    }
+}
+public class SkeleMinionEffect : AccessoryEffect
+{
+    public override Header ToggleHeader => Header.GetHeader<SupremeFairyHeader>();
+    public override int ToggleItemType => ModContent.ItemType<NecromanticBrew>();
+    public override bool MinionEffect => true;
+    public static int BaseDamage(Player player) => 45;
+    public override void PostUpdateEquips(Player player)
+    {
+        player.AddBuff(ModContent.BuffType<SkeletronArmsBuff>(), 2);
+    }
+}

@@ -1,136 +1,147 @@
-﻿using FargowiltasSouls.Core.Systems;
-using Luminance.Common.Utilities;
-using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Common.Utilities;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Bosses.Champions.Life
+namespace FargowiltasSouls.Content.Bosses.Champions.Life;
+
+public class LesserFairy : ModNPC
 {
-    public class LesserFairy : ModNPC
+    public override string Texture => FargoTexture.Content.Bosses.Lifelight.HomingPixie.KEY;
+
+    public int counter;
+
+    public override void SetStaticDefaults()
     {
-        public override string Texture => "Terraria/Images/NPC_75";
+        Main.npcFrameCount[NPC.type] = 4;
+        NPCID.Sets.TrailingMode[Type] = 2;
+        NPCID.Sets.BossBestiaryPriority.Add(NPC.type);
+        NPCID.Sets.CantTakeLunchMoney[Type] = true;
 
-        public int counter;
+        NPCID.Sets.NPCBestiaryDrawOffset[Type] = new NPCID.Sets.NPCBestiaryDrawModifiers() with { Hide = true };
+    }
 
-        public override void SetStaticDefaults()
+    public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
+    {
+        bestiaryEntry.UIInfoProvider = new CommonEnemyUICollectionInfoProvider(
+            ContentSamples.NpcBestiaryCreditIdsByNpcNetIds[ModContent.NPCType<LifeChampion>()],
+            quickUnlock: true
+        );
+        bestiaryEntry.Info.AddRange([
+            BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.TheHallow,
+            new FlavorTextBestiaryInfoElement($"Mods.FargowiltasSouls.Bestiary.{Name}")
+        ]);
+    }
+
+    public override void SetDefaults()
+    {
+        NPC.width = 20;
+        NPC.height = 20;
+        NPC.damage = 180;
+        NPC.defense = 0;
+        NPC.lifeMax = 1;
+        NPC.HitSound = SoundID.NPCHit5;
+        NPC.DeathSound = SoundID.NPCDeath7;
+        NPC.value = 0f;
+        NPC.knockBackResist = 0f;
+
+        AnimationType = NPCID.Pixie;
+        NPC.aiStyle = -1;
+
+        NPC.dontTakeDamage = true;
+        NPC.noTileCollide = true;
+        NPC.noGravity = true;
+    }
+
+    public override bool CanHitPlayer(Player target, ref int CooldownSlot)
+    {
+        CooldownSlot = ImmunityCooldownID.Bosses;
+        return true;
+    }
+
+    public override void AI()
+    {
+        if (Main.rand.NextBool(6))
         {
-            // DisplayName.SetDefault("Lesser Fairy");
-            //DisplayName.AddTranslation((int)GameCulture.CultureName.Chinese, "小精灵");
-            Main.npcFrameCount[NPC.type] = Main.npcFrameCount[NPCID.Pixie];
-            NPCID.Sets.BossBestiaryPriority.Add(NPC.type);
-            NPCID.Sets.CantTakeLunchMoney[Type] = true;
+            int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.Pixie);
+            Main.dust[d].noGravity = true;
+            Main.dust[d].velocity *= 0.3f;
         }
 
-        public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
+        if (Main.rand.NextBool(40))
         {
-            bestiaryEntry.UIInfoProvider = new CommonEnemyUICollectionInfoProvider(
-                ContentSamples.NpcBestiaryCreditIdsByNpcNetIds[ModContent.NPCType<LifeChampion>()],
-                quickUnlock: true
-            );
-            bestiaryEntry.Info.AddRange([
-                BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.TheHallow,
-                new FlavorTextBestiaryInfoElement($"Mods.FargowiltasSouls.Bestiary.{Name}")
-            ]);
+            SoundEngine.PlaySound(SoundID.Pixie, NPC.Center);
         }
 
-        public override void SetDefaults()
+        NPC.direction = NPC.spriteDirection = NPC.velocity.X < 0 ? -1 : 1;
+        NPC.rotation = NPC.velocity.X * 0.1f;
+
+        if (++counter > 60 && counter < 240)
         {
-            NPC.width = 20;
-            NPC.height = 20;
-            NPC.damage = 180;
-            NPC.defense = 0;
-            NPC.lifeMax = 1;
-            NPC.HitSound = SoundID.NPCHit5;
-            NPC.DeathSound = SoundID.NPCDeath7;
-            NPC.value = 0f;
-            NPC.knockBackResist = 0f;
+            if (!NPC.HasValidTarget)
+                NPC.TargetClosest();
 
-            AnimationType = NPCID.Pixie;
-            NPC.aiStyle = -1;
-
-            NPC.dontTakeDamage = true;
-            NPC.noTileCollide = true;
-            NPC.noGravity = true;
-        }
-
-        public override bool CanHitPlayer(Player target, ref int CooldownSlot)
-        {
-            CooldownSlot = 1;
-            return true;
-        }
-
-        public override void AI()
-        {
-            if (Main.rand.NextBool(6))
+            if (NPC.Distance(Main.player[NPC.target].Center) < 300)
             {
-                int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.GemTopaz);
-                Main.dust[d].noGravity = true;
-                Main.dust[d].velocity *= 0.5f;
-            }
-
-            if (Main.rand.NextBool(40))
-            {
-                SoundEngine.PlaySound(SoundID.Pixie, NPC.Center);
-            }
-
-            NPC.direction = NPC.spriteDirection = NPC.velocity.X < 0 ? -1 : 1;
-            NPC.rotation = NPC.velocity.X * 0.1f;
-
-            if (++counter > 60 && counter < 240)
-            {
-                if (!NPC.HasValidTarget)
-                    NPC.TargetClosest();
-
-                if (NPC.Distance(Main.player[NPC.target].Center) < 300)
-                {
-                    NPC.velocity = NPC.velocity.RotateTowards(NPC.SafeDirectionTo(Main.player[NPC.target].Center).ToRotation(), 0.04f);
-                }
-            }
-            else if (counter > 300)
-            {
-                NPC.SimpleStrikeNPC(int.MaxValue, 0, false, 0, null, false, 0, true);
+                NPC.velocity = NPC.velocity.RotateTowards(NPC.SafeDirectionTo(Main.player[NPC.target].Center).ToRotation(), 0.04f);
             }
         }
-
-        public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
+        else if (counter > 300)
         {
-            if (WorldSavingSystem.EternityMode)
-                target.AddBuff(ModContent.BuffType<Buffs.Masomode.PurifiedBuff>(), 300);
+            NPC.SimpleStrikeNPC(int.MaxValue, 0, false, 0, null, false, 0, true);
+        }
+    }
+
+    public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
+    {
+        if (ModeHandler.EternityMode)
+            target.AddBuff(ModContent.BuffType<SmiteBuff>(), 600);
+    }
+
+    public override Color? GetAlpha(Color drawColor)
+    {
+        return Color.White;
+    }
+
+    public override void FindFrame(int frameHeight)
+    {
+        if (NPC.frameCounter >= 4)
+        {
+            NPC.frame.Y += frameHeight;
+            NPC.frameCounter = 0;
         }
 
-        public override Color? GetAlpha(Color drawColor)
+        if (NPC.frame.Y >= frameHeight * Main.npcFrameCount[NPC.type])
         {
-            return Color.White;
+            NPC.frame.Y = 0;
         }
+    }
 
-        public override void FindFrame(int frameHeight)
+    public override void HitEffect(NPC.HitInfo hit)
+    {
+        if (NPC.life <= 0)
         {
-            if (++NPC.frameCounter >= 4)
+            for (int i = 0; i < 20; i++)
             {
-                NPC.frame.Y += frameHeight;
-                NPC.frameCounter = 0;
-            }
-
-            if (NPC.frame.Y >= frameHeight * Main.npcFrameCount[NPC.type])
-            {
-                NPC.frame.Y = 0;
+                Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.Pixie, Alpha: 200);
+                //Main.dust[d].noGravity = true;
+                //Main.dust[d].velocity *= 4f;
             }
         }
+    }
 
-        public override void HitEffect(NPC.HitInfo hit)
-        {
-            if (NPC.life <= 0)
-            {
-                for (int i = 0; i < 20; i++)
-                {
-                    int d = Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.GemTopaz, 0f, 0f, 0, default, 1.5f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 4f;
-                }
-            }
-        }
+    public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+    {
+        Texture2D texture = Terraria.GameContent.TextureAssets.Npc[Type].Value;
+        Color color26 = drawColor;
+        color26 = NPC.GetAlpha(color26);
+        SpriteEffects effects = NPC.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+        Main.EntitySpriteDraw(texture, NPC.Center - Main.screenPosition + new Vector2(0f, NPC.gfxOffY), NPC.frame, color26, NPC.rotation, NPC.frame.Size() / 2, NPC.scale, effects, 0);
+        return false;
     }
 }

@@ -1,36 +1,36 @@
 using FargowiltasSouls.Content.Bosses.Champions.Will;
-using FargowiltasSouls.Core.Systems;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using Terraria;
 using Terraria.ID;
+using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Bosses.Champions.Nature
+namespace FargowiltasSouls.Content.Bosses.Champions.Nature;
+
+public class NatureFireball : WillFireball
 {
-    public class NatureFireball : WillFireball
+    public override string Texture => "Terraria/Images/Projectile_711";
+
+    public override void SetDefaults()
     {
-        public override string Texture => "Terraria/Images/Projectile_711";
+        base.SetDefaults();
+        Projectile.tileCollide = false;
+    }
 
-        public override void SetDefaults()
-        {
-            base.SetDefaults();
-            CooldownSlot = 1;
-            Projectile.tileCollide = false;
-        }
+    public override void AI()
+    {
+        base.AI();
+        if (!Projectile.tileCollide && !Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height))
+            Projectile.tileCollide = true;
 
-        public override void AI()
-        {
-            base.AI();
-            if (!Projectile.tileCollide && !Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height))
-                Projectile.tileCollide = true;
+        if (Projectile.velocity.Length() < 24)
+            Projectile.velocity *= 1.06f;
+    }
 
-            if (Projectile.velocity.Length() < 24)
-                Projectile.velocity *= 1.06f;
-        }
-
-        public override void OnHitPlayer(Player target, Player.HurtInfo info)
-        {
-            if (WorldSavingSystem.EternityMode)
-                target.AddBuff(BuffID.Burning, 300);
-            target.AddBuff(BuffID.OnFire, 300);
-        }
+    public override void OnHitPlayer(Player target, Player.HurtInfo info)
+    {
+        if (ModeHandler.EternityMode)
+            target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);
+        target.AddBuff(BuffID.OnFire, 300);
     }
 }

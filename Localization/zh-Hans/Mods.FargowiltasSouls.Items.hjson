@@ -1,95 +1,95 @@
+NoUpgrade: 无增强
+Active: 已强化
+Inactive: 未强化
+
 AdamantiteEnchant: {
 	DisplayName: 精金魔石
 	Tooltip:
 		'''
-		持续攻击会提高武器使用速度，最高增加30%速度
-		弹幕散射角度会随武器持续使用而逐渐增大，在不使用武器时慢慢减少
+		提高20%武器使用速度，但武器散射角度增加
 		追踪武器只有一半效果
 		只对直接发射弹幕的武器生效
 		“混乱”
 		'''
+	WizardEffect: 使用速度加成提高至33%
 }
 
 AncientCobaltEnchant: {
 	DisplayName: 远古钴魔石
 	Tooltip:
 		'''
-		获得一次爆炸跳跃并造成浸油减益，爆炸受近战伤害加成
+		起跳时产生爆炸，大幅提高跳跃高度和速度，爆炸受近战伤害加成
 		按住下键快速下落
 		“远古酷波德”
 		'''
+	WizardEffect: 增加跳跃高度和爆炸伤害和大小
 }
 
 AncientHallowEnchant: {
 	DisplayName: 远古神圣魔石
 	Tooltip:
 		'''
-		召唤一柄泰拉棱镜并占据一个召唤栏位，其伤害接受召唤伤害加成
-		剑会跟随鼠标的方向
-		右键可用剑攻击
-		用剑切割敌对弹幕会将其反射至敌人身上
-		反射有15秒冷却时间，且只能切割造成伤害低于150点的敌对弹幕
+		召唤一柄魔剑为你而战
+		魔剑会反击靠近你的敌怪弹幕，把它们反弹回去
+		反击有15秒冷却时间
 		“你有足够的力量驾驭我吗？”
 		'''
+	WizardEffect: 剑的伤害增加，反击会使你获得短暂无敌帧
 }
 
 AncientShadowEnchant: {
 	DisplayName: 远古暗影魔石
-	Tooltip:
-		'''
-		攻击有几率造成黑暗减益
-		身上带有黑暗减益的敌人偶尔会向其他敌人发射暗影焰触手，造成魔法伤害
-		三颗魔法暗影珠围绕着你旋转
-		“十分古老，却非常实用”
-		'''
+	Tooltip: “十分古老，却非常实用”
+	WizardEffect: 伤害提高
 }
 
 ApprenticeEnchant: {
 	DisplayName: 学徒魔石
 	Tooltip:
 		'''
-		攻击时，发射快捷栏位中的下一把武器的射弹作为辅助攻击
-		辅助武器的攻击频率是正常使用情况下的1/7
-		仅适用于快捷栏武器
-		辅助攻击会消耗弹药，魔力等
+		攻击时定期发射魔法火球
+		根据你装备的力，以及其他已装备魔石所对应的力，火球会获得各种独特效果
 		“追求完美的漫漫长路”
 		'''
+	WizardEffect: 火球基础伤害提高
 }
 
 AshWoodEnchant: {
 	DisplayName: 灰烬木魔石
 	Tooltip:
 		'''
-		“着火了！”减益不再伤害你
-		受到任何减益（非耐药性/魔力疾病/水蜡烛）时，攻击会附带有魔法火球
-		免疫浸油减益
-		降低岩浆的接触伤害
+		火焰类减益不再对你造成伤害，接触岩浆时获得熔岩之润增益
+		受到特定减益、接触岩浆或拥有熔岩之润增益时，攻击会不时附带魔法火球
+		可以免疫岩浆3秒，降低岩浆的接触伤害
 		“你告诉我，这不是木头？”
 		'''
+	WizardEffect: 发射火球的冷却时间缩短，火球伤害上限增加
 }
 
 BeeEnchant: {
 	DisplayName: 蜜蜂魔石
 	Tooltip:
 		'''
-		[i:HiveBackpack] 增加友好蜜蜂的力量
 		允许飞行和缓慢下落
 		飞行时会留下花朵，花朵4秒后会开花
 		接触开花的花朵可提供蜂蜜增益，并产生一群蜜蜂
 		花朵被敌怪接触时也会产生蜂群
+		[i:HiveBackpack] 增加友好蜜蜂的力量
 		“根据目前所知的所有航空原理，蜜蜂应该根本不可能会飞”
 		'''
+	WizardEffect: 增强翅膀的各项数据与蜜蜂的伤害
 }
 
 BeetleEnchant: {
 	DisplayName: 甲虫魔石
 	Tooltip:
 		'''
-		甲虫增加你的近战伤害和速度
-		受到伤害时，力量甲虫会转化为耐力甲虫，在十秒内保护你不受伤害
-		甲虫增益至多堆叠两层
+		攻击敌怪会生成至多6只甲虫
+		每只甲虫提供2.5%伤害减免，并攻击附近敌人
+		每次受击会杀死3只甲虫
 		“你的血管里流淌着看不见的粪便生命”
 		'''
+	WizardEffect: 甲虫上限提高至9，提高生成速度
 }
 
 BorealWoodEnchant: {
@@ -99,6 +99,7 @@ BorealWoodEnchant: {
 		攻击时定期释放几个雪球，造成远程伤害
 		“又冷又酷”
 		'''
+	WizardEffect: 雪球数量提高，冷却缩短，伤害上限提高
 }
 
 CactusEnchant: {
@@ -106,54 +107,59 @@ CactusEnchant: {
 	Tooltip:
 		'''
 		攻击时，你会释放出一圈针刺
-		敌人死亡后会爆裂出针刺
-		使你免受永恒模式的仙人掌伤害（在背包或时装栏也可生效）
+		被针刺击中的敌人死亡后会爆裂出针刺
 		“多汁解渴！”
 		'''
-	VanityTooltip: 永恒模式下免疫仙人掌伤害
+	WizardEffect: 提高针刺伤害，数量和范围
 }
 
 ChlorophyteEnchant: {
 	DisplayName: 叶绿魔石
 	Tooltip:
 		'''
-		召唤一圈叶绿水晶攻击附近的敌人
-		使用翅膀进行飞行时，你周围会不断生成孢子
-		你能进行短程冲刺
+		获得一个中等距离冲刺，会被其他冲刺覆盖
+		双击一个方向以冲刺
+		缩短冲刺的冷却时间
+		所有冲刺都会给附近敌怪施加长时间的叶绿孢子减益
+		孢子减益伤害随冲刺速度提高
+		[i:213] 提高炼金植物的采集量
 		“丛林的精华在你周围凝结成晶体”
 		'''
+	WizardEffect: 提高孢子伤害和冲刺速度
 }
 
 CobaltEnchant: {
 	DisplayName: 钴蓝魔石
 	Tooltip:
 		'''
-		获得一次爆炸跳跃并造成浸油减益，爆炸受近战伤害加成
-		增加其他跳跃的跳跃时间，并会产生爆炸，爆炸有很短的冷却时间
+		起跳时产生爆炸，大幅提高跳跃高度和速度，爆炸受近战伤害加成
+		增强二段跳，二段跳也会产生爆炸
 		按住下键快速下落
 		“真不敢相信这竟然不是钯金”
 		'''
+	WizardEffect: 提高爆炸伤害
 }
 
 CopperEnchant: {
 	DisplayName: 铜魔石
 	Tooltip:
 		'''
-		暴击释放闪电攻击敌人，此效果有4秒冷却时间
+		暴击释放连锁闪电攻击至多5个敌人，5秒冷却时间
 		命中有潮湿减益的敌人时不暴击也可能会释放闪电
 		暴击或命中潮湿敌人时会减少冷却
 		“他的音乐还是电音”
 		'''
+	WizardEffect: 连锁敌人上限提高至8，提高闪电伤害
 }
 
 CrimsonEnchant: {
 	DisplayName: 猩红魔石
 	Tooltip:
 		'''
-		受到伤害后，若7秒内不再受击，则恢复此次受击受到伤害的一半
-		如果你在完成恢复前再次受伤，生命恢复效果不会叠加
+		没有耐药性减益时，你的移动速度提高25%，攻击有几率吸血
 		“你从敌人的鲜血中重生”
 		'''
+	WizardEffect: 提高移动速度和吸血效果
 }
 
 CrystalAssassinEnchant: {
@@ -163,179 +169,194 @@ CrystalAssassinEnchant: {
 		获得冲刺能力
 		冲刺会取消垂直移动速度并且可以斜着冲刺
 		冲刺时跳跃进入地面可以获得速度提升并获得先发制人增益
-		先发制人增益会使你下次攻击必定暴击且造成1.5倍伤害，并降低目标10点防御力
-		先发制人效果有10秒冷却时间
+		先发制人增益会使你下次攻击必定暴击
 		“登顶”
 		'''
+	WizardEffect: 冲刺冷却时间降低
 }
 
 DarkArtistEnchant: {
 	DisplayName: 暗黑艺术家魔石
 	Tooltip:
 		'''
-		召唤一个爆炸烈焰召唤物，在玩家攻击时也会随之攻击
-		攻击时，发射快捷栏位中的下一把武器的射弹作为辅助攻击
-		辅助攻击武器的攻击频率为正常频率的1/5
+		攻击时定期发射微追踪火球
+		根据你装备的力，以及其他已装备魔石所对应的力，火球会获得不同效果
 		“阴影蕴含之物远超其表象”
 		'''
+	WizardEffect: 火球基础伤害提高
 }
 
 EbonwoodEnchant: {
 	DisplayName: 乌木魔石
 	Tooltip:
 		'''
-		你被一圈腐化光环环绕
-		光环内的敌人越多，腐化值充能越快
-		根据腐化值增加至多5点固定伤害和5%伤害减免
+		吸取附近敌人的腐化能量
+		根据腐化值增加至多10%伤害减免和3点固定伤害
 		“潜力未完全开发”
 		'''
+	WizardEffect: 扩大腐化能量的吸取范围，固定伤害和伤害减免上限分别提高至6点和18%
 }
 
 ForbiddenEnchant: {
 	DisplayName: 禁戒魔石
 	Tooltip: “走路像个埃及人”
+	WizardEffect: 禁戒风暴的冷却时间缩短至10秒，伤害提高
 }
 
 FossilEnchant: {
 	DisplayName: 化石魔石
 	Tooltip:
 		'''
-		受到致死伤害时会以50生命值重生，清除自身减益，并爆出几根骨头
-		你受伤时也会生成骨头
-		接触骨头时会回复20点生命值
+		每累计受到一定伤害，便会生成可拾取的骨头
+		拾取骨头时会回复10点生命值
+		受到致死伤害时会以40点生命值重生，并爆出几根骨头
 		“被遗忘已久的记忆”
 		'''
+	WizardEffect: 复活时的治疗量增加至200，产生的骨头数量翻倍
 }
 
 FrostEnchant: {
 	DisplayName: 冰霜魔石
 	Tooltip:
 		'''
-		你的攻击造成短暂的霜冻减益
-		你的周围会出现冰锥
-		攻击时会将冰锥发射至光标位置，造成魔法伤害
-		冰锥击中敌人时会使其短暂冻结，并造成冻伤减益
+		靠近敌怪会释放冰雾，造成伤害并施加冻伤
+		远离敌人时冰雾大小和伤害会逐渐增长，不攻击时增长更快
+		释放时若附近有可见的敌人，冰雾会出现在最近的敌人处
 		“让我们给这个世界披上一层厚厚的冰衣”
 		'''
+	WizardEffect: 提高冰雾伤害
 }
 
 GladiatorEnchant: {
 	DisplayName: 角斗士魔石
 	Tooltip:
 		'''
-		长矛将倾泄在被攻击的敌人身上，造成远程伤害
+		击中敌人时会落下2支长矛，造成远程伤害
 		长矛会忽略敌人5点防御
-		靠近旗子会增强长矛雨
+		靠近角斗士旗子会增强长矛雨
 		“你不觉得刺激吗？！”
 		'''
+	WizardEffect: 旗帜提供的伤害减免翻倍，长矛雨的基础伤害翻倍
 }
 
 GoldEnchant: {
 	DisplayName: 金魔石
 	Tooltip:
 		'''
-		攻击会造成迈达斯减益
-		捡起钱币时，自动将它们存进猪猪存钱罐中（这个效果放在在物品栏中也能生效）
+		攻击会造成迈达斯减益，增加钱币拾取范围
+		击杀敌怪有25%几率爆炸为伤害性钱币，数量随敌怪掉落的钱币价值增加
 		“有钱能使鬼推磨”
 		'''
+	WizardEffect: 提高爆炸产生的钱币的价值和伤害，扩大钱币拾取范围
 }
 
 HallowEnchant: {
 	DisplayName: 神圣魔石
 	Tooltip:
 		'''
-		治疗药水的治疗量增加40%，但是会随时间推移逐渐生效
+		治疗量增加10%
 		使用治疗药水时会产生冲击波，可击退附近的敌对弹幕
+		治疗药水可以过量治疗，每次最多将100点溢出治疗转为临时生命值
+		过量治疗的生命值会随时间减少
 		《Hit me with your best shot》
 		'''
-	OverTime: 随时间推移
+	WizardEffect: 治疗量加成提高至15%，过量治疗上限提高至150点，冲击波持续时间翻倍
 }
 
 HuntressEnchant: {
 	DisplayName: 女猎人魔石
 	Tooltip:
 		'''
-		攻击忽略6点敌怪防御力并造成3点额外伤害
-		每次连续攻击会额外忽略6点防御力并多造成3点伤害
-		最多叠加10次
-		任何一次攻击没有击中都会减半这些加成
-		追踪武器和召唤物不会增加这些加成
+		武器发射的弹幕首次击中敌人时获得1层加成
+		每层使弹幕首次命中时额外造成3点伤害，最多叠加10层
+		弹幕落空时失去5层加成
+		追踪武器和召唤物不受影响
 		“精确带来力量”
 		'''
+	WizardEffect: 每层额外伤害提高至5点，弹幕落空时扣除的层数减少至3层
 }
 
 IronEnchant: {
 	DisplayName: 铁魔石
 	Tooltip:
 		'''
-		在物品栏中即可生效：
-		重铸消耗额外50%钱币来获得更高级的前缀
-		增加物品拾取范围
+		在物品栏或时装栏中即可生效：
+		提高重铸时获得更高级前缀的几率
+		扩大物品拾取范围
 		装备时生效：
-		物品拾取范围会影响拾取物（心、魔力星、钱币、星云强化焰等）
-		拾取物品或拾取物后5秒内增加20%伤害减免
+		物品拾取范围会影响拾取物（心、魔力星、星云强化焰等）
+		拾取物品或拾取物后5秒内增加14%伤害减免
 		“趁热打铁”
 		'''
 	VanityTooltip:
 		'''
-		重铸消耗额外50%钱币来获得更高级的前缀
-		增加物品拾取范围
+		提高重铸时获得更高级前缀的几率
+		扩大钱币以外的物品拾取范围
 		'''
+	WizardEffect: 扩大物品拾取范围，伤害减免加成提高至28%
 }
 
 JungleEnchant: {
 	DisplayName: 丛林魔石
 	Tooltip:
 		'''
-		使你获得孢子二段跳能力
-		你能进行短程冲刺
+		获得一个短程冲刺，会被其他冲刺覆盖
+		双击一个方向冲刺
+		所有冲刺都会给附近敌怪施加长时间的自然毒素减益
+		毒素伤害随水平冲刺速度提高
+		[i:213] 提高炼金植物的采集量
 		“丛林之怒深藏其中”
 		'''
+	WizardEffect: 提高自然毒素伤害和丛林冲刺速度，扩大施毒范围
 }
 
 LeadEnchant: {
 	DisplayName: 铅魔石
 	Tooltip:
 		'''
-		攻击有几率造成铅中毒减益
 		受到的持续伤害降低40%
+		攻击会造成铅中毒减益
 		铅中毒减益持续造成伤害并会扩散至周围的敌人
 		“不建议食用”
 		'''
+	WizardEffect: 增加铅中毒伤害，持续伤害减免提升到60%
 }
 
 MeteorEnchant: {
 	DisplayName: 流星魔石
 	Tooltip:
 		'''
-		大幅增加移动速度和加速度并降低动量影响
-		击中敌人时偶尔会落下一颗流星，造成魔法伤害
+		击中敌人时偶尔会落下一颗巨大的流星，造成魔法伤害
 		移动越频繁，流星的冷却时间减少越快
+		[i:Magiluminescence] 增加移动速度和加速度，你会发光
 		《Drop a draco on 'em》
 		'''
+	WizardEffect: 增加流星伤害，大小和频率
 }
 
 MinerEnchant: {
 	DisplayName: 矿工魔石
 	Tooltip:
 		'''
+		增加30%挖掘速度
 		免疫以下爆炸物：
 		[i:166][i:3196][i:3115][i:3547][i:4908][i:4827][i:167][i:4826][i:4825][i:4423][i:235][i:4909][i:2896][i:4824][i:580][i:Fargowiltas/BoomShuriken]
-		增加50%挖掘速度
-		高亮显示敌人、陷阱和宝藏
-		拥有夜猫子、洞穴探险、狩猎、光芒和危险感效果
-		“大地随着你的每一次挥镐而颤动”
+		你会发光并高亮显示附近的宝藏
+		“孩子们心向矿井”
 		'''
+	WizardEffect: 挖掘速度加成提高至60%
 }
 
 MoltenEnchant: {
 	DisplayName: 熔岩魔石
 	Tooltip:
 		'''
-		你被一圈狱火光环环绕
-		所有敌怪在狱火圈内时受到1.2倍伤害
+		你会辐射出热量
+		附近的敌怪会被灼烧，受到持续伤害
+		当有任何敌怪因此被灼烧时，增加15%伤害
 		“他们将感受到地狱的愤怒”
 		'''
+	WizardEffect: 扩大灼烧范围，提高灼烧伤害，伤害加成提高至25%
 }
 
 MonkEnchant: {
@@ -344,11 +365,12 @@ MonkEnchant: {
 		'''
 		使你获得冲刺能力
 		双击“左”或“右”键进行冲刺
-		冲刺后的1/3秒内免疫伤害和减益
-		冲刺撞击敌人可对敌人造成大量近战伤害
+		冲刺撞击敌人可对敌人造成近战伤害
+		每次冲刺首次撞击敌人时获得短暂无敌
 		冲刺冷却比普通冲刺长得多
 		“返本还僧”
 		'''
+	WizardEffect: 增加冲刺造成的伤害
 }
 
 MythrilEnchant: {
@@ -356,20 +378,21 @@ MythrilEnchant: {
 	Tooltip:
 		'''
 		在一段时间不攻击后开始攻击会短暂地提高武器使用速度
-		使用速度加成会在攻击后3秒消失，并在5秒不攻击后恢复
+		持续攻击时，使用速度加成会在3秒内逐渐消失，停止攻击后5秒内逐渐恢复
 		“你感觉武器的知识渗透进你的脑海中”
 		'''
+	WizardEffect: 增加最大攻速加成，延长持续时间
 }
 
 NebulaEnchant: {
 	DisplayName: 星云魔石
 	Tooltip:
 		'''
-		每3秒攻击发射的弹幕会被星云射击替换，造成魔法伤害
-		星云射击会追踪敌人并产生星云强化焰
+		每3秒攻击发射的弹幕会被替换为星云射击，命中时产生星云强化焰
 		强化增益堆叠上限为2，并且不会产生魔力强化焰
 		“创生之柱照耀着你”
 		'''
+	WizardEffect: 星云射击造成的伤害增加并产生两个星云强化焰
 }
 
 NecroEnchant: {
@@ -378,20 +401,23 @@ NecroEnchant: {
 		'''
 		击杀敌人时有几率爆出一个骨堆
 		玩家接触骨堆时会生成一个友好的地牢守卫
-		地牢守卫的伤害仅与敌人的最大生命值呈正比，上限为10000
-		Boss每损失10%生命值便会掉落骨堆
+		地牢守卫会造成等同于死亡敌人最大生命值25%的伤害，至多为10000
+		Boss每损失10%生命值便会掉落骨堆，造成2.5%最大生命值的伤害
 		“欢迎来到骸骨领域”
 		'''
+	WizardEffect: 骨堆体积增大，可漂浮，并在你接近时缓慢向你移动
 }
 
 NinjaEnchant: {
 	DisplayName: 忍者魔石
 	Tooltip:
 		'''
-		弹幕会根据其速度增加暴击率，最高可达20%
-		当玩家缓慢移动时弹幕速度和击退大幅增加
+		随时间推移生成至多3个手里剑
+		缓慢移动时增加生成速度
+		攻击将所有手里剑高速发射出去
 		“等待正确的时机……”
 		'''
+	WizardEffect: 提高手里剑的伤害、飞行速度和生成速度
 }
 
 ObsidianEnchant: {
@@ -399,58 +425,64 @@ ObsidianEnchant: {
 	Tooltip:
 		'''
 		免疫火块与熔岩
-		你可以在熔岩中正常移动和游泳
-		在熔岩中攻击会产生爆炸
-		受到任何减益影响或处于熔岩中时攻击会附带魔法火球
+		你可以在熔岩中正常移动和游泳，并获得熔岩之润增益
+		受到特定减益影响、处于熔岩中或拥有熔岩之润增益时，攻击命中会产生爆炸
 		火系减益无法对你造成伤害
-		免疫涂油
 		“大地在呼唤”
 		'''
+	WizardEffect: 攻击命中时不再需要减益或熔岩也能引发爆炸，满足原触发条件时爆炸伤害更高
 }
 
 OrichalcumEnchant: {
 	DisplayName: 山铜魔石
 	Tooltip:
 		'''
-		花瓣将落到你攻击的敌人的身上，造成额外伤害和山铜中毒减益
-		伤害性减益造成的伤害增加150%
+		伤害性减益造成的伤害增加75%
+		攻击会造成短暂的山铜中毒减益
 		“自然祝福着你”
 		'''
+	WizardEffect: 伤害性减益的伤害加成提高至150%
 }
 
 PalladiumEnchant: {
 	DisplayName: 钯金魔石
 	Tooltip:
 		'''
-		击中敌人后暂时增加你的生命恢复速度
+		每过6秒，你的下次命中会治疗6生命值
 		你每恢复80点生命值便会生成一个伤害性的生命能量球
-		“你感到你的伤口在慢慢愈合”
+		“没多久前，生命与时间还严丝合缝”
 		'''
+	WizardEffect: 提高生命能量球的伤害，命中时的治疗量提高至10点
 }
 
 PalmWoodEnchant: {
 	DisplayName: 棕榈木魔石
 	Tooltip: “出奇的宁静”
+	WizardEffect: 增加哨兵的攻击速度、伤害、击退以及大小
 }
 
 PearlwoodEnchant: {
 	DisplayName: 珍珠木魔石
 	Tooltip:
 		'''
-		拾取心或星星时会向附近的敌人发射一颗星星并获得5秒暴击增益
-		增益期间暴击会额外计算一次，同时身后产生一条没有伤害的彩虹轨迹
+		获得任意拾取物时会向附近的敌人发射一颗星星并获得3秒暴击增益
+		增益期间暴击会额外判定一次，同时身后产生一条没有伤害的彩虹轨迹
 		攻击命中时偶尔会产生魔力星星
 		“太少了，太晚了……”
 		'''
+	WizardEffect: 暴击会额外计算两次，星星伤害增加
 }
 
 PlatinumEnchant: {
 	DisplayName: 铂金魔石
 	Tooltip:
 		'''
-		敌人死亡时有20%的几率获得五倍的战利品
+		非BOSS敌怪有50%几率额外掉落一次战利品
+		此几率受运气影响
+		提高20%运气
 		“无价之宝”
 		'''
+	WizardEffect: 必定额外掉落一次，运气加成翻倍
 }
 
 PumpkinEnchant: {
@@ -458,58 +490,65 @@ PumpkinEnchant: {
 	Tooltip:
 		'''
 		你在移动时会种下南瓜
-		南瓜成熟时会为你回复25点生命值并产生伤害余烬
-		敌人与南瓜接触时会摧毁南瓜但会受到伤害
+		南瓜成熟时会为你回复18点生命值并产生伤害余烬
+		敌人与南瓜接触时会摧毁南瓜并受到伤害
 		“你对南瓜的突发渴望永远不会得到满足”
 		'''
+	WizardEffect: 在空中也能种下南瓜，南瓜的治疗量翻倍，造成的伤害提高
 }
 
 RainEnchant: {
 	DisplayName: 雨云魔石
 	Tooltip:
 		'''
-		召唤一把可反射上方射弹的雨伞，且会减缓坠落速度
-		雨伞反射射弹的伤害合计超过200点后会破裂
+		召唤一把可反射上方射弹的雨伞
+		雨伞累计抵挡的伤害达到200点后会破裂
+		雨伞存在时获得强力羽落效果
+		免疫潮湿，你的攻击会施加潮湿
 		永恒模式下免疫雷击（在背包和时装栏也可生效）
-		拥有[i:FloatingTube]浮游圈的效果
+		[i:FloatingTube] 获得在水中漂浮的能力
 		“改日再来”
 		'''
 	VanityTooltip: 永恒模式下免疫雷击
+	WizardEffect: 雨伞可抵挡的伤害提高至400点，反射伤害提高至3倍
 }
 
 RedRidingEnchant: {
 	DisplayName: 红色骑术魔石
 	Tooltip:
 		'''
-		攻击忽略10点敌怪防御力并额外造成5点伤害
-		每次连续攻击会额外忽略10点防御力并多造成5点伤害
+		武器发射的弹幕首次击中敌人时获得1层加成
+		每层使弹幕首次命中时额外造成5点伤害，最多叠加10层
 		在累计10次攻击后，生成一阵箭雨，造成远程伤害
 		箭的种类默认是毒液箭，如果背包内有箭那么选择物品栏中的第一个箭
-		任何一次攻击没有击中都会减半加成
-		追踪武器和召唤物不会增加这些加成
+		弹幕落空时失去3层加成
+		追踪武器和召唤物不受影响
 		“小红帽，大坏蛋！”
 		'''
+	WizardEffect: 箭雨冷却时间更短并造成更高伤害
 }
 
 RichMahoganyEnchant: {
 	DisplayName: 红木魔石
 	Tooltip:
 		'''
-		所有钩爪的牵引速度×1.5，抛出速度×2，回收速度×3
-		被钩爪拉动时你获得一次性的10%伤害减免和50%的荆棘效果
-		伤害减免加成在钩爪收回后会持续1秒
+		所有钩爪的牵引速度×1.5，抛出和回收速度×2
+		被钩爪拉动时你获得一次性的10%伤害减免和免疫击退
+		借助钩爪撞向敌人会造成高额伤害和击退
 		“保证钩到你”
 		'''
+	WizardEffect: 牵引速度x2，伤害减免和冲撞伤害提高至原来的3倍
 }
 
 ShadewoodEnchant: {
 	DisplayName: 阴影木魔石
 	Tooltip:
 		'''
-		召唤一圈鲜血光环
-		在鲜血光环内被攻击的敌人会喷出伤害性血液，造成近战伤害
+		吸取附近敌人的鲜血能量
+		满能量时击中敌人会刺穿它们，溅出能穿透敌人的鲜血
 		“出奇的干净”
 		'''
+	WizardEffect: 扩大鲜血能量的吸取范围，提高鲜血伤害，刺穿敌人时还会溅出灵液并施加灵液减益
 }
 
 ShadowEnchant: {
@@ -520,6 +559,7 @@ ShadowEnchant: {
 		攻击暗影珠会使其释放追踪暗影能量，造成魔法伤害
 		“你感觉你的身体堕入黑暗的深渊之中”
 		'''
+	WizardEffect: 暗影珠数量增加
 }
 
 ShinobiEnchant: {
@@ -527,46 +567,49 @@ ShinobiEnchant: {
 	Tooltip:
 		'''
 		使你获得传送冲刺能力
-		冲刺后1/3秒内免疫一切伤害和减益
-		冲刺穿过敌人可对敌人造成大量近战伤害
+		双击“左”或“右”键进行冲刺
+		冲刺开始后的1/3秒内免疫伤害和部分减益
+		冲刺穿过敌人可对敌人造成近战伤害
 		冲刺冷却比普通冲刺更长
-		冲刺距离更长且造成的伤害更高
 		朝墙壁冲刺时会直接穿过去
-		“藏匿于墙中的村庄”
+		“壁隐村”
 		'''
+	WizardEffect: 增加冲刺造成的伤害
 }
 
 ShroomiteEnchant: {
 	DisplayName: 蘑菇魔石
 	Tooltip:
 		'''
-		蘑菇能恢复50点生命值，食用蘑菇后获得蘑菇力量，持续20秒
-		蘑菇力量可增加20%伤害和暴击率
 		穿透弹幕在第一次击中敌人时生成一团蘑菇，造成远程伤害，冷却时间很短
+		食用[i:5]蘑菇能恢复50点生命值并获得蘑菇力量，持续20秒
+		蘑菇力量可增加12%伤害和暴击率
 		“是用真的蘑菇做的！”
 		'''
 	AndMushroomPower: 并获得蘑菇力量增益
+	WizardEffect: 蘑菇力量提供的伤害和暴击率加成提高至25%，蘑菇数量增加，伤害提高，持续时间翻倍
 }
 
 SilverEnchant: {
 	DisplayName: 银魔石
 	Tooltip:
 		'''
-		在受击的一刻完美格挡可获得惊人一刻增益
-		在受击前短时间内格挡可抵消最多100点伤害
+		完美招架后短时间内你的伤害提高100%
+		缩短格挡冷却
 		“反射”
 		'''
+	WizardEffect: 冷却时间缩短，招架增幅持续时间x3
 }
 
 SnowEnchant: {
 	DisplayName: 冰雪魔石
 	Tooltip:
 		'''
-		你的攻击造成短暂的霜冻减益
-		你的周围会出现雪球
-		攻击时会将雪球发射至光标位置，造成魔法伤害
+		靠近敌怪会释放冰雾，造成伤害并施加霜冻
+		远离敌人时冰雾大小和伤害会逐渐增长，不攻击时增长更快
 		“冷的要死”
 		'''
+	WizardEffect: 提高冰雾伤害
 }
 
 SolarEnchant: {
@@ -579,60 +622,61 @@ SolarEnchant: {
 		日耀喷发会造成太阳耀斑减益并造成近战伤害
 		“烫手魔石”
 		'''
+	WizardEffect: 日耀喷发的范围更大，造成更高伤害
 }
 
 SpectreEnchant: {
 	DisplayName: 幽魂魔石
 	Tooltip:
 		'''
-		生命值降低至0时复活为一个100点生命值的幽灵，清除减益效果并产生多个灵魂
+		每受到一定伤害，便会生成可拾取的灵魂
+		拾取灵魂时会恢复10点生命值并驱使它们攻击视线内最近的敌人
+		受到致命伤害时会以100点生命值复活为幽灵，清除减益并产生多个灵魂，冷却时间为5分钟
 		处于幽灵状态时你免疫伤害，移动速度更快，可以无限飞行并且无法攻击，持续5秒
-		每次受伤时会产生一些灵魂
-		收集灵魂可治疗20点生命值并使其飞向最近的敌人，造成魔法伤害
 		“他们的生命力将毁灭他们自己”
 		'''
+	WizardEffect: 复活血量增加至200，复活时产生灵魂数量翻倍，灵魂伤害翻倍
 }
 
 SpiderEnchant: {
 	DisplayName: 蜘蛛魔石
 	Tooltip:
 		'''
-		你的召唤武器可以造成暴击，召唤暴击只造成1.5倍伤害
-		手持非召唤武器时减少召唤暴击伤害
-		通过召唤暴击增加的伤害上限为80点
-		增加10%暴击率
+		增加8%暴击率
+		你的召唤武器可以造成暴击，但暴击额外伤害改为生成小蜘蛛
+		非召唤暴击有20%几率生成小蜘蛛
+		小蜘蛛会忽略10点敌怪防御力，它们暴击时会施加酸性毒液
 		“蜘蛛恐惧者？作为惩罚，让他被蜘蛛干掉吧！”
 		'''
+	WizardEffect: 额外增加7%暴击率，提高小蜘蛛的伤害
 }
 
 SpookyEnchant: {
 	DisplayName: 阴森魔石
-	Tooltip:
-		'''
-		你的召唤物能进行额外的镰刀攻击
-		“自1902年以来融化的灵魂”
-		'''
+	Tooltip: “自1902年以来融化的灵魂”
+	WizardEffect: 缩短死亡猎镰的冷却时间，增大镰刀并提高其伤害
 }
 
 SquireEnchant: {
 	DisplayName: 侍卫魔石
 	Tooltip:
 		'''
-		增加坐骑的最大速度、加速度与跳跃高度
-		使用坐骑时会获得10点防御、一次额外的臭屁跳跃并免疫摔落伤害
-		回复生命值时，治疗量增加10%
+		坐骑的最大速度、加速度与起跳速度提升至原来的1.25倍
+		使用坐骑时会获得一次额外跳跃并免疫摔落伤害
+		允许在坐骑上使用钩爪
 		“侍卫，你能快点吗？”
 		'''
+	WizardEffect: 坐骑的加速度、最大速度和起跳速度提高至原来的1.5倍
 }
 
 StardustEnchant: {
 	DisplayName: 星尘魔石
 	Tooltip:
 		'''
-		星尘静滞会持续6秒，有90秒冷却时间
-		星尘守卫将保护你不受附近敌人的伤害
+		召唤星尘守卫攻击附近的敌人
 		“你成为了替身使者”
 		'''
+	WizardEffect: 时停冷却时间从90秒减少至75秒
 }
 
 TikiEnchant: {
@@ -641,23 +685,24 @@ TikiEnchant: {
 		'''
 		鞭子伤害和暴击改为受最高职业伤害和暴击加成
 		增加20%鞭子范围
-		鞭打你的召唤物或弹幕可以使它们下一次攻击造成1.2倍伤害
-		永恒模式中鞭子可以受近战攻速加成增益
+		鞭打你的召唤物或弹幕可以使它们下一次攻击造成1.15倍伤害
 		“Aku Aku!”
 		'''
+	WizardEffect: 攻击范围加成提高至40%，伤害增伤增加至1.25倍
 }
 
 TinEnchant: {
 	DisplayName: 锡魔石
 	Tooltip:
 		'''
-		将你的基础暴击率设为5%
-		每次暴击时都会增加5%暴击率，暴击率的最大值为你当前最大暴击率数值×2，至少为15%
-		受伤会使暴击率减半，最低为5%
+		增加5%暴击率
+		暴击时此加成提高5%，每2秒最多触发一次，最高25%
+		受伤会使暴击率加成重置为5%
 		“暴击回归”
 		'''
 	CritUp: +{0}%暴击率
 	CritReset: -{0}%暴击率
+	WizardEffect: 暴击率加成上限提高至35%，叠加间隔缩短
 }
 
 TitaniumEnchant: {
@@ -671,45 +716,46 @@ TitaniumEnchant: {
 		冷却时间为15秒，冷却时无法获得碎片
 		“有了绝对防御后，谁还需要躲避呢？”
 		'''
+	WizardEffect: 钛金护盾提供的伤害减免上限由30%提高至40%
 }
 
 TungstenEnchant: {
 	DisplayName: 钨魔石
 	Tooltip:
 		'''
-		近战武器大小增加50%，鞭子范围增加20%
-		你的攻击会造成冲击波，冲击波对原目标造成的伤害减少
+		近战武器大小增加50%，鞭子范围增加25%
+		其他武器攻击命中会造成冲击波，造成75%命中伤害
 		此效果有2.5秒冷却时间
-		“大就是好”
+		“习至重以为常，万物皆轻”
 		'''
+	WizardEffect: 近战武器大小加成提高至70%，鞭子攻击范围加成提高至30%，冲击波的大小和触发频率x3
 }
 
 TurtleEnchant: {
 	DisplayName: 乌龟魔石
 	Tooltip:
 		'''
-		反弹100%接触伤害
-		站立在地面上、不按左右移动键且不攻击时你会缩进壳里
-		当你缩进壳里时，增加90%伤害减免
-		同时，你可以反弹来犯的敌对弹幕且反弹10倍接触伤害
-		壳至少能存在1秒，且能抵挡20次攻击
-		攻击时，你会释放出一圈针刺
-		被你的针刺扎死的敌人会爆裂出更多针刺
-		使你免受永恒模式的仙人掌伤害（在背包和时装栏中也可生效）
+		免疫击退
+		受到一定伤害后获得重壳猛冲增益
+		龟壳耐久按减免前的伤害扣除
+		重壳猛冲会提高20%攻击速度，并大幅增加移动速度和加速度
+		保持静止、不使用物品时你会缩进壳里，受到的伤害降低66%
+		同时，你可以反弹来犯的敌对弹幕且反弹5倍接触伤害
 		“你突然有一种想躲进壳里的冲动”
 		'''
-	VanityTooltip: 永恒模式下免疫仙人掌伤害
+	WizardEffect: 缩壳时的伤害减免提高至80%，重壳猛冲持续时间延长至30秒
 }
 
 ValhallaKnightEnchant: {
 	DisplayName: 英灵殿骑士魔石
 	Tooltip:
 		'''
-		提升坐骑加速度、最高速度和跳跃高度
-		使用坐骑时，获得15点防御、一次额外的臭屁跳跃，免疫坠落伤害并获得冲刺能力
-		回复生命值时，治疗量增加15%
+		坐骑的加速度、最高速度和起跳速度提升至1.5倍
+		使用坐骑时，获得一次额外跳跃，免疫坠落伤害并获得水平和垂直冲刺能力
+		允许在坐骑上使用钩爪
 		“瓦尔哈拉的呼唤”
 		'''
+	WizardEffect: 坐骑的加速度提高至2倍
 }
 
 VortexEnchant: {
@@ -720,6 +766,7 @@ VortexEnchant: {
 		冷却时间为10秒
 		“撕裂现实”
 		'''
+	WizardEffect: 激光伤害增加
 }
 
 WizardEnchant: {
@@ -730,6 +777,7 @@ WizardEnchant: {
 		升级效果会显示在物品描述中
 		“我是啥？”
 		'''
+	// WizardEffect: ""
 }
 
 WoodEnchant: {
@@ -737,82 +785,45 @@ WoodEnchant: {
 	Tooltip:
 		'''
 		怪物图鉴和旗帜解锁速度翻倍
-		商店价格会依据你的图鉴解锁度降低
-		在时装栏和物品栏中，商店价格折扣效果同样生效
+		商店价格会依据你的图鉴解锁度降低（在背包和时装栏中也可生效）
 		当前折扣：{0}%
 		“被店主们讨厌的诡计”
-		“卑微的开始……”
 		'''
+	WizardEffect: 怪物图鉴和旗帜解锁速度增加到5倍
 }
 
-ApprenticesEssence: {
-	DisplayName: 学徒精华
+WoodlandCharm: {
+	DisplayName: 林地符咒
 	Tooltip:
 		'''
-		增加18%魔法伤害
-		增加8%魔法暴击率
-		增加50点最大魔力值
-		“这只是个开始……”
+		基于当前雕刻获得效果
+		在物品栏或饰品栏中<right>以切换雕刻
 		'''
-}
-
-BarbariansEssence: {
-	DisplayName: 野蛮人精华
-	Tooltip:
-		'''
-		增加18%近战伤害
-		增加10%近战攻速
-		增加8%近战暴击率
-		“这只是个开始……”
-		'''
-}
-
-OccultistsEssence: {
-	DisplayName: 术士精华
-	Tooltip:
-		'''
-		增加18%召唤伤害
-		增加10%鞭子范围
-		增加1个召唤栏位
-		“这只是个开始……”
-		'''
-}
-
-SharpshootersEssence: {
-	DisplayName: 神射手精华
-	Tooltip:
-		'''
-		增加18%远程伤害
-		增加10%远程弹幕速度
-		增加8%远程暴击率
-		“这只是个开始……”
-		'''
+	Squirrel: "[c/cdb997:松鼠雕刻：]增加60最大生命值，但不能超过400"
+	Owl: "[c/cdb997:猫头鹰雕刻：]显露附近宝藏并获得夜视"
+	Bunny: "[c/cdb997:兔子雕刻：]极大提高疾跑加速度，但降低跳跃高度"
 }
 
 BoxofGizmos: {
 	DisplayName: 小零件箱
 	Tooltip:
 		'''
-		放在物品栏中即可生效
-		静止不动时显露附近的宝藏与敌人
-		敌怪在夜晚会发光
-		使非武器物品获得自动使用的效果
+		可以储存至多12格物品
+		其中的物品也视为在物品栏中
+		左键或<right>打开
 		'''
-	VanityTooltip:
-		'''
-		静止不动时显露附近的宝藏与敌人
-		敌怪在夜晚会发光
-		使非武器物品获得自动使用的效果
-		'''
+	Contains: "[c/00FFFF:内含：]"
+	Storable: "[c/AAAAAA:可存入小零件箱]"
 }
 
 UniverseCore: {
 	DisplayName: 宇宙之核
 	Tooltip:
 		'''
+		免疫宇宙之焰
 		你的暴击有概率造成致命一击
-		造成致命一击的概率是暴击率的1/3（至多计算100%暴击率）
-		致命一击会造成4倍伤害并造成宇宙之焰减益
+		致命一击会使本次伤害翻倍，并造成持续4秒的宇宙之焰减益
+		召唤伤害也可以造成致命一击
 		“爆发出超高能宇宙射线”
 		'''
 }
@@ -822,28 +833,35 @@ CosmoForce: {
 	Tooltip:
 		'''
 		[i:FargowiltasSouls/SolarEnchant] 攻击会产生最多4颗围绕玩家旋转的月亮
-		[i:FargowiltasSouls/VortexEnchant] 停止攻击时月亮会向玩家鼠标处发射，飞行一段距离后爆炸产生月亮强化焰
-		[i:FargowiltasSouls/NebulaEnchant] 拾取月亮强化焰时会增加玩家的伤害、暴击、生命恢复或伤害减免
-		[i:FargowiltasSouls/StardustEnchant] 星尘静滞会持续6秒，冷却时间为75秒
-		[i:FargowiltasSouls/MeteorEnchant] 增加移动速度和加速度，降低动量
-		[i:FargowiltasSouls/WizardEnchant] 升级所有魔石的效果
+		[i:FargowiltasSouls/VortexEnchant] 停止攻击时月亮会向鼠标处发射，飞行一段距离后爆炸产生月亮强化焰
+		[i:FargowiltasSouls/NebulaEnchant] 拾取月亮强化焰时会增加玩家的伤害、暴击率、生命恢复或伤害减免
+		[i:FargowiltasSouls/WizardEnchant] 升级所有佩戴的魔石的效果
+		[i:FargowiltasSouls/MeteorEnchant] 增加移动速度和加速度并发光
 		“自宇宙大爆炸以来就一直存在”
 		'''
+	ApprenticeEffect: 火球命中时短暂增加6%伤害
 }
 
 EarthForce: {
 	DisplayName: 大地之力
 	Tooltip:
 		'''
-		[i:FargowiltasSouls/MythrilEnchant] 不攻击会积聚能量，攻击会消耗能量并增加武器攻击速度
-		[i:FargowiltasSouls/PalladiumEnchant] [i:FargowiltasSouls/TitaniumEnchant] 生命回复和伤害减免会随能量积攒而增加
-		[i:FargowiltasSouls/CobaltEnchant] 不攻击时你会在受到攻击时爆炸
-		[i:FargowiltasSouls/AdamantiteEnchant] 持续攻击也会增加武器攻击速度，最多增加60%
-		[i:FargowiltasSouls/OrichalcumEnchant] 充能后攻击会施加大地腐蚀，造成攻击伤害一定比例的额外伤害
-		[i:FargowiltasSouls/OrichalcumEnchant] 敌人受到的减益伤害增加250%
-		[i:FargowiltasSouls/CobaltEnchant] 按住下键快速下落
+		[i:FargowiltasSouls/MythrilEnchant][i:FargowiltasSouls/PalladiumEnchant][i:FargowiltasSouls/TitaniumEnchant][i:FargowiltasSouls/AdamantiteEnchant][i:FargowiltasSouls/OrichalcumEnchant] 不攻击时充能，获得大幅增长的攻防增益，攻击会消耗充能
+		[i:FargowiltasSouls/OrichalcumEnchant] 敌人受到的减益伤害增加150%
+		[i:FargowiltasSouls/CobaltEnchant] 提高跳跃高度和速度，按住下键快速下落
 		“盖亚的祝福照耀着你”
 		'''
+	RuminateTooltip:
+		'''
+		[i:FargowiltasSouls/MythrilEnchant] 不攻击时积蓄充能，攻击消耗充能以提高攻击速度
+		[i:FargowiltasSouls/PalladiumEnchant][i:FargowiltasSouls/TitaniumEnchant] 提高生命再生和伤害减免，随充能提高而增加加成
+		[i:FargowiltasSouls/AdamantiteEnchant] 消耗充能时连续攻击得越久，获得的额外攻击速度加成越高
+		[i:FargowiltasSouls/OrichalcumEnchant] 随着充能积累，你的攻击会施加大地腐蚀，造成攻击的百分比伤害
+		[i:FargowiltasSouls/OrichalcumEnchant] 敌人受到的减益伤害增加150%
+		[i:FargowiltasSouls/CobaltEnchant] 提高跳跃高度和速度，按住下键快速下落
+		“盖亚的祝福照耀着你”
+		'''
+	ApprenticeEffect: 火球命中时施加伤害性减益
 }
 
 LifeForce: {
@@ -851,91 +869,96 @@ LifeForce: {
 	Tooltip:
 		'''
 		[i:FargowiltasSouls/BeeEnchant] 提供强大的翅膀飞行能力
-		[i:FargowiltasSouls/BeeEnchant] 飞行时会产生花朵
-		[i:FargowiltasSouls/PumpkinEnchant] 触碰花朵时会回复血量，同时产生大量蜜蜂，获得仙馔密酒增益并刷新飞行时间
-		[i:FargowiltasSouls/BeetleEnchant] 仙馔密酒增益增加30%伤害和近战速度，增加20%伤害减免和5生命恢复
-		[i:FargowiltasSouls/BeetleEnchant] 仙馔密酒增益会使仆从和哨兵能够暴击
-		[i:FargowiltasSouls/TurtleEnchant] 反弹500%的接触伤害
-		[i:FargowiltasSouls/SpiderEnchant] 增加15%暴击率
-		[i:FargowiltasSouls/BeeEnchant] 获得蜜蜂背包效果
-		“罕有生灵敢违背你的意愿”
+		[i:FargowiltasSouls/PumpkinEnchant][i:FargowiltasSouls/SpiderEnchant][i:FargowiltasSouls/CactusEnchant][i:FargowiltasSouls/BeetleEnchant] 飞行时留下花朵，盛开后可以伤害敌人，接触它们会刷新你的飞行时间并获得大幅增益
+		[i:FargowiltasSouls/TurtleEnchant] 不使用物品并悬停不动一段时间后进入龟壳，下一次受到的敌怪或弹幕伤害降低66%
+		“别摇！！”
 		'''
+	RuminateTooltip:
+		'''
+		[i:FargowiltasSouls/BeeEnchant] 提供强大的翅膀飞行能力，飞行时留下花朵
+		[i:FargowiltasSouls/SpiderEnchant] 盛开的花朵会聚集各种昆虫，它们会攻击附近敌人
+		[i:FargowiltasSouls/PumpkinEnchant] 触碰盛开的花朵时获得6秒仙馔密酒增益并刷新飞行时间
+		[i:FargowiltasSouls/CactusEnchant] 盛开的花朵击中敌人时释放一大圈针刺
+		[i:FargowiltasSouls/BeetleEnchant] 仙馔密酒会增加20%伤害和8%伤害减免，并提高生命再生速度
+		[i:FargowiltasSouls/TurtleEnchant] 不使用物品并悬停不动一段时间后进入龟壳，下一次受到的敌怪或弹幕伤害降低66%
+		[i:FargowiltasSouls/BeeEnchant] 增加友好蜜蜂的力量
+		“别摇！！”
+		'''
+	ApprenticeEffect: 火球会掉落学徒强化焰，拾取后恢复3点生命值
 }
 
 NatureForce: {
 	DisplayName: 自然之力
 	Tooltip:
 		'''
-		[i:FargowiltasSouls/CrimsonEnchant] 你拥有一个可以吸取附近敌人生命值的光环
-		[i:FargowiltasSouls/CrimsonEnchant] 一段时间不受击会增强生命吸取效果
-		[i:FargowiltasSouls/MoltenEnchant] 光环内的敌人受到1.15倍伤害
-		[i:FargowiltasSouls/ChlorophyteEnchant] 偶尔会向光环内的敌人发射叶绿水晶
-		[i:FargowiltasSouls/ShroomiteEnchant] 叶绿水晶击中后会产生一团蘑菇
-		[i:FargowiltasSouls/ShroomiteEnchant] 蘑菇可恢复50点生命值，食用蘑菇可获得蘑菇力量，持续20秒
-		[i:FargowiltasSouls/ShroomiteEnchant]蘑菇力量增加20%的伤害和暴击率，并增加光环大小
-		[i:FargowiltasSouls/FrostEnchant] 你的攻击会造成短暂的霜冻和冻伤
-		[i:FargowiltasSouls/RainEnchant] 产生一把伞，可从上方抵挡最多200点伤害
+		[i:FargowiltasSouls/FrostEnchant] 靠近敌人会释放一个追踪敌人的伤害性孢子云，施加霜冻和狱火
+		[i:FargowiltasSouls/FrostEnchant] 在远离敌人时会逐渐积累孢子；不攻击时积累速度更快。
+		[i:FargowiltasSouls/MoltenEnchant] 当有任何敌人受到孢子云影响时，增加20%伤害
+		[i:FargowiltasSouls/RainEnchant] 当有任何敌人受到孢子云影响时，增加10%伤害减免
+		[i:FargowiltasSouls/ChlorophyteEnchant] 缩短冲刺冷却，冲刺会积累孢子，并提高炼金植物的采集量
+		[i:FargowiltasSouls/CrimsonEnchant] 没有耐药性减益时，孢子云在击中时会吸取生命值
+		[i:FargowiltasSouls/ShroomiteEnchant] 蘑菇可恢复50点生命值，食用蘑菇会积累孢子并获得蘑菇力量
 		“走遍荒野的每一个秘密角落”
 		'''
+	ApprenticeEffect: 火球刚生成时更强
 }
 
-ShadowForce: {
+DeathForce: {
 	DisplayName: 死亡之力
 	Tooltip:
 		'''
-		[i:FargowiltasSouls/CrystalAssassinEnchant] 获得暗影冲刺，冲刺会取消垂直速度，并且可以进行斜向冲刺
-		[i:FargowiltasSouls/ShinobiEnchant] 冲刺会把玩家笼罩在阴影中，使你在冲刺期间无敌。这个效果有4秒冷却时间
-		[i:FargowiltasSouls/ShinobiEnchant] 使用阴影冲刺冲过敌人会对其造成伤害并造成死亡标记
-		[i:FargowiltasSouls/AncientShadowEnchant] 冲刺会向玩家周围发射一连串暗影焰弹幕
-		[i:FargowiltasSouls/NinjaEnchant] 根据弹幕速度增加弹幕暴击率
-		[i:FargowiltasSouls/NinjaEnchant] 缓慢移动时增加弹幕速度和击退
-		[i:FargowiltasSouls/NecroEnchant] 击杀敌人有概率掉落骨堆
-		[i:FargowiltasSouls/DarkArtistEnchant] 攻击时发射快捷栏中最近的武器的射弹作为辅助攻击
-		[i:FargowiltasSouls/SpookyEnchant] 你的所有召唤物都会获得额外的镰刀攻击
-		“黑暗，更黑暗，还是更黑暗”
+		[i:FargowiltasSouls/ShadowEnchant][i:FargowiltasSouls/AncientShadowEnchant][i:FargowiltasSouls/NinjaEnchant] 命中敌人会释放暗影焰触手，冷却时间为10秒
+		[i:FargowiltasSouls/CrystalAssassinEnchant] 获得暗影冲刺，冲刺会取消垂直速度，并且可以斜向冲刺
+		[i:FargowiltasSouls/ShinobiEnchant] 每过4秒，下次冲刺会遁入阴影，使你冲刺时无敌
+		[i:FargowiltasSouls/SpookyEnchant] 暗影冲刺时挥舞一把巨镰，命中敌人时治疗你并对敌怪施加死亡标记
+		[i:FargowiltasSouls/NecroEnchant] 击杀敌人会增强暗影焰触手
+		[i:FargowiltasSouls/DarkArtistEnchant] 装备的力越多，暗影焰触手越强
+		“暗，更暗，还要暗”
 		'''
+	ApprenticeEffect: 火球命中时短暂增加6%暴击率
 }
 
 SpiritForce: {
 	DisplayName: 心灵之力
 	Tooltip:
 		'''
-		[i:FargowiltasSouls/HallowEnchant] 治疗药水可以恢复更多生命值，但会随着时间的推移而逐渐生效
+		[i:FargowiltasSouls/HallowEnchant] 治疗量增加15%，治疗药水每次可将至多150点溢出治疗转为逐渐衰减的临时生命值
 		[i:FargowiltasSouls/SpectreEnchant] 生命值降低至零时以200点生命值复活并清除减益效果
-		[i:FargowiltasSouls/TikiEnchant] 鞭子范围增加，鞭子伤害和暴击改为受最高职业伤害和暴击加成，并且能增强其击中的弹幕
+		[i:FargowiltasSouls/TikiEnchant] 鞭子范围增加20%，鞭子伤害和暴击改为受最高职业伤害和暴击加成，并且能增强其击中的弹幕
 		“飘飘乎如遗世独立，羽化而登仙”
 		'''
+	ApprenticeEffect: 火球会追踪附近敌人
+	DarkArtistEffect: 火球追踪能力强化
 }
 
 TerraForce: {
 	DisplayName: 泰拉之力
 	Tooltip:
 		'''
-		[i:FargowiltasSouls/CopperEnchant] [i:FargowiltasSouls/ObsidianEnchant] [i:FargowiltasSouls/LeadEnchant] 暴击有概率发射一道闪电，闪电击中后会爆炸并造成强化的铅中毒减益
-		[i:FargowiltasSouls/SilverEnchant] 成功格挡会抵消至多200点伤害，并发射一道闪电
-		[i:FargowiltasSouls/TinEnchant] 锡初始暴击率为75%，每发射一道闪电会增加25%暴击率，最高增加至100%
+		[i:FargowiltasSouls/CopperEnchant][i:FargowiltasSouls/ObsidianEnchant][i:FargowiltasSouls/LeadEnchant] 暴击有概率发射一道闪电，闪电击中后会爆炸并造成强化的铅中毒减益
+		[i:FargowiltasSouls/TinEnchant] 完美招架会提高25%暴击率，受伤时重置
 		[i:FargowiltasSouls/LeadEnchant] 你受到的持续伤害降低60%
-		[i:FargowiltasSouls/TungstenEnchant] 你的近战武器变大50%，鞭子范围增加20%
-		[i:FargowiltasSouls/IronEnchant] 拾取物品或拾取物后5秒内增加20%伤害减免，增加物品拾取范围
-		[i:FargowiltasSouls/IronEnchant] 重铸消耗额外50%钱币来获得更高级的前缀（在背包和时装栏中也可生效）
+		[i:FargowiltasSouls/TungstenEnchant] 你的近战武器变大50%，鞭子范围增加25%
+		[i:FargowiltasSouls/IronEnchant] 提高重铸获得更高级前缀的几率，扩大物品拾取范围（在背包和时装栏中也可生效）
 		“大地赐予它力量”
 		'''
-	VanityTooltip: "[i:FargowiltasSouls/IronEnchant] 重铸消耗额外50%钱币来获得更高级的前缀，增加物品拾取范围"
+	VanityTooltip: "[i:FargowiltasSouls/IronEnchant] 提高重铸获得更高级前缀的几率，扩大物品拾取范围"
+	ApprenticeEffect: 火球命中时爆炸
 }
 
 TimberForce: {
 	DisplayName: 森林之力
 	Tooltip:
 		'''
-		[i:FargowiltasSouls/EbonwoodEnchant] [i:FargowiltasSouls/ShadewoodEnchant] 你拥有腐化和流血光环
-		[i:FargowiltasSouls/BorealWoodEnchant] [i:FargowiltasSouls/PalmWoodEnchant] 击中光环内的敌人时会发射雪球和橡子
-		[i:FargowiltasSouls/RichMahoganyEnchant] 所有抓钩的发射、拉动和收回速度都快2.5倍
-		[i:FargowiltasSouls/PearlwoodEnchant] 拾取物品会为你提供增益，使你获得5秒的计算两次暴击的效果
+		[i:FargowiltasSouls/BorealWoodEnchant][i:FargowiltasSouls/PalmWoodEnchant][i:FargowiltasSouls/EbonwoodEnchant][i:FargowiltasSouls/ShadewoodEnchant] 你的攻击会额外射出叶片风暴，削弱敌人防御
 		[i:FargowiltasSouls/PearlwoodEnchant] 你的攻击偶尔会在击中时产生魔力星星
+		[i:FargowiltasSouls/PearlwoodEnchant] 拾取心、魔力星等拾取物会为你提供增益，使你获得5秒的额外计算两次暴击的效果，同时叶片风暴发射频率x4
+		[i:FargowiltasSouls/RichMahoganyEnchant] 钩爪牵引速度×2，发射和收回速度×2
 		[i:FargowiltasSouls/WoodEnchant] 图鉴和旗帜解锁速度更快
-		[i:FargowiltasSouls/WoodEnchant] 根据图鉴完成情况获得商店折扣（在背包和装饰栏中也会生效）
-		“很硬”
+		[i:FargowiltasSouls/WoodEnchant] 根据图鉴完成情况获得商店折扣（在背包和时装栏中也会生效）
+		“有木工胶味”
 		'''
+	ApprenticeEffect: 火球冷却时间缩短
 }
 
 WillForce: {
@@ -944,27 +967,24 @@ WillForce: {
 		'''
 		[i:FargowiltasSouls/GladiatorEnchant] 获得一个角斗士灵魂仆从，接近仆从时会获得角斗士之力增益
 		[i:FargowiltasSouls/RedRidingEnchant] 连续攻击可获得额外伤害，受到角斗士之力增益时伤害会更高
-		[i:FargowiltasSouls/ValhallaKnightEnchant] 增加25%的治疗效果
-		[i:FargowiltasSouls/ValhallaKnightEnchant] 坐骑获得冲刺能力和属性提升
-		[i:FargowiltasSouls/GoldEnchant] 拾取钱币时自动将钱币存储进猪猪存钱罐（在背包和装饰栏中也会生效），你的攻击会造成迈达斯减益
-		[i:FargowiltasSouls/PlatinumEnchant] 敌人有33%概率掉落5倍战利品
+		[i:FargowiltasSouls/ValhallaKnightEnchant] 大幅提升坐骑属性，骑乘时可以水平和垂直冲刺
+		[i:FargowiltasSouls/GoldEnchant] 你的攻击会造成迈达斯减益，提高钱币拾取距离
+		[i:FargowiltasSouls/PlatinumEnchant] 敌怪有几率额外掉落一次战利品，几率受运气加成
 		“矢志不渝”
 		'''
-	VanityTooltip: "[i:FargowiltasSouls/GoldEnchant] 拾取钱币时自动将钱币存储进猪猪存钱罐"
+	ApprenticeEffect: 火球命中时会降低敌怪防御
 }
 
-AbominableWand: {
-	DisplayName: 憎恶手杖
+AnabasisCell: {
+	DisplayName: 远征电池
 	Tooltip:
 		'''
 		免疫憎恶毒牙和憎恶驾到减益
-		增加闪烁崇心的擦弹充能效率，红心发射冷却减半
-		增加20%擦弹伤害加成上限
-		暴击时偶尔会召唤幽灵憎恶
-		装备冥河套装时，闪烁崇心擦弹也会增加冥河能量
-		受到致命伤害时，保留1点生命值并避免死亡
+		攻击敌怪积蓄冥河能量
+		受伤消耗少量冥河能量以降低至多20%伤害
+		免疫致命伤害并保留1生命值
 		你再次恢复到满生命值后，免死效果才能再被激活
-		“看起来像是有人遗失的东西”
+		“最好给强力攻势留着充能，顺便充活死者”
 		'''
 }
 
@@ -973,14 +993,14 @@ AeolusBoots: {
 	Tooltip:
 		'''
 		使你获得飞行和快速奔跑的能力，在冰面上提供额外机动性
+		在沙地上跑得更快
 		增加8%移动速度
+		提高跳跃速度和高度，并允许自动跳跃
+		获得二段跳能力，并免疫摔落伤害
 		获得在水、蜂蜜和熔岩上行走的能力
 		免疫火块，免疫熔岩7秒
 		减少接触熔岩造成的伤害
-		提高跳跃速度，并允许自动跳跃
 		你走过的草地上会生长花朵
-		使你获得二段跳能力
-		增加跳跃高度并免疫摔落伤害
 		《Back and better than ever》
 		'''
 }
@@ -989,11 +1009,8 @@ AgitatingLens: {
 	DisplayName: 躁动晶状体
 	Tooltip:
 		'''
-		免疫狂暴减益
-		冲刺或奔跑时会在身后留下一串鲜血镰刀，造成魔法伤害
-		减益负载会使你狂暴，大幅提升进攻能力，大幅降低防御能力，且你无法停止攻击或移动
-		狂暴状态持续8秒，结束后会被昏迷2秒
-		“被打败的敌人的躁动残渣”
+		免疫来自非自己施加的狂暴减益
+		“满目血红”
 		'''
 }
 
@@ -1002,71 +1019,93 @@ BetsysHeart: {
 	Tooltip:
 		'''
 		免疫分泌物、枯萎武器和枯萎盔甲减益
-		冲刺命中敌人造成20秒双足翼龙诅咒减益并缩短冲刺冷却时间
 		“用文火，五分熟”
 		'''
 }
 
 BionomicCluster: {
-	DisplayName: 生态球
+	DisplayName: 生态补剂
 	Tooltip:
 		'''
-		免疫[i:FargowiltasSouls/FrigidGemstone]霜冻、[i:FargowiltasSouls/WretchedPouch]暗影焰、[i:FargowiltasSouls/SqueakyToy]吱吱响的玩具、[i:FargowiltasSouls/ConcentratedRainbowMatter]宇宙之焰减益
-		免疫[i:FargowiltasSouls/WyvernFeather]折翼、跛足、[i:FargowiltasSouls/TribalCharm]被网住和净化减益
-		免疫[i:FargowiltasSouls/NymphsPerfume]热恋、恶臭、[i:FargowiltasSouls/SecurityWallet]迈达斯和着魔减益
-		[i:FargowiltasSouls/SandsofTime]使用以传送到你上一次死亡的地点
-		[i:FargowiltasSouls/NymphsPerfume]攻击会偶尔生成红心
-		[i:FargowiltasSouls/WyvernFeather]你会定期释放光球，触碰光球可以恢复你的飞行时间
-		[i:FargowiltasSouls/SqueakyToy]你受到伤害时有几率发出吱吱声，并使这次受到的伤害降至1点
-		[i:FargowiltasSouls/WretchedPouch]攻击时进行暗影焰充能并降低至多10%伤害减免
-		[i:FargowiltasSouls/WretchedPouch]停止攻击时释放暗影焰能量，爆发出一阵暗影触手，造成魔法伤害
-		[i:FargowiltasSouls/ConcentratedRainbowMatter]召唤一只友好的彩虹史莱姆
+		免疫各种环境减益（按住[c/FF3399:{0}]以浏览全部）
+		[i:FargowiltasSouls/NymphsPerfume] 攻击会偶尔生成红心
+		[i:FargowiltasSouls/SqueakyToy] 你受到伤害时有10%几率发出吱吱声，并使这次受到的伤害降至1点
+		[i:FargowiltasSouls/SandsofTime] 按住使用以记录你的位置，并可以通过地图点击来传送到那里，传送后清除标记
+		[i:FargowiltasSouls/TimsConcoction] 某些敌人在死亡时会掉落药水
+		[i:FargowiltasSouls/SandsofTime] 没有Boss在场时加快重生速度（在背包中或时装栏时也会生效）
+		“七彩流转”
+		'''
+	VanityTooltip: "[i:FargowiltasSouls/SandsofTime]没有Boss在场时加快重生速度（在背包中或时装栏时也会生效）"
+	RuminateTooltip:
+		'''
+		免疫[i:FargowiltasSouls/SandsofTime]强风（在背包中或时装栏时也会生效），[i:FargowiltasSouls/FreezingLungs]冷冻，霜冻，[i:FargowiltasSouls/NymphsPerfume]着魔，[i:FargowiltasSouls/SqueakyToy]吱吱响的玩具
+		[i:FargowiltasSouls/NymphsPerfume] 攻击会偶尔生成红心
+		[i:FargowiltasSouls/SqueakyToy] 你受到伤害时有10%几率发出吱吱声，并使这次受到的伤害降至1点
+		[i:FargowiltasSouls/SandsofTime] 按住使用以记录你的位置，并可以通过地图点击来传送到那里，传送后清除标记
 		[i:FargowiltasSouls/TimsConcoction]某些敌人在死亡时会掉落药水
-		[i:FargowiltasSouls/TribalCharm]手动点击攻击时，增加30%非召唤伤害
-		[c/00FFFF:当该饰品放在背包中或时装栏时，下列效果也会生效（右键点击以禁用）：]
-		    免疫[i:FargowiltasSouls/SandsofTime]强风与仙人掌伤害、[i:FargowiltasSouls/MysticSkull]窒息、[i:FargowiltasSouls/FrigidGemstone]冷冻、[i:FargowiltasSouls/SqueakyToy]内疚减益
-		    [i:FargowiltasSouls/OrdinaryCarrot]获得夜视效果，[i:FargowiltasSouls/SecurityWallet]并降低50%重铸价格
-		    [i:FargowiltasSouls/ConcentratedRainbowMatter][i:FargowiltasSouls/MysticSkull]需要时自动使用治疗和魔力药水，并增大自动拾取魔力星的范围
-		    [i:FargowiltasSouls/NymphsPerfume]你会以满生命值重生，[i:FargowiltasSouls/SandsofTime]没有Boss在场时加快重生速度
-		    [i:FargowiltasSouls/OrdinaryCarrot]右键可改变视野范围
-		    [i:FargowiltasSouls/WyvernFeather]在太空和液体中恢复正常重力作用
-		“由上千普通敌人融合而成”
-		'''
-	VanityTooltip:
-		'''
-		免疫[i:FargowiltasSouls/SandsofTime]强风与仙人掌伤害、[i:FargowiltasSouls/MysticSkull]窒息、[i:FargowiltasSouls/FrigidGemstone]冷冻、[i:FargowiltasSouls/SqueakyToy]内疚减益
-		[i:FargowiltasSouls/OrdinaryCarrot]获得夜视效果，[i:FargowiltasSouls/SecurityWallet]并降低50%重铸价格
-		[i:FargowiltasSouls/ConcentratedRainbowMatter][i:FargowiltasSouls/MysticSkull]需要时自动使用治疗和魔力药水，并增大自动拾取魔力星的范围
-		[i:FargowiltasSouls/NymphsPerfume]你会以满生命值重生，[i:FargowiltasSouls/SandsofTime]没有Boss在场时加快重生速度
-		[i:FargowiltasSouls/OrdinaryCarrot]右键可改变视野范围
+		[i:FargowiltasSouls/SandsofTime]没有Boss在场时加快重生速度（在背包中或时装栏时也会生效）
+		“七彩流转”
 		'''
 }
 
-BionomicClusterInactive: {
-	DisplayName: 生态球（未启用）
+LithosphericLantern: {
+	DisplayName: 地脉提灯
+	// do NOT replace "Right Click" with <right> in this tooltip, it breaks it for no reason
 	Tooltip:
 		'''
-		免疫[i:FargowiltasSouls/FrigidGemstone]霜冻、[i:FargowiltasSouls/WretchedPouch]暗影焰、[i:FargowiltasSouls/SqueakyToy]吱吱响的玩具、[i:FargowiltasSouls/ConcentratedRainbowMatter]宇宙之焰减益
-		免疫[i:FargowiltasSouls/WyvernFeather]折翼、跛足、[i:FargowiltasSouls/TribalCharm]被网住和净化减益
-		免疫[i:FargowiltasSouls/NymphsPerfume]热恋、恶臭、[i:FargowiltasSouls/SecurityWallet]迈达斯和着魔减益
-		[i:FargowiltasSouls/SandsofTime]使用以传送到你上一次死亡的地点
-		[i:FargowiltasSouls/WyvernFeather]攻击会造成折翼减益，[i:FargowiltasSouls/NymphsPerfume]并生成红心
-		[i:FargowiltasSouls/WyvernFeather]你会定期释放光球，触碰光球可以恢复你的飞行时间
-		[i:FargowiltasSouls/SqueakyToy]你受到伤害时有5%概率发出吱吱声，并使这次受到的伤害降至1点
-		[i:FargowiltasSouls/WretchedPouch]攻击时进行暗影焰充能并降低至多10%伤害减免
-		[i:FargowiltasSouls/WretchedPouch]停止攻击时释放暗影焰能量，爆发出一阵暗影触手，造成魔法伤害
-		[i:FargowiltasSouls/ConcentratedRainbowMatter]召唤一只友好的彩虹史莱姆
-		[i:FargowiltasSouls/TimsConcoction]某些敌人在死亡时会掉落药水
-		[i:FargowiltasSouls/TribalCharm]手动点击攻击时，增加30%非召唤伤害
-		[c/00FFFF:当该饰品放在背包中或时装栏时，下列效果也会生效（右键点击以启用）：]
-		    免疫[i:FargowiltasSouls/SandsofTime]强风与仙人掌伤害、[i:FargowiltasSouls/MysticSkull]窒息、[i:FargowiltasSouls/FrigidGemstone]冷冻、[i:FargowiltasSouls/SqueakyToy]内疚减益
-		    [i:FargowiltasSouls/OrdinaryCarrot]获得夜视效果，[i:FargowiltasSouls/SecurityWallet]并降低50%重铸价格
-		    [i:FargowiltasSouls/ConcentratedRainbowMatter][i:FargowiltasSouls/MysticSkull]需要时自动使用治疗和魔力药水，并增大自动拾取魔力星的范围
-		    [i:FargowiltasSouls/NymphsPerfume]你会以满生命值重生，[i:FargowiltasSouls/SandsofTime]没有Boss在场时加快重生速度
-		    [i:FargowiltasSouls/FrigidGemstone]按下“寒霜咒语”键放置冰雪魔杖之冰
-		    [i:FargowiltasSouls/OrdinaryCarrot]右键可改变视野范围
-		    [i:FargowiltasSouls/WyvernFeather]在太空和液体中恢复正常重力作用
-		“由上千普通敌人融合而成”
+		免疫击退和各种机动受阻和生命损伤减益（按住[c/FF3399:{0}]以浏览全部）
+		[i:FargowiltasSouls/CrystalSkull][i:FargowiltasSouls/WretchedPouch] 召唤一盏提灯，在你攻击时蓄能，蓄能完毕时会发射一束暗影焰
+		[i:FargowiltasSouls/WyvernFeather] 完美招架的敌怪会掉落羽毛，拾取羽毛可以补充暗影能量和飞行时间
+		[c/00FFFF:以下效果在背包或时装栏中也可生效（在背包中右键以禁用）：]
+		免疫[i:FargowiltasSouls/RunicCandle]窒息和[i:FargowiltasSouls/SecurityWallet]迈达斯，[i:FargowiltasSouls/WyvernFeather]在太空和液体中恢复稳定重力
+		[i:FargowiltasSouls/SecurityWallet] 自动将钱币存储进猪猪存钱罐并降低50%重铸价格
+		[i:FargowiltasSouls/RunicCandle] 需要时自动使用魔力药水并提高魔力再生
+		“脉动生机”
+		'''
+	VanityTooltip:
+		'''
+		免疫[i:FargowiltasSouls/RunicCandle]窒息和[i:FargowiltasSouls/SecurityWallet]迈达斯，[i:FargowiltasSouls/WyvernFeather]在太空和液体中恢复稳定重力
+		[i:FargowiltasSouls/SecurityWallet] 自动将钱币存储进猪猪存钱罐并降低50%重铸价格
+		[i:FargowiltasSouls/RunicCandle] 需要时自动使用魔力药水并提高魔力再生
+		“脉动生机”
+		'''
+	RuminateTooltip:
+		'''
+		免疫[i:FargowiltasSouls/WyvernFeather]折翼，[i:FargowiltasSouls/CrystalSkull]眩晕，织网，[i:FargowiltasSouls/DreadShell]击退，凝血失效和[i:FargowiltasSouls/WretchedPouch]暗影焰
+		[i:FargowiltasSouls/CrystalSkull][i:FargowiltasSouls/WretchedPouch] 召唤一盏提灯，在你攻击时蓄能，蓄能完毕时会发射一束暗影焰
+		[i:FargowiltasSouls/WyvernFeather] 完美招架的敌怪会掉落羽毛，拾取羽毛可以补充暗影能量和飞行时间
+		[c/00FFFF:以下效果在背包或时装栏中也可生效（在背包中右键以禁用）：]
+		免疫[i:FargowiltasSouls/RunicCandle]窒息和[i:FargowiltasSouls/SecurityWallet]迈达斯，[i:FargowiltasSouls/WyvernFeather]在太空和液体中恢复稳定重力
+		[i:FargowiltasSouls/SecurityWallet] 自动将钱币存储进猪猪存钱罐并降低50%重铸价格
+		[i:FargowiltasSouls/RunicCandle] 需要时自动使用魔力药水并提高魔力再生
+		“脉动生机”
+		'''
+}
+
+LithosphericLanternInactive: {
+	DisplayName: 地脉提灯（未启用）
+	// do NOT replace "Right Click" with <right> in this tooltip, it breaks it for no reason
+	Tooltip:
+		'''
+		免疫击退和各种机动受阻和生命损伤减益（按住[c/FF3399:{0}]以浏览全部）
+		[i:FargowiltasSouls/CrystalSkull][i:FargowiltasSouls/WretchedPouch] 召唤一盏提灯，在你攻击时蓄能，蓄能完毕时会发射一束暗影焰
+		[i:FargowiltasSouls/WyvernFeather] 完美招架的敌怪会掉落羽毛，拾取羽毛可以补充暗影能量和飞行时间
+		[c/00FFFF:以下效果在背包和时装栏中已禁用（在背包中右键以启用）：]
+		免疫[i:FargowiltasSouls/RunicCandle]窒息和[i:FargowiltasSouls/SecurityWallet]迈达斯，[i:FargowiltasSouls/WyvernFeather]在太空和液体中恢复稳定重力
+		[i:FargowiltasSouls/SecurityWallet] 自动将钱币存储进猪猪存钱罐并降低50%重铸价格
+		[i:FargowiltasSouls/RunicCandle] 需要时自动使用魔力药水并提高魔力再生
+		“脉动生机”
+		'''
+	RuminateTooltip:
+		'''
+		免疫[i:FargowiltasSouls/WyvernFeather]折翼，[i:FargowiltasSouls/CrystalSkull]眩晕，织网，[i:FargowiltasSouls/DreadShell]击退，凝血失效和[i:FargowiltasSouls/WretchedPouch]暗影焰
+		[i:FargowiltasSouls/CrystalSkull][i:FargowiltasSouls/WretchedPouch] 召唤一盏提灯，在你攻击时蓄能，蓄能完毕时会发射一束暗影焰
+		[i:FargowiltasSouls/WyvernFeather] 完美招架的敌怪会掉落羽毛，拾取羽毛可以补充暗影能量和飞行时间
+		[c/00FFFF:以下效果在背包和时装栏中已禁用（在背包中右键以启用）：]
+		免疫[i:FargowiltasSouls/RunicCandle]窒息和[i:FargowiltasSouls/SecurityWallet]迈达斯，[i:FargowiltasSouls/WyvernFeather]在太空和液体中恢复稳定重力
+		[i:FargowiltasSouls/SecurityWallet] 自动将钱币存储进猪猪存钱罐并降低50%重铸价格
+		[i:FargowiltasSouls/RunicCandle] 需要时自动使用魔力药水并提高魔力再生
+		“脉动生机”
 		'''
 }
 
@@ -1075,23 +1114,27 @@ CelestialRune: {
 	Tooltip:
 		'''
 		免疫死亡标记
-		根据武器类型，定期发动额外的攻击
+		攻击时根据武器类型，定期发射额外弹幕
 		“陨落的敌人曾运用的魔咒，现在到你手上了”
 		'''
 }
 
-ChaliceoftheMoon: {
+VerdantDoomsayerMask: {
 	DisplayName: 苍翠恶兆面具
 	Tooltip:
 		'''
-		[i:FargowiltasSouls/ChaliceoftheMoon]免疫蜂群、萎缩、卡壳、魔力逆流和社恐减益
-		免疫[i:FargowiltasSouls/MagicalBulb]毒液、常春藤毒素、[i:FargowiltasSouls/LihzahrdTreasureBox]燃烧、导火索、下陷、蜥蜴诅咒和[i:FargowiltasSouls/CelestialRune]死亡标记减益
-		[i:FargowiltasSouls/MagicalBulb]按下“魔法净化”键治愈你受到的减益，并在一定时间内使附近敌人受到的持续伤害增加100%
-		[i:FargowiltasSouls/MagicalBulb]根据你受到的光照增加生命恢复速度
-		[i:FargowiltasSouls/LihzahrdTreasureBox]在一定高度使用快速下落，撞击地面时会产生猛烈的火焰喷发，并生成一连串巨石
-		[i:FargowiltasSouls/CelestialRune]你根据武器类型发动额外攻击
-		[c/BC5252:将你所有附属仆从效果和空召唤栏位转换为+1%伤害（可切换）]
-		否则，[i:FargowiltasSouls/MagicalBulb]召唤一株植物来为你而战
+		免疫击退和各种诡秘减益（按住[c/FF3399:{0}]以浏览全部）
+		[i:FargowiltasSouls/VerdantDoomsayerMask] 日曜，星旋，星云和星尘谐鸣会影响所有职业
+		[i:FargowiltasSouls/CelestialRune] 根据手持武器职业发射额外弹幕
+		[i:FargowiltasSouls/MagicalBulb] 根据你受到的光照增加生命恢复速度
+		“时刻凝视”
+		'''
+	RuminateTooltip:
+		'''
+		免疫[i:FargowiltasSouls/MagicalBulb]毒液，常春藤毒素，[i:FargowiltasSouls/LihzahrdTreasureBox]破晓，导火线和[i:FargowiltasSouls/CelestialRune]死亡标记
+		[i:FargowiltasSouls/VerdantDoomsayerMask] 日曜，星旋，星云和星尘谐鸣会影响所有职业
+		[i:FargowiltasSouls/CelestialRune] 根据手持武器职业发射额外弹幕
+		[i:FargowiltasSouls/MagicalBulb] 根据你受到的光照增加生命恢复速度
 		“时刻凝视”
 		'''
 }
@@ -1100,21 +1143,19 @@ ConcentratedRainbowMatter: {
 	DisplayName: 浓缩彩虹物质
 	Tooltip:
 		'''
-		免疫宇宙之焰减益
-		需要时自动使用治疗药水（在背包和时装栏也可生效）
-		召唤一个彩虹史莱姆宝宝
+		[c/00FFFF:使用后获得永久可开关的效果：]
+		需要时自动使用治疗药水
 		“遇上彩虹，吃定彩虹！”
 		'''
-	VanityTooltip: 需要时自动使用治疗药水
 }
 
-DarkenedHeart: {
+RottingHeart: {
 	DisplayName: 暗黑之心
 	Tooltip:
 		'''
-		免疫腐烂减益
-		增加10%移动速度
-		每攻击几次，你就会产生几个追踪敌人的迷你噬魂者
+		免疫腐败减益
+		增加10%移动速度，转向时减速更快
+		攻击时，附近的地形中会钻出追踪敌人的迷你噬魂怪，命中时施加腐败减益
 		“苍蝇都不想接近它”
 		'''
 }
@@ -1125,8 +1166,9 @@ Deerclawps: {
 		'''
 		免疫缓慢和冰冻
 		冲刺会留下一串冰刺，在空中时冰刺会指向最近的敌人
-		快速下落撞击地面时会爆发冰刺
-		“从被击败的敌人的脚上剪下来的指甲”
+		提高20%冲刺速度和距离
+		免疫击退，冲刺时获得20%伤害减免
+		“嘚嘚、嗒嗒，再来个咚”
 		'''
 }
 
@@ -1134,12 +1176,10 @@ DreadShell: {
 	DisplayName: 恐惧螺壳
 	Tooltip:
 		'''
-		免疫凝血失效和击退
-		右键点击来用护盾格挡
-		格挡时和格挡后短时间内，防御力和伤害减免大幅下降
-		格挡最多可阻挡200点伤害。格挡成功会进行反击，反击有很长的冷却时间
-		反击会造成巨量伤害，并造成凝血失效减益
-		吸收凝血失效的血凝块会增加30%伤害
+		免疫击退和凝血失效
+		完美招架可以阻挡伤害并造成凝血失效减益
+		受此减益影响的敌人被击中时有几率掉落血凝块
+		吸收血凝块会使伤害短暂提高25%
 		“在这钓鱼是个错误”
 		'''
 }
@@ -1148,30 +1188,32 @@ DubiousCircuitry: {
 	DisplayName: 可疑电路
 	Tooltip:
 		'''
-		免疫 [i:FargowiltasSouls/FusedLens] 诅咒狱火、灵液、 [i:FargowiltasSouls/GroundStick] 避雷针、 [i:FargowiltasSouls/ReinforcedPlating] 毫无防御、昏迷、纳米灌注减益和击退
-		[i:FargowiltasSouls/FusedLens] 减益负载会对你自己造成诅咒狱火和灵液
-		[i:FargowiltasSouls/FusedLens] 当被诅咒狱火和灵液影响时，增加15%攻击速度，15%暴击率
-		[i:FargowiltasSouls/GroundStick] 带电攻击或激光击中你会使你超级充能，在未充能完毕时这些攻击的伤害减半
-		[i:FargowiltasSouls/GroundStick] 充能完毕后，增加移动速度和攻击速度，你的攻击会造成带电和避雷针减益
-		[i:FargowiltasSouls/GroundStick] 召唤两个友善的探测器为你而战，并和你一起充能
-		[i:FargowiltasSouls/ReinforcedPlating] 所受伤害减少5%
+		免疫击退和各种机械减益（按住[c/FF3399:{0}]以浏览全部）
+		[i:FargowiltasSouls/FusedLens] 因伤害性减益失去生命时，增加15%攻击速度，受减防类减益影响时增加15%暴击率
+		[i:FargowiltasSouls/ReinforcedPlating] 受减益影响时获得8防御和4%伤害减免
+		“里面也许没有恶意软件”
+		'''
+	RuminateTooltip:
+		'''
+		免疫[i:FargowiltasSouls/FusedLens]诅咒地狱，灵液，[i:FargowiltasSouls/RemoteControl]带电，避雷针，[i:FargowiltasSouls/ReinforcedPlating]击退和毫无防御
+		[i:FargowiltasSouls/FusedLens] 因伤害性减益失去生命时，增加15%攻击速度和暴击率，受减防类减益影响时增加15%暴击率
+		[i:FargowiltasSouls/ReinforcedPlating] 受减益影响时获得8防御和4%伤害减免
 		“里面也许没有恶意软件”
 		'''
 }
 
 EurusSock: {
 	DisplayName: 欧洛斯之袜
-	Tooltip: 穿戴者可跑的很快
+	Tooltip: 穿戴者可跑得稍快些
 }
 
-FrigidGemstone: {
-	DisplayName: 霜寒之握
+FreezingLungs: {
+	DisplayName: 冷冻肺脏
 	Tooltip:
 		'''
-		免疫霜冻和冷冻减益（放在背包和时装栏中也可生效）
-		“古老的冰块留下的残肢”
+		免疫霜冻和冷冻
+		“比嚼薄荷口香糖后喝水还难受”
 		'''
-	VanityTooltip: 免疫霜冻和冷冻减益
 }
 
 FusedLens: {
@@ -1179,32 +1221,34 @@ FusedLens: {
 	Tooltip:
 		'''
 		免疫来自外部的诅咒狱火和灵液减益
-		减益负载会对你造成诅咒狱火和灵液
-		当被诅咒狱火影响时，增加15%攻击速度
-		当被灵液影响时，增加15%暴击率
-		因持续伤害失去生命值时，你的攻击造成诅咒狱火和灵液减益
+		因伤害性减益失去生命值时，增加15%攻击速度，你的攻击造成诅咒狱火
+		受减防类减益影响时，增加15%暴击率，你的攻击造成灵液
 		“融化过度，无法改善视力”
 		'''
 }
 
-GalacticGlobe: {
+ChaliceofTheMoon: {
 	DisplayName: 月之圣杯
 	Tooltip:
 		'''
-		免疫无效诅咒、翻转、灯火通明、不稳定和月之诅咒减益
+		免疫月之诅咒
+		宇宙谐鸣始终会给予你加成
 		提供大多数一般药水和增益站的效果（在背包和时装栏也可生效）
-		召唤克苏鲁真眼保护你
-		增加100%飞行时间
-		“消耗它”
+		召唤永恒之眼保护你
+		“干了”
 		'''
 	VanityTooltip: 提供大多数一般药水和增益站的效果
-	HoldShift: "[c/ADD8E6:按住左Shift以查看全部增益效果]"
-	ExpandedTooltip:
+	RuminateTooltip:
 		'''
-		[c/ADD8E6:铁皮、再生、敏捷、魔力再生、魔能、弹药储备、箭术、]
-		[c/ADD8E6:建筑工、宝匣、耐力、钓鱼、鱼鳃、幸运、拾心、生命力、挖矿、黑曜石皮、]
-		[c/ADD8E6:愤怒、怒气、声呐、召唤、荆棘、泰坦、温暖、水上飘、酒足饭饱、]
-		[c/ADD8E6:锋利、弹药箱、灵视、着魔、战略家、蜂蜜]
+		免疫月之诅咒
+		宇宙谐鸣始终会给予你加成
+		提供大多数一般药水和增益站的效果（在背包和时装栏也可生效）
+		召唤永恒之眼保护你
+		“干了”
+		[c/ADD8E6:铁皮，再生，敏捷，魔力再生，魔能，弹药储备，箭术，]
+		[c/ADD8E6:建筑工，宝匣，耐力，钓鱼，脚蹼，幸运，拾心，生命力，挖矿，黑曜石皮，]
+		[c/ADD8E6:暴怒，怒气，温暖，声呐，召唤，荆棘，泰坦，水上漂，酒足饭饱，]
+		[c/ADD8E6:锋利，弹药箱，灵视，着魔，战略家，糖果冲刺，万能增益站]
 		'''
 }
 
@@ -1212,23 +1256,20 @@ GelicWings: {
 	DisplayName: 明胶羽翼
 	Tooltip:
 		'''
+		灯火通明不再提高你受到的伤害
 		可以飞行和缓慢下落
-		免疫由地下神圣之地造成的灯火通明减益
-		可让持有者二连跳
-		落地时向左右发射出史莱姆尖刺
-		“踩在我身上”
+		飞行时生成水晶尖刺
+		可让持有者二连跳，并向左右发射出史莱姆尖刺
+		“天堂啊，你有在看吗！？”
 		'''
 }
 
-GroundStick: {
+RemoteControl: {
 	DisplayName: 遥控装置
 	Tooltip:
 		'''
-		免疫避雷针减益
-		带电攻击或激光击中你会使你超级充能，在未充能完毕时这些攻击的伤害减半
-		充能完毕后，增加移动速度和攻击速度，你的攻击会造成带电和避雷针减益
-		召唤两个友善的探测器为你而战，并和你一起充能
-		“被你击败的敌人的体节，上面还粘着天线”
+		免疫带电和避雷针减益
+		“电量耗尽”
 		'''
 }
 
@@ -1238,51 +1279,45 @@ GuttedHeart: {
 		'''
 		免疫嗜血减益
 		增加10%最大生命值
-		召唤徘徊在你周围、为你阻挡伤害的飞眼怪
-		飞眼怪触碰到敌人时会对其造成灵液减益
-		每10~15秒生成一个新的飞眼怪（生命值越低生成速度越快），最多同时存在5个
-		你不移动时飞眼怪生成速度加快		
-		“曾经还在敌人的大脑中跳动着”
+		获得一个能吸收命中你的弹幕的飞眼怪盾，破碎后需要60秒恢复
+		接近地面时飞眼怪盾恢复速度加快
+		“Creepers? Aw man!”
 		'''
 }
 
-HeartoftheMasochist: {
-	DisplayName: 大师之心
+MarkoftheMaster: {
+	DisplayName: 大师证章
 	Tooltip:
 		'''
-		免疫[i:FargowiltasSouls/PumpkingsCape]人形废土、[i:FargowiltasSouls/SaucerControlConsole]带电、冰冻、扭曲、[i:FargowiltasSouls/BetsysHeart]分泌物、枯萎武器、枯萎盔甲减益
-		免疫[i:FargowiltasSouls/IceQueensCrown]恐寒症、[i:FargowiltasSouls/GalacticGlobe]无效诅咒、翻转、灯火通明、不稳定、月之诅咒减益
-		免疫[i:FargowiltasSouls/PrecisionSeal]惩戒、[i:FargowiltasSouls/MutantAntibodies]潮湿、野性咬噬、突变啃啄、海洋重击和由水造成的减益
-		[i:FargowiltasSouls/PumpkingsCape][i:FargowiltasSouls/MutantAntibodies][i:FargowiltasSouls/IceQueensCrown]伤害和暴击率增加10%，伤害减免增加5%
-		[i:FargowiltasSouls/PumpkingsCape]格挡会抵消最多200点伤害，完美格挡会根据被格挡的伤害治疗你
-		[i:FargowiltasSouls/PumpkingsCape]格挡时你周边会生成一个腐败区域
-		[i:FargowiltasSouls/IceQueensCrown]擦弹可以积攒一颗能冻住几乎所有敌怪和射弹的炸弹
-		[i:FargowiltasSouls/BetsysHeart]火球冲刺会造成双足翼龙诅咒
-		[i:FargowiltasSouls/SaucerControlConsole]按下“弹药切换”键循环切换弹药（这个效果放在背包和时装栏中也可生效）
-		[i:FargowiltasSouls/MutantAntibodies]骑乘猪龙鱼坐骑时获得潮湿状态效果
-		[i:FargowiltasSouls/MutantAntibodies]浸在液体中重置飞行时间，增加最大飞行时间并增强移动力
-		[i:FargowiltasSouls/PrecisionSeal]即使未显示碰撞箱也会缩小你对于敌对弹幕的碰撞判定
-		[i:FargowiltasSouls/GalacticGlobe]增加飞行时间按下“精确模式”键禁用冲刺和二段跳
-		[i:FargowiltasSouls/GalacticGlobe]获得大多数一般药水和增益站效果（这个效果放在背包和时装栏中也可生效）
-		[c/BC5252:将所有附属仆从效果和空仆从槽转换为 +1% 伤害（可切换）]
-		否则，召唤[i:FargowiltasSouls/GalacticGlobe]迷你克苏鲁真眼和[i:FargowiltasSouls/SaucerControlConsole]一个迷你飞碟，减慢被击中的敌人的速度
-		“它还在跳动，很暖和，但没人想要”
+		免疫各种减益（按住[c/FF3399:{0}]以浏览全部）
+		增加8%[i:FargowiltasSouls/MutantAntibodies]伤害，[i:FargowiltasSouls/PumpkingsCape]暴击率和[i:FargowiltasSouls/IceQueensTiara]5%伤害减免
+		[i:FargowiltasSouls/ChaliceofTheMoon] 提供大多数一般药水和增益站的效果（在背包和时装栏也可生效）
+		[i:FargowiltasSouls/PrecisionSeal] 缩小碰撞判定，按住“精确模式”键禁用冲刺和二段跳
+		[i:FargowiltasSouls/MutantAntibodies] 浸在水中提高机动性并刷新飞行时间
+		[i:FargowiltasSouls/ChaliceofTheMoon][i:FargowiltasSouls/SaucerControlConsole] 召唤一个强大的永恒之眼保护你
+		“几近终章，触体生寒”
 		'''
-	VanityTooltip:
+	VanityTooltip: "[i:FargowiltasSouls/ChaliceofTheMoon] 提供大多数一般药水和增益站的效果"
+	RuminateTooltip:
 		'''
-		[i:FargowiltasSouls/SaucerControlConsole]按下“弹药切换”键循环切换弹药
-		[i:FargowiltasSouls/GalacticGlobe]获得大多数一般药水和增益站效果
+		免疫[i:FargowiltasSouls/IceQueensTiara]冻结，[i:FargowiltasSouls/SaucerControlConsole]扭曲，不稳定，[i:FargowiltasSouls/BetsysHeart]渗出，枯萎武器，枯萎盔甲，
+		[i:FargowiltasSouls/MutantAntibodies]海洋重击，猩红和腐化水体减益，[i:FargowiltasSouls/PrecisionSeal]惩戒，[i:FargowiltasSouls/ChaliceofTheMoon]月之诅咒和月亮领主的禁吸血减益
+		增加8%[i:FargowiltasSouls/MutantAntibodies]伤害，[i:FargowiltasSouls/PumpkingsCape]暴击率和[i:FargowiltasSouls/IceQueensTiara]5%伤害减免
+		[i:FargowiltasSouls/ChaliceofTheMoon] 提供大多数一般药水和增益站的效果（在背包和时装栏也可生效）
+		[i:FargowiltasSouls/PrecisionSeal] 缩小碰撞判定，按住“精确模式”键禁用冲刺和二段跳
+		[i:FargowiltasSouls/MutantAntibodies] 浸在水中提高机动性并刷新飞行时间
+		[i:FargowiltasSouls/ChaliceofTheMoon][i:FargowiltasSouls/SaucerControlConsole] 召唤一个强大的永恒之眼保护你
+		“几近终章，触体生寒”
 		'''
 }
 
-IceQueensCrown: {
+IceQueensTiara: {
 	DisplayName: 冰雪女王的皇冠
 	Tooltip:
 		'''
-		免疫恐寒症和冰冻减益
+		免疫冰冻
 		增加5%伤害减免
-		擦弹可以积攒一颗能冻住几乎所有敌怪和射弹的炸弹
-		“击败的皇家敌人的象征”
+		“千万…别…舔”
 		'''
 }
 
@@ -1290,27 +1325,8 @@ LihzahrdTreasureBox: {
 	DisplayName: 蜥蜴宝藏盒
 	Tooltip:
 		'''
-		免疫燃烧、导火索、蜥蜴诅咒和下陷减益
-		在一定高度使用快速下落，撞击地面时会产生猛烈的火焰喷发
+		免疫击退、破晓和导火线减益
 		“陷阱太多，打不开”
-		'''
-}
-
-LumpOfFlesh: {
-	DisplayName: 血肉团
-	Tooltip:
-		'''
-		免疫[i:FargowiltasSouls/DreadShell]击退、凝血失效、[i:FargowiltasSouls/PungentEyeball]黑视、遮蔽减益
-		免疫[i:FargowiltasSouls/SkullCharm]眩晕、[i:FargowiltasSouls/Deerclawps]缓慢、冰冻减益
-		[i:FargowiltasSouls/SkullCharm]增加15%伤害，获得一个眼球召唤物，眼球会在你攻击时蓄能，蓄能完毕后发射激光
-		[i:FargowiltasSouls/SkullCharm]降低敌人以你为目标的可能性
-		[i:FargowiltasSouls/PungentEyeball]增加稀有怪物的生成概率
-		[i:FargowiltasSouls/PungentEyeball]你的光标会导致附近的敌怪受到的伤害增加15%
-		[i:FargowiltasSouls/DreadShell]格挡可抵消最多200点伤害，格挡成功会进行弹反
-		[i:FargowiltasSouls/DreadShell]格挡时和格挡后短时间内，防御力和伤害减免大幅下降
-		[i:FargowiltasSouls/Deerclawps]冲刺会留下一串血刺
-		[i:FargowiltasSouls/Deerclawps]快速下落撞击地面时会爆发冰刺
-		“它在生长”
 		'''
 }
 
@@ -1318,12 +1334,10 @@ MagicalBulb: {
 	DisplayName: 魔法球茎
 	Tooltip:
 		'''
-		免疫毒液、常春藤毒素和蜂群减益
-		按下“魔法净化”键治愈你身上绝大多数的减益，此效果有一定的冷却时间
-		魔法净化还会使附近的敌人受到的减益伤害增加100%
-		不攻击时，冷却速度更快
+		免疫毒液、常春藤毒素减益
 		根据你受到的光照增加生命恢复速度
-		吸引一株传奇植物的幼株，其会在战斗中茁壮成长
+		攻击施加短暂的常春藤毒素
+		常春藤毒素减益持续时间越长，每秒伤害越高
 		“弑母？”
 		'''
 }
@@ -1332,11 +1346,10 @@ MutantAntibodies: {
 	DisplayName: 突变抗体
 	Tooltip:
 		'''
-		免疫潮湿、野性咬噬、突变啃啄和海洋重击减益
-		免疫大多数由水造成的减益
-		骑乘猪龙鱼坐骑时获得潮湿状态效果
+		免疫海洋重击减益
 		增加25%你手持武器职业的伤害，但是降低生命恢复速度
 		浸在液体中重置飞行时间，增加最大飞行时间并增强移动力
+		骑乘猪龙鱼坐骑时获得潮湿状态效果
 		“很健康的药物，十个医生中有零个会推荐使用它”
 		'''
 }
@@ -1347,43 +1360,47 @@ MutantEye: {
 		'''
 		免疫突变毒牙减益
 		闪烁崇心的擦弹伤害加成上限增加25%
-		将闪烁崇心的心攻击加强为爱之射线
-		增加闪烁崇心的擦弹伤害加成
-		提升幽灵憎恶的出现频率和攻击力
 		炸弹会施放一圈幻影眼球，摧毁大多数敌对弹幕
 		炸弹有60秒的冷却时间
 		“有点可疑”
 		'''
 }
 
-MysticSkull: {
-	DisplayName: 神秘头骨
+RunicCandle: {
+	DisplayName: 符文蜡烛
 	Tooltip:
 		'''
 		放在背包和时装栏中也可生效
 		右键点击以禁用
 		免疫窒息减益
 		需要时自动使用魔力药水
-		扩大魔力星的拾取范围
-		“被打败敌人的喃喃自语的脑袋”
+		提高魔力再生速度
+		“燃烧着转瞬即逝的灵魂之焰”
 		'''
 	VanityTooltip:
 		'''
 		免疫窒息减益
 		需要时自动使用魔力药水
-		扩大魔力星的拾取范围
+		提高魔力再生速度
 		'''
 }
 
-MysticSkullInactive: {
-	DisplayName: 神秘头骨（未启用）
+RunicCandleInactive: {
+	DisplayName: 符文蜡烛（未启用）
 	Tooltip:
 		'''
 		当前未启用，右键点击以启用
+		放在背包和时装栏中也可生效
 		免疫窒息减益
 		需要时自动使用魔力药水
-		扩大魔力星的拾取范围
-		“被打败敌人的喃喃自语的脑袋”
+		提高魔力再生速度
+		“燃烧着转瞬即逝的灵魂之焰”
+		'''
+	VanityTooltip:
+		'''
+		免疫窒息减益
+		需要时自动使用魔力药水
+		提高魔力再生速度
 		'''
 }
 
@@ -1391,11 +1408,9 @@ NecromanticBrew: {
 	DisplayName: 死灵密酿
 	Tooltip:
 		'''
-		免疫昏昏欲睡减益
-		增加30%冲刺速度
-		冲刺时获得额外15%伤害减免，并且会对攻击者反弹4倍接触伤害
+		免疫骨折减益
 		召唤两个骷髅王手臂重击敌人
-		“这液体来自被你打败的敌人，能促进骨头生长”
+		“我与诅咒，握手言和”
 		'''
 }
 
@@ -1403,12 +1418,10 @@ NymphsPerfume: {
 	DisplayName: 宁芙的香水
 	Tooltip:
 		'''
-		免疫热恋、恶臭和着魔减益
-		你会以满生命值重生（这个效果放在物品栏中也可生效）
-		你的攻击偶尔会生成心
+		免疫着魔减益
+		你的攻击偶尔会生成吸血的心
 		“气味有点太浓了”
 		'''
-	VanityTooltip: 你会以满生命值重生
 }
 
 PrecisionSeal: {
@@ -1417,7 +1430,7 @@ PrecisionSeal: {
 		'''
 		免疫惩戒减益
 		缩小你对于敌对弹幕的碰撞判定
-		按下“精确模式”键后开启精确模式，禁用冲刺和二段跳
+		按住“精确模式”键后开启精确模式，禁用冲刺和额外跳跃
 		在模组配置中可以把触发方式在“按下”和“按住”中切换
 		即使不显示，你的碰撞判定也会缩小
 		“躲得那么近，你都能舔到那个弹幕了”
@@ -1433,12 +1446,9 @@ PumpkingsCape: {
 	DisplayName: 南瓜王的披肩
 	Tooltip:
 		'''
-		免疫人形废土减益
-		增加5%伤害和暴击率
-		右键点击用披肩格挡，最多格挡200点伤害
-		格挡时你周边会出现一个腐败区域
-		如果你在格挡时正好受到攻击，你会进行反击，反击有很长的冷却时间
-		反击会根据被格挡的伤害治疗你
+		增加10%暴击率
+		格挡时大幅提高生命再生
+		完美格挡时根据被格挡的伤害治疗你
 		“不知怎么，它的尺寸正好合适”
 		'''
 }
@@ -1447,10 +1457,10 @@ PungentEyeball: {
 	DisplayName: 气味刺鼻的眼球
 	Tooltip:
 		'''
-		免疫黑视和遮蔽减益
+		免疫灯火管制和阻塞减益
 		增加稀有怪物的生成概率
-		你的光标会导致附近的敌怪受到最多1.15倍伤害
-		你的光标在敌怪身旁持续越久，敌怪受到的伤害就越多
+		攻击光标附近的敌怪时，无视其部分防御
+		光标在敌怪身旁停留越久，无视的防御就越多，最多为敌怪防御的一半
 		“它在发酵”
 		'''
 }
@@ -1459,17 +1469,23 @@ PureHeart: {
 	DisplayName: 纯净之心
 	Tooltip:
 		'''
-		[i:FargowiltasSouls/PureHeart]免疫生物群落带来的减益
-		免疫[i:FargowiltasSouls/DarkenedHeart]腐败和[i:FargowiltasSouls/GuttedHeart]嗜血减益
-		[i:FargowiltasSouls/DarkenedHeart]增加转向速度和10%移动速度
-		[i:FargowiltasSouls/DarkenedHeart]每攻击几次，你就会产生几个追踪敌人的迷你噬魂者
-		[i:FargowiltasSouls/DarkenedHeart]迷你噬魂者会造成升华减益，持续造成伤害并降低敌人防御
-		[i:FargowiltasSouls/GuttedHeart]召唤阻挡伤害的飞眼怪，不移动时飞眼怪生成速度加快
-		[i:FargowiltasSouls/GuttedHeart]每10-15秒生成一个新的飞眼怪，最多同时存在5个
-		[i:FargowiltasSouls/GuttedHeart]增加10%最大生命值
-		[i:FargowiltasSouls/GelicWings] 可以进行二段跳，跳跃后落地时史莱姆尖刺会向两侧射出
-		[i:FargowiltasSouls/GelicWings] 增加30%飞行时间
-		“它充满活力地跳动着”
+		[i:FargowiltasSouls/PureHeart] 免疫生物群落减益和各种污秽减益（按住[c/FF3399:{0}]以浏览全部）
+		[i:FargowiltasSouls/GelicWings] 增加30%飞行时间，[i:FargowiltasSouls/RottingHeart]10%移动速度，[i:FargowiltasSouls/GuttedHeart]10%最大生命值和[i:FargowiltasSouls/PungentEyeball]稀有敌怪生成率
+		[i:FargowiltasSouls/PungentEyeball] 你的光标会对敌怪施加升华，造成伤害并降低防御，光标停留越久，效果越强
+		[i:FargowiltasSouls/GuttedHeart][i:FargowiltasSouls/RottingHeart] 飞眼怪盾可抵挡一枚可清除的弹幕并释放迷你噬魂怪，冷却60秒，接近地面时加速恢复
+		[i:FargowiltasSouls/GelicWings] 飞行时生成水晶尖刺
+		[i:FargowiltasSouls/PureHeart] 迷你噬魂怪和水晶尖刺命中也会施加升华，并加快升华的积累
+		“澄澄魂灵，熠熠辉光”
+		'''
+	RuminateTooltip:
+		'''
+		[i:FargowiltasSouls/PureHeart] 免疫部分生物群落负面效果和[i:FargowiltasSouls/RottingHeart]腐败，[i:FargowiltasSouls/GuttedHeart]嗜血，[i:FargowiltasSouls/PungentEyeball]灯火管制和阻塞
+		[i:FargowiltasSouls/GelicWings] 增加30%飞行时间，[i:FargowiltasSouls/RottingHeart]10%移动速度，[i:FargowiltasSouls/GuttedHeart]10%最大生命值和[i:FargowiltasSouls/PungentEyeball]稀有敌怪生成率
+		[i:FargowiltasSouls/PungentEyeball] 你的光标会对敌怪施加升华，造成伤害并降低防御，光标停留越久，效果越强
+		[i:FargowiltasSouls/GuttedHeart][i:FargowiltasSouls/RottingHeart] 飞眼怪盾可抵挡一枚可清除的弹幕并释放迷你噬魂怪，冷却60秒，接近地面时加速恢复
+		[i:FargowiltasSouls/GelicWings] 飞行时生成水晶尖刺
+		[i:FargowiltasSouls/PureHeart] 迷你噬魂怪和水晶尖刺命中也会施加升华，并加快升华的积累
+		“澄澄魂灵，熠熠辉光”
 		'''
 }
 
@@ -1477,11 +1493,10 @@ QueenStinger: {
 	DisplayName: 蜂后毒刺
 	Tooltip:
 		'''
-		免疫感染减益
-		按下“特殊冲刺”键后会进行短距离的快速蜜蜂冲刺
-		蜂蜜增益会增加10点护甲穿透
+		免疫蜂群减益
+		蜂蜜增益会增加7点护甲穿透
 		蜜蜂和较弱的黄蜂变得友好
-		“从一个被打败的敌人的身上撕下”
+		“甜到反胃的腻香”
 		'''
 }
 
@@ -1489,9 +1504,10 @@ ReinforcedPlating: {
 	DisplayName: 强化钢板
 	Tooltip:
 		'''
-		免疫毫无防御、纳米灌注减益和击退
-		所受伤害减少5%
-		“被打败的敌人最坚硬的部分”
+		免疫击退和毫无防御
+		增加4%伤害减免
+		受减益影响时获得4%伤害减免和8防御
+		“没你想的那么沉”
 		'''
 }
 
@@ -1499,17 +1515,19 @@ SandsofTime: {
 	DisplayName: 时之沙
 	Tooltip:
 		'''
-		放在背包和时装栏中也可生效
-		免疫强风减益和仙人掌伤害
+		放在背包和时装栏中也可生效：
+		免疫强风减益
 		没有Boss在场时重生速度加倍
-		使用以传送到你上一次死亡的地点
+		按住左键3秒标记当前位置
+		在地图上点击标记可以传送到哪里，并清除此标记
 		“无论你做什么，都不要丢下它”
 		'''
 	VanityTooltip:
 		'''
-		免疫强风减益和仙人掌伤害
+		免疫强风减益
 		没有Boss在场时重生速度加倍
-		使用以传送到你上一次死亡的地点
+		按住左键3秒标记当前位置
+		在地图上点击标记可以传送到哪里，并清除此标记
 		'''
 }
 
@@ -1518,12 +1536,14 @@ SaucerControlConsole: {
 	Tooltip:
 		'''
 		免疫带电和扭曲减益
-		召唤一个友善的迷你飞碟
-		飞碟的死亡射线会减慢被击中敌人的速度
-		击败石巨人前伤害降低
+		召唤一个友善的迷你飞碟，它会攻击你命中的敌人
+		迷你飞碟会使用你背包中的子弹，箭或火箭作为弹药
+		迷你飞碟弹幕无视敌怪33%的防御
+		66%几率不消耗弹药
 		“请保持飞行模式”
 		'''
 	VanityTooltip: 按下“弹药切换”键循环切换弹药
+	NerfTooltip: 在石巨人被击败前伤害降低
 }
 
 SecurityWallet: {
@@ -1533,6 +1553,7 @@ SecurityWallet: {
 		放在背包和时装栏中也可生效
 		免疫迈达斯减益
 		重铸价格降低50%
+		自动将钱币存储进猪猪存钱罐
 		“无法完美保护尸体上的财物”
 		'''
 	VanityTooltip:
@@ -1548,21 +1569,21 @@ SinisterIcon: {
 		'''
 		免疫霉运和昏迷减益
 		提高刷怪速率
-		敌人掉落双倍战利品（突变体除外）
+		你击杀的敌人和BOSS会额外掉落一次战利品
 		只有在BOSS战从头到尾都装备才能影响BOSS
 		“这肯定死了”
 		'''
 }
 
-SkullCharm: {
+CrystalSkull: {
 	DisplayName: 水晶头骨
 	Tooltip:
 		'''
-		免疫眩晕减益
-		攻击力增加15%，但受到的伤害增加10%
+		免疫眩晕和织网
+		攻击力增加15%，但伤害减免降低15%
 		降低敌人以你为目标的可能性
-		水晶头骨会在你攻击时蓄能，蓄能完毕时会发射暗灵弹
-		“成为集体意识的一部分”
+		召唤一个水晶头骨，持续攻击时蓄能，蓄满后停止攻击会朝光标连射暗影焰
+		“集体意识的一部分”
 		'''
 }
 
@@ -1571,11 +1592,11 @@ SlimyShield: {
 	Tooltip:
 		'''
 		免疫史莱姆减益
-		增加50%最大下落速度
+		增加50%最大下落速度和10格最大安全坠落距离
 		按住下键可以直接穿过平台
-		落地时召唤从天而降的凝胶球，掉落至光标位置
-		凝胶球造成史莱姆和浸油减益
-		“从被打败的敌人的内脏中撕裂而来”
+		落地时对附近敌怪造成强烈击退和伤害，并施加史莱姆减益
+		史莱姆减益会提高每秒10点敌人受到的着火伤害
+		“走路时摇摇晃晃”
 		'''
 }
 
@@ -1583,10 +1604,10 @@ SparklingAdoration: {
 	DisplayName: 闪烁崇心
 	Tooltip:
 		'''
-		免疫热恋减益和假心的伤害
-		擦弹（擦过弹幕和敌怪本体）能提高伤害，最高可增加25%
+		免疫假心伤害
+		获得一个擦弹圈
+		擦弹（擦过圈内弹幕和敌怪本体）能提高1%伤害，最高可增加25%
 		伤害加成会随时间流逝而减少，被击中时清零
-		你的攻击会周期性地生成能吸血的红心，造成魔法伤害
 		“饱含情感！”
 		'''
 }
@@ -1595,9 +1616,9 @@ SqueakyToy: {
 	DisplayName: 吱吱响的玩具
 	Tooltip:
 		'''
-		免疫吱吱响的玩具减益和内疚减益
+		免疫吱吱响的玩具减益
 		你受伤时有10%概率发出吱吱声，并只受到1点伤害
-		“被打败的敌人的心爱的玩具……？”
+		“吱！”
 		'''
 }
 
@@ -1605,16 +1626,18 @@ SupremeDeathbringerFairy: {
 	DisplayName: 至高告死精灵
 	Tooltip:
 		'''
-		免疫[i:FargowiltasSouls/SlimyShield]史莱姆、[i:FargowiltasSouls/AgitatingLens]狂暴、[i:FargowiltasSouls/NecromanticBrew]昏昏欲睡和[i:FargowiltasSouls/QueenStinger]感染减益
-		[i:FargowiltasSouls/SlimyShield]增加50%最大下落速度
-		[i:FargowiltasSouls/SlimyShield]落地时召唤从天而降的凝胶球，掉落至光标位置
-		[i:FargowiltasSouls/AgitatingLens]冲刺或奔跑时会在身后留下一串鲜血镰刀
-		[i:FargowiltasSouls/AgitatingLens]减益负载键会使你狂暴，大幅提升进攻能力，大幅降低防御能力，且你无法停止攻击或移动
-		[i:FargowiltasSouls/QueenStinger]蜂蜜增益会增加5点护甲穿透，蜜蜂和较弱的黄蜂变得友好
-		[i:FargowiltasSouls/QueenStinger]按下“特殊冲刺”键后会进行短距离的快速蜜蜂冲刺
-		[i:FargowiltasSouls/NecromanticBrew]增加50%冲刺速度
-		[i:FargowiltasSouls/NecromanticBrew]冲刺时获得额外15%伤害减免，并且会对攻击者反弹4倍接触伤害
-		[i:FargowiltasSouls/NecromanticBrew]召唤两个骷髅王手臂重击敌人
+		免疫各种早期敌怪减益（按住[c/FF3399:{0}]以浏览全部）
+		大幅提高[i:FargowiltasSouls/Deerclawps]冲刺和[i:FargowiltasSouls/SlimyShield]下落速度，按住下键可以直接穿过平台
+		[i:FargowiltasSouls/NecromanticBrew][i:FargowiltasSouls/SlimyShield] 召唤两个骷髅王手臂重击敌人，并施加史莱姆减益
+		[i:FargowiltasSouls/Deerclawps] 冲刺时留下血刺轨迹并获得20%伤害减免
+		“霸权难保”
+		'''
+	RuminateTooltip:
+		'''
+		免疫[i:FargowiltasSouls/SlimyShield]史莱姆，[i:FargowiltasSouls/AgitatingLens]狂暴，[i:FargowiltasSouls/QueenStinger]蜂群，[i:FargowiltasSouls/Deerclawps]缓慢，冰冻和[i:FargowiltasSouls/NecromanticBrew]骨折
+		大幅提高[i:FargowiltasSouls/Deerclawps]冲刺和[i:FargowiltasSouls/SlimyShield]下落速度，按住下键可以直接穿过平台
+		[i:FargowiltasSouls/NecromanticBrew][i:FargowiltasSouls/SlimyShield] 召唤两个骷髅王手臂重击敌人，并施加史莱姆减益
+		[i:FargowiltasSouls/Deerclawps] 冲刺时留下血刺轨迹并获得20%伤害减免
 		“霸权难保”
 		'''
 }
@@ -1624,17 +1647,8 @@ TimsConcoction: {
 	Tooltip:
 		'''
 		某些敌人在死亡时会掉落药水
+		药水类型取决于敌人类型
 		“闻起来很上头”
-		'''
-}
-
-TribalCharm: {
-	DisplayName: 部落挂坠
-	Tooltip:
-		'''
-		手动点击攻击时，增加30%非召唤伤害
-		免疫被网住和净化减益
-		“远古丛林居民的偶像”
 		'''
 }
 
@@ -1645,7 +1659,7 @@ WretchedPouch: {
 		免疫暗影焰减益
 		攻击时进行暗影焰充能但会降低至多10%伤害减免
 		停止攻击时会释放暗影焰能量，爆发出一阵暗影触手，造成魔法伤害
-		“被打败的敌人的诅咒燃烧火药”
+		“别吸进去！”
 		'''
 }
 
@@ -1654,10 +1668,10 @@ WyvernFeather: {
 	Tooltip:
 		'''
 		免疫折翼和跛足减益
-		攻击有10%概率对非Boss敌怪造成折翼减益
-		你会定期释放光球，触碰光球可以恢复你的飞行时间
+		在空中升降时，你会定期释放羽毛
+		拾取羽毛可以恢复你的飞行时间和额外跳跃次数
 		在太空和液体中恢复正常重力作用（在背包和时装栏中也可生效）
-		“摸起来很暖和”
+		“轻如一公斤钢”
 		'''
 	VanityTooltip: 在太空和液体中恢复正常重力作用
 }
@@ -1671,7 +1685,6 @@ ZephyrBoots: {
 		获得在水、蜂蜜和熔岩上行走的能力
 		免疫火块，免疫熔岩7秒
 		减少接触熔岩造成的伤害
-		提高跳跃速度，并允许自动跳跃
 		使你获得二段跳能力
 		增加跳跃高度并免疫摔落伤害
 		“如风般狂奔”
@@ -1683,10 +1696,10 @@ ArchWizardsSoul: {
 	Tooltip:
 		'''
 		增加22%魔法伤害
-		减少20%魔力消耗
 		增加10%魔法暴击率
-		增加200点最大法力值
-		拥有天界手铐和魔力花效果
+		减少20%魔力消耗
+		[i:1595] 增加100点最大法力值，受伤时回复魔力
+		[i:4000] 需要时自动使用魔力药水，提高魔力星拾取范围
 		“奥术之力，合核凝一”
 		'''
 }
@@ -1696,10 +1709,10 @@ BerserkerSoul: {
 	Tooltip:
 		'''
 		增加22%近战伤害
-		增加20%近战攻速
 		增加10%近战暴击率
-		增加近战击退
-		拥有烈火手套、悠悠球袋和天界壳效果
+		增加20%近战攻速
+		[i:1343] 允许近战武器和鞭子自动攻击，并增加近战武器大小和击退
+		[i:3366] 拥有悠悠球袋效果
 		“吾之传说生者弗能传颂”
 		'''
 }
@@ -1708,13 +1721,10 @@ ColossusSoul: {
 	DisplayName: 巨像之魂
 	Tooltip:
 		'''
-		增加100点最大生命值
-		增加10%伤害减免
-		增加5点生命再生
-		免疫击退、一些减益和摔落伤害
-		增加敌人以你为目标的几率
-		拥有混乱之脑、星星面纱、神话护身符和蜜蜂斗篷效果
-		拥有闪亮石、圣骑士护盾和冰冻海龟壳效果
+		增加50点最大生命值，[i:CharmofMyths][i:ShinyStone] 生命再生，并[i:WormScarf][i:FargowiltasSouls/Devilshield] 增加20%伤害减免
+		[i:AnkhShield] 免疫击退和一些减益
+		[i:CharmofMyths] 缩短25%治疗药水冷却时间
+		[i:FargowiltasSouls/Devilshield] 高于25%生命值时，吸收队友受到的25%伤害，并增加敌人以你为目标的几率
 		“你无人可挡”
 		'''
 }
@@ -1736,22 +1746,28 @@ DimensionSoul: {
 	DisplayName: 维度之魂
 	Tooltip:
 		'''
-		增加300点最大生命值
+		增加100点最大生命值
 		增加20%伤害减免
-		增加8点生命再生
-		免疫击退和一些减益
-		增加敌人以你为目标的几率
-		使你获得超音速奔跑和无限飞行能力[c/BC5252:并禁用所有跳跃（可切换）]
-		大幅增加渔力且钓竿会额外扔出10根鱼线
-		增加50%物块和墙壁的放置速度
-		近乎无限的放置和挖掘距离，挖掘速度x3
-		拥有光芒、洞穴探险、狩猎和危险感效果
-		自动刷漆和放置促动器
+		增加生命再生，减少25%治疗冷却时间
+		使你获得超音速奔跑和无限飞行能力
+		大幅增强挖掘，建造和钓鱼能力
 		你能够开启“建筑师模式”
-		拥有混乱之脑、星星面纱、甜蜜项链、蜜蜂斗篷、孢子囊和闪亮石效果
-		拥有圣骑士护盾、冰冻海龟壳、北极潜水装备、蛙腿和飞毯效果
-		拥有熔岩靴、渔夫渔具袋、喷漆器、自动安放器和重力球效果
-		拥有克苏鲁护盾和忍者大师装备效果
+		[i:FargowiltasSouls/ColossusSoul][i:FargowiltasSouls/SupersonicSoul][i:FargowiltasSouls/FlightMasterySoul][i:FargowiltasSouls/TrawlerSoul][i:FargowiltasSouls/WorldShaperSoul] 获得各材料的组合效果
+		“泰拉瑞亚的维度触手可及”
+		'''
+	RuminateTooltip:
+		'''
+		增加100点最大生命值
+		增加20%伤害减免
+		增加生命再生，减少25%治疗冷却时间
+		免疫击退，一些减益，微光闪烁，岩浆，坠落伤害和爆炸物
+		获得超音速奔跑，无限飞行，冲刺，爬墙，游泳和水上行走能力
+		[i:FargowiltasSouls/Devilshield] 高于25%生命值时，吸收队友受到的25%伤害，增加敌人以你为目标的几率
+		[i:FargowiltasSouls/HallowedPendant] 延长受伤后的无敌帧，[i:BrainOfConfusion]有几率闪避攻击并[i:FargowiltasSouls/HallowedPendant]反击
+		[i:FargowiltasSouls/AnglerEnchant] 大幅增强钓鱼能力，[i:FargowiltasSouls/MinerEnchant]挖掘能力，[i:HandOfCreation]放置速度和范围，[i:FargowiltasSouls/AnglerEnchant]钓竿会额外扔出6根鱼线
+		[i:RoyalGel] 史莱姆变得友好，[i:FargowiltasSouls/AeolusBoots]你走过的草地上会生长花朵，[i:VolatileGelatin][i:SporeSac][i:BoneHelm]向附近敌人释放伤害性雾气
+		[i:3624] 自动放置制动器，[i:HandOfCreation]刷油漆或涂料，并[i:2768]可以召唤强化钻头坐骑
+		你能够开启“建筑师模式”，[i:FargowiltasSouls/MinerEnchant] 发光并显露附近宝藏
 		“泰拉瑞亚的维度触手可及”
 		'''
 }
@@ -1760,10 +1776,12 @@ EternitySoul: {
 	DisplayName: 永恒之魂
 	Tooltip:
 		'''
-		将你的基础暴击率设为50%
-		每次暴击时都会增加10%暴击率
-		暴击率达到100%后每次攻击会汲取10%生命值并增加5%伤害，你增加5防御力
-		可叠加950次，直到你被击中
+		增加250%伤害和100%暴击率
+		增加100%攻击速度，击退和弹幕速度
+		增加999最大魔力
+		增加20个召唤栏位和10个哨兵栏位
+		x5倍最大生命值，增加40%伤害减免
+		大幅增加生命再生，降低25%治疗冷却
 		'''
 
 	Extra: {
@@ -1785,8 +1803,7 @@ FlightMasterySoul: {
 		按住“下”和“跳跃”键悬停
 		按住“上”键可以更快加速
 		略微增加你的重力
-		[c/BC5252:禁用所有跳跃（可切换）]
-		“飞升”
+		“突破天际”
 		'''
 }
 
@@ -1794,32 +1811,41 @@ MasochistSoul: {
 	DisplayName: 大师之魂
 	Tooltip:
 		'''
-		[i:FargowiltasSouls/GalacticGlobe]增加200%飞行时间，[i:FargowiltasSouls/QueenStinger]50护甲穿透和[i:FargowiltasSouls/GalacticGlobe]20%移动速度
-		[i:FargowiltasSouls/GuttedHeart]增加100%最大生命值，[i:FargowiltasSouls/MagicalBulb]大幅增加生命回复速度，[i:FargowiltasSouls/MutantAntibodies][i:FargowiltasSouls/SkullCharm][i:FargowiltasSouls/PumpkingsCape]增加50%手持武器职业的伤害，[i:FargowiltasSouls/ReinforcedPlating]获得10%伤害减免
-		[i:FargowiltasSouls/PungentEyeball]大幅增加稀有敌人的生成概率， [i:FargowiltasSouls/SinisterIcon]刷新率翻倍，非Boss敌人掉落双倍战利品，[i:FargowiltasSouls/TimsConcoction]某些敌人会掉落药水
-		获得[i:FargowiltasSouls/SlimyShield]快速下落，[i:FargowiltasSouls/ReinforcedPlating]击退免疫，[i:FargowiltasSouls/PureHeart]免疫生物群落减益，[i:FargowiltasSouls/GalacticGlobe]获得大多数一般药水和增益站效果（在背包和时装栏中也可生效），免疫几乎所有永恒模式减益
-		[i:FargowiltasSouls/PrecisionSeal]按下“精确模式”键禁用冲刺和二段跳
-		[i:FargowiltasSouls/PrecisionSeal]减少伤害判定框大小，[i:FargowiltasSouls/NecromanticBrew]增加冲刺距离，[i:FargowiltasSouls/PungentEyeball]使光标附近敌人受到最多1.15倍伤害
-		[i:FargowiltasSouls/SecurityWallet]降低50%重铸价格，获得[i:FargowiltasSouls/OrdinaryCarrot]夜视，提高[i:FargowiltasSouls/NymphsPerfume]重生生命值，缩短[i:FargowiltasSouls/SandsofTime]重生时间, 根据需要使用[i:FargowiltasSouls/ConcentratedRainbowMatter]治疗药水和[i:FargowiltasSouls/MysticSkull]魔力药水
-		[i:FargowiltasSouls/SqueakyToy]受击有5%概率发出吱吱声并只受到1点伤害，[i:FargowiltasSouls/NecromanticBrew]冲刺时会反弹伤害
-		[i:FargowiltasSouls/NymphsPerfume]你的攻击会产生爱心并造成一系列永恒模式减益
-		[c/BC5252:将你的所有附属仆从效果和召唤栏转化为+1%伤害（可切换）]
-		否则，召唤[i:FargowiltasSouls/NecromanticBrew]骷髅王手臂、[i:FargowiltasSouls/GuttedHeart]飞眼怪、[i:FargowiltasSouls/ConcentratedRainbowMatter]彩虹史莱姆、[i:FargowiltasSouls/GroundStick]两个探测器、[i:FargowiltasSouls/SkullCharm]眼球召唤物、
-		[i:FargowiltasSouls/SaucerControlConsole]迷你飞碟、[i:FargowiltasSouls/MagicalBulb]世纪之花和[i:FargowiltasSouls/GalacticGlobe]克苏鲁真眼为你而战
-		[i:FargowiltasSouls/SandsofTime]使用时传送到最后的死亡地点
+		免疫几乎所有减益
+		[i:FargowiltasSouls/SupremeDeathbringerFairy][i:FargowiltasSouls/BionomicCluster][i:FargowiltasSouls/DubiousCircuitry][i:FargowiltasSouls/PureHeart][i:FargowiltasSouls/LithosphericLantern][i:FargowiltasSouls/VerdantDoomsayerMask][i:FargowiltasSouls/MarkoftheMaster][i:FargowiltasSouls/SinisterIcon] 获得各材料的强化效果
 		“拥抱精通，拥抱永恒”
 		'''
-	VanityTooltip: "[i:FargowiltasSouls/GalacticGlobe]获得大部分一般药水和增益站效果"
+	RuminateTooltip:
+		'''
+		[i:FargowiltasSouls/SinisterIcon] 敌人和BOSS掉落两倍战利品，提高刷怪速率
+		[i:FargowiltasSouls/SupremeDeathbringerFairy] 极大提高冲刺和下落速度，冲刺时受到伤害降低
+		[i:FargowiltasSouls/BionomicCluster] 攻击时偶尔生成治疗红心，敌人攻击有几率发出吱吱声并只造成1点伤害，敌人会掉落药水
+		[i:FargowiltasSouls/BionomicCluster] 使用以标记你的位置，并可以通过地图点击来传送到标记位置，加快重生速度
+		[i:FargowiltasSouls/DubiousCircuitry] 受减益影响时，提高攻击速度，暴击率，防御和伤害减免
+		[i:FargowiltasSouls/PureHeart] 你光标附近的敌人会降低防御并受到持续伤害，提高50%飞行时间和移动速度，增加10%最大生命值
+		[i:FargowiltasSouls/PureHeart] 飞眼怪盾可阻挡一枚弹幕，破碎后需要60秒恢复
+		[i:FargowiltasSouls/LithosphericLantern] 恢复正常重力，降低重铸价格，提高魔力再生，自动将钱币存入猪猪存钱罐，需要时自动使用魔力药水
+		[i:FargowiltasSouls/VerdantDoomsayerMask] 天界柱谐鸣会影响所有职业，根据受到的光照增加生命再生，免疫击退
+		[i:FargowiltasSouls/MarkoftheMaster] 增加12%手持武器职业伤害和暴击率，增加5%伤害减免
+		[i:FargowiltasSouls/MarkoftheMaster] 缩小对于敌对弹幕的碰撞判定，提供大多数一般药水和增益站的效果，浸水大幅提高机动力
+		[i:FargowiltasSouls/MarkoftheMaster] 召唤一个超强永恒之眼保护你
+		“拥抱精通，拥抱永恒”
+		'''
+	VanityTooltip:
+		'''
+		[i:FargowiltasSouls/BionomicCluster] 没有Boss在场时加快重生速度
+		[i:FargowiltasSouls/LithosphericLantern] 恢复正常重力，降低重铸价格，提高魔力再生，自动将钱币转移到猪猪存钱罐中以及自动魔力药水
+		[i:FargowiltasSouls/MarkoftheMaster] 获得大部分一般药水和增益站效果
+		'''
 }
 
 SnipersSoul: {
 	DisplayName: 神枪手之魂
 	Tooltip:
 		'''
-		增加22%远程伤害
-		增加20%远程弹幕速度
-		增加10%远程暴击率
-		拥有狙击镜和魔法箭袋效果
+		增加22%远程伤害和10%远程暴击率
+		增加20%远程弹幕速度和5护甲穿透
+		[i:1321] 大幅提高箭矢速度，20%几率不消耗弹药
 		“预备，瞄准，开火”
 		'''
 }
@@ -1829,14 +1855,13 @@ SupersonicSoul: {
 	Tooltip:
 		'''
 		获得超音速奔跑，飞行，以及额外的冰上移动力
+		不移动时重置水平动量（可开关）
 		在没有装备翅膀时，允许使用者进行五段跳
 		增加跳跃高度，跳跃速度,允许自动跳跃
-		你走过的草地上会生长花朵
-		获得游泳能力以及极长的水下呼吸时间
-		获得水/岩浆上行走能力
-		免疫岩浆和坠落伤害
-		拥有飞毯、克苏鲁护盾和忍者大师装备的效果
-		拥有甜心项链和琥珀马掌气球的效果
+		[i:FargowiltasSouls/HallowedPendant] 延长受伤后的无敌帧
+		[i:3223] 有几率闪避攻击，，闪避成功时[i:FargowiltasSouls/HallowedPendant] 向附近敌怪发射光束
+		[i:FargowiltasSouls/AeolusBoots] 获得水/岩浆上行走能力和[i:984]爬墙能力
+		[i:FargowiltasSouls/AeolusBoots] 免疫岩浆和坠落伤害，你走过的草地上会生长花朵
 		“我就是速度”
 		'''
 }
@@ -1845,24 +1870,27 @@ TerrariaSoul: {
 	DisplayName: 泰拉之魂
 	Tooltip:
 		'''
-		[i:FargowiltasSouls/TimberForce] 获得一个可以发射各种弹幕、强化钩爪和攻击时偶尔产生魔力星星的光环
-		[i:FargowiltasSouls/TimberForce] 拾取物品时获得额外暴击，图鉴解锁加快和根据图鉴解锁进度商店提供折扣
-		[i:FargowiltasSouls/TerraForce] 暴击和格挡会发射强大的闪电，减少受到的减益伤害，近战武器变大
-		[i:FargowiltasSouls/TerraForce] 攻击时增加10%暴击率，增加物品吸取范围，拾取物品后增加伤害减免
-		[i:FargowiltasSouls/EarthForce] 不攻击时获得防御增益，攻击时获得攻击增益
-		[i:FargowiltasSouls/EarthForce] 敌人受到的减益伤害增加300%，不攻击时受到攻击会爆炸
-		[i:FargowiltasSouls/NatureForce] 拥有吸取生命的光环，增加受到的伤害，向附近的敌人发射叶绿水晶
-		[i:FargowiltasSouls/NatureForce] 蘑菇治疗得到强化并提供增益，你的攻击造成多种减益，获得一把雨伞
-		[i:FargowiltasSouls/LifeForce] 飞行时留下强大的花朵，拥有蜜蜂背包的效果
-		[i:FargowiltasSouls/LifeForce] 反射接触伤害，你的召唤物和哨兵可以暴击
-		[i:FargowiltasSouls/SpiritForce] 双击下键召唤禁戒风暴，治疗药水会随着时间的推移恢复更多，强化你的鞭子
-		[i:FargowiltasSouls/SpiritForce] 生命值降低至0时以300生命值复活并净化减益
-		[i:FargowiltasSouls/ShadowForce] 每4秒获得一次无敌的暗影冲刺，根据移速增加射弹各种属性
-		[i:FargowiltasSouls/ShadowForce] 发射一把额外的武器作为辅助攻击，召唤物会进行镰刀辅助攻击，屠戮敌人可能会掉落骨堆
-		[i:FargowiltasSouls/WillForce] 召唤角斗士灵魂增加你的治疗和坐骑属性，连续攻击会获得额外伤害
-		[i:FargowiltasSouls/WillForce] 拾取时钱币自动将钱币储存到存钱罐（在背包和时装栏中也可生效），敌人可能会掉落额外的战利品
-		[i:FargowiltasSouls/CosmoForce] 攻击偶尔会向敌人发射月亮并爆炸产生月亮强化焰
-		[i:FargowiltasSouls/CosmoForce] 增加你的移动速度和加速度并降低你的动量，星尘静滞冷却时间为60秒		
+		[i:FargowiltasSouls/CosmoForce][i:FargowiltasSouls/WillForce][i:FargowiltasSouls/DeathForce][i:FargowiltasSouls/SpiritForce][i:FargowiltasSouls/LifeForce][i:FargowiltasSouls/NatureForce][i:FargowiltasSouls/EarthForce][i:FargowiltasSouls/TerraForce][i:FargowiltasSouls/TimberForce] 获得所有力的强化和组合效果
+		“泰拉之主，天地共证”
+		'''
+	RuminateTooltip:
+		'''
+		[i:FargowiltasSouls/CosmoForce] 你的攻击会伴随强力泰拉矢，命中时为你提供增益
+		[i:FargowiltasSouls/CosmoForce] 提高移动速度和加速度，使你发光并强化所有已装备魔石的效果
+		[i:FargowiltasSouls/WillForce] 提高治疗量和坐骑属性，连续攻击可获得额外伤害
+		[i:FargowiltasSouls/WillForce] 持续获得角斗士之力增益，敌人有几率额外掉落战利品，几率受运气影响
+		[i:FargowiltasSouls/DeathForce] 获得暗影冲刺，每4秒可发动一次无敌的阴影冲刺，击杀敌人会增强泰拉矢
+		[i:FargowiltasSouls/SpiritForce] 治疗药水可使生命值超出上限至多150点，鞭子会强化击中的仆从和弹幕
+		[i:FargowiltasSouls/SpiritForce] 生命值降至零时以300点生命值复活
+		[i:FargowiltasSouls/NatureForce] 泰拉矢在近距离命中敌人时会汲取生命，提高你造成的伤害并降低你受到的伤害
+		[i:FargowiltasSouls/NatureForce] 不攻击时增强泰拉矢，蘑菇的治疗量提高并提供增益，泰拉矢会施加多种减益
+		[i:FargowiltasSouls/LifeForce] 持续获得仙馔密酒增益，悬停不动时缩入龟壳抵挡伤害，提高友好蜜蜂的伤害
+		[i:FargowiltasSouls/EarthForce] 不攻击时蓄能，提高攻击速度、生命再生和伤害减免，并施加大地腐蚀
+		[i:FargowiltasSouls/EarthForce] 减益造成的伤害提高150%，提高跳跃高度和速度，按住下键加速下落
+		[i:FargowiltasSouls/TerraForce] 泰拉矢命中时爆炸，降低你受到的减益伤害，增大近战武器的尺寸
+		[i:FargowiltasSouls/TerraForce] 招架后提高25%暴击率，直至受击。扩大物品拾取范围，拾取物品时获得伤害减免
+		[i:FargowiltasSouls/TimberForce] 拾取回复物品后获得暴击重掷增益，并使泰拉矢能够削弱敌人的防御
+		[i:FargowiltasSouls/TimberForce] 强化钩爪，攻击命中时偶尔恢复魔力，加快图鉴解锁速度并获得商店折扣
 		“泰拉之主，天地共证”
 		'''
 }
@@ -1871,12 +1899,11 @@ TrawlerSoul: {
 	DisplayName: 捕鱼之魂
 	Tooltip:
 		'''
-		大幅增加渔力
-		钓竿会额外扔出10根鱼线
-		你几乎能立刻就钓到鱼
-		拥有声纳和宝匣效果
-		拥有熔岩渔具袋、挥发明胶和孢子囊效果
-		拥有粉马掌气球和北极潜水装备效果
+		[i:FargowiltasSouls/CaptainEnchant] 大幅增加钓鱼能力，钓竿会额外扔出6根鱼线
+		[i:3110] 在晚上变成狼人，在水里变成人鱼
+		[i:3995][i:1861] 提高跳跃，游泳，滑行和爬墙能力
+		[i:3035] 提高运气和钱币拾取范围，降低20%商店价格
+		[i:3336][i:4987][i:BoneHelm] 向附近敌怪释放伤害性雾气，并使[i:3090]史莱姆变得友好
 		“愿者上钩”
 		'''
 }
@@ -1885,14 +1912,21 @@ UniverseSoul: {
 	DisplayName: 寰宇之魂
 	Tooltip:
 		'''
-		增加50%%手持武器职业的伤害以及25%该职业暴击率
-		增加25%攻击速度和50%射速
-		武器击退翻倍
-		增加300点最大法力值
-		增加2个召唤栏位
-		增加1个哨兵栏位
-		拥有烈火手套、悠悠球袋和天界壳效果
-		拥有狙击镜、 天界手铐、和魔力花效果
+		增加手持武器职业50%伤害和25%暴击率
+		增加25%攻击速度，50%弹幕速度和100%击退
+		增加3个召唤栏位和1个哨兵栏位，与下位不叠加
+		[i:FargowiltasSouls/BerserkerSoul][i:FargowiltasSouls/SnipersSoul][i:FargowiltasSouls/ArchWizardsSoul][i:FargowiltasSouls/ConjuristsSoul] 获得各材料的额外效果
+		“诸天也向你俯首”
+		'''
+	RuminateTooltip:
+		'''
+		增加手持武器职业50%伤害和25%暴击率
+		增加25%攻击速度，50%弹幕速度和100%击退
+		增加3个召唤栏位和1个哨兵栏位，与下位不叠加
+		[i:1343] 近战武器和鞭子可自动挥舞，增加近战武器尺寸，[i:3366]获得悠悠球袋的效果
+		[i:1321] 极大提高箭矢速度，20%几率不消耗弹药
+		[i:1595] 增加200最大魔力值，受伤时恢复魔力
+		[i:4000] 需要时自动使用魔力药水，提高魔力星拾取范围
 		“诸天也向你俯首”
 		'''
 }
@@ -1901,21 +1935,16 @@ WorldShaperSoul: {
 	DisplayName: 铸世者之魂
 	Tooltip:
 		'''
-		免疫以下爆炸物：
+		[i:FargowiltasSouls/WorldShaperSoul] [c/F3C727:给予可开关的“建筑师模式”：]
+		[c/F3C727:大幅增加放置速度和距离]
+		[c/F3C727:放置堆叠超过500的物块和墙时不消耗物品]
+		[i:FargowiltasSouls/ProspectorEnchant] 挖掘3x3范围的松软物块和石块
+		[i:FargowiltasSouls/MinerEnchant] 极大提高挖掘和[i:HandOfCreation]放置速度和距离
+		[i:FargowiltasSouls/MinerEnchant] 你会发光并显示附近宝藏，免疫以下爆炸物：
 		[i:166][i:3196][i:3115][i:3547][i:4908][i:4827][i:167][i:4826][i:4825][i:4423][i:235][i:4909][i:2896][i:4824][i:580][i:Fargowiltas/BoomShuriken]
-		增加50%物块和墙壁的放置速度
-		增加放置和挖掘距离
-		挖掘速度x3并获得远古凿子的效果。
-		高亮标记敌人、陷阱和宝藏
-		自动刷漆和放置促动器
-		你会散发光芒
-		给予可开关的“建筑师模式”：
-		    放置物块和墙时不消耗物品
-		    大幅增加放置速度
-		    大幅增加放置和挖掘距离
-		可以在魂石效果设置菜单中禁用此效果
-		拥有宝藏磁铁和皇家凝胶效果
-		召唤一个魔法灯笼
+		[i:HandOfCreation] 扩大物品拾取范围，按住“上”可以进一步增加范围
+		[i:3624] 自动放置促动器，并[i:HandOfCreation]自动为放置的物品刷漆或涂上涂料
+		显示[i:4409]隐藏物块，和[i:5452]无人机视角
 		“无限的可能性”
 		'''
 }
@@ -1942,18 +1971,17 @@ FargoBullet: {
 }
 
 EridanusBattleplate: {
-	DisplayName: 波江战甲
+	DisplayName: 宇宙战甲
 	Tooltip:
 		'''
 		增加5%伤害
 		增加10%暴击率
-		所受伤害减少10%
-		增加生命恢复速度
+		所受伤害减少4%
 		'''
 }
 
 EridanusHat: {
-	DisplayName: 波江帽
+	DisplayName: 宇宙帽
 	Tooltip:
 		'''
 		增加10%伤害
@@ -1965,7 +1993,7 @@ EridanusHat: {
 }
 
 EridanusLegwear: {
-	DisplayName: 波江护腿
+	DisplayName: 宇宙踏星靴
 	Tooltip:
 		'''
 		增加5%伤害
@@ -1978,9 +2006,9 @@ GaiaGreaves: {
 	DisplayName: 盖亚护胫
 	Tooltip:
 		'''
-		增加10%伤害
-		增加5%暴击率
-		增加10%移动速度
+		增加10%手持武器职业伤害
+		增加6%暴击率
+		增加15%移动速度、近战和鞭子速度
 		'''
 }
 
@@ -1988,9 +2016,9 @@ GaiaHelmet: {
 	DisplayName: 盖亚头盔
 	Tooltip:
 		'''
-		增加10%伤害
-		增加5%暴击率
-		增加1个召唤栏位
+		增加10%手持武器职业伤害
+		增加6%暴击率
+		减少10%魔力和弹药消耗，增加50最大魔力值
 		'''
 }
 
@@ -1998,41 +2026,41 @@ GaiaPlate: {
 	DisplayName: 盖亚护板
 	Tooltip:
 		'''
-		增加10%伤害
-		增加5%暴击率
-		所受伤害减少10%
-		增加生命恢复速度
+		增加10%手持武器职业伤害
+		增加6%暴击率
+		增加2个召唤栏位
+		所受伤害减少4%
 		'''
 }
 
-MutantBody: {
+EternalCore: {
 	DisplayName: 永恒核心
 	Tooltip:
 		'''
 		增加70%伤害和30%暴击率
-		最大生命值和魔力值增加200
-		所受伤害减少30%
-		极大提升生命恢复速度
+		增加200最大生命值和魔力值
+		增加30%伤害减免
+		极大提升生命再生速度
 		'''
 }
 
-MutantMask: {
-	DisplayName: 永恒怒焰
+EternalFlame: {
+	DisplayName: 永恒之焰
 	Tooltip:
 		'''
 		增加50%伤害和20%暴击率
 		增加10个召唤和哨兵栏位
-		魔力使用率减少25%
-		25%的几率不消耗弹药
+		减少25%魔力消耗
+		25%几率不消耗弹药
 		'''
 }
 
-MutantPants: {
-	DisplayName: 永恒护腿
+EternalLeggings: {
+	DisplayName: 永恒护胫
 	Tooltip:
 		'''
 		增加50%伤害和20%暴击率
-		增加40%移动和近战攻击速度
+		增加40%移动速度和近战攻速
 		'''
 }
 
@@ -2046,12 +2074,8 @@ NekomiHood: {
 }
 
 NekomiHoodie: {
-	DisplayName: 猫猫睡衣连帽衫
-	Tooltip:
-		'''
-		小幅增加生命恢复速度
-		所受伤害减少5%
-		'''
+	DisplayName: 猫猫睡衣连衣裙
+	Tooltip: 所受伤害减少4%
 }
 
 StyxChestplate: {
@@ -2060,8 +2084,7 @@ StyxChestplate: {
 		'''
 		增加15%伤害
 		增加10%暴击率
-		所受伤害减少10%
-		增加你的生命恢复速度
+		所受伤害减少4%
 		'''
 }
 
@@ -2114,11 +2137,12 @@ DeerSinew: {
 	DisplayName: 鹿筋
 	Tooltip:
 		'''
+		[c/00FFFF:使用后获得永久可开关的效果：]
 		获得冲刺能力
 		双击一个方向
 		受到伤害有几率会短暂地冻住你
-		速度增加时会降低造成的伤害，最多降低至0.85倍伤害
-		所有效果在被关闭或已经在使用另一个冲刺取消
+		你的攻击只造成0.95倍伤害
+		所有效果在被关闭或已经在使用另一个冲刺时取消
 		“冰冷但抽搐着”
 		'''
 }
@@ -2136,9 +2160,10 @@ MutantsDiscountCard: {
 	DisplayName: 突变体的优惠卡
 	Tooltip:
 		'''
+		[c/00FFFF:使用后获得永久效果：]
 		永久将突变体的商店价格降低20%
 		{$CommonItemTooltip.MajorStats}
-		“它不是照你想的那么用的”		
+		“它不是照你想的那么用的”
 		'''
 }
 
@@ -2152,17 +2177,11 @@ OrdinaryCarrot: {
 	Tooltip:
 		'''
 		提高夜视能力
+		[c/00FFFF:使用后获得永久可开关的效果：]
+		<right>可以增加视野（默认关闭）
 		{$CommonItemTooltip.MinorStats}
-		1分钟持续时间
-		右键点击可以增加视野（在背包和时装栏中也可生效）
-		“从被打败的敌人的脸上拔下来的”
+		“鼻子归我啦！”
 		'''
-	VanityTooltip: 右键点击可以增加视野
-}
-
-RabiesShot: {
-	DisplayName: 狂犬疫苗
-	Tooltip: 治愈野性咬噬
 }
 
 RabiesVaccine: {
@@ -2206,7 +2225,7 @@ DeviatingEnergy: {
 }
 
 Eridanium: {
-	DisplayName: 波江水晶
+	DisplayName: 星步水晶
 	Tooltip: 宇宙能量的碎片
 }
 
@@ -2219,31 +2238,22 @@ EternalEnergy: {
 		'''
 }
 
-BrokenSpearHead: {
-	DisplayName: 破损的矛尖
-	Tooltip: ""
+BrokenSpearhead: {
+	DisplayName: 破损矛尖
+	// Tooltip: ""
 }
 
 EternityAdvisor: {
 	DisplayName: 永恒顾问
 	Tooltip:
 		'''
-		基于当前进度，为你提供永恒模式的配装建议
-		[c/ff0000:注意，这些建议已经落后于当前版本，请对这些建议持谨慎的态度。]
+		基于当前进度，为你提供永恒模式BOSS的配装建议
+		[c/ff0000:注意，这些建议可能落后于当前版本，请对这些建议持谨慎的态度。]
 		'''
 	General: 常规推荐：{0}
 	ClassSpecific: 特殊类别：{0}
 	Other: 其它：{0}
 	Summon: Boss召唤物：{0}
-}
-
-GalacticReformer: {
-	DisplayName: 银河重构器
-	Tooltip:
-		'''
-		破坏一片难以置信的巨大区域
-		风险自负
-		'''
 }
 
 MutantsFury: {
@@ -2256,11 +2266,6 @@ MutantsFury: {
 TopHatSquirrelCaught: {
 	DisplayName: 高顶礼帽松鼠
 	Tooltip: ""
-}
-
-UniversalCollapse: {
-	DisplayName: 宇宙坍缩
-	Tooltip: 毁灭宇宙
 }
 
 AcornConstruct: {
@@ -2278,16 +2283,16 @@ AccursedRags: {
 }
 
 BabyScythe: {
-	DisplayName: 小镰刀
+	DisplayName: 可憎镰刀
 	Tooltip:
 		'''
-		召唤憎恶宝宝
-		“别担心，它很迟钝”
+		召唤迷你憎恶
+		“别担心，它很温和”
 		'''
 }
 
 ChibiHat: {
-	DisplayName: 小不点帽子
+	DisplayName: 小魔法棒
 	Tooltip:
 		'''
 		召唤小不点戴薇安
@@ -2449,9 +2454,9 @@ NatureChampionRelic: {
 	Tooltip: ""
 }
 
-ShadowChampionRelic: {
+DeathChampionRelic: {
 	DisplayName: 死亡英灵圣物
-	Tooltip: ""
+	// Tooltip: ""
 }
 
 SpiritChampionRelic: {
@@ -2479,44 +2484,24 @@ WillChampionRelic: {
 	Tooltip: ""
 }
 
-AbomTrophy: {
-	DisplayName: 憎恶纪念章
-	Tooltip: ""
-}
-
-DeviTrophy: {
-	DisplayName: 戴薇安纪念章
-	Tooltip: ""
-}
-
-EridanusTrophy: {
-	DisplayName: 宇宙英灵纪念章
-	Tooltip: ""
-}
-
-MutantTrophy: {
-	DisplayName: 突变体纪念章
-	Tooltip: ""
-}
-
-TrojanSquirrelTrophy: {
-	DisplayName: 特洛伊松鼠纪念章
-	Tooltip: ""
-}
-
 MutantStatue: {
 	DisplayName: 突变体雕像
 	Tooltip: ""
 }
 
 MutantStatueGift: {
-	DisplayName: 拿着礼物的突变体雕像
-	Tooltip: ""
+	DisplayName: 突变体雕像
+	Tooltip: “旧日遗物”
 }
 
 ScremPainting: {
 	DisplayName: 尖叫猫猫
-	Tooltip: "'Merry N. Tuse'"
+	Tooltip: “Merry N. Tuse”
+}
+
+WalkingRick: {
+	DisplayName: 行走的Rick
+	Tooltip: “Kien R. Oco”
 }
 
 TophatSquirrelBanner: {
@@ -2526,42 +2511,29 @@ TophatSquirrelBanner: {
 
 TwentyTwoPainting: {
 	DisplayName: 22号画作
-	Tooltip: "'Keuhm E. Dee'"
-}
-
-AbominationnVoodooDoll: {
-	DisplayName: 憎恶巫毒娃娃
-	Tooltip:
-		'''
-		召唤憎恶到你的城镇
-		“你可真是个坏东西”
-		'''
-	// the custom spawn message is unused
-	Summon: 突变体的兄弟死了，突变体被激怒了！
-	Fail: 娃娃传送回了你的手中。也许不应该在地下使用它...
+	Tooltip: “Keuhm E. Dee”
 }
 
 AbomsCurse: {
 	DisplayName: 憎恶诅咒
-	Tooltip: 必须在地表使用
-}
-
-ChampionySigil: {
-	DisplayName: 英灵证章
-	Tooltip: 召唤英灵
+	Tooltip:
+		'''
+		召唤憎恶
+		必须在地表使用
+		'''
 }
 
 DevisCurse: {
 	DisplayName: 戴薇安的诅咒
-	Tooltip: ""
+	Tooltip: 召唤戴薇安
 }
 
 MutantsCurse: {
 	DisplayName: 突变体的诅咒
 	Tooltip:
 		'''
+		召唤突变体
 		必须在地表使用
-		“至少不需要用娃娃了”
 		'''
 }
 
@@ -2569,9 +2541,9 @@ SigilOfChampions: {
 	DisplayName: 唤灵魔符
 	Tooltip:
 		'''
-		召唤英灵
-		根据所处环境和时间召唤不同的英灵
-		右键使用以查看可能召唤出的英灵
+		在太空使用时召唤厄里达诺斯，宇宙英灵
+		否则根据所处环境和时间召唤更弱的不同英灵
+		<right>以查看可能召唤出的英灵
 		不消耗
 		'''
 
@@ -2598,7 +2570,8 @@ BoneZone: {
 	DisplayName: 骸骨领域
 	Tooltip:
 		'''
-		使用骨头作为弹药
+		在物品栏中<right>以装填骨头，每个提供25发弹药
+		需要时会自动装填1个骨头
 		33%的几率不消耗弹药
 		“被击败的敌人的残骸……”
 		'''
@@ -2614,13 +2587,13 @@ DestroyerGun: {
 	Tooltip:
 		'''
 		随着召唤栏数量提升而提升长度和速度，上限为3个召唤栏
-		“一个被迫屈服的老对手……”
+		“太酷了，死不了”
 		'''
 }
 
 Dicer: {
 	DisplayName: 切肉机
-	Tooltip: “一个被击败的敌人的攻击，用线拴着”
+	Tooltip: “把你所有的烦恼都切掉吧！”
 }
 
 DragonBreath: {
@@ -2646,7 +2619,7 @@ FishStick: {
 	DisplayName: 鱼杖
 	Tooltip:
 		'''
-		右键点击召唤台风
+		<right>召唤台风
 		攻击敌人时台风会发射鲨鱼协同进行攻击
 		鲨鱼会忽略敌人20点防御
 		“一个被击败的敌人的尸体，用棍子粗暴地串起来……”
@@ -2655,15 +2628,19 @@ FishStick: {
 
 FleshHand: {
 	DisplayName: 血肉之手
-	Tooltip: “被击败敌人的仆从……”
+	Tooltip:
+		'''
+		使用时发射激光并缓慢生成狂暴的饿鬼
+		“需要帮手吗！？”
+		'''
 }
 
-LeashOfCthulhu: {
+Eyeleash: {
 	DisplayName: 眼睑黏连
 	Tooltip:
 		'''
-		挥舞连枷时在身边聚集眼球侍从，释放连枷会使其飞向光标
-		“被击败的敌人的残尸……”
+		挥舞时聚集克苏鲁仆从，松手后将它们朝光标发射
+		“我在黑暗中也看得见，你知道吗！”
 		'''
 }
 
@@ -2679,7 +2656,12 @@ RefractorBlaster: {
 
 RockSlide: {
 	DisplayName: 岩倾
-	Tooltip: “被击败的敌人的破碎残骸……”
+	Tooltip:
+		'''
+		在你头顶蓄力一颗巨石
+		更大的巨石造成更多伤害，并破碎成追踪碎块
+		“被击败的敌人的破碎残骸……”
+		'''
 }
 
 SlimeKingsSlasher: {
@@ -2699,8 +2681,8 @@ TheSmallSting: {
 		使用飞镖作为弹药
 		50%的几率不消耗弹药
 		毒刺会扎在敌怪身上，在同样的位置再击中一次会造成额外伤害
-		伤害会受蜜蜂伤害与击退影响
-		“重新改装自被击败的敌人的腹部……”
+		伤害会受蜜蜂伤害影响
+		“专家品痛，四等已极”
 		'''
 }
 
@@ -2708,62 +2690,64 @@ TwinRangs: {
 	DisplayName: 双子
 	Tooltip:
 		'''
-		左键扔出快速撕裂敌人的魔焰镖
-		右键扔出朝敌人发射激光的激光镖
-		最多存在3个激光镖
-		“被击败的敌人的压缩形态……”
+		扔出[c/ffaaaa:激光镖]，返回后环绕你飞行，向最近的敌人发射激光
+		至多可有{0}个[c/ffaaaa:激光镖]同时环绕你
+		<right>远掷[c/aaffaa:魔焰镖]，返回时可被[c/ffaaaa:激光镖]弹开
+		反弹后，[c/aaffaa:魔焰镖]会冲向附近最强的敌人，造成高额伤害并施加诅咒狱火
+		“麻烦要来！”
 		'''
 }
 
 MoonBow: {
-	// DisplayName: Crescent Moon
-	/* Tooltip:
+	DisplayName: 弦月
+	Tooltip:
 		'''
-		Wooden arrows turn into Luminite bolts
-		Arrows create portals that fire Luminite bolts
-		Hold right click to gather power
-		Release at the right time to temporarily receive a lunar blessing
-		When blessed, drastically increased attack speed and altered arrow gravity
-		66% chance to save ammo
-		'The restrung mouth of a defeated foe...'
-		''' */
+		将木箭转化为夜明箭
+		箭矢会产生发射夜明箭的传送门
+		按住<right>以汇聚能量
+		在正确时机松手以短暂获得月亮祝福
+		受祝福时，极大提高攻击速度和箭矢重力
+		66%的几率不消耗弹药
+		“被击败敌人的重新上弦的嘴”
+		'''
 }
 
 KamikazeSquirrelStaff: {
-	DisplayName: 神风松鼠杖
+	DisplayName: 爆破松鼠杖
 	Tooltip:
 		'''
-		召唤出友善的松鼠，拥抱你的敌人
-		右键点击让松鼠爆炸
+		召唤一只临时的松鼠为你作战
+		攻击速度很快，但会造成25%的标签伤害
+		“看好它们……”
 		'''
 }
 
-MountedAcornGun: {
-	DisplayName: 安装好的橡实枪
+AcornCannon: {
+	DisplayName: 橡实炮
 	Tooltip:
 		'''
 		使用橡实作为弹药
-		50%的几率不消耗弹药
-		向敌怪射出会发芽的橡果
+		在物品栏中<right>研磨一颗橡实以装填25发弹药
+		开火时若有需要也会自动研磨一颗橡实
+		发射5次后松手会发射一个穿透性原木，消耗5发弹药
 		'''
 }
 
 SnowballStaff: {
-	DisplayName: 雪球效应
+	DisplayName: 针叶木法杖
 	Tooltip:
 		'''
-		制造一个会越滚越大的雪球，你可以通过主动推雪球来滚它
-		长按左键才能维持雪球
-		右键点击可以让雪球回到你身上
+		射出融化的雪，会在地上留下雪堆
+		雪堆会减速敌人
 		'''
 }
 
 TheLightningRod: {
-	DisplayName: 避雷针
+	DisplayName: 闪电旋刃
 	Tooltip:
 		'''
-		旋转时蓄力
-		扔出时，每次击中都会降低伤害
+		扔出旋转的旋刃，撕裂一片区域
+		电击附近的敌人
 		'''
 }
 
@@ -2776,7 +2760,7 @@ Penetrator: {
 	DisplayName: 洞察者
 	Tooltip:
 		'''
-		根据鼠标左右键点击放出不同的攻击
+		根据鼠标<left>或<right>放出不同的攻击
 		按住“上”“下”或同时按住可放出不同的攻击
 		“拥抱永恒的奖励……”
 		'''
@@ -2800,8 +2784,8 @@ SparklingLove: {
 	DisplayName: 闪闪发光的爱
 	Tooltip:
 		'''
-		右键点击召唤戴薇安的灵魂
-		右键攻击的激光图案会随着召唤栏数量提升而提高密度，上限为12个召唤栏
+		<right>召唤戴薇安的灵魂
+		<right>的激光图案会随着召唤栏数量提升而提高密度，上限为12个召唤栏
 		“一位被击败的敌人的恶魔之斧，吞噬着灵魂，象征着爱与正义……”
 		'''
 }
@@ -2810,7 +2794,7 @@ StyxGazer: {
 	DisplayName: 冥河凝视
 	Tooltip:
 		'''
-		右键点击挥舞冥狱魔刃
+		<right>挥舞冥狱魔刃
 		“灼灼镰刀，破灭狱刃，合二为一，取自敌手……”
 		'''
 }
@@ -2855,24 +2839,25 @@ BigBrainBuster: {
 
 Blender: {
 	DisplayName: 绞肉机
-	Tooltip: “巅峰再战的奖励……”
+	Tooltip: “电视里就是这么演的！”
 }
 
-DestroyerGun2: {
+DestructionCannon: {
 	DisplayName: 湮灭者之炮
 	Tooltip:
 		'''
-		随着召唤栏数量提升而提升长度和速度，上限为5个召唤栏
+		随着空召唤栏数量提升而提升长度和速度，上限为5个
 		“巅峰再战的奖励……”
 		'''
 }
 
-DragonBreath2: {
+DragonsDemise: {
 	DisplayName: 龙之终焉
 	Tooltip:
 		'''
 		使用凝胶作为弹药
-		66%的几率不消耗弹药
+		66%几率不消耗弹药
+		忽略60点敌怪防御
 		“巅峰再战的奖励……”
 		'''
 }
@@ -2882,21 +2867,18 @@ EaterLauncher: {
 	Tooltip:
 		'''
 		使用火箭作为弹药
-		对指定范围内的敌怪造成更多伤害
-		右键单击可增加此范围
-		增加的范围会逐渐缩小至正常范围
 		50%的几率不消耗弹药
 		“巅峰再战的奖励……”
 		'''
 }
 
-FleshCannon: {
-	DisplayName: 反叛者
+Regurgitator: {
+	DisplayName: 反刍者
 	Tooltip:
 		'''
-		攻击会积攒饥饿值
-		攒满时饿鬼会造成更多伤害
-		“被击败敌人的奴役面孔……”
+		长出两个朝光标发射激光的附眼
+		在自身生成至多6只各式饿鬼，松手后会群集攻击敌人
+		“我是你的缪斯……”
 		'''
 }
 
@@ -2904,19 +2886,20 @@ GeminiGlaives: {
 	DisplayName: 双生旋刃
 	Tooltip:
 		'''
-		左键扔出3个快速撕裂敌人的魔焰旋刃
-		右键扔出3个快速朝光标发射激光的激光旋刃
-		左右键交替攻击会增强攻击
-		“被击败的敌人的压缩形态……”
+		扔出[c/ffaaaa:激光旋刃]，返回后环绕你飞行，向最近的敌人发射追踪火球
+		至多可有5把[c/ffaaaa:激光旋刃]同时环绕你，继续投掷会使其他[c/ffaaaa:激光旋刃]发射激光束
+		<right>远掷[c/aaffaa:魔焰旋刃]，撕裂敌人后迅速返回
+		扔出[c/aaffaa:魔焰旋刃]时，若场上已有[c/ffaaaa:激光旋刃]，两者会合为一体，追踪敌人
+		“就来双份！”
 		'''
 }
 
-GolemTome2: {
+Landslide: {
 	DisplayName: 山崩
 	Tooltip:
 		'''
-		一次发射多个头时造成更多伤害
-		头攒满时自动发射较弱的头
+		一次发射多个石巨人头时造成更多伤害
+		满蓄力时自动发射更弱的石巨人头
 		“巅峰再战的奖励……”
 		'''
 }
@@ -2930,23 +2913,21 @@ HellZone: {
 	DisplayName: 地狱领域
 	Tooltip:
 		'''
-		使用骨头作为弹药
-		80%的几率不消耗弹药
-		攻击对敌人造成地狱烈焰减益
+		攻击对敌人造成灵魂灼烧减益
 		右键攻击发射骷髅头标记敌人
-		被标记的敌人受到5倍地狱烈焰伤害
+		被标记的敌人受到5倍灵魂灼烧伤害
 		“巅峰再战的奖励……”
 		'''
 }
 
-MechanicalLeashOfCthulhu: {
+LeashofCthulhu: {
 	DisplayName: 克苏鲁连枷
 	Tooltip:
 		'''
-		挥舞时生成追踪眼球
-		连枷在每第三次命中时会使眼球挣脱束缚，冲向敌人
-		存在已释放的眼球时不会继续计数
-		“巅峰再战的奖励……”
+		挥舞时聚集追踪的克苏鲁之仆
+		每直接命中3次会使眼球挣脱束缚并朝敌人冲刺
+		最多只能存在一只脱手眼球
+		“问题是……你能吗？”
 		'''
 }
 
@@ -2959,7 +2940,7 @@ NukeFishron: {
 		'''
 }
 
-OpticStaffEX: {
+OmniscienceStaff: {
 	DisplayName: 全知法杖
 	Tooltip:
 		'''
@@ -2969,14 +2950,14 @@ OpticStaffEX: {
 		'''
 }
 
-RefractorBlaster2: {
+DiffractorBlaster: {
 	DisplayName: 衍射暗星炮
 	Tooltip: “巅峰再战的奖励……”
 }
 
 SlimeSlingingSlasher: {
 	DisplayName: 史莱姆王抛射屠戮者
-	Tooltip: “巅峰再战的奖励……”
+	Tooltip: “诺斯费拉图！”
 }
 
 TheBigSting: {
@@ -2984,9 +2965,8 @@ TheBigSting: {
 	Tooltip:
 		'''
 		使用飞镖作为弹药
-		66%的几率不消耗弹药
-		伤害会受蜜蜂伤害与击退影响
-		“巅峰再战的奖励……”
+		伤害会受蜜蜂伤害影响
+		“纵勇冠三军，无弁敢当此刺”
 		'''
 }
 
@@ -2996,34 +2976,10 @@ ForgorGift: {
 		'''
 		[c/ff0000:调 试 用 物 品]
 		左键重置原版和魂石Mod中的事件与Boss进度，包括困难模式（击败血肉墙）
-		右键允许从戴薇安处再拿一次新手礼包，重置突变体的信用卡/优惠卡、你的永恒模式饰品栏、狂犬病疫苗、鹿筋冲刺等等
-		在物品栏内对物品右键来重置突变体的一阶段跳过机制
+		<right>允许从戴薇安处再拿一次新手礼包，重置突变体的信用卡/优惠卡、你的永恒模式饰品栏、狂犬病疫苗、鹿筋冲刺等等
+		在物品栏内对物品<right>来重置突变体的一阶段跳过机制
 		'''
 	Message: 成功重置
-}
-
-Masochist: {
-	DisplayName: 突变体的礼物
-	Tooltip:
-		'''
-		[c/00FFFF:开启永恒模式：一个基于专家模式、为泰拉老玩家准备的模式。预期的Fargo体验]
-		世界必须处于专家模式
-		如果世界处于大师模式或更高难度，则启用受虐模式
-		效果包括：
-			- 重制的Boss和敌人，使其更加强大
-			- 启用大师模式掉落
-			- 新的永恒专属物品掉落
-			- 戴薇安提供新手礼包和一些基于进度的建议
-			- 增强玩家基础属性并将玩家伤害减免限制在75%以下
-			- 不攻击时减益效果会更快消失，且非受虐模式下伤害性减益不会致死
-			- 调整某些物品的功能和强度
-			- 在受虐多人模式中，每个玩家在每场Boss战中只能重生一次（可在模组配置中关闭）
-		不能在任意Boss存活时使用
-		[i:1612][c/00ff00:推荐与Fargo突变模组的减益显示一起使用（在模组配置里打开）]
-		[c/ff0000:不推荐与其他内容型模组及其他模组难度同时开启！！！]
-		'''
-	WrongDifficulty: 世界必须是专家模式或更高难度！
-	ExtraTooltip: "[i:FargowiltasSouls/MutantsPact] 使用以在大师模式下开启受虐模式"
 }
 
 MasochistReal: {
@@ -3031,8 +2987,8 @@ MasochistReal: {
 	Tooltip:
 		'''
 		[c/ff0000:调 试 用 物 品]
-		左键：给予剥夺该客户端开启受虐模式的能力
-		右键：给予剥夺世界开启受虐模式的能力
+		<left>：给予剥夺该客户端开启受虐模式的能力
+		<right>：给予剥夺世界开启受虐模式的能力
 		'''
 	WorldState: 当前世界的受虐模式开关状态：
 	VarWorld: 当前世界：
@@ -3048,9 +3004,9 @@ ComputationOrb: {
 	DisplayName: 演算宝珠
 	Tooltip:
 		'''
-		非魔法非召唤攻击将造成1.2倍伤害，但会被魔力病所影响
+		非魔法非召唤攻击将造成1.17倍伤害，但会被魔力病所影响
 		非魔法非召唤武器需要消耗魔力来攻击
-		“在核心内，仍然闪烁着希望的火花。”
+		“在核心内，仍然闪烁着希望的火花”
 		'''
 }
 
@@ -3078,8 +3034,9 @@ ScientificRailgun: {
 	Tooltip:
 		'''
 		将钱币用作弹药
+		可以使用随身存储中的弹药
 		钱币价值越高，造成伤害越高
-		“特别又具体”
+		“特定且具体”
 		'''
 }
 
@@ -3098,7 +3055,7 @@ PiranhaPlantVoodooDoll: {
 	Tooltip:
 		'''
 		开关使所有敌怪可以造成随机减益
-		“在受虐EX的爱之回忆中，我一直讨厌你。”
+		“在受虐EX的爱之回忆中，我一直讨厌你”
 		'''
 	On: 苦难开始了……
 	Off: 苦难结束了……
@@ -3145,8 +3102,9 @@ MissDrakovisFishingPole: {
 	DisplayName: Drakovi小姐的钓竿
 	Tooltip:
 		'''
-		右键循环切换攻击模式
+		<right>循环切换攻击模式
 		每种伤害类型对应一种模式
+		按住上键和<right>以切换为钓鱼竿
 		'''
 }
 
@@ -3164,13 +3122,13 @@ NanoCore: {
 	Tooltip:
 		'''
 		手持时产生7个纳米单元组成武器
-		左键攻击，右键切换形态
+		<right>切换形态
 		“科学站在我们这边”
 		'''
 }
 
 NekomiLeggings: {
-	DisplayName: 猫猫睡衣紧身裤
+	DisplayName: 猫猫睡衣裙
 	Tooltip:
 		'''
 		增加7%暴击率
@@ -3182,11 +3140,11 @@ AnglerEnchant: {
 	DisplayName: 渔夫魔石
 	Tooltip:
 		'''
-		增加渔力
-		你几乎可以立即钓到鱼
-		拥有[i:LavaproofTackleBag]防熔岩渔具袋效果
+		你的钓鱼速度大幅提高
+		[i:FishingBobberGlowingStar] 提高10点渔力，你的浮标会发光
 		“只要不全是旧鞋，你就能高高兴兴地回家”
 		'''
+	WizardEffect: 所有钓竿额外抛出2根鱼线
 }
 
 LifelightBag: {
@@ -3203,34 +3161,9 @@ LifeRevitalizer: {
 	DisplayName: 生命复苏站
 	Tooltip:
 		'''
-		右键设置重生点
+		<right>设置重生点
 		不需要房屋
 		'''
-}
-
-ChampionMusicBox: {
-	DisplayName: 音乐盒（英灵）
-	Tooltip: 削除 - 《Ordeal》
-}
-
-DeviMusicBox: {
-	DisplayName: 音乐盒（戴薇安）
-	Tooltip: Yuri O 'Sparkly Strawberry Sunrise'
-}
-
-MutantMusicBox: {
-	DisplayName: 音乐盒（突变体）
-	Tooltip: 削除 - 《Steel Red》
-}
-
-RePrologueMusicBox: {
-	DisplayName: 音乐盒（？？？）
-	Tooltip: 削除 - 《rePrologue》
-}
-
-StoriaMusicBox: {
-	DisplayName: 音乐盒（？？？）
-	Tooltip: 削除/xi - 《STORIA》
 }
 
 LifelightRelic: {
@@ -3238,28 +3171,23 @@ LifelightRelic: {
 	Tooltip: ""
 }
 
-LifelightTrophy: {
-	DisplayName: 飘渺游光纪念章
-	Tooltip: ""
-}
-
-FragilePixieLamp: {
+CrystallineEffigy: {
 	DisplayName: 水晶圣像
-	Tooltip: 在白天的神圣之地中拿出它并打碎以激怒妖精之主
+	Tooltip: 在白天的神圣之地使用以打碎，激怒妖精之主
 }
 
 CrystallineCongregation: {
 	DisplayName: 魔引凝晶
 	Tooltip:
 		'''
-		在指针处召唤至多30个向你飞来的水晶球 
-		松开鼠标把水晶球向指针处发射
+		在光标处召唤至多30个向你飞来的水晶球
+		松开鼠标将水晶球朝光标处发射
 		'''
 }
 
 EnchantedLifeblade: {
 	DisplayName: 附魔蕴生之剑
-	Tooltip: 一把会向你的鼠标位置发动攻击的具有生命的剑
+	Tooltip: 一把会向你的光标位置发动攻击的具有生命的剑
 }
 
 KamikazePixieStaff: {
@@ -3271,26 +3199,21 @@ Lightslinger: {
 	DisplayName: 曙光投射器
 	Tooltip:
 		'''
-		把子弹转化为神圣曙光子弹
-		射击40次后可以按右键发射一颗光之炸弹
+		把子弹转化为生命子弹
+		射击40次后，<right>可以发射一颗炸弹
 		25%的几率不消耗弹药
 		'''
-}
-
-MostlyOrdinaryrock.Tooltip: Mods.FargowiltasSouls.ItemTooltip.MostlyOrdinaryrock
-
-WiresPainting: {
-	DisplayName: Wires猫绘画
-	Tooltip: “向内看……”
 }
 
 PrismaRegalia: {
 	DisplayName: 晶霞华枪
 	Tooltip:
 		'''
-		长矛顶端击中敌人会释放追踪之星
 		长按左键蓄力以造成更多伤害
+		长矛顶端击中敌人会释放追踪之星
 		蓄力完成后，顶端击中会释放两倍数量的追踪之星
+		<right>以用长矛快速戳刺
+		受钨魔石大小加成减少
 		“一个敌人的纯粹精华，淬炼出的辐辉之力……”
 		'''
 }
@@ -3308,7 +3231,7 @@ TheBaronsTusk: {
 		挥舞武器会发射弹片，弹片可扎在敌人身上
 		用剑身击中嵌入的弹片超过15个的敌人时会将其撕裂
 		撕裂会造成大量伤害，并必定暴击
-		当敌人死亡时，其身上的弹片也会消失
+		禁用自然暴击，但特殊射击的暴击伤害受暴击率加成
 		'''
 }
 
@@ -3319,6 +3242,7 @@ NavalRustrifle: {
 		每次射击后需要手动重新装填弹药
 		在正确的时机装弹能加强下一次射击
 		被加强的射击将射出特殊子弹，造成双倍伤害并必定暴击
+		禁用自然暴击，但特殊射击的暴击伤害受暴击率加成
 		'''
 }
 
@@ -3346,7 +3270,7 @@ RustedOxygenTank: {
 		不接触水时也会被视为潮湿状态
 		在液体外时也会像在液体中一样移动
 		增加在液体中的移速
-		右键点击以禁用
+		<right>以禁用
 		“无人知晓它是如何运作的”
 		'''
 }
@@ -3357,12 +3281,8 @@ RoseTintedVisor: {
 		'''
 		根据蓄力时间释放出激光，最多释放出六道激光
 		根据蓄力时间获得额外的暴击率，最高可达100%
+		禁用自然暴击，但特殊射击的暴击伤害受暴击率加成
 		'''
-}
-
-BaronTrophy: {
-	DisplayName: 放逐遗爵纪念章
-	Tooltip: ""
 }
 
 BaronRelic: {
@@ -3372,7 +3292,12 @@ BaronRelic: {
 
 HiveStaff: {
 	DisplayName: 蜂巢法杖
-	Tooltip: “被击败敌人的仆从...”
+	Tooltip:
+		'''
+		{$CommonItemTooltip.Sentry}
+		召唤一个悬空蜂巢，其受攻击时对敌人施加蜂拥
+		“打不过就加入蜂群！”
+		'''
 }
 
 ROBGyro: {
@@ -3397,21 +3322,20 @@ RustedOxygenTankInactive: {
 		不接触水时也会被视为潮湿状态
 		在液体外时也会像在液体中一样移动
 		增加在液体中的移速
-		当前未启用，右键点击以启用
+		当前未启用，<right>以启用
 		“无人知晓它是如何运作的”
 		'''
 }
 
-EaterLauncherJr: {
+Blastbiter: {
 	DisplayName: 爆裂噬魂者
 	Tooltip:
 		'''
-		在物品栏中右键以使用腐肉装填弹药
-		每个腐肉可装填100发，至多装填1000发
+		在物品栏中<right>以使用腐肉装填弹药，每个腐肉装填100发
 		开火时若有需要会自动使用腐肉装填弹药
-		发射一大块腐肉
-		对指定范围内的敌怪造成更多伤害
-		“被击败的敌人的腐烂遗骸……”
+		腐肉会在空中点燃
+		点燃的腐肉会造成更多伤害并施加腐败
+		“有本事把那玩意儿拼回去啊！”
 		'''
 }
 
@@ -3420,7 +3344,7 @@ TheBiggestSting: {
 	Tooltip:
 		'''
 		使用飞镖作为弹药
-		伤害受蜜蜂伤害与击退影响
+		伤害受蜜蜂伤害影响
 		66%的几率不消耗弹药
 		“蜂王矢志不渝的蜂群……”
 		'''
@@ -3431,11 +3355,6 @@ TestAccessory: {
 	Tooltip: ""
 }
 
-PrimeSoul: {
-	DisplayName: 原始之魂
-	Tooltip: ""
-}
-
 // Dummy Item
 OncomingMutantItem: {
 	DisplayName: 未完成的突变体图标
@@ -3443,15 +3362,22 @@ OncomingMutantItem: {
 }
 
 Extra: {
-	StarlightTungsten: 装备钨魔石时只造成75%伤害
+	StarlightTungsten: 受钨魔石尺寸加成减少
 	DefensePrefixMaxLife: +{0} 最大生命值
 	ViolentPrefix: +{0}% 攻击速度
+	ArmoredPrefix: +{0}%伤害减免
 	EternityItem: 永恒
 	DisabledEffects: 有效果被饰品效果配置禁用
-	PatreonItem: >> 捐赠者物品 <<
-	CactusImmunity: 免疫永恒模式的仙人掌伤害
+	PatreonItem: "[i:Diamond]捐赠者物品[i:Diamond]"
 	// stealing items texts are currently not displayed
 	ItemStolen: 你有东西被偷了！
+	Scaling: 加成
+	HighestClass: 最高职业伤害
+	MagicSummonHybrid: 魔法和召唤伤害
+	MeleeSummonHybrid: 近战和召唤伤害
+	SpaceBreathImmunity: 免疫永恒模式太空窒息效果
+	ConsumeBossSummon: 在BOSS被击败前不消耗
+	// ChlorophyteJoe: "[c/32CD32:Chlorophyte Joe]"
 }
 
 GravityTestItem: {
@@ -3459,15 +3385,22 @@ GravityTestItem: {
 	Tooltip: ""
 }
 
-CoffinSummon: {
-	DisplayName: 灵魂瓮
-	Tooltip: 在金字塔深处的密室中打开，唤醒古老棺椁中的神秘存在
+CursedArtifact: {
+	DisplayName: 诅咒工艺品
+	Tooltip:
+		'''
+		使用以重新召唤休眠的咒缚灵棺
+		仅在击败咒缚灵棺后才能使用
+		'''
 }
 
-// Dummy Item
-TogglerIconItem: {
-	DisplayName: 饰品效果切换图标
-	Tooltip: ""
+InstaCoffinChamber: {
+	DisplayName: 速建暗室
+	Tooltip:
+		'''
+		在你鼠标位置立即建造咒缚灵棺暗室
+		其他旧暗室会失效
+		'''
 }
 
 RazorContainer: {
@@ -3509,75 +3442,12 @@ VortexBooster: {
 	Deactivate: -{0}% 暴击率
 }
 
-CosmosBooster: {
-	DisplayName: 宇宙强化焰
-	Tooltip: ""
-	Activate: +{0}% 暴击率
-	Deactivate: -{0}% 暴击率
-}
-
-DeathBooster: {
-	DisplayName: 死亡强化焰
-	Tooltip: ""
-	Activate: +{0} 穿甲
-	Deactivate: -{0} 穿甲
-}
-
-EarthBooster: {
-	DisplayName: 大地强化焰
-	Tooltip: ""
-	Activate: +{0}% 伤害减免
-	Deactivate: -{0}% 伤害减免
-}
-
-LifeBooster: {
-	DisplayName: 生命强化焰
-	Tooltip: ""
-	Activate: +{0} 生命再生
-	Deactivate: -{0} 生命再生
-}
-
-NatureBooster: {
-	DisplayName: 自然强化焰
-	Tooltip: ""
-	Activate: +{0} 防御
-	Deactivate: -{0} 防御
-}
-
-SpiritBooster: {
-	DisplayName: 心灵强化焰
-	Tooltip: ""
-	Activate: +{0} 魔力再生
-	Deactivate: -{0} 魔力再生
-}
-
-TerraBooster: {
-	DisplayName: 泰拉强化焰
-	Tooltip: ""
-	Activate: +{0}% 暴击率
-	Deactivate: -{0}% 暴击率
-}
-
-TimberBooster: {
-	DisplayName: 森林强化焰
-	Tooltip: ""
-	Activate: +{0}% 伤害
-	Deactivate: -{0}% 伤害
-}
-
-WillBooster: {
-	DisplayName: 意志强化焰
-	Tooltip: ""
-	Activate: +{0} 最终基准伤害
-	Deactivate: -{0} 最终基准伤害
-}
-
-CoffinRoominator: {
-	DisplayName: 棺材停放密室
+CursedUrn: {
+	DisplayName: 诅咒瓮
 	Tooltip:
 		'''
-		在你的光标处生成一个咒缚灵棺停放密室
-		覆盖现有的咒缚灵棺房间
+		藏有一只游荡灵魂
+		于地下沙漠中自然生成
 		'''
 }
 
@@ -3585,8 +3455,8 @@ GildedSceptre: {
 	DisplayName: 鎏金权杖
 	Tooltip:
 		'''
-		画一个圆圈来激活弹幕
-		激活的弹幕会追逐最近的敌人
+		召唤暗影焰弹幕，可用其绘制出一个圆圈
+		释放以让弹幕追踪最近的敌人
 		弹幕会根据圆圈的精确程度造成更多伤害
 		'''
 }
@@ -3600,7 +3470,7 @@ SisypheanFist: {
 	DisplayName: 西西弗斯的笞刑
 	Tooltip:
 		'''
-		位于地面上时，从地上抓起一块巨石
+		在地面时，从地上抓起一块巨石
 		松开鼠标将其扔向光标处
 		巨石的伤害随其速度而变化
 		刺穿生命值较低的敌人
@@ -3611,19 +3481,14 @@ EgyptianFlail: {
 	DisplayName: 奥西里斯之沃壤
 	Tooltip:
 		'''
-		你的召唤物会集中攻击被击中的敌人
+		{$CommonItemTooltip.Whips}
 		偶尔会引发暗影焰爆炸
 		'''
 }
 
 SpiritLongbow: {
 	DisplayName: 灵魂长弓
-	Tooltip:
-		'''
-		将箭转换为灵魂箭，在箭后方释放灵魂火焰
-		长按可进行蓄力射击，造成更多伤害并提高弹幕速度
-		刺穿生命值较低的敌人
-		'''
+	Tooltip: 将箭转换为灵魂箭，箭会留下灵魂火焰
 }
 
 CursedCoffinBag: {
@@ -3636,25 +3501,19 @@ CursedCoffinRelic: {
 	Tooltip: ""
 }
 
-CursedCoffinTrophy: {
-	DisplayName: 咒缚灵棺纪念章
-	Tooltip: ""
-}
-
 UmbraRegalia: {
 	DisplayName: 至影君槊
 	Tooltip:
 		'''
-		左键单击快速用长矛刺出
-		按住右键以蓄力投掷长矛
-		蓄满力量时会变得更强
+		左键蓄力以投掷长矛
+		<right>用长矛快速戳刺并吸血
 		蓄满力量后继续蓄力还会造成更高伤害
 		“巅峰再战的奖励……”
 		'''
 }
 
 CoffinPainting: {
-	DisplayName: 棺材绘画
+	DisplayName: 古代石碑
 	Tooltip: ""
 }
 
@@ -3662,8 +3521,10 @@ ElectricWhip: {
 	DisplayName: 雷霆锁链
 	Tooltip:
 		'''
-		鞭打敌人使附近召唤物发射连锁闪电，每次挥舞最多发射4次
-		“被击败敌人的奴役面孔……”
+		{$CommonItemTooltip.Whips}
+		以更远的距离直接向外抛射出去
+		鞭打敌人使附近召唤物发射闪电
+		“不是电压杀死了它，而是电流”
 		'''
 }
 
@@ -3671,8 +3532,11 @@ TheDestroyer: {
 	DisplayName: 毁灭者
 	Tooltip:
 		'''
-		鞭打召唤物向附近敌人发射激光，每次挥舞最多发射6次
-		每挥舞20次，毁灭者就会挣脱出来并跟随鼠标5秒
+		25召唤标记伤害
+		10%召唤标记暴击率
+		{$CommonItemTooltip.Whips}
+		以更远的距离直接向外抛射出去
+		鞭打敌人使附近召唤物发射激光
 		“巅峰再战的奖励……”
 		'''
 }
@@ -3686,8 +3550,8 @@ DarkTome: {
 	DisplayName: 黑暗巨著
 	Tooltip:
 		'''
-		按住左键以召唤至多3本跟随你的光标的幻影之书
-		松开鼠标会使它们发射书页
+		按住攻击键召唤至多3本跟随你的光标的幻影之书
+		松手会使它们发射书页
 		“战败敌人的神秘魔法书……”
 		'''
 }
@@ -3695,51 +3559,6 @@ DarkTome: {
 TouhouStaff: {
 	DisplayName: 自然少女挽歌
 	Tooltip: 召唤至多5个妖怪或妖精为你而战
-}
-
-BaronP1MusicBox: {
-	DisplayName: 音乐盒（放逐遗爵 一阶段）
-	Tooltip: zentaque & Azathoth - 《Will of the Waves》
-}
-
-BaronP2MusicBox: {
-	DisplayName: 音乐盒（放逐遗爵 二阶段）
-	Tooltip: zentaque & Azathoth - 《Will of the Waves》
-}
-
-TrojanMusicBox: {
-	DisplayName: 音乐盒（特洛伊松鼠）
-	Tooltip: ProduceVGM - 《Nuts And Bolts》
-}
-
-AbominationnP1MusicBox: {
-	DisplayName: 音乐盒（憎恶 一阶段）
-	Tooltip: Yuri O - 《Laevateinn》
-}
-
-AbominationnP2MusicBox: {
-	DisplayName: 音乐盒（憎恶 二阶段）
-	Tooltip: Yuri O - 《Laevateinn》
-}
-
-CoffinMusicBox: {
-	DisplayName: 音乐盒（咒缚灵棺）
-	Tooltip: zentaque & Azathoth - 《Shifting Sands》
-}
-
-EridanusMusicBox: {
-	DisplayName: 音乐盒（厄里达诺斯，宇宙英灵）
-	Tooltip: Yuri O - 《Platinum Star》
-}
-
-LifelightMusicBox: {
-	DisplayName: 音乐盒（飘渺游光）
-	Tooltip: ProduceVGM - 《Illustrious Illuminescence》
-}
-
-MainMenuMusicBox: {
-	DisplayName: 音乐盒（主菜单）
-	Tooltip: Sakuzyo - 《Nein》
 }
 
 BaronMask: {
@@ -3802,7 +3621,1063 @@ WillMask: {
 	Tooltip: ""
 }
 
-BrokenSpearhead: {
-	DisplayName: 破损的矛尖
+HallowedPendant: {
+	DisplayName: 神圣挂坠
+	Tooltip:
+		'''
+		延长受伤后的无敌时间
+		受伤后向最近的至多4个敌人发射激光
+		激光伤害随受伤伤害变化
+		'''
+}
+
+Devilshield: {
+	DisplayName: 恶魔盾
+	Tooltip:
+		'''
+		免疫击退
+		生命值满或低于50%时，增加20%伤害减免
+		高于25%生命值时，吸收团队中其他玩家受到的25%伤害
+		增加敌人以你为目标的几率
+		'''
+}
+
+MainframePainting: {
+	DisplayName: 大型机画作
+	Tooltip: “Gonk”
+}
+
+CactusMimicBanner: {
+	DisplayName: 仙人掌模仿者旗
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.CactusMimic.DisplayName}"
+}
+
+CactusStaff: {
+	DisplayName: 仙人球法杖
+	Tooltip:
+		'''
+		发射一颗弹跳仙人球
+		“它们看我呼啸而过”
+		'''
+}
+
+Ruminate: "[c/FF3399:按住{0}以显示更多细节]"
+
+ActiveSkillMenuItem: {
+	DisplayName: 主动技能
+	Tooltip: 使用以打开主动技能菜单
+}
+
+EffectTogglerItem: {
+	DisplayName: 饰品效果开关
+	Tooltip: 使用以打开饰品效果菜单
+}
+
+TwilightTome: {
+	DisplayName: 暮光大典
+	Tooltip:
+		'''
+		按住攻击以唤起至多9个追踪光标的暮光星系
+		松手会使它们朝光标发射流星雨
+		“巅峰再战的奖励……”
+		'''
+}
+
+SoulLantern: {
+	DisplayName: 灵魂灯笼
+	Tooltip:
+		'''
+		提高在此灯笼中的敌人的生成率
+		当前敌人:{0}
+		'''
+}
+
+DraconicCrystal: {
+	DisplayName: 龙之水晶
+	Tooltip:
+		'''
+		放置在埃特尼亚水晶座上以召唤埃特尼亚传送门
+		此事件会立即以最高级别的第七波开始
+		'''
+}
+
+SoulGuyBody: {
+	DisplayName: 魂石身体
+	// Tooltip: ""
+}
+
+SoulGuyHead: {
+	DisplayName: 魂石头
+	// Tooltip: ""
+}
+
+SoulGuyLegs: {
+	DisplayName: 魂石腿
+	// Tooltip: ""
+}
+
+TerrysChocolateOrange: {
+	DisplayName: Terry的巧克力橙
+	Tooltip:
+		'''
+		{$CommonItemTooltip.MajorStats}
+		“深受铁杆死忠们青睐”
+		'''
+}
+
+DragonSupportStaff: {
+	DisplayName: 鞑靼金枪鱼
+	Tooltip:
+		'''
+		召唤一条小龙援助你的仆从和哨兵
+		小龙会向你的仆从喷火以点燃它们
+		点燃的仆从获得25%召唤标记暴击率
+		你召唤的仆从种类越多样，火球发射频率越高
+		“是龙！”
+		'''
+}
+
+TigerFood: {
+	DisplayName: 老虎口粮
+	Tooltip:
+		'''
+		召唤两只狗
+		“哈喽，冈博”
+		'''
+}
+
+TreeChainsaw: {
+	DisplayName: 裂片链锯
+	Tooltip: 嵌入被击中的敌人体内，并溅出木屑
+}
+
+AzureknightsChestpiece: {
+	DisplayName: 苍蓝骑士胸衣
+	// Tooltip: ""
+}
+
+AzureknightsLeggings: {
+	DisplayName: 苍蓝骑士护腿
+	// Tooltip: ""
+}
+
+FortissimoHairpin: {
+	DisplayName: 强音发卡
+	Tooltip: “灼目的正义感，足以致人堕落”
+}
+
+MiniTopHat: {
+	DisplayName: 小高顶礼帽
+	Tooltip: 召唤厄里达尼斯
+}
+
+Minibrella: {
+	DisplayName: 迷你雨伞
+	Tooltip:
+		'''
+		召唤小九头蛇
+		“与它的双亲不同，它只需要1把雨伞”
+		'''
+}
+
+ToyScepter: {
+	DisplayName: 玩具权杖
+	Tooltip:
+		'''
+		召唤微型咒缚灵棺
+		“即便只有口袋大小，它对灵魂的渴求丝毫不减”
+		'''
+}
+
+TrojanPet: {
+	DisplayName: 木质控制器
+	Tooltip:
+		'''
+		召唤微型松鼠机甲
+		“完美契合一只幸运松鼠”
+		'''
+}
+
+EarthRock: {
+	DisplayName: 大地岩石
+	Tooltip:
+		'''
+		召唤小大地
+		来自星球之核的纪念品！
+		'''
+}
+
+SlimeQueenScepter: {
+	DisplayName: 史莱姆女皇权杖
+	Tooltip:
+		'''
+		召唤一个跟随你光标的圣凝史莱姆
+		向光标近处敌人冲刺
+		向光标远处敌人发射水晶
+		'''
+}
+
+BiteSizeBait: {
+	DisplayName: 一口饵
+	Tooltip:
+		'''
+		召唤小男爵，放逐者
+		“威尔伯血脉的伟大战士后裔！”
+		'''
+}
+
+DevianttStarterBag: {
+	DisplayName: 戴薇安的礼物
+	Tooltip:
+		'''
+		包含实用开局装备
+		{$CommonItemTooltip.RightClickToOpen}
+		“这些东西我哪来的？魔法”
+		'''
+}
+
+BurningDesire: {
+	DisplayName: 炽热渴慕
+	Tooltip:
+		'''
+		免疫假心伤害
+		获得一个擦弹圈
+		擦弹（擦过圈内弹幕和敌怪本体）能提高2%伤害，最高可增加30%
+		如果装备了远征电池或冥河套装，擦弹会积蓄冥河能量
+		伤害加成会随时间流逝而减少，被击中时清零
+		'''
+}
+
+SquirrelBreastplate: {
+	DisplayName: 松鼠科技胸甲
+	// Tooltip: ""
+}
+
+SquirrelGreaves: {
+	DisplayName: 松鼠科技护胫
+	// Tooltip: ""
+}
+
+SquirrelHelmet: {
+	DisplayName: 松鼠科技头盔
+	// Tooltip: ""
+}
+
+BrambleBattlemageHat: {
+	DisplayName: 荆棘法师帽
+	Tooltip:
+		'''
+		增加20最大魔力值
+		增加6%魔法伤害
+		'''
+}
+
+BrambleBattlemageLeggings: {
+	DisplayName: 荆棘法师护腿
+	Tooltip: 增加4%近战和魔法伤害
+}
+
+BrambleBattlemageRobe: {
+	DisplayName: 荆棘法师长袍
+	Tooltip: 增加4%近战和魔法伤害
+}
+
+RuneWizardStaff: {
+	DisplayName: 符文烈焰法杖
+	Tooltip:
+		'''
+		挥舞法杖发射散射符文爆弹
+		你的魔力越高，散射角度越小
+		'''
+}
+
+Bounshroom: {
+	DisplayName: 弹力蘑菇
+	// Tooltip: ""
+}
+
+BigBounshroom: {
+	DisplayName: 大弹力蘑菇
+	Tooltip: “弹弹跳跳"
+}
+
+VagrantCurse: {
+	DisplayName: 游荡诅咒
+	Tooltip:
+		'''
+		增加5%魔法伤害
+		获得魔力再生药剂增益
+		'''
+}
+
+SilverSkewer: {
+	DisplayName: 银质穿刺者
+	Tooltip:
+		'''
+		蓄力并投掷长刺
+		长刺会留在敌人和物块上
+		再次使用将你拉过去
+		<right>以取消
+		“这下你可插翅难逃了”
+		'''
+}
+
+TungstenSkewer: {
+	DisplayName: 钨质穿刺者
+	Tooltip:
+		'''
+		蓄力并投掷长刺
+		长刺会留在敌人和物块上
+		再次使用将你拉过去
+		<right>以取消
+		“这下你可插翅难逃了”
+		'''
+}
+
+PlanksPlatform: {
+	DisplayName: 工坊平台
+	// Tooltip: ""
+}
+
+Soulpiercer: {
+	DisplayName: 灵魂穿刺者
+	Tooltip: 击中物块时爆炸
+}
+
+Squirrelisa: {
+	DisplayName: 毛娜丽莎
+	Tooltip: “Chara Z. Dra”
+}
+
+Terrorclaw: {
+	DisplayName: 恐怖之爪
+	Tooltip:
+		'''
+		劈砍中等范围内的敌人
+		“被打败敌人的邪恶附属物……”
+		'''
+}
+
+WiffleBat: {
+	DisplayName: 碎裂棒球棒
+	Tooltip:
+		'''
+		造成重链击退
+		将敌人击飞撞至其他敌人上会造成额外伤害
+		<right>向空中抛出一个可以被球棒击打的球
+		“血液涌出，闪亮耀眼”
+		'''
+}
+
+DesertEagle: {
+	DisplayName: 沙漠之鹰
+	Tooltip:
+		'''
+		命中敌人中心时造成更多伤害
+		每8次射击重新装填
+		<right>以手动装填
+		'''
+}
+
+CycleStyle: 按“上”或“下”以切换类型
+
+PlanksTable: {
+	DisplayName: 工坊桌子
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksBookcase: {
+	DisplayName: 工坊书架
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksChair: {
+	DisplayName: 工坊椅子
+	// Tooltip: ""
+}
+
+PlanksDresser: {
+	DisplayName: 工坊梳妆台
+	// Tooltip: ""
+}
+
+PlanksPiano: {
+	DisplayName: 工坊钢琴
+	// Tooltip: ""
+}
+
+PlanksSink: {
+	DisplayName: 工坊水槽
+	// Tooltip: ""
+}
+
+PlanksSofa: {
+	DisplayName: 工坊沙发
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksWorkbench: {
+	DisplayName: 工坊工作台
+	// Tooltip: ""
+}
+
+PlanksLamp: {
+	DisplayName: 工坊灯
+	// Tooltip: ""
+}
+
+PlanksLantern: {
+	DisplayName: 工坊灯笼
+	// Tooltip: ""
+}
+
+PlanksBathtub: {
+	DisplayName: 工坊浴缸
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksCandelabra: {
+	DisplayName: 工坊烛台
+	// Tooltip: ""
+}
+
+PlanksCandle: {
+	DisplayName: 工坊蜡烛
+	// Tooltip: ""
+}
+
+PlanksChest: {
+	DisplayName: 工坊宝箱
+	// Tooltip: ""
+}
+
+PlanksClock: {
+	DisplayName: 工坊钟
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksDoor: {
+	DisplayName: 工坊门
+	// Tooltip: ""
+}
+
+PlanksToilet: {
+	DisplayName: 工坊马桶
+	// Tooltip: ""
+}
+
+PlanksBed: {
+	DisplayName: 工坊床
+	// Tooltip: "{$CycleStyle}"
+}
+
+PlanksChandelier: {
+	DisplayName: 工坊吊扇
+	// Tooltip: ""
+}
+
+InteractReset: {
+	DisplayName: 互动重置
+	Tooltip: 重置所有任务互动
+}
+
+SubmitReset: {
+	DisplayName: 提交重置
+	Tooltip:
+		'''
+		[c/ff0000:Debug item]
+		重置所有已领取的任务
+		'''
+}
+
+BlockWorldSave: {
+	DisplayName: 阻塞世界保存
+	Tooltip:
+		'''
+		[c/ff0000:调试物品]
+		切换任务保存功能
+		设为关闭并重新构建以重置所有任务进度
+		'''
+}
+
+DeviQuestToggle: {
+	DisplayName: 戴薇安任务开关
+	Tooltip:
+		'''
+		[c/ff0000:调试物品]
+		开启戴薇安任务面板UI
+		'''
+}
+
+PlanksPanel: {
+	DisplayName: 工坊嵌板
+	// Tooltip: ""
+}
+
+AdeptGlasses: {
+	DisplayName: 秘术师目镜
+	Tooltip: 增加7%召唤伤害
+}
+
+AdeptLeggings: {
+	DisplayName: 秘术师护腿
+	Tooltip: 增加7%召唤伤害
+}
+
+AdeptRobe: {
+	DisplayName: 秘术师长袍
+	Tooltip:
+		'''
+		增加1个哨兵栏位
+		增加5%召唤伤害
+		'''
+}
+
+MysteriousMonolith: {
+	DisplayName: 神秘天塔柱
+	Tooltip: “动用少量狂热教徒之力”
+}
+
+HandsomeLumberJack: {
+	DisplayName: 英俊的伐木工
+	Tooltip: “Joe O. V.”
+}
+
+SquirrelBlueprint: {
+	DisplayName: 特洛伊松鼠蓝图
+	Tooltip: “Donald Mor.”
+}
+
+TapedAcorn: {
+	DisplayName: 胶封橡实
+	Tooltip: “Perry E.”
+}
+
+MonolithofTheCosmos: {
+	DisplayName: 宇宙天塔柱
+	Tooltip: “驾驭宇宙之力”
+}
+
+EternalMonolith: {
+	DisplayName: 永恒天塔柱
+	Tooltip: “维持永恒之力”
+}
+
+PlanksPanelWallItem: {
+	DisplayName: 工坊嵌板墙
+	// Tooltip: ""
+}
+
+Planks: {
+	DisplayName: 工坊木板
+	Tooltip: “批量生产，供机器使用”
+}
+
+TyrantlionRelic: {
+	DisplayName: 暴君蚁狮圣物
+	// Tooltip: ""
+}
+
+TyrantlionMask: {
+	DisplayName: 暴君蚁狮面具
+	// Tooltip: ""
+}
+
+AcornPile: {
+	DisplayName: 橡实堆
+	// Tooltip: ""
+}
+
+PlanksWall: {
+	DisplayName: 工坊木板墙
+	// Tooltip: ""
+}
+
+AbomTrophy: {
+	DisplayName: 憎恶纪念章
 	Tooltip: ""
+}
+
+BaronTrophy: {
+	DisplayName: 放逐遗爵纪念章
+	Tooltip: ""
+}
+
+CursedCoffinTrophy: {
+	DisplayName: 咒缚灵棺纪念章
+	Tooltip: ""
+}
+
+DeviTrophy: {
+	DisplayName: 戴薇安纪念章
+	Tooltip: ""
+}
+
+EridanusTrophy: {
+	DisplayName: 宇宙英灵纪念章
+	Tooltip: ""
+}
+
+LifelightTrophy: {
+	DisplayName: 飘渺游光纪念章
+	Tooltip: ""
+}
+
+MutantTrophy: {
+	DisplayName: 突变体纪念章
+	Tooltip: ""
+}
+
+TrojanSquirrelTrophy: {
+	DisplayName: 特洛伊松鼠纪念章
+	Tooltip: ""
+}
+
+PlanksFence: {
+	DisplayName: 工坊栅栏
+	// Tooltip: ""
+}
+
+FlonxMountItem: {
+	DisplayName: 大雪怪坐骑
+	// Tooltip: ""
+}
+
+PlanksPanelFence: {
+	DisplayName: 工坊嵌板围栏
+	// Tooltip: ""
+}
+
+PlanksBeam: {
+	DisplayName: 工坊木梁
+	// Tooltip: ""
+}
+
+Tent: {
+	DisplayName: 帐篷
+	Tooltip: 只有在两边都是实心物块才能放置
+}
+
+SquirrelFurCap: {
+	DisplayName: 松鼠毛皮帽
+	Tooltip: 增加10%鞭子范围
+}
+
+Chimes: {
+	DisplayName: 风铃
+	// Tooltip: ""
+}
+
+StargazersSpectacles: {
+	DisplayName: 观星者眼镜
+	Tooltip:
+		'''
+		饮用治疗药水可以生成至多8颗反射之星
+		如果至少有一颗星星，增加10%伤害和5%暴击率
+		每个星星提供额外10%暴击伤害
+		星星在受到超过使用的治疗药水两倍治疗量的伤害后破碎
+		'''
+}
+
+SoulLight: {
+	DisplayName: 恐怖之光
+	Tooltip: 召唤一只游离灵魂为你而战
+}
+
+BoxLantern: {
+	DisplayName: 箱形灯笼
+	// Tooltip: "{$CycleStyle}"
+}
+
+FlonxBanner: {
+	DisplayName: 大雪怪旗
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.Flonx.DisplayName}"
+}
+
+HarpoyleBanner: {
+	DisplayName: 鹰身石像鬼旗
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.Harpoyle.DisplayName}"
+}
+
+VagrantSoulBanner: {
+	DisplayName: 游荡灵魂旗
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.VagrantSoul.DisplayName}"
+}
+
+PlanksSwitch: {
+	DisplayName: 工坊开关
+	Tooltip: 放置状态下按<right>发出信号
+}
+
+SnowElementalBanner: {
+	DisplayName: 冰雪元素旗
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.SnowElemental.DisplayName}"
+}
+
+WendidogBanner: {
+	DisplayName: 温迪戈犬旗
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.Wendidog.DisplayName}"
+}
+
+WendidogSkull: {
+	DisplayName: 温迪戈犬头骨
+	Tooltip: 敌怪生成率翻倍
+}
+
+MantisBlade: {
+	DisplayName: 螳臂刀
+	Tooltip:
+		'''
+		按住以蓄力，提高伤害和范围
+		受钨魔石大小加成减少
+		'''
+}
+
+LivingLeafPlatform: {
+	DisplayName: 生命树叶平台
+	// Tooltip: ""
+}
+
+MyPrecious: {
+	DisplayName: 我的宝贝
+	Tooltip: “Mal Liam M.”
+}
+
+APlaceOfReLeaf: {
+	DisplayName: 新叶之地
+	Tooltip: “Joe O. V.”
+}
+
+TheSonOfSquirrel: {
+	DisplayName: 松鼠之子
+	Tooltip: “Tru D.”
+}
+
+SiblingCollection: {
+	DisplayName: 血亲画集
+	Tooltip:
+		'''
+		“真高兴咱们又团聚了，我亲爱的兄弟姐妹们！”
+		“Joe O. V.”
+		'''
+}
+
+BaronMonolith: {
+	DisplayName: 气象雷达
+	Tooltip: “维持着飓风的气流”
+}
+
+OmmatophoreStaff: {
+	DisplayName: 眼柄法杖
+	Tooltip: 从触角处释放可控制的光弹
+}
+
+SlimyBranch: {
+	DisplayName: 黏滑树枝
+	Tooltip:
+		'''
+		召唤幽蜗
+		有极小几率掉落自暴风雪的任何敌怪
+		'''
+}
+
+PortableAntColony: {
+	DisplayName: 便携蚁群
+	Tooltip:
+		'''
+		召唤暴君蚁狮
+		有极小概率掉落自沙尘暴的任意敌怪
+		'''
+}
+
+CaptainEnchant: {
+	DisplayName: 船长魔石
+	Tooltip:
+		'''
+		你几乎可以立即钓到鱼，钓竿会额外扔出2根鱼线
+		钓鱼线不会断裂，降低鱼饵消耗率
+		提高20点渔力，可以在岩浆中钓鱼，你的浮标会发光
+		“看着我……现在我是船长了”
+		'''
+	WizardEffect: 额外鱼线数提高至4根
+}
+
+ProspectorEnchant: {
+	DisplayName: 勘探者魔石
+	Tooltip:
+		'''
+		挖掘3x3范围的松软物块和石块
+		提高60%挖掘速度
+		免疫以下爆炸物：
+		[i:166][i:3196][i:3115][i:3547][i:4908][i:4827][i:167][i:4826][i:4825][i:4423][i:235][i:4909][i:2896][i:4824][i:580][i:Fargowiltas/BoomShuriken]
+		获得夜视能力，你会发光并高亮显示附近的宝藏
+		“星球随着你的每一次挥镐而震颤”
+		'''
+	WizardEffect: 提高挖掘速度
+}
+
+BounshroomInABottle: {
+	DisplayName: 瓶中弹力蘑菇
+	Tooltip: 可让持有者三段跳
+}
+
+BungusBanner: {
+	DisplayName: 弹跳真菌旗
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.Bungus.DisplayName}"
+}
+
+BounshroomInABalloon: {
+	DisplayName: 弹力蘑菇气球
+	Tooltip:
+		'''
+		可让持有者三段跳
+		提高跳跃高度
+		'''
+}
+
+PurpleHorseshoeBalloon: {
+	DisplayName: 紫马掌气球
+	Tooltip:
+		'''
+		可让持有者三段跳
+		提高跳跃高度并消除掉落伤害
+		'''
+}
+
+Sparkthrower: {
+	DisplayName: 火花喷射器
+	Tooltip:
+		'''
+		使用凝胶作为弹药
+		开火之后不消耗弹药
+		'''
+}
+
+EscarghostRelic: {
+	DisplayName: 幽蜗圣物
+	// Tooltip: ""
+}
+
+EscarghostMask: {
+	DisplayName: 幽蜗面具
+	// Tooltip: ""
+}
+
+Rocksong: {
+	DisplayName: 摇滚之歌
+	Tooltip:
+		'''
+		生成岩石并朝你的光标发射
+		靠近地面时生成双倍岩石
+		按住并<right>可使岩石停留在原地，直到生成8块岩石
+		'''
+}
+
+CardboardCrate: {
+	DisplayName: 纸板箱
+	// Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+}
+
+HeavyDutyCardboardCrate: {
+	DisplayName: 重型纸板箱
+	// Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+}
+
+CaptainsHandcannon: {
+	DisplayName: 船长手炮
+	Tooltip:
+		'''
+		如果你持有炮弹，开火时偶尔发射炮弹
+		<right>高频率发射炮弹
+		'''
+}
+
+PirateCanon: {
+	DisplayName: 海盗正典
+	Tooltip:
+		'''
+		暴击造成更多伤害并施加迈达斯
+		“海盗船长探险的碎碎念，如大炮一般整齐排列”
+		'''
+}
+
+DeathBloom: {
+	DisplayName: 死亡之花
+	Tooltip:
+		'''
+		{$CommonItemTooltip.Sentry}
+		召唤一朵尸骸花对附近敌人咳出花粉
+		“唯塑料花，永不凋零”
+		'''
+}
+
+LivingWoodLure: {
+	DisplayName: 生命木鱼饵
+	Tooltip:
+		'''
+		钓竿会额外扔出1根鱼线
+		钓鱼线不会断裂，但改为钓上一个垃圾物品
+		“松鼠只会说‘早’”
+		'''
+}
+
+AcornHammer: {
+	DisplayName: 橡实锤
+	// Tooltip: ""
+}
+
+RazorleafStaff: {
+	DisplayName: 剃刀叶
+	Tooltip: 从地面上生长锋利剃刀叶片
+}
+
+ExplorerHat: {
+	DisplayName: 探险者帽
+	Tooltip: 提高2点护甲穿透
+}
+
+ExplorerBoots: {
+	DisplayName: 探险者靴
+	Tooltip: 增加12%击退
+}
+
+ExplorerVest: {
+	DisplayName: 探险者背心
+	Tooltip: 增加12%击退
+}
+
+Beel: {
+	DisplayName: 蜂钩
+	Tooltip:
+		'''
+		接触钩住的物块时短暂充电
+		充能完毕后将你浸入蜂蜜并电击敌人
+		'''
+}
+
+ChipmunkBanner: {
+	DisplayName: 花栗鼠旗
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.Chipmunk.DisplayName}"
+}
+
+SquirrelBruteBanner: {
+	DisplayName: 松鼠暴徒旗
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.SquirrelBrute.DisplayName}"
+}
+
+SquirrelSquireBanner: {
+	DisplayName: 松鼠侍卫旗
+	// Tooltip: "{$CommonItemTooltip.BannerBonus}{$NPCs.SquirrelSquire.DisplayName}"
+}
+
+SquirrelMageBanner: {
+	DisplayName: 松鼠法师旗
+	/* Tooltip:
+		'''
+		{$CommonItemTooltip.BannerBonus}{$NPCs.SquirrelMage.DisplayName}
+		{$CycleStyle}
+		''' */
+}
+
+SquirrelPawcart: {
+	DisplayName: 松鼠爪车
+	// Tooltip: ""
+}
+
+TailWhip: {
+	DisplayName: 尾鞭
+	Tooltip:
+		'''
+		1点召唤标记伤害
+		{$CommonItemTooltip.Whips}
+		挥舞过程中的每次命中都会提高召唤标记伤害，至多叠加7次
+		此加成会在不命中时快速衰减
+		'''
+}
+
+ApprenticeBooster: {
+	DisplayName: 学徒强化焰
+	// Tooltip: ""
+}
+
+TheCreationOfSquirrel: {
+	DisplayName: 松鼠画作
+	Tooltip: “Donald Mor.”
+}
+
+AcornSign: {
+	DisplayName: 橡实标志
+	// Tooltip: ""
+}
+
+OrganPile: {
+	DisplayName: 器官堆
+	Tooltip:
+		'''
+		召唤多种幽灵器官为你而战
+		“一起干活，保你鲜活”
+		'''
+}
+
+BurstingBulb: {
+	DisplayName: 爆裂花苞
+	Tooltip:
+		'''
+		爆发成一团有毒气体
+		同一时间只能存在一团
+		'''
+}
+
+JadeDragon: {
+	DisplayName: 玉龙
+	Tooltip:
+		'''
+		使用凝胶作为弹药
+		忽略3点敌怪防御
+		火焰根部会造成酸性毒液
+		'''
+}
+
+DragonSnatcherMask: {
+	DisplayName: 龙抓人草面具
+	// Tooltip: ""
+}
+
+DragonSnatcherRelic: {
+	DisplayName: 龙抓人草圣物
+	// Tooltip: ""
+}
+
+DragonSeed: {
+	DisplayName: 龙种
+	Tooltip:
+		'''
+		召唤龙抓人草
+		有极小几率掉落自任意丛林敌怪
+		'''
+}
+
+BeaconofLight: {
+	DisplayName: 圣光道标
+	Tooltip: “驾驭一丝神圣之力”
+}
+
+WorkshopForge: {
+	DisplayName: 作坊熔炉
+	Tooltip: 用于熔炼矿石和制作金属物品
+}
+
+CoatOfArmsHolder: {
+	DisplayName: 松鼠基座
+	// Tooltip: ""
+}
+
+CoatOfArmsHolderEmpty: {
+	DisplayName: 松鼠基座（空）
+	// Tooltip: ""
+}
+
+WorkshopPin: {
+	DisplayName: 工坊图钉
+	// Tooltip: ""
 }

@@ -1,70 +1,77 @@
-﻿using FargowiltasSouls.Content.Buffs.Masomode;
-using FargowiltasSouls.Content.Projectiles.Masomode;
+﻿using System.IO;
+using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Projectiles.Eternity.Enemies.Vanilla.Dungeon;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
 
-namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon
+namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Dungeon;
+
+public class SpikeBall : EModeNPCBehaviour
 {
-    public class SpikeBall : EModeNPCBehaviour
+    public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.SpikeBall);
+
+    public bool SpawnedByDungeonSlime;
+    public int DungeonSlime;
+    public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
     {
-        public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchType(NPCID.SpikeBall);
+        base.SendExtraAI(npc, bitWriter, binaryWriter);
+        binaryWriter.Write(SpawnedByDungeonSlime);
+        binaryWriter.Write(DungeonSlime);
+    }
 
-        public int Counter;
-        public bool OutsideDungeon;
+    public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
+    {
+        SpawnedByDungeonSlime = binaryReader.ReadBoolean();
+        DungeonSlime = binaryReader.ReadInt32();
+    }
 
-        public override void OnFirstTick(NPC npc)
+    public override void AI(NPC npc)
+    {
+        if (npc.ai[3] != 1) npc.ai[3] = 1;
+        NPC dslime = Main.npc[DungeonSlime];
+        if (dslime != null && dslime.Alive())
         {
-            base.OnFirstTick(npc);
+            npc.ai[1] = dslime.Center.X;
+            npc.ai[2] = dslime.Center.Y;
+            npc.position += dslime.velocity;
 
-            if (Framing.GetTileSafely(npc.Center).WallType == WallID.LihzahrdBrickUnsafe)
-            {
-                npc.damage *= 3;
-                npc.defDamage *= 3;
-            }
-
-            int p = npc.FindClosestPlayer();
-            if (p != -1 && !Main.player[p].ZoneDungeon)
-                OutsideDungeon = true;
+            if (dslime.type != NPCID.DungeonSlime)
+                Kill(npc);
         }
+        else Kill(npc);
+    }
 
-        public override void AI(NPC npc)
+    public void Kill(NPC npc)
+    {
+        npc.active = false;
+        if (SpawnedByDungeonSlime)
         {
-            base.AI(npc);
-
-            if (OutsideDungeon)
-            {
-                if (++Counter > 1800)
-                {
-                    if (FargoSoulsUtil.HostCheck)
-                        Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, Vector2.Zero, ModContent.ProjectileType<FusedExplosion>(), npc.damage, 0f, Main.myPlayer);
-                    npc.life = 0;
-                    npc.HitEffect();
-                    npc.SimpleStrikeNPC(int.MaxValue, 0, false, 0, null, false, 0, true);
-                }
-                else if (Counter > 1800 - 300)
-                {
-                    int dust = Dust.NewDust(npc.Center, 0, 0, DustID.Torch, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f, 0, default, 2f);
-                    Main.dust[dust].velocity *= 2f;
-                    if (Main.rand.NextBool(4))
-                    {
-                        Main.dust[dust].scale += 0.5f;
-                        Main.dust[dust].noGravity = true;
-                    }
-                }
-            }
+            SoundEngine.PlaySound(FargosSoundRegistry.LeashBreak, npc.Center);
+            Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, npc.velocity, ModContent.ProjectileType<LooseSpikeBall>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1);
         }
+    }
 
-        public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
+    public override bool CheckDead(NPC npc)
+    {
+        NPC dslime = Main.npc[DungeonSlime];
+        if (dslime == null || !dslime.Alive())
         {
-            base.OnHitPlayer(npc, target, hurtInfo);
-
-            target.AddBuff(BuffID.BrokenArmor, 600);
-            if (OutsideDungeon)
-                target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 600);
+            npc.life = 0;
+            npc.dontTakeDamage = false;
+            npc.HitEffect();
+            return true;
         }
+        return base.CheckDead(npc);
+    }
+
+    public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
+    {
+        target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
     }
 }

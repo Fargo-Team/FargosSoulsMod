@@ -1,16 +1,22 @@
 // Conditions (used in recipes, NPC shop, etc)
-RoombaPetSold: Quando a configuração da Roomba está ligada
+// RoombaPetSold: When the Roomba config is enabled
 // ItemDropRuleConditions (used in NPC loot, etc)
-DownedEvilBoss: Após um chefe maligno ser derrotado
-EMode: "[i:FargowiltasSouls/Masochist] Taxa de queda no Modo Eternidade"
-EModeEarlyBirdHM: "[i:FargowiltasSouls/Masochist] Taxa de queda no Modo Eternidade no Modo díficil"
-EModeEarlyBirdPHM: "[i:FargowiltasSouls/Masochist] Taxa de queda no Modo Eternidade no Pré-Modo díficil"
-EModeNotMaster: Isso é uma taxa de queda do Modo Eternidade/Masoquista
-NotEMode: "[i:FargowiltasSouls/Masochist] Taxa de queda fora do Modo Eternidade"
-TimsConcoction: "[i:FargowiltasSouls/TimsConcoction] Taxa de queda da Mistura do Tim"
-Patreon: "[i:FargowiltasSouls/RoombaPet] Item do Patreon"
-PatreonEMode: "[i:FargowiltasSouls/RoombaPet] Item do Patreon no Modo Eternidade"
-PatreonPlant: "[i:FargowiltasSouls/RoombaPet] Item do Patreon na Selva durante a Lua de sangue"
-FirstKill: Obtido no Modo Eternidade ao matar pela primeira vez
-DownedCursedCoffin: Depois de derrotar o Cursed Coffin
-PostEvilEternity: Modo Eternidade: Após um chefe maligno ser derrotado
+// DownedEvilBoss: After any Evil Boss has been defeated
+// EMode: "[s:FargowiltasSouls/EModeIcon] Eternity Mode drop rate"
+// EModeEarlyBirdHM: "[s:FargowiltasSouls/EModeIcon] Hardmode Eternity Mode drop rate"
+// EModeEarlyBirdPHM: "[s:FargowiltasSouls/EModeIcon] Pre-Hardmode Eternity Mode drop rate"
+// EModeNotMaster: This is a Master/Eternity Mode drop rate
+// NotEMode: Non-Eternity Mode drop rate
+// TimsConcoction: "[i:FargowiltasSouls/TimsConcoction] Tim's Concoction drop rate"
+// Patreon: "[i:FargowiltasSouls/RoombaPet] Patreon Drop"
+// PatreonEMode: "[i:FargowiltasSouls/RoombaPet] Patreon Drop in Eternity Mode"
+// PatreonPlant: "[i:FargowiltasSouls/RoombaPet] Patreon Drop in Jungle on Blood Moon"
+// FirstKill: Dropped in Eternity Mode on first kill
+// DownedCursedCoffin: After defeating Cursed Coffin
+// PostEvilEternity: Eternity Mode: After any Evil Boss has been defeated
+// RabiesVaccine: Only drops if not already consumed by every player
+// Swarm: Energized boss drop rate
+// NotDownedSkeletron: Before Skeletron has been defeated
+// SnatcherSeedDrop: In the underground jungle, after any Evil Boss has been defeated
+// MoROmega4thDefeat: Defeat 4th Omega Prototype
+// MoRNebuleusDefeat: Defeat Nebuleus

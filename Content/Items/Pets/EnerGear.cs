@@ -1,39 +1,26 @@
-﻿using FargowiltasSouls.Content.Buffs.Pets;
+﻿
+using FargowiltasSouls.Content.Buffs.Pets;
 using FargowiltasSouls.Content.Projectiles.Pets;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Pets
+namespace FargowiltasSouls.Content.Items.Pets;
+
+public class EnerGear : PetItem
 {
-    public class EnerGear : SoulsItem
+    public override string Texture => FargoTexture.Content.Items.Pets.EnerGear.KEY;
+
+    public override int DefaultsTo => ItemID.QueenBeePetItem;
+    public override int ProjectileType => ModContent.ProjectileType<BiteSizeBaron>();
+    public override int BuffType => ModContent.BuffType<BiteSizeBaronBuff>();
+
+    public override void SetStaticDefaults()
     {
-        public override void SetStaticDefaults()
-        {
-            Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 11));
-            ItemID.Sets.AnimatesAsSoul[Item.type] = true;
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
-
-        public override void SetDefaults()
-        {
-            Item.CloneDefaults(ItemID.DukeFishronPetItem);
-            Item.shoot = ModContent.ProjectileType<BiteSizeBaron>();
-            Item.buffType = ModContent.BuffType<BiteSizeBaronBuff>();
-        }
-
-        public override Color? GetAlpha(Color lightColor) => Color.White;
-
-        public override void UseStyle(Player player, Rectangle heldItemFrame)
-        {
-            base.UseStyle(player, heldItemFrame);
-
-            if (player.whoAmI == Main.myPlayer && player.itemTime == 0)
-            {
-                player.AddBuff(Item.buffType, 3600);
-            }
-        }
+        Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(5, 11));
+        ItemID.Sets.AnimatesAsSoul[Item.type] = true;
     }
+
+    public override Color? GetAlpha(Color lightColor) => Color.White;
 }

@@ -1,16 +1,14 @@
 {
   "profiles": {
-    "Terraria": {
-      "commandName": "Executable",
-      "executablePath": "$(DotNetName)",
-      "commandLineArgs": "$(tMLPath)",
-      "workingDirectory": "$(tMLSteamPath)"
+    "Terraria Client": {
+      "commandName": "Project",
+      "commandLineArgs": "--working-directory \"$(tMLSteamPath).\" --binary \"$(tMLPath)\" --mode client --mod $(AssemblyName) --sdk-natives-directory \"$(TmlBuildNativeRoot).\" --tml-build-version $(TmlBuildSdkVersion) --tml-version $(TmlVersion) --tml-version-resolved $(TmlVersionResolved) --plugin-manifest \"$(TargetDir)$(MSBuildProjectName).tmlplugins\" --plugin-ids-file \"$(TargetDir)$(MSBuildProjectName).tmlpluginids\"",
+      "workingDirectory": "$(TmlBuildBootstrapRoot)"
     },
-    "TerrariaServer": {
-      "commandName": "Executable",
-      "executablePath": "$(DotNetName)",
-      "commandLineArgs": "$(tMLServerPath)",
-      "workingDirectory": "$(tMLSteamPath)"
+    "Terraria Server": {
+      "commandName": "Project",
+      "commandLineArgs": "--working-directory \"$(tMLSteamPath).\" --binary \"$(tMLPath)\" --mode server --mod $(AssemblyName) --sdk-natives-directory \"$(TmlBuildNativeRoot).\" --tml-build-version $(TmlBuildSdkVersion) --tml-version $(TmlVersion) --tml-version-resolved $(TmlVersionResolved) --plugin-manifest \"$(TargetDir)$(MSBuildProjectName).tmlplugins\" --plugin-ids-file \"$(TargetDir)$(MSBuildProjectName).tmlpluginids\"",
+      "workingDirectory": "$(TmlBuildBootstrapRoot)"
     }
   }
 }

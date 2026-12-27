@@ -1,10 +1,10 @@
-AbomBoss_April.DisplayName: Javyz Boss
+// AbomBoss_April.DisplayName: Javyz Boss
 
 AbomBoss: {
-	DisplayName: Abominationn
+	// DisplayName: Abominationn
 
 	BossChecklistIntegration: {
-		EntryName: "{$Mods.FargowiltasSouls.NPCs.AbomBoss.DisplayName}"
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.AbomBoss.DisplayName}"
 		SpawnInfo: Invoque usando [i:FargowiltasSouls/AbomsCurse]
 		DespawnMessage: Abominationn não vê nenhum oponente digno...
 		KilledAllMessage: Abominationn destruiu todo mundo.
@@ -17,9 +17,9 @@ TrojanSquirrel: {
 	DisplayName: Esquilo de Tróia
 
 	BossChecklistIntegration: {
-		EntryName: "{$Mods.FargowiltasSouls.NPCs.TrojanSquirrel.DisplayName}"
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.TrojanSquirrel.DisplayName}"
 		SpawnInfo: Invoque usando [i:FargowiltasSouls/SquirrelCoatofArms]
-		DespawnMessage: Trojan Squirrel returns to its squirrel clan...
+		DespawnMessage: O Campeão de Madeira retorna a seu clã esquilo.
 	}
 }
 
@@ -27,13 +27,13 @@ TrojanSquirrelArms.DisplayName: Esquilo de Tróia
 TrojanSquirrelHead.DisplayName: Esquilo de Tróia
 
 CosmosChampion: {
-	DisplayName: Eridanus, Campeão dos Cosmos
+	DisplayName: Campeão do Cosmos
 
 	BossChecklistIntegration: {
-		EntryName: "{$Mods.FargowiltasSouls.NPCs.CosmosChampion.DisplayName}"
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.CosmosChampion.DisplayName}"
 		SpawnInfo: Invoque usando [i:FargowiltasSouls/SigilOfChampions] no espaço.
-		DespawnMessage: Eridanus, Champion of Cosmos returns to the stars...
-		KilledAllMessage: Eridanus, Champion of Cosmos has slain every foe.
+		DespawnMessage: Eridanus, Campeão do Cosmos retorna às estrelas...
+		KilledAllMessage: Eridanus, Campeão do Cosmos matou todos os inimigos.
 	}
 }
 
@@ -41,9 +41,9 @@ EarthChampion: {
 	DisplayName: Campeão da Terra
 
 	BossChecklistIntegration: {
-		EntryName: "{$Mods.FargowiltasSouls.NPCs.EarthChampion.DisplayName}"
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.EarthChampion.DisplayName}"
 		SpawnInfo: Invoque usando [i:FargowiltasSouls/SigilOfChampions] no submundo.
-		DespawnMessage: Champion of Earth disappears beneath the magma...
+		DespawnMessage: O Campeão da Terra desaparece abaixo do magma...
 	}
 }
 
@@ -55,9 +55,9 @@ LifeChampion: {
 	DisplayName: Campeão da Vida
 
 	BossChecklistIntegration: {
-		EntryName: "{$Mods.FargowiltasSouls.NPCs.LifeChampion.DisplayName}"
-		SpawnInfo: Invoque usando [i:FargowiltasSouls/SigilOfChampions] no consagrado durante o dia.
-		DespawnMessage: Champion of Life fades away...
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.LifeChampion.DisplayName}"
+		SpawnInfo: Invoque usando [i:FargowiltasSouls/SigilOfChampions] no Sagrado de dia.
+		DespawnMessage: O Campeão da Vida desvanece...
 	}
 }
 
@@ -65,33 +65,33 @@ NatureChampion: {
 	DisplayName: Campeão da Natureza
 
 	BossChecklistIntegration: {
-		EntryName: "{$Mods.FargowiltasSouls.NPCs.NatureChampion.DisplayName}"
-		SpawnInfo: Invoque usando [i:FargowiltasSouls/SigilOfChampions] na tundra subterrânea.
-		DespawnMessage: Champion of Nature returns to its slumber...
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.NatureChampion.DisplayName}"
+		SpawnInfo: Invoque usando [i:FargowiltasSouls/SigilOfChampions] na neve subterrânea.
+		DespawnMessage: O Campeão da Natureza retorna ao seu sono...
 	}
 }
 
 NatureChampionHead.DisplayName: Campeão da Natureza
 
 ShadowChampion: {
-	DisplayName: Campeão da Morte
+	DisplayName: Campeão das Sombras
 
 	BossChecklistIntegration: {
-		EntryName: "{$Mods.FargowiltasSouls.NPCs.ShadowChampion.DisplayName}"
-		SpawnInfo: Invoque usando [i:FargowiltasSouls/SigilOfChampions] na corrupção ou carmim durante a noite.
-		DespawnMessage: Champion of Death fades away...
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.ShadowChampion.DisplayName}"
+		SpawnInfo: Invoque usando [i:FargowiltasSouls/SigilOfChampions] na Corrupção ou Carmim de noite.
+		DespawnMessage: O Campeão das Sombras desvanece...
 	}
 }
 
-ShadowOrb.DisplayName: Mods.FargowiltasSouls.NPCs.ShadowOrb.DisplayName
+ShadowOrb.DisplayName: Esfera das Sombras
 
 SpiritChampion: {
 	DisplayName: Campeão do Espírito
 
 	BossChecklistIntegration: {
-		EntryName: "{$Mods.FargowiltasSouls.NPCs.SpiritChampion.DisplayName}"
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.SpiritChampion.DisplayName}"
 		SpawnInfo: Invoque usando [i:FargowiltasSouls/SigilOfChampions] no deserto subterrâneo.
-		DespawnMessage: Champion of Spirit vanishes into the desert...
+		DespawnMessage: O Campeão do Espírito desaparece no deserto...
 	}
 }
 
@@ -101,9 +101,9 @@ TerraChampion: {
 	DisplayName: Campeão do Solo
 
 	BossChecklistIntegration: {
-		EntryName: "{$Mods.FargowiltasSouls.NPCs.TerraChampion.DisplayName}"
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.TerraChampion.DisplayName}"
 		SpawnInfo: Invoque usando [i:FargowiltasSouls/SigilOfChampions] no subterrâneo.
-		DespawnMessage: Champion of Terra vanishes into the caverns...
+		DespawnMessage: O Campeão do Solo some nas cavernas...
 	}
 }
 
@@ -114,9 +114,9 @@ TimberChampion: {
 	DisplayName: Campeão da Madeira
 
 	BossChecklistIntegration: {
-		EntryName: "{$Mods.FargowiltasSouls.NPCs.TimberChampion.DisplayName}"
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.TimberChampion.DisplayName}"
 		SpawnInfo: Invoque usando [i:FargowiltasSouls/SigilOfChampions] na superfície durante o dia.
-		DespawnMessage: Champion of Timber returns to its squirrel clan...
+		DespawnMessage: O Campeão de Madeira retorna a seu clã esquilo.
 	}
 }
 
@@ -126,269 +126,347 @@ WillChampion: {
 	DisplayName: Campeão da Vontade
 
 	BossChecklistIntegration: {
-		EntryName: "{$Mods.FargowiltasSouls.NPCs.WillChampion.DisplayName}"
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.WillChampion.DisplayName}"
 		SpawnInfo: Invoque usando [i:FargowiltasSouls/SigilOfChampions] no oceano.
-		DespawnMessage: Champion of Will returns to the depths...
+		DespawnMessage: O Campeão da Vontade retorna às profundezas...
 	}
 }
 
-TophatSquirrelCritter.DisplayName: Esquilo de Cartola
-BrainClone.DisplayName: Cérebro de Cthlhu
+TophatSquirrelCritter.DisplayName: Esquilo com Cartola
+BrainClone.DisplayName: Cérebro de Cthulhu
 BrainIllusion.DisplayName: Cérebro de Cthulhu
 BrainIllusion2.DisplayName: Cérebro de Cthulhu
 BrainIllusionAttack.DisplayName: Cérebro de Cthulhu
 CreeperGutted.DisplayName: Creeper Eviscerado
 CrystalLeaf.DisplayName: Folha de Cristal
-DetonatingBubble.DisplayName: Mods.FargowiltasSouls.NPCs.DetonatingBubble.DisplayName
-DetonatingBubbleEX.DisplayName: Bolha explosiva
-GelatinSlime.DisplayName: Slime de Cristal
+DetonatingBubble.DisplayName: Bolha Explosiva
+DetonatingBubbleEX.DisplayName: Bolha Explosiva
+GelatinSlime.DisplayName: Geleia de Cristal
 GelatinSubject.DisplayName: Sujeito Gelatinoso
 RoyalSubject.DisplayName: Sujeito Real
-MutantBoss_April.DisplayName: YHARIM MATADOR DE DEUSES E DEVORADOR DE UNIVERSOS
+// MutantBoss_April.DisplayName: Godkiller Yharim
 
 MutantBoss: {
-	DisplayName: Mutant
+	// DisplayName: Mutant
+	// SurviveText: Survive!
 
 	BossChecklistIntegration: {
-		EntryName: "{$Mods.FargowiltasSouls.NPCs.MutantBoss.DisplayName}"
-		SpawnInfo: Jogue [i:FargowiltasSouls/AbominationnVoodooDoll] em uma poça de lava enquanto o Abominationn estiver vivo na presença do Mutant.
-		DespawnMessage: Mutant seals its power once more...
-		KilledAllMessage: Mutant has eviscerated everyone under its hands.
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.MutantBoss.DisplayName}"
+		// SpawnInfo: Spawn by using [i:FargowiltasSouls/MutantsCurse].
+		DespawnMessage: Mutant sela seu poder mais uma vez...
+		KilledAllMessage: Mutant eviscerou todo mundo sob suas mãos.
 	}
 
-	SkipP1: Mutant se cansa dessa brincadeira...
+	SkipP1: Mutant se cansa da charada...
 
 	GFBText: {
-		Random0: Hehehehehe...
-		Random1: Do you enjoy this pain?
-		Random2: This feeling...
-		Random3: I will bring an end to this.
-		Random4: Foolish Terrarian...
-		Random5: Have it writ upon thy meagre grave: Felled by Mutant.
-		Random6: None may claim the title of Eternal.
-		Random7: Eternal pain upon thee.
-		Random8: You are unfit of the Eternal Soul.
-		Random9: Cower before my power.
-		Random10: The Penetrator shivers...
-		Random11: Fall beneath true power!
-		Random12: Power is in the eye of the beholder. Absolute power is a fact.
-		Random13: Witness a true cataclysm.
-		Random14: I could recite all the digits of Pi before you beat me.
-		Random15: It has only begun.
-		Random16: Don't even try to dodge.
-		Random17: For centuries I have trained for a fight like this.
-		Random18: Purge the weak.
-		Random19: Luck won't help you here.
-		Random20: I will fill a chalice with your blood.
-		Random21: You're all so very small, in the end. Not me, though.
-		Random22: I'll sunder you into uncountable fragments!
-		Random23: Curse you with the power of the moon!
-		Random24: This is only a fraction of my power!
-		Random25: Your “power” is worthless compared to me.
-		Random26: Every hit you take grows my power more than you can imagine.
-		Random27: You think you can defeat me?
-		Random28: I am unmatched. I am unbeatable.
-		Random29: It all turns to dust in the end.
-		Random30: Are you prepared to take on the mantle?
-		Random31: THERE IS NO ESCAPE!
-		Random32: God wants you to suffer, and I am God.
-		Random33: I judge you unworthy to exist!
-		Random34: Your life is fleeting. Your only remaining purpose is to die.
-		Random35: The forces of terra are on my side.
-		Random36: I'll break you!
-		Random37: Shatter like glass.
-		Random38: If you stop attacking, maybe I'll spare you.
-		Random39: YOU WILL BECOME NAUGHT BUT MEMORIES!
-		Random40: I WILL MAKE SURE THERE IS NOTHING LEFT TO BURY!
-		Random41: THE VERY FIRES OF HELL CANNOT COMPARE!
-		Random42: I think your cells are a bit too far apart. How \'bout I fix that for you?
-		Random43: I will tear apart your very atoms.
-		Random44: You are like a child, braying before an eternal god.
-		Random45: I'll stain those souls with your blood.
-		Random46: Behold the might of Terraria!
-		Random47: Behold the strength of the Universe!
-		Random48: From refulgent flame, my victory rises!
-		Random49: Forget your dreams of divinity!
-		Random50: Your every paltry bone will break.
-		Random51: The great calamity, faithfully recreated!
-		Random52: Will you live to see the end?
-		Random53: That hurt!
-		Random54: You can't hurt me.
-		Random55: Shatter like glass.
-		Random56: Fade like ash.
-		Random57: Blinded by your own depression?
-		Random58: The screams of your future deaths can be heard.
-		Random59: They call me a Cruel Eternity God.
-		Random60: Also try Satanist Mode.
-		Random61: Not even Fargo holds a candle to my power.
-		Random62: You've been paying me with counterfeit money. This is your punishment.
-		Random63: Whats a Touhou?
-		Random64: All the money you gave me just made me stronger.
-		Random65: Circle this!!
-		Random66: IT ALL ENDS TODAY!
-		Random67: Your imminent death is fast approaching, maggot!
-		Random68: I will crush your worthless existence.
-		Random69: You won't live long enough to tell the tale!
-		Random70: DO YOU THINK YOU STAND A CHANCE, AGAINST I WHO AM ETERNAL? I WHO TURN THE TIDE AND WORLD? I AM THE ETERNAL, I AM THE IMMORTAL. YOU ARE LIKE AN ANT IN A DYING SANDHILL, AND I THE SEARING SUN. YOU WILL BE SPLIT AND TORN UNTIL NOTHING REMAINS BUT MOTES OF ASH AND LIGHT! YOUR EVERY DEED PALES IN COMPARISON TO MY ETERNITY! I BEAR THE GOLEM'S FIST, THE PHANTASMAL EYE, THE WINDING VINE, THE RELENTLESS BEE, THE GENIUS BRAIN, THE HUNTER'S WINGS! YOU WILL BE REMOVED FROM HISTORY,, INSIGNIFICANT WORM!
-		Quote1: Hand it over. That thing, your effect toggles.
-		Quote2: I hope you're ready to embrace suffering.
-		Quote3: Time to stop playing around.
-		Quote4: Feel the Penetrator's fury!
-		Quote5: Grah!
-		Quote6: Rays of Death!
-		Quote7: Feel my power.
-		Quote8: My blade will strike you down!
-		Quote9: Feel the Penetrator's wrath!
-		Quote10: Grrrah!
-		Quote11: Feel my power.
-		Quote12: Solar, Vortex, Nebula, Stardust... all united against you.
-		Quote13: I was the evil presence watching.
-		Quote14: The Penetrator's true power!
-		Quote15: Orah!
-		Quote16: The world is trembling..
-		Quote17: Mechanical fury...
-		Quote18: Fishron Flurry!
-		Quote19: If you don't dodge this, you deserve it.
-		Quote20: Why am I using this?
-		Quote21: Can you keep up?
-		Quote22: No matter how many times you fight this battle, you will never win! I am a cruel god of eternity. I wield the branches of Yggdrasil and Ragnorak, the swirling brimstone of Calamity, the ceaseless shadows of Sacred Tools, the blue-tinted Magicks, the hallowed Spirits of arcane lands, the soaring power of ascended Avalon, the all-powerful blessing of the Ultraseer's Nova, the awakened essence of lost Ancients, the all-searing light and shade of the radiant universal Split, the world warping machines and city shaping tools of Lui, and the cosmic convergence that harkens the Old God's Hunt!
-		Quote23: Nature unites against you.
-		Quote24: The Empress' Excel Assault!
-		Quote25: You thought I was done?
-		Quote26: YOU ARE NOTHING COMPARED TO THE ERODED SPIRITS! I BRING FORTH THE END UPON THE FOOLISH, THE UNWORTHY! YOU WANT TO DEFEAT ME? MAYBE IN TWO ETERNITIES!!
-		Quote27: DIE, FOOLISH TERRARIAN! THEY SAID THERE WAS 3 END BRINGERS, BUT I AM THE FOURTH, A BREAKER OF REALITY! HELL DOESN'T ACCEPT SCUM LIKE YOU, SO SUFFER FOREVER IN MY ENDLESS ONSLAUGHT OF INFINITE POWER, THE POTENTIAL OF ETERNITIES STRETCHED TO THE ABSOLUTE MAXIMUM APOTHEOSES! YOUR UNHOLY SOUL SHALL BE CONSUMED BY DEPTHS LOWER THAN THE DEEPEST REACHES OF HELL!
-		Quote28: I CONTROL THE POWER THAT HAS REACHED FROM THE FAR ENDS OF THE UNIVERSE, UNITING DIMENSIONS, MANIPULATING TERRARIA, SLAYING MASOCHISTS, AND JUDGING HEAVENS! FOR CENTURIES I HAVE TRAINED FOR ONE GOAL ONLY: PURGE THE WORLD OF THE UNWORTHY, SLAY THE WEAK, AND BRING FORTH TRUE POWER. IN THE HIGHEST REACHES OF HEAVEN, MY BROTHER RULES OVER THE SKY! SOON, ALL OF TERRARIA WILL BE PURGED OF THE UNWORTH AND A NEW AGE WILL START! A NEW AGE OF AWESOME! A GOLDEN AGE WHERE ONLY ABSOLUTE BEINGS EXIST!DEATH, INFERNO, TIDE; I AM THE OMEGA AND THE ALPHA, THE BEGINNING AND THE END! ALMIGHTY POWER; REVELATIONS.ABSOLUTE BEING, ABSOLUTE PURITY.
-		Quote29: WITHIN THE FOOLISH BANTERINGS OF THE MORTAL WORLD I HAVE ACHIEVED POWER THAT WAS ONCE BANISHED TO THE EDGE OF THE GALAXY! I BRING FORTH CALAMITIES, CATASTROPHES, AND CATACLYSM; ELDRITCH POWERS DERIVED FROM THE ABSOLUTE WORD OF FATE. FEEL MY UBIQUITOUS WRATH DRIVE YOU INTO THE GROUND AS A WORLD SHAPER DRIVES HIS WORLD INTO REALITY!
-		Quote30: THE SHARPSHOOTER'S EYE PALES IN COMPARISON OF MY PERCEPTION OF REALITY! BERSERKERS RAGE NAUGHT BUT A BUNNIES! OLYMPIANS A MINOR GOD, ARCH WIZARDS A POSER! A MASTERY OF FLIGHT, THE IRON WILL OF A COLOSSUS; BOTH ELEMENTARY CONCEPTS! A CONJUROR BUT A PEDDLING MAGICIAN, A TRAWLER, A SLIVER COMPARED TO MY LIFE MASTERY? SUPERSONIC SPEED, LIGHTSPEED TIME! GLORIOUS LIGHT SHALL ELIMINATE YOU, YOU FOOLISH BUFFOON!!
-		Quote31: AAAAAAAAAAAAAAAAAAAAAAAAAA
-		Quote32: I have not a single regret in my existence!
-		Quote33: Oh, right... my revive...
-		Quote34: You're pretty good...
-		Quote35: BLUE
-		Quote36: I am Mutant, Blade of Fargo.
+		// Random0: Hehehehehe...
+		// Random1: Do you enjoy this pain?
+		// Random2: This feeling...
+		// Random3: I will bring an end to this.
+		// Random4: Foolish Terrarian...
+		// Random5: Have it writ upon thy meagre grave: Felled by Mutant.
+		// Random6: None may claim the title of Eternal.
+		// Random7: Eternal pain upon thee.
+		// Random8: You are unfit of the Eternal Soul.
+		// Random9: Cower before my power.
+		// Random10: The Penetrator shivers...
+		// Random11: Fall beneath true power!
+		// Random12: Power is in the eye of the beholder. Absolute power is a fact.
+		// Random13: Witness a true cataclysm.
+		// Random14: I could recite all the digits of Pi before you beat me.
+		// Random15: It has only begun.
+		// Random16: Don't even try to dodge.
+		// Random17: For centuries I have trained for a fight like this.
+		// Random18: Purge the weak.
+		// Random19: Luck won't help you here.
+		// Random20: I will fill a chalice with your blood.
+		// Random21: You're all so very small, in the end. Not me, though.
+		// Random22: I'll sunder you into uncountable fragments!
+		// Random23: Curse you with the power of the moon!
+		// Random24: This is only a fraction of my power!
+		// Random25: Your “power” is worthless compared to me.
+		// Random26: Every hit you take grows my power more than you can imagine.
+		// Random27: You think you can defeat me?
+		// Random28: I am unmatched. I am unbeatable.
+		// Random29: It all turns to dust in the end.
+		// Random30: Are you prepared to take on the mantle?
+		// Random31: THERE IS NO ESCAPE!
+		// Random32: God wants you to suffer, and I am God.
+		// Random33: I judge you unworthy to exist!
+		// Random34: Your life is fleeting. Your only remaining purpose is to die.
+		// Random35: The forces of terra are on my side.
+		// Random36: I'll break you!
+		// Random37: Shatter like glass.
+		// Random38: If you stop attacking, maybe I'll spare you.
+		// Random39: YOU WILL BECOME NAUGHT BUT MEMORIES!
+		// Random40: I WILL MAKE SURE THERE IS NOTHING LEFT TO BURY!
+		// Random41: THE VERY FIRES OF HELL CANNOT COMPARE!
+		// Random42: I think your cells are a bit too far apart. How 'bout I fix that for you?
+		// Random43: I will tear apart your very atoms.
+		// Random44: You are like a child, braying before an eternal god.
+		// Random45: I'll stain those souls with your blood.
+		// Random46: Behold the might of Terraria!
+		// Random47: Behold the strength of the Universe!
+		// Random48: From refulgent flame, my victory rises!
+		// Random49: Forget your dreams of divinity!
+		// Random50: Your every paltry bone will break.
+		// Random51: The great calamity, faithfully recreated!
+		// Random52: Will you live to see the end?
+		// Random53: That hurt!
+		// Random54: You can't hurt me.
+		// Random55: Shatter like glass.
+		// Random56: Fade like ash.
+		// Random57: Blinded by your own depression?
+		// Random58: The screams of your future deaths can be heard.
+		// Random59: They call me a Cruel Eternity God.
+		// Random60: Also try Satanist Mode.
+		// Random61: Not even Fargo holds a candle to my power.
+		// Random62: You've been paying me with counterfeit money. This is your punishment.
+		// Random63: Whats a Touhou?
+		// Random64: All the money you gave me just made me stronger.
+		// Random65: Circle this!!
+		// Random66: IT ALL ENDS TODAY!
+		// Random67: Your imminent death is fast approaching, maggot!
+		// Random68: I will crush your worthless existence.
+		// Random69: You won't live long enough to tell the tale!
+		// Random70: DO YOU THINK YOU STAND A CHANCE, AGAINST I WHO AM ETERNAL? I WHO TURN THE TIDE AND WORLD? I AM THE ETERNAL, I AM THE IMMORTAL. YOU ARE LIKE AN ANT IN A DYING SANDHILL, AND I THE SEARING SUN. YOU WILL BE SPLIT AND TORN UNTIL NOTHING REMAINS BUT MOTES OF ASH AND LIGHT! YOUR EVERY DEED PALES IN COMPARISON TO MY ETERNITY! I BEAR THE GOLEM'S FIST, THE PHANTASMAL EYE, THE WINDING VINE, THE RELENTLESS BEE, THE GENIUS BRAIN, THE HUNTER'S WINGS! YOU WILL BE REMOVED FROM HISTORY,, INSIGNIFICANT WORM!
+		// Quote1: Hand it over. That thing, your effect toggles.
+		// Quote2: I hope you're ready to embrace suffering.
+		// Quote3: Time to stop playing around.
+		// Quote4: Feel the Penetrator's fury!
+		// Quote5: Grah!
+		// Quote6: Rays of Death!
+		// Quote7: Feel my power.
+		// Quote8: My blade will strike you down!
+		// Quote9: Feel the Penetrator's wrath!
+		// Quote10: Grrrah!
+		// Quote11: Feel my power.
+		// Quote12: Solar, Vortex, Nebula, Stardust... all united against you.
+		// Quote13: I was the evil presence watching.
+		// Quote14: The Penetrator's true power!
+		// Quote15: Orah!
+		// Quote16: The world is trembling..
+		// Quote17: Mechanical fury...
+		// Quote18: Fishron Flurry!
+		// Quote19: If you don't dodge this, you deserve it.
+		// Quote20: Why am I using this?
+		// Quote21: Can you keep up?
+		// Quote22: No matter how many times you fight this battle, you will never win! I am a cruel god of eternity. I wield the branches of Yggdrasil and Ragnarok, the swirling brimstone of Calamity, the ceaseless shadows of Sacred Tools, the blue-tinted Magicks, the hallowed Spirits of arcane lands, the soaring power of ascended Avalon, the all-powerful blessing of the Ultraseer's Nova, the awakened essence of lost Ancients, the all-searing light and shade of the radiant universal Split, the world warping machines and city shaping tools of Lui, and the cosmic convergence that harkens the Old God's Hunt!
+		// Quote23: Nature unites against you.
+		// Quote24: The Empress' Excel Assault!
+		// Quote25: You thought I was done?
+		// Quote26: YOU ARE NOTHING COMPARED TO THE ERODED SPIRITS! I BRING FORTH THE END UPON THE FOOLISH, THE UNWORTHY! YOU WANT TO DEFEAT ME? MAYBE IN TWO ETERNITIES!!
+		// Quote27: DIE, FOOLISH TERRARIAN! THEY SAID THERE WAS 3 END BRINGERS, BUT I AM THE FOURTH, A BREAKER OF REALITY! HELL DOESN'T ACCEPT SCUM LIKE YOU, SO SUFFER FOREVER IN MY ENDLESS ONSLAUGHT OF INFINITE POWER, THE POTENTIAL OF ETERNITIES STRETCHED TO THE ABSOLUTE MAXIMUM APOTHEOSES! YOUR UNHOLY SOUL SHALL BE CONSUMED BY DEPTHS LOWER THAN THE DEEPEST REACHES OF HELL!
+		// Quote28: I CONTROL THE POWER THAT HAS REACHED FROM THE FAR ENDS OF THE UNIVERSE, UNITING DIMENSIONS, MANIPULATING TERRARIA, SLAYING MASOCHISTS, AND JUDGING HEAVENS! FOR CENTURIES I HAVE TRAINED FOR ONE GOAL ONLY: PURGE THE WORLD OF THE UNWORTHY, SLAY THE WEAK, AND BRING FORTH TRUE POWER. IN THE HIGHEST REACHES OF HEAVEN, MY BROTHER RULES OVER THE SKY! SOON, ALL OF TERRARIA WILL BE PURGED OF THE UNWORTH AND A NEW AGE WILL START! A NEW AGE OF AWESOME! A GOLDEN AGE WHERE ONLY ABSOLUTE BEINGS EXIST!DEATH, INFERNO, TIDE; I AM THE OMEGA AND THE ALPHA, THE BEGINNING AND THE END! ALMIGHTY POWER; REVELATIONS.ABSOLUTE BEING, ABSOLUTE PURITY.
+		// Quote29: WITHIN THE FOOLISH BANTERINGS OF THE MORTAL WORLD I HAVE ACHIEVED POWER THAT WAS ONCE BANISHED TO THE EDGE OF THE GALAXY! I BRING FORTH CALAMITIES, CATASTROPHES, AND CATACLYSM; ELDRITCH POWERS DERIVED FROM THE ABSOLUTE WORD OF FATE. FEEL MY UBIQUITOUS WRATH DRIVE YOU INTO THE GROUND AS A WORLD SHAPER DRIVES HIS WORLD INTO REALITY!
+		// Quote30: THE SHARPSHOOTER'S EYE PALES IN COMPARISON OF MY PERCEPTION OF REALITY! BERSERKER'S RAGE IS NAUGHT BUT A BUNNIES! VAGABOND'S A MINOR GOD, ARCH WIZARD'S A POSER! A MASTERY OF FLIGHT, THE IRON WILL OF A COLOSSUS; BOTH ELEMENTARY CONCEPTS! A CONJUROR BUT A PEDDLING MAGICIAN, A TRAWLER, A SLIVER COMPARED TO MY LIFE MASTERY? SUPERSONIC SPEED, LIGHTSPEED TIME! GLORIOUS LIGHT SHALL ELIMINATE YOU, YOU FOOLISH BUFFOON!!
+		// Quote31: AAAAAAAAAAAAAAAAAAAAAAAAAA
+		// Quote32: I have not a single regret in my existence!
+		// Quote33: Oh, right... my revive...
+		// Quote34: You're pretty good...
+		// Quote35: BLUE
+		// Quote36: I am Mutant, Blade of Fargo.
 	}
 }
 
-MutantIllusion.DisplayName: Mutant
+MutantIllusion.DisplayName: Ilusão do Mutant
 
 DeviBoss: {
-	DisplayName: Deviantt
+	// DisplayName: Deviantt
 
 	BossChecklistIntegration: {
-		EntryName: "{$Mods.FargowiltasSouls.NPCs.DeviBoss.DisplayName}"
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.DeviBoss.DisplayName}"
 		SpawnInfo: Invoque usando [i:FargowiltasSouls/DevisCurse]
-		DespawnMessage: Deviantt bores of the battle...
-		KilledAllMessage: Deviantt is satisfied with its show of love.
+		DespawnMessage: Deviantt se cansa da batalha...
+		KilledAllMessage: Deviantt está satisfeita com a sua mostra de amor.
 	}
 
 	Bribe: {
-		Line1: Espera aí...
+		Line1: Espere um segundo...
 		Line2: Você está jogando dinheiro em mim!
-		Line3: Você tem que ter muita coragem pra tentar me subornar!
-		Accept1: pensando bem, isso é bastante dinheiro...
-		Accept2: mas o meu irmão mais velho disse pra eu não aceitar, o que que eu faço...?
-		Accept3: Ah, quer saber? esse vai ser nosso segredinho, ok?
-		Reject1: Eu até aceito se você me mostrar que é forte antes!
-		Reject2: Aqui, você pode ter isso de volta.
-		Reject3: Vamos voltar com o show!
+		Line3: Tentar me subornar é algo muito corajoso, sabia?
+		Accept1: Pensando bem, isto é BASTANTE dinheiro...
+		Accept2: Mas meu irmãozão me disse pra não fazer isso! O que eu faço, o que eu faço...?
+		Accept3: Ah, quer saber? Mas isto é nosso segredinho, okay?
+		Reject1: Mostre que você é forte o suficiente e eu não vou me importar, mas nem um segundo antes!
+		Reject2: Aqui, você pode pegar isto de volta.
+		Reject3: Vamos colocar este show de volta na estrada!
+		// Maso: Nah, who am I kidding? Get outta here!
 	}
 }
 
-ShadowOrbNPC.DisplayName: Orbe Sombrio
+// ShadowOrbNPC.DisplayName: Shadow Orb
 
-LifeChallenger: {
-	DisplayName: Lifelight
+Lifelight: {
+	// DisplayName: Lifelight
 
 	BossChecklistIntegration: {
-		EntryName: "{$Mods.FargowiltasSouls.NPCs.LifeChallenger.DisplayName}"
-		SpawnInfo: Invoque usando [i:FargowiltasSouls/FragilePixieLamp] no consagrado durante o dia.
-		DespawnMessage: Lifelight Desaparece...
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.Lifelight.DisplayName}"
+		// SpawnInfo: Spawn by using [i:FargowiltasSouls/CrystallineEffigy] in the Hallow at day.
+		// DespawnMessage: Lifelight fades away...
 	}
 
-	FatherOfLies: Foi um erro ter vindo aqui.
+	// FatherOfLies: It was a mistake to come here.
 }
 
 BanishedBaron: {
-	DisplayName: Banished Baron
+	// DisplayName: Banished Baron
 
 	BossChecklistIntegration: {
-		EntryName: "{$Mods.FargowiltasSouls.NPCs.BanishedBaron.DisplayName}"
-		SpawnInfo: Invoque usando [i:FargowiltasSouls/MechLure] debaixo d'água no oceano.
-		DespawnMessage: O Banished Baron se aprofunda no oceano...
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.BanishedBaron.DisplayName}"
+		// SpawnInfo: Spawn by using [i:FargowiltasSouls/MechLure] underwater at the Ocean.
+		// DespawnMessage: The Banished Baron dives deeper into the ocean...
 	}
 
-	Slurp: slurp
+	// Slurp: slurp
+	// Weather: Hurricane
+	// FablesTitle: Imperfect Mimicry
 }
 
 CursedCoffin: {
-	DisplayName: Cursed Coffin
+	// DisplayName: Cursed Coffin
 
 	BossChecklistIntegration: {
-		EntryName: "{$Mods.FargowiltasSouls.NPCs.CursedCoffin.DisplayName}"
-		SpawnInfo: Acorde usando [i:FargowiltasSouls/CoffinSummon] em uma câmara especial na pirâmide do deserto.
-		DespawnMessage: O Cursed Coffin se esconde nas areias...
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.CursedCoffin.DisplayName}"
+		// SpawnInfo: Defeat 2 Vagrant Souls, spawned from [i:FargowiltasSouls/CursedUrn] Urns in the underground Desert, and then challenge in a special chamber in the Pyramid. Use [i:FargowiltasSouls/CursedArtifact] to resummon.
+		// DespawnMessage: The Cursed Coffin burrows back into the sandy depths...
 	}
 }
 
-CursedSpirit.DisplayName: Espírito Amaldiçoado
-DetonatingBubbleNPC.DisplayName: Bolha Explosiva
-StardustMinion.DisplayName: Lacaio de Pó das Estrelas
-StardustDragon.DisplayName: Dragão de Pó das Estrelas
-SlimeSwarm.DisplayName: Enxame de Geleias
-Magmaw.DisplayName: Magmaw
-DukeFishronEX.DisplayName: Duque Peixe-dragão EX
+// CursedSpirit.DisplayName: Cursed Soulmass
+// DetonatingBubbleNPC.DisplayName: Detonating Bubble
+// StardustMinion.DisplayName: Stardust Minion
+// StardustDragon.DisplayName: Stardust Dragon
+// SlimeSwarm.DisplayName: Slime Swarm
+// Magmaw.DisplayName: Magmaw
+// DukeFishronEX.DisplayName: Duke Fishron EX
 
 EMode: {
-	Betsy1: CRINGE
-	Betsy2: NOT POGGERS
-	Betsy3: MONKAS
-	Betsy4: SHOW WINGS
-	Betsy5: AERIAL BANE POG
-	Betsy6: REAL BOSS WHEN?
-	Betsy7: "#NOTMYMASOMODE"
-	Betsy8: OOA BAD ANYWAY
-	Betsy9: COPE MALD SEETHE
-	Betsy10: GET REAL
-	Betsy11: GET FAKE
-	Betsy12: POGGERS
-	Betsy13: ResidentSleeper
-	Betsy14: If you can read this say 22
-	Betsy15: GuraSit
-	Betsy16: play calamity
-	Betsy17: play thorium
-	Betsy18: hardcore 1hp challenge when?
-	Betsy19: now do it with a copper shortsword
-	Betsy20: Zenith Yoyo?
-	Betsy21: guys how do i beat moon lord
-	Betsy22: GUYS I GOT TERRAPRISMA
-	Betsy23: how do i install this update
-	Betsy24: Hi YouTube!
-	Betsy25: <Message was deleted by staff>
-	Betsy26: <User {0} was banned>
-	Betsy27: <User {0} was muted>
-	RegrowArms: "{0} criou novos braços!"
-	GuardianForm: "{0} entrou na forma de guardião do calabouço!"
-	TwinsEndure: "{0} aguentou um ataque fatal para lutar ao lado de seu irmão!"
-	TwinsRevive: "{0} reviveu!"
+	// Betsy1: CRINGE
+	// Betsy2: NOT POGGERS
+	Betsy3: KKKKKKKKKKKKKKKK
+	Betsy4: MOSTRA AS ASAS
+	Betsy5: MALDIÇAO AEREA POG
+	Betsy6: CHEFE DE VERDADE QUANDO?
+	Betsy7: "#MASOMODENAO"
+	Betsy8: EVENTO RUIM MESMO
+	// Betsy9: COPE MALD SEETHE
+	Betsy10: REAL
+	Betsy11: FEIKE
+	// Betsy12: POGGERS
+	// Betsy13: ResidentSleeper
+	Betsy14: Se você consegue ler isso diga 22
+	// Betsy15: GuraSit
+	Betsy16: joga calamity
+	Betsy17: joga thorium
+	Betsy18: desafio hardcore com 1 hp quando?
+	Betsy19: agr faz com uma espada curta de cobre
+	Betsy20: Ioiô Zênite?
+	Betsy21: galera como q eu derroto o moon lord
+	Betsy22: GALERA EU CONSEGUI UMA TERRAPRISMA
+	Betsy23: como q eu baixo essa atualização
+	Betsy24: Oi Youtube!
+	Betsy25: <Mensagem excluída por um moderador>
+	Betsy26: <Usuário {0} foi banido>
+	Betsy27: <Usuário {0} foi silenciado>
+	RegrowArms: "{0} renasceu seus braços!"
+	GuardianForm: "{0} entrou na forma de Guardião do Calabouço!"
+	TwinsEndure: "{0} aguentou o golpe fatal para lutar junto de seu gêmeo!"
+	// TwinsRevive: "{0} has been revived!"
 	GelatinSubjects: Sujeitos Gelatinosos acordaram!
-	QueenBeeEnrage: "{$NPCName.QueenBee} se enfureceu ao sair da selva subterrânea!"
+	QueenBeeEnrage: "{$NPCName.QueenBee} se enfureceu fora da Selva Subterrânea!"
 }
 
-RoyalSubjectVertical.DisplayName: Sujeito Real
-GelatinBouncer.DisplayName: Geleia Quicante
-GelatinFlyer.DisplayName: Geleia Celestial
-CursedCoffinInactive.DisplayName: Caixão Misterioso
+// RoyalSubjectVertical.DisplayName: Royal Subject
+// GelatinBouncer.DisplayName: Bouncy Slime
+// GelatinFlyer.DisplayName: Heavenly Slime
+// CursedCoffinInactive.DisplayName: Mysterious Coffin
 
 UnconsciousDeviantt: {
-	DisplayName: ???
-	Unconscious: ...
-	UnconsciousChatButton: Verificar se ela está viva
-	Introduction: Huh? Se eu estou bem? Acho que minha estratégia totalmente planejada de cair do céu fez parece que eu me machuquei. Eu sou a {0}, sua nova (e muito mais legal que o outro) guia! Leve estes antes de ir, tenho certeza que serão uteis para você!
+	// DisplayName: ???
+	// Unconscious: ...
+	// Button1: Poke
+	// Button2: Continue
+	// Button3: Okay!
+	// Hat1: Ow, jeez, my head! What's with all the gravity here?
+	// Hat2: W-wait, where's...? Uh, hey, you! You look sentient. Help me find my hat, and I'll make it worth your while!
+	// HatReward: Matthew, there you are! Thanks for finding him. I was beginning to worry that nasty Eridanus kidnapped him... you know him, right?
 }
 
 ReleasedMutant: {
-	DisplayName: ???
-	Chat: *bocejo* ...Porque que você me acordou? Monstro gigante de geleia? ...você tá falando da minha cama? Ah, deixa pra lá... Eu vou só achar uma nova.
-	TalkToHim: Quem é você?
-	Introduction: Você já ouviu falar de mim. Mas quem é VOCÊ? Não, não o seu nome, eu realmente não ligo. Eu quero saber quanto dinheiro você tem pra gastar nas minhas mercadorias.
+	// DisplayName: ???
+	// Chat: *yawns* ...why did you wake me up? Giant slime monster? ...you mean my bed? Ah, forget it... I'll just get a new one.
+	// TalkToHim: Who are you?
+	// Introduction: You've already heard of me. But who are you? No, not your name, I don't really care. I'm asking how much money you're willing to spend on my wares.
 }
+
+ReleasedAbom: {
+	// DisplayName: ???
+	// Chat: Am I ok? What? Oh, that was all part of the plan! The plan that YOU ruined! Oh, forget it.
+	// TalkToHim: Who are you?
+	// Introduction: I kill people. I dont care about anything else. im just like get that fucking guy right now
+}
+
+Tyrantlion: {
+	// DisplayName: Tyrantlion
+
+	BossChecklistIntegration: {
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.Tyrantlion.DisplayName}"
+		// SpawnInfo: Spawns after a while during a [i:Fargowiltas/ForbiddenScarab]Sandstorm, or can be spawned using [i:FargowiltasSouls/PortableAntColony].
+		// DespawnMessage: Tyrantlion burrows back into the sand...
+		// KilledAllMessage: Tyrantlion has protected its colony.
+	}
+}
+
+// BloodPuddle.DisplayName: Blood Puddle
+// SoulVortex.DisplayName: Soul Vortex
+// CactusMimic.DisplayName: Cactus Mimic
+// BowlingSpit.DisplayName: Spit Ball
+// TavernkeepPortal.DisplayName: Tavernkeep Portal
+// GoblinFlag.DisplayName: Goblin Flag
+// GoblinBarrel.DisplayName: Goblin Barrel
+// AbomCage.DisplayName: Caged Abominationn
+// VagrantSoul.DisplayName: Vagrant Soul
+// ShadowMaster.DisplayName: Shadow Master
+// Harpoyle.DisplayName: Harpoyle
+
+Escarghost: {
+	// DisplayName: Escarghost
+
+	BossChecklistIntegration: {
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.Escarghost.DisplayName}"
+		// SpawnInfo: Spawns after a while during a [i:Fargowiltas/WeatherBalloon]Blizzard, or can be spawned using [i:FargowiltasSouls/SlimyBranch].
+		// DespawnMessage: Escarghost vanishes between the mist..
+		// KilledAllMessage: Escarghost has led all to be lost in the mist.
+	}
+}
+
+// Flonx.DisplayName: Flonx
+// Flunx.DisplayName: Flunx
+// GoblinFlagAura.DisplayName: Goblin Flag Aura
+// SnowElemental.DisplayName: Snow Elemental
+// Wendidog.DisplayName: Wendidog
+// Chipmunk.DisplayName: Chipmunk
+// SquirrelSquire.DisplayName: Squirrel Squire
+// Bungus.DisplayName: Bungus
+// SquirrelMage.DisplayName: Squirrel Mage
+// Beehive.DisplayName: Beehive
+// SquirrelBrute.DisplayName: Squirrel Brute
+
+DragonSnatcher: {
+	// DisplayName: Dragon Snatcher
+
+	BossChecklistIntegration: {
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.DragonSnatcher.DisplayName}"
+		// SpawnInfo: Found in dens in the Underground Jungle, or can be spawned using [i:FargowiltasSouls/DragonSeed].
+		// DespawnMessage: Dragon Snatcher returns to its den...
+		// KilledAllMessage: Dragon Snatcher has devoured every player.
+	}
+}
+
+// BabySnatcher.DisplayName: Baby Snatcher
+// FaceMonsterHead.DisplayName: Face Monster
+// ChipmunkAcorn.DisplayName: Chipmunk Acorn
+// BrokenHero.DisplayName: Broken Hero
+// Matthew.DisplayName: Matthew

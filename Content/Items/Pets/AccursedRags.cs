@@ -1,34 +1,16 @@
-﻿using FargowiltasSouls.Content.Buffs.Pets;
+﻿
+using FargowiltasSouls.Content.Buffs.Pets;
 using FargowiltasSouls.Content.Projectiles.Pets;
-using Microsoft.Xna.Framework;
-using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Pets
+namespace FargowiltasSouls.Content.Items.Pets;
+
+public class AccursedRags : PetItem
 {
-    public class AccursedRags : SoulsItem
-    {
-        public override void SetStaticDefaults()
-        {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-        }
+    public override string Texture => FargoTexture.Content.Items.Pets.AccursedRags.KEY;
 
-        public override void SetDefaults()
-        {
-            Item.CloneDefaults(ItemID.DukeFishronPetItem);
-            Item.shoot = ModContent.ProjectileType<AccursedSarcophagus>();
-            Item.buffType = ModContent.BuffType<AccursedSarcophagusBuff>();
-        }
-
-        public override void UseStyle(Player player, Rectangle heldItemFrame)
-        {
-            base.UseStyle(player, heldItemFrame);
-
-            if (player.whoAmI == Main.myPlayer && player.itemTime == 0)
-            {
-                player.AddBuff(Item.buffType, 3600);
-            }
-        }
-    }
+    public override int DefaultsTo => ItemID.QueenBeePetItem;
+    public override int ProjectileType => ModContent.ProjectileType<AccursedSarcophagus>();
+    public override int BuffType => ModContent.BuffType<AccursedSarcophagusBuff>();
 }

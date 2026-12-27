@@ -1,7 +1,29 @@
-SoulTogglerButton: Open Effect Toggler
+SoulToggler: Effect Toggles
+ActiveSkillMenu: Active Skills
+CraftingTreeMenu: Crafting Tree
+
+DeviQuestBoard: {
+	Menu: Quest Board
+	Title: Quest Board
+	InfoBlank: Select a Quest!
+	TaskButton: Tasks
+	RewardButton: Rewards
+	SubmitButton: Submit
+	TasksHeader: Current Tasks
+	RewardsHeader: Completion Rewards
+}
+
+StatSheet: {
+	AttackSpeed: Attack Speed: {0}%
+	SummonCritical: Summon Critical: {0}%
+}
+
+Biomes.SquirrelWorkshop: Squirrel Workshop
 Standard: Standard Mode
 Eternity: Eternity Mode
+EternityShort: Eternity
 Masochist: Masochist Mode
+MasochistShort: Masochist
 EternityEnabled: Eternity Mode is enabled
 MasochistEnabled: Masochist Mode is enabled
 EternityDisabled: Eternity Mode is disabled
@@ -10,12 +32,22 @@ RightClickSelectDifficulty: Right Click to select difficulty
 HoldShift: Hold Shift to read more
 Close: Close
 OpenKeybinds: Open Keybinds
+ActiveSkillMenuButton: Open Active Skills
+ModName: "[c/00FFFF:Fargo's Souls] "
+ThreatTeleportDeny: Defeat the current threat before you can teleport here!
 
 TitleLinks: {
 	Patreon: Patreon
 	Github: Github
 }
 
+Controls: {
+	LeftClick: Left Click
+	RightClick: Right Click
+}
+
+EternityDescriptionShort: The intended Fargo experience. (Requires Expert Mode)
+MasochistDescriptionShort: Extremely intense bonus challenge. (Requires Eternity & Master Mode)
 ExpandedStandard:
 	'''
 	Disables Eternity or Masochist Mode.
@@ -47,12 +79,13 @@ ExpandedFeatures:
 	'''
 	Eternity features include:
 
-	-Reworks bosses and enemies, making them stronger
+	-Reworks bosses, enemies, and other mechanics
 	-Enables Master Mode drops
 	-New Eternity-exclusive item drops
 	-Deviantt provides a starter pack and progress-based advice
-	-Improves base stats and caps player DR at 75%
-	-Debuffs wear off faster when not attacking, you cannot die to damage over time debuffs unless in Masochist Mode
+	-Improves base stats and you always respawn at max life
+	-Player damage reduction now scales multiplicatively, rather than additively
+	-Debuffs wear off faster when not attacking, you cannot die to damage over time debuffs
 	-Changes the functionality and strength of certain items
 	'''
 MasochistMultiplayer: -In Masochist multiplayer, each player can only respawn once per bossfight
@@ -63,26 +96,63 @@ TurnAllTogglesOn: Turn all toggles on
 SomeEffectsPreset: Some effects preset
 MinimalEffectsPreset: Minimal effects preset
 CustomPreset: Custom preset {0} (right click to save)
-// Reload button is currently removed
-ReloadToggles: Reload Toggles (right click to reset)
-NoToggles: No togglable effects equipped!
+NoToggles: No toggleable effects equipped!
 DisplayAll: Display All
 DisplayEquipped: Display Equipped
 SearchText: Search...
 MainMenu: Fargo's
-DisabledUnequipped: Disabled: Not equipped
-ActiveSkills: Active Skills
-AvailableSkills: Available Skills
+BaronMenu: Riptide
 SelectDifficulty: Select Difficulty
 NoRespawn: Respawn prevented: Only one respawn per boss in {0} multiplayer!
-NoDLC:
+GameModeCategory: Game Modes
+TogglesEternity:
 	'''
-	WARNING: You are playing Fargo's Souls Mod with the Calamity Mod without the compatibility mod!
-	We highly recommend you to install the "Calamity - Fargo's Souls DLC" mod for compatibility between these mods before proceeding!
-	The DLC mod also adds new content and optional Eternity reworks for Calamity bosses!
+	Toggles the Eternity Mode, which overhauls many parts of the game. 
+	If combined with Master Mode, toggles Masochist Mode.
 	'''
-NoMusic:
-	'''
-	WARNING: Fargo's Music Mod not found!
-	Please install Fargo's Music Mod for the full experience!
-	'''
+SquirrelWorkshop: Squirrel Workshop
+TogglesSquirrelWorkshop: Toggles the Squirrel Workshop, an early-game dungeon.
+SnatcherDen: Snatcher Dens
+TogglesSnatcherDen: Toggles the Snatcher Dens, a small underground Jungle miniboss structure.
+SquirrelWorkshopGen: Constructing a squirrely hideout...
+ChestLootChanges: Chest Loot Changes
+TogglesChestLootChanges: Toggles various changes to chest loot.
+ChestLootChangesGen: Adding shinies to containers...
+
+EModeAdvisor: {
+	Summon: Summon Method
+	NoneText: No Recommendations
+	NoDeviTip: Umm... I can't think of any good advice for this one. Sorry!
+	NotUnlockedDevi_0: Um, let's come back to this one later!
+	NotUnlockedDevi_1: I'm not sure you're ready for this one...
+	NotUnlockedDevi_2: This one's a problem for future you!
+	NotUnlockedDevi_3: I'll get back to you later on this one...
+	DeviPoke_0: Hey!
+	DeviPoke_1: Quit it!
+	DeviPoke_2: Stop!
+	DeviPoke_3: Knock it off!
+	AbomPoke: ...
+	EqualEntry: Can be fought interchangeably with:
+	Defeated: You have defeated this foe!
+}
+
+Categories: {
+	Movement: Movement
+	Combat: Combat
+	Melee: Melee
+	Ranged: Ranged
+	Magic: Magic
+	Summon: Summoner
+}
+
+ActiveSkillsUI: {
+	ActiveSkills: Active Skills
+	AvailableSkills: Available Skills
+	DisabledUnequipped: Disabled: Not equipped
+	DragSkill: Drag Skill
+	UnbindSkill: Unbind Skill
+	Unbound: Unbound
+	SkillUnbound: Skill is not bound!
+	SkillBound: Skill is bound to {0}!
+	SkillUnequipped: Skill is not equipped!
+}

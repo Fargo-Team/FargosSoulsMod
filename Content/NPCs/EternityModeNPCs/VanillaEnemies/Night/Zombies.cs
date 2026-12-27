@@ -1,171 +1,207 @@
-﻿using FargowiltasSouls.Content.Buffs.Masomode;
+﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
+using System.Collections.Generic;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night
+namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.Night;
+
+public class Zombies : EModeNPCBehaviour
 {
-    public class Zombies : EModeNPCBehaviour
+    public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchTypeRange(
+        NPCID.Zombie,
+        NPCID.ArmedZombie,
+        NPCID.ArmedZombieCenx,
+        NPCID.ArmedZombiePincussion,
+        NPCID.ArmedZombieSlimed,
+        NPCID.ArmedZombieSwamp,
+        NPCID.ArmedZombieTwiggy,
+        NPCID.BaldZombie,
+        NPCID.FemaleZombie,
+        NPCID.PincushionZombie,
+        NPCID.SlimedZombie,
+        NPCID.TwiggyZombie,
+        NPCID.ZombiePixie,
+        NPCID.ZombieRaincoat,
+        NPCID.ZombieSuperman,
+        NPCID.ZombieSweater,
+        NPCID.ZombieXmas,
+        NPCID.SwampZombie,
+        NPCID.SmallSwampZombie,
+        NPCID.BigSwampZombie,
+        NPCID.TorchZombie,
+        NPCID.ArmedTorchZombie,
+        NPCID.ZombieDoctor,
+        NPCID.ZombieEskimo,
+        NPCID.ArmedZombieEskimo,
+        NPCID.ZombieMushroom,
+        NPCID.ZombieMushroomHat,
+        NPCID.ZombieElf,
+        NPCID.ZombieElfBeard,
+        NPCID.ZombieElfGirl,
+        NPCID.SmallSlimedZombie,
+        NPCID.BigSlimedZombie,
+        NPCID.ZombieMerman,
+        NPCID.TheGroom,
+        NPCID.TheBride,
+        NPCID.MaggotZombie
+    );
+    public static List<int> RegularZombies = //no halloween/christmas or biome variants 
+    [
+        NPCID.Zombie,
+        NPCID.ArmedZombie,
+        NPCID.ArmedZombieCenx,
+        NPCID.ArmedZombiePincussion,
+        NPCID.ArmedZombieSlimed,
+        NPCID.ArmedZombieSwamp,
+        NPCID.ArmedZombieTwiggy,
+        NPCID.BaldZombie,
+        NPCID.FemaleZombie,
+        NPCID.PincushionZombie,
+        NPCID.SlimedZombie,
+        NPCID.TwiggyZombie,
+        NPCID.SwampZombie,
+        NPCID.SmallSwampZombie,
+        NPCID.BigSwampZombie,
+        NPCID.TorchZombie,
+        NPCID.ArmedTorchZombie,
+        NPCID.SmallSlimedZombie,
+        NPCID.BigSlimedZombie
+    ];
+
+    public override void OnFirstTick(NPC npc)
     {
-        public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchTypeRange(
-            NPCID.Zombie,
-            NPCID.ArmedZombie,
-            NPCID.ArmedZombieCenx,
-            NPCID.ArmedZombiePincussion,
-            NPCID.ArmedZombieSlimed,
-            NPCID.ArmedZombieSwamp,
-            NPCID.ArmedZombieTwiggy,
-            NPCID.BaldZombie,
-            NPCID.FemaleZombie,
-            NPCID.PincushionZombie,
-            NPCID.SlimedZombie,
-            NPCID.TwiggyZombie,
-            NPCID.ZombiePixie,
-            NPCID.ZombieRaincoat,
-            NPCID.ZombieSuperman,
-            NPCID.ZombieSweater,
-            NPCID.ZombieXmas,
-            NPCID.SwampZombie,
-            NPCID.SmallSwampZombie,
-            NPCID.BigSwampZombie,
-            NPCID.TorchZombie,
-            NPCID.ArmedTorchZombie,
-            NPCID.ZombieDoctor,
-            NPCID.ZombieEskimo,
-            NPCID.ArmedZombieEskimo,
-            NPCID.ZombieMushroom,
-            NPCID.ZombieMushroomHat,
-            NPCID.ZombieElf,
-            NPCID.ZombieElfBeard,
-            NPCID.ZombieElfGirl,
-            NPCID.SmallSlimedZombie,
-            NPCID.BigSlimedZombie,
-            NPCID.ZombieMerman
-        );
+        base.OnFirstTick(npc);
+        if (Main.rand.NextBool(8) && npc.FargoSouls().CanHordeSplit && npc.type != NPCID.ZombieMerman && npc.type != NPCID.TheGroom && npc.type != NPCID.TheBride)
+            EModeGlobalNPC.Horde(npc, 4);
 
-        private static void transformZombie(NPC npc, int armedId = -1)
+        if (RegularZombies.Contains(npc.type) && Main.raining && Main.LocalPlayer.ZoneOverworldHeight)
+            npc.Transform(NPCID.ZombieRaincoat);
+    }
+
+    public override void AI(NPC npc)
+    {
+        base.AI(npc);
+
+        if (npc.type == NPCID.ZombieRaincoat)
         {
-            if (npc.type != NPCID.ZombieEskimo && Main.LocalPlayer.ZoneSnow && Main.rand.NextBool())
+            if (npc.wet)
             {
-                npc.Transform(NPCID.ZombieEskimo);
+                //slime ai
+                npc.aiStyle = NPCAIStyleID.Slime;
             }
-
-            if (Main.rand.NextBool(8) && npc.FargoSouls().CanHordeSplit)
-                EModeGlobalNPC.Horde(npc, 6);
-            if (armedId != -1 && Main.rand.NextBool(5))
-                npc.Transform(armedId);
-        }
-
-        public override void OnFirstTick(NPC npc)
-        {
-            base.OnFirstTick(npc);
-
-            switch (npc.type)
+            else
             {
-                case NPCID.Zombie: transformZombie(npc, NPCID.ArmedZombie); break;
-                case NPCID.ZombieEskimo: transformZombie(npc, NPCID.ArmedZombieEskimo); break;
-                case NPCID.PincushionZombie: transformZombie(npc, NPCID.ArmedZombiePincussion); break;
-                case NPCID.FemaleZombie: transformZombie(npc, NPCID.ArmedZombieCenx); break;
-                case NPCID.SlimedZombie: transformZombie(npc, NPCID.ArmedZombieSlimed); break;
-                case NPCID.TwiggyZombie: transformZombie(npc, NPCID.ArmedZombieTwiggy); break;
-                case NPCID.SwampZombie: transformZombie(npc, NPCID.ArmedZombieSwamp); break;
-
-                default: break;
+                //zombie ai
+                npc.aiStyle = NPCAIStyleID.Fighter;
             }
         }
 
-        public override void AI(NPC npc)
+        if (npc.ai[2] >= 45f && npc.ai[3] == 0f && FargoSoulsUtil.HostCheck)
         {
-            base.AI(npc);
-
-            if (npc.type == NPCID.ZombieRaincoat)
+            int tileX = (int)(npc.position.X + npc.width / 2 + 15 * npc.direction) / 16;
+            int tileY = (int)(npc.position.Y + npc.height - 15) / 16 - 1;
+            Tile tile = Framing.GetTileSafely(tileX, tileY);
+            if (tile.TileType == TileID.ClosedDoor || tile.TileType == TileID.TallGateClosed)
             {
-                if (npc.wet)
+                //WorldGen.KillTile(tileX, tileY);
+                WorldGen.OpenDoor(tileX, tileY, npc.direction);
+                if (Main.netMode == NetmodeID.Server)
+                    NetMessage.SendData(MessageID.ToggleDoorState, -1, -1, null, 0, tileX, tileY, npc.direction);
+            }
+        }
+
+        if (Death)
+        {
+            npc.velocity *= 0.96f;
+            npc.damage = 0;
+            if (DeathTimer % 7 == 0)
+            {
+                Projectile p = Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Bottom - Vector2.UnitY * 20, Vector2.UnitX * 6f * Main.rand.Next(1, 4) * (Main.rand.NextBool() ? 1 : -1) + Vector2.UnitY * Main.rand.NextFloat(-3f, 3f), ProjectileID.Mushroom, 0, 0, -1);
+                if (p != null)
                 {
-                    //slime ai
-                    npc.aiStyle = 1;
-                }
-                else
-                {
-                    //zombie ai
-                    npc.aiStyle = 3;
+                    p.hostile = true;
+                    p.friendly = false;
+                    p.DamageType = DamageClass.Default;
+                    p.extraUpdates = 0;
+                    p.Opacity *= 0.4f;
                 }
             }
-
-            if (npc.ai[2] >= 45f && npc.ai[3] == 0f && FargoSoulsUtil.HostCheck)
+            if (++DeathTimer >= 90)
             {
-                int tileX = (int)(npc.position.X + npc.width / 2 + 15 * npc.direction) / 16;
-                int tileY = (int)(npc.position.Y + npc.height - 15) / 16 - 1;
-                Tile tile = Framing.GetTileSafely(tileX, tileY);
-                if (tile.TileType == TileID.ClosedDoor || tile.TileType == TileID.TallGateClosed)
+                npc.dontTakeDamage = false;
+                SoundEngine.PlaySound(SoundID.Item14, npc.Center);
+                npc.StrikeInstantKill();
+            }
+            return;
+        }
+    }
+
+
+
+    public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
+    {
+        base.OnHitPlayer(npc, target, hurtInfo);
+
+        target.AddBuff(ModContent.BuffType<RottingBuff>(), 300);
+    }
+
+    public override void OnHitNPC(NPC npc, NPC target, NPC.HitInfo hit)
+    {
+        base.OnHitNPC(npc, target, hit);
+    }
+    public bool Death;
+    public int DeathTimer;
+    public override bool CheckDead(NPC npc)
+    {
+        if (npc.type != NPCID.ZombieMushroom && npc.type != NPCID.ZombieMushroomHat)
+            return base.CheckDead(npc);
+
+        if (Death && DeathTimer >= 90)
+            return true;
+        npc.life = 1;
+        npc.active = true;
+        Death = true;
+        npc.dontTakeDamage = true;
+        npc.netUpdate = true;
+        npc.damage = 0;
+        return false;
+    }
+    public override void OnKill(NPC npc)
+    {
+        base.OnKill(npc);
+
+        switch (npc.type)
+        {
+            case NPCID.SmallSlimedZombie:
+            case NPCID.SlimedZombie:
+            case NPCID.BigSlimedZombie:
+            case NPCID.ArmedZombieSlimed:
+                if (Main.rand.NextBool() && FargoSoulsUtil.HostCheck)
+                    FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromAI(), npc.Center, NPCID.BlueSlime);
+                break;
+            case NPCID.ZombieMushroom:
+            case NPCID.ZombieMushroomHat:
+                if (FargoSoulsUtil.HostCheck)
                 {
-                    //WorldGen.KillTile(tileX, tileY);
-                    WorldGen.OpenDoor(tileX, tileY, npc.direction);
-                    if (Main.netMode == NetmodeID.Server)
-                        NetMessage.SendData(MessageID.ToggleDoorState, -1, -1, null, 0, tileX, tileY, npc.direction);
+                    for (int i = -3; i < 3; i++)
+                    {
+                        Projectile p = Projectile.NewProjectileDirect(npc.GetSource_FromAI(), npc.Bottom - Vector2.UnitY * 20, Vector2.UnitX * 6f * i + Vector2.UnitY * Main.rand.NextFloat(-3f, 3f), ProjectileID.Mushroom, FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 1, -1);
+                        if (p != null)
+                        {
+                            p.hostile = true;
+                            p.friendly = false;
+                            p.DamageType = DamageClass.Default;
+                            p.extraUpdates = 0;
+                        }
+                    }
                 }
-            }
-        }
-
-
-
-        public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
-        {
-            base.OnHitPlayer(npc, target, hurtInfo);
-
-            target.AddBuff(ModContent.BuffType<RottingBuff>(), 300);
-
-            switch (npc.type)
-            {
-                case NPCID.ZombieMushroom:
-                case NPCID.ZombieMushroomHat:
-                    target.AddBuff(ModContent.BuffType<InfestedBuff>(), 300);
-                    break;
-
-                case NPCID.ZombieEskimo:
-                case NPCID.ArmedZombieEskimo:
-                    target.AddBuff(ModContent.BuffType<HypothermiaBuff>(), 300);
-                    break;
-
-                case NPCID.ZombieElf:
-                case NPCID.ZombieElfBeard:
-                case NPCID.ZombieElfGirl:
-                    target.AddBuff(ModContent.BuffType<RottingBuff>(), 900);
-                    break;
-
-                default: break;
-            }
-        }
-
-        public override void OnHitNPC(NPC npc, NPC target, NPC.HitInfo hit)
-        {
-            base.OnHitNPC(npc, target, hit);
-
-            if (target.townNPC && (hit.InstantKill || target.life < hit.Damage))
-            {
-                target.Transform(npc.type);
-            }
-        }
-
-        public override void OnKill(NPC npc)
-        {
-            base.OnKill(npc);
-
-            switch (npc.type)
-            {
-                case NPCID.SmallSlimedZombie:
-                case NPCID.SlimedZombie:
-                case NPCID.BigSlimedZombie:
-                case NPCID.ArmedZombieSlimed:
-                    if (Main.rand.NextBool() && FargoSoulsUtil.HostCheck)
-                        FargoSoulsUtil.NewNPCEasy(npc.GetSource_FromAI(), npc.Center, NPCID.BlueSlime);
-                    break;
-
-                default:
-                    break;
-            }
+                break;
+            default:
+                break;
         }
     }
 }

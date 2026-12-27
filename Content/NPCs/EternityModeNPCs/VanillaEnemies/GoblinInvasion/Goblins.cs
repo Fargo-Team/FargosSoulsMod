@@ -1,126 +1,101 @@
-﻿using FargowiltasSouls.Content.Buffs.Masomode;
-using FargowiltasSouls.Content.Projectiles.Masomode;
-using FargowiltasSouls.Core.Globals;
+﻿using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using System.Collections.Generic;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
-using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinInvasion
+namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.GoblinInvasion;
+
+public class Goblins : EModeNPCBehaviour
 {
-    public class Goblins : EModeNPCBehaviour
+    public static float ArcherSpeed = 2;
+    public static int ArcherGroupAmount = 3;
+    public static int ArcherArrowCD = 180;
+    public static float PeonSpeed = 2;
+    public static int MaxPeonsNearBarrel = 6;
+    public static float WarriorSpeed = 1.7f;
+    public static float WarriorDashSpeed = 6;
+    public static float WarriorDashSpeedBuffed = 10;
+    public static int SorcererProjCount = 3;
+    public static float SorcererSpeedModifier = 1;
+    public static float SorcererBuffedModifier = 2;
+    public static float ThiefSpeed = 3;
+    public static int ThiefSwordDurability = 3;
+
+    public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchTypeRange(
+        NPCID.GoblinArcher,
+        NPCID.GoblinPeon,
+        NPCID.GoblinScout,
+        NPCID.GoblinSorcerer,
+        NPCID.GoblinSummoner,
+        NPCID.GoblinThief,
+        NPCID.GoblinWarrior
+    );
+    public static List<int> GoblinTypes = [NPCID.GoblinArcher,
+        NPCID.GoblinPeon,
+        NPCID.GoblinScout,
+        NPCID.GoblinSorcerer,
+        NPCID.GoblinSummoner,
+        NPCID.GoblinThief,
+        NPCID.GoblinWarrior];
+    public int BuffedTime = 0;
+    public override void SetDefaults(NPC npc)
     {
-        public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchTypeRange(
-            NPCID.GoblinArcher,
-            NPCID.GoblinPeon,
-            NPCID.GoblinScout,
-            NPCID.GoblinSorcerer,
-            NPCID.GoblinSummoner,
-            NPCID.GoblinThief,
-            NPCID.GoblinWarrior
-        );
+        base.SetDefaults(npc);
 
-        public override void SetDefaults(NPC npc)
+        if (npc.type == NPCID.GoblinWarrior)
+            npc.knockBackResist /= 10;
+        npc.HitSound = SoundID.DD2_GoblinHurt;
+        npc.DeathSound = SoundID.DD2_GoblinDeath;
+    }
+    //2 hit sounds
+    public override void HitEffect(NPC npc, NPC.HitInfo hit)
+    {
+        if (npc.life <= 0)
+            SoundEngine.PlaySound(SoundID.NPCDeath1);
+        base.HitEffect(npc, hit);
+    }
+
+    public override bool SafePreAI(NPC npc)
+    {
+        if (BuffedTime > 0)
         {
-            base.SetDefaults(npc);
-
-            if (npc.type == NPCID.GoblinWarrior)
-                npc.knockBackResist /= 10;
+            BuffedTime--;
+            //if (Main.rand.NextBool(3))
+            //{
+            //    Dust d = Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.ShadowbeamStaff);
+            //    d.velocity *= 0;
+            //}
         }
+        return base.SafePreAI(npc);
+    }
 
-        public override void OnFirstTick(NPC npc)
-        {
-            base.OnFirstTick(npc);
+    public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+    {
 
-            if (!WorldSavingSystem.DownedAnyBoss && (npc.type == NPCID.GoblinWarrior || npc.type == NPCID.GoblinThief || npc.type == NPCID.GoblinArcher) && NPC.CountNPCS(npc.type) > 3)
-            {
-                npc.Transform(NPCID.GoblinPeon);
-            }
-        }
+        return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
+    }
+    public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+    {
 
-        //public override void AI(NPC npc)
+    }
+    public override void OnKill(NPC npc)
+    {
+        base.OnKill(npc);
+
+
+        //if (NPC.downedGoblins && !WorldSavingSystem.HaveForcedAbomFromGoblins)
         //{
-        //    base.AI(npc);
+        //    WorldSavingSystem.HaveForcedAbomFromGoblins = true;
 
-        //    if (npc.type != NPCID.GoblinSummoner)
+        //    if (ModContent.TryFind("Fargowiltas", "Abominationn", out ModNPC modNPC) && !NPC.AnyNPCs(modNPC.Type))
         //    {
-        //        if (npc.HasPlayerTarget && (!Main.player[npc.target].active || Main.player[npc.target].dead))
-        //        {
-        //            npc.TargetClosest();
-        //            if (npc.HasPlayerTarget && (!Main.player[npc.target].active || Main.player[npc.target].dead))
-        //            {
-        //                npc.noTileCollide = true;
-        //            }
-        //        }
-        //        if (npc.noTileCollide) //fall through the floor
-        //        {
-        //            npc.position.Y++;
-        //            npc.velocity.Y++;
-        //        }
+        //        int p = Player.FindClosest(npc.Center, 0, 0);
+        //        if (p != -1)
+        //            NPC.SpawnOnPlayer(p, modNPC.Type);
         //    }
         //}
-
-        public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
-        {
-            base.OnHitPlayer(npc, target, hurtInfo);
-
-            if (Main.hardMode)
-                target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 300);
-
-            if (npc.type == NPCID.GoblinThief)
-            {
-                target.AddBuff(ModContent.BuffType<MidasBuff>(), 600);
-
-                //if (target.whoAmI == Main.myPlayer && target.HasBuff(ModContent.BuffType<LoosePockets>()))
-                //{
-                //    //try stealing mouse item, then selected item
-                //    bool stolen = EModeGlobalNPC.StealFromInventory(target, ref Main.mouseItem);
-                //    if (!stolen)
-                //        stolen = EModeGlobalNPC.StealFromInventory(target, ref target.inventory[target.selectedItem]);
-
-                //    if (stolen)
-                //    {
-                //        string text = Language.GetTextValue($"Mods.{mod.Name}.Message.ItemStolen");
-                //        Main.NewText(text, new Color(255, 50, 50));
-                //        CombatText.NewText(target.Hitbox, new Color(255, 50, 50), text, true);
-                //    }
-
-                //    /*byte extraTries = 30;
-                //    for (int i = 0; i < 3; i++)
-                //    {
-                //        bool successfulSteal = StealFromInventory(target, ref target.inventory[Main.rand.Next(target.inventory.Length)]);
-
-                //        if (!successfulSteal && extraTries > 0)
-                //        {
-                //            extraTries--;
-                //            i--;
-                //        }
-                //    }*/
-                //}
-                //target.AddBuff(ModContent.BuffType<LoosePockets>(), 240);
-            }
-        }
-
-        public override void OnKill(NPC npc)
-        {
-            base.OnKill(npc);
-
-            if (FargoSoulsUtil.HostCheck)
-                Projectile.NewProjectile(npc.GetSource_FromThis(), npc.Center, new Vector2(Main.rand.NextFloat(-2f, 2f), -5), ModContent.ProjectileType<GoblinSpikyBall>(), FargoSoulsUtil.ScaledProjectileDamage(npc.defDamage), 0, Main.myPlayer);
-
-            if (NPC.downedGoblins && !WorldSavingSystem.HaveForcedAbomFromGoblins)
-            {
-                WorldSavingSystem.HaveForcedAbomFromGoblins = true;
-
-                if (ModContent.TryFind("Fargowiltas", "Abominationn", out ModNPC modNPC) && !NPC.AnyNPCs(modNPC.Type))
-                {
-                    int p = Player.FindClosest(npc.Center, 0, 0);
-                    if (p != -1)
-                        NPC.SpawnOnPlayer(p, modNPC.Type);
-                }
-            }
-        }
     }
 }

@@ -1,96 +1,94 @@
-﻿using FargowiltasSouls.Content.Buffs.Masomode;
-using FargowiltasSouls.Core;
+﻿using FargowiltasSouls.Common.Graphics.Metaballs;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Bosses.DeviBoss
+namespace FargowiltasSouls.Content.Bosses.DeviBoss;
+
+public class DeviGuardian : ModProjectile
 {
-    public class DeviGuardian : ModProjectile
+    public override string Texture => FargoTexture.Content.Bosses.DeviBoss.DeviGuardian.KEY;
+
+    public override void SetStaticDefaults()
     {
-        public override string Texture => "Terraria/Images/Projectile_197";
+        Main.projFrames[Type] = 4;
+    }
 
-        public override void SetStaticDefaults()
+    public override void SetDefaults()
+    {
+        Projectile.width = 42;
+        Projectile.height = 42;
+        Projectile.penetrate = -1;
+        Projectile.hostile = true;
+        Projectile.tileCollide = false;
+        Projectile.ignoreWater = true;
+        Projectile.aiStyle = -1;
+        CooldownSlot = ImmunityCooldownID.Bosses;
+
+        Projectile.timeLeft = 600;
+        Projectile.hide = true;
+
+        Projectile.frame = 1;
+    }
+
+    public override void AI()
+    {
+        if (Projectile.localAI[0] == 0)
         {
-            // DisplayName.SetDefault("Baby Guardian");
+            Projectile.localAI[0] = 1;
+            Projectile.hide = false;
+            Projectile.ai[1] = Main.rand.Next(3);
+
+            SoundEngine.PlaySound(SoundID.Item21, Projectile.Center);
         }
 
-        public override void SetDefaults()
-        {
-            Projectile.width = 42;
-            Projectile.height = 42;
-            Projectile.penetrate = -1;
-            Projectile.hostile = true;
-            Projectile.tileCollide = false;
-            Projectile.ignoreWater = true;
-            Projectile.aiStyle = -1;
-            CooldownSlot = 1;
-            Projectile.light = 1;
+        Projectile.direction = Projectile.spriteDirection = Projectile.velocity.X < 0 ? -1 : 1;
+        Projectile.rotation = Projectile.velocity.ToRotation();
 
-            Projectile.timeLeft = 600;
-            Projectile.hide = true;
+        Projectile.frameCounter++;
+        if (Projectile.frameCounter > 8)
+        {
+            Projectile.frameCounter = 0;
+            Projectile.frame++;
+            if (Projectile.frame >= Main.projFrames[Type])
+                Projectile.frame = 1;
         }
 
-        public override void AI()
+        Vector2 metaPos = Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 3f, Projectile.width / 3f);
+        SkeletronMetaballParticle.SpawnParticle(metaPos, Main.rand.NextVector2Circular(1f, 1f) + Projectile.velocity * 0.65f, 0.625f);
+
+        Projectile.frameCounter++;
+        if (Projectile.frameCounter > 8)
         {
-            if (Projectile.localAI[0] == 0)
-            {
-                Projectile.localAI[0] = 1;
-                Projectile.rotation = Main.rand.NextFloat(0, 2 * (float)Math.PI);
-                Projectile.hide = false;
-
-                SoundEngine.PlaySound(SoundID.Item21, Projectile.Center);
-
-                for (int i = 0; i < 50; i++)
-                {
-                    Vector2 pos = new(Projectile.Center.X + Main.rand.Next(-20, 20), Projectile.Center.Y + Main.rand.Next(-20, 20));
-                    int dust = Dust.NewDust(pos, Projectile.width, Projectile.height, DustID.Blood, 0, 0, 100, default, 2f);
-                    Main.dust[dust].noGravity = true;
-                }
-            }
-
-            Projectile.direction = Projectile.velocity.X < 0 ? -1 : 1;
-            Projectile.rotation += Projectile.direction * .3f;
+            Projectile.frameCounter = 0;
+            Projectile.frame++;
+            if (Projectile.frame >= Main.projFrames[Type])
+                Projectile.frame = 1;
         }
+    }
 
-        public override void OnKill(int timeLeft)
-        {
-            for (int i = 0; i < 50; i++)
-            {
-                Vector2 pos = new(Projectile.Center.X + Main.rand.Next(-20, 20), Projectile.Center.Y + Main.rand.Next(-20, 20));
-                int dust = Dust.NewDust(pos, Projectile.width, Projectile.height, DustID.Blood, 0, 0, 100, default, 2f);
-                Main.dust[dust].noGravity = true;
-            }
-        }
+    public override void OnHitPlayer(Player target, Player.HurtInfo info)
+    {
+        if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.guardBoss, NPCID.DungeonGuardian))
+            target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 300);
+    }
 
-        public override void OnHitPlayer(Player target, Player.HurtInfo info)
-        {
-            target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
-            target.AddBuff(ModContent.BuffType<LethargicBuff>(), 300);
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.guardBoss, NPCID.DungeonGuardian))
-                target.AddBuff(ModContent.BuffType<MarkedforDeathBuff>(), 300);
-        }
+    public override bool PreDraw(ref Color lightColor)
+    {
+        Texture2D texture = FargoSoulsUtil.EModeRespritesActive ? FargoTexture.Content.Bosses.DeviBoss.DeviGuardian_Recolor.Asset.Value : TextureAssets.Projectile[Type].Value;
+        var drawPos = Projectile.GetDrawPosition();
 
-        public override bool PreDraw(ref Color lightColor)
-        {
-            NPC sourceNPC = Projectile.GetSourceNPC();
-            bool recolor =
-                (sourceNPC != null && (sourceNPC.type == NPCID.SkeletronHead || sourceNPC.type == NPCID.SkeletronHand || sourceNPC.type == NPCID.DungeonGuardian)) &&
-                SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode;
-
-            Texture2D texture2D13 = recolor ? ModContent.Request<Texture2D>("FargowiltasSouls/Content/Bosses/DeviBoss/DeviGuardian_Recolor").Value : Terraria.GameContent.TextureAssets.Projectile[Type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, SpriteEffects.None, 0);
-            return false;
-        }
+        int sizeY = texture.Height / Main.projFrames[Type]; //ypos of lower right corner of sprite to draw
+        int frameY = Projectile.frame * sizeY;
+        Rectangle rectangle = new(46 * (int)Projectile.ai[1], frameY, 46, sizeY);
+        Vector2 origin = rectangle.Size() / 2f;
+        SpriteEffects spriteEffects = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipVertically;
+        Main.EntitySpriteDraw(texture, drawPos, rectangle, Projectile.GetAlpha(Color.White), Projectile.rotation, origin, Projectile.scale, spriteEffects, 0);
+        return false;
     }
 }

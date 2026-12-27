@@ -1,19 +1,26 @@
+Squirrel:
+	'''
+	Increases jump height, building up the longer you stay grounded
+	Increased movement speed after moving in the same direction for 3 seconds
+	'''
+BrambleBattlemage:
+	'''
+	Your attacks are accompanied by a magic slash once per second, consuming mana and dealing magic damage
+	Melee weapon swings steal mana
+	Your other mana regeneration is reduced, but increases the closer you are to enemies
+	Halved the mana restoration of mana potions
+	'''
 Nekomi:
 	'''
-	7% increased damage and critical strike chance for your current weapon class
 	Increase max number of minions by 1
 	Increases Sparkling Adoration graze radius
-	Graze attacks to temporarily charge energy
-	Increases life regeneration when damaged at the cost of some energy
-	Double tap {0} to release energy as life-draining hearts
-	Wield a demon axe of love and justice when fully charged, becomes stronger in hardmode
+	Graze attacks to charge Nekomi Energy
+	Increases life regeneration when damaged at the cost of some Nekomi Energy
+	Double tap {0} to expend Nekomi Energy for healing
+	Wield a demon axe of love and justice when fully charged
 	'''
 Gaia:
 	'''
-	10% increased melee speed
-	Reduces mana usage by 10% and increases max mana by 30
-	10% chance to not consume ammo
-	Increases max number of minions by 4
 	Double tap {0} to toggle offensive mode, which has the following effects:
 	30% increased damage and 15% increased critical strike chance for your current weapon class
 	Increases armor penetration by 20
@@ -35,22 +42,28 @@ EridanusOn:
 	30% increased critical strike chance for the empowered class
 	30% increased attack speed for the empowered class
 	Increases your max number of minions by 3
-	Your summon weapons can crit with summoner empowerment
+	Your summon weapons can critically strike for 1.25x damage during summoner empowerment
 	Double tap {0} to deactivate Eridanus' blessing
 	'''
 Styx:
 	'''
 	20% increased damage for your current weapon class
-	Attack enemies to charge energy
-	Reduces damage taken at the cost of some energy
-	Double tap {0} to release energy as homing shots
+	Attack enemies or graze attacks to charge Styx Energy
+	Increases damage reduction when damaged at the cost of some Styx Energy
+	Double tap {0} to expend Styx Energy for healing
 	Brandish a blade of infernal magic when fully charged
 	'''
 Mutant:
 	'''
 	Phantasmal Spheres shoot deathrays at nearby enemies
 	Abominationn's Visage fights alongside you
-	Your attacks inflict God Eater and Hellfire
 	You erupt into a massive deathray whenever revived
 	20% increased weapon use speed
 	'''
+Adept:
+	'''
+	{0}% increased summon damage
+	Being close to your sentries increases summon tag critical strike chance by {1}%
+	Allies close to your sentries instead gain {2} defense and {3}% critical strike chance
+	'''
+Explorer: Increased movement speed, life regeneration and +20% mining speed after 5 seconds of not taking damage

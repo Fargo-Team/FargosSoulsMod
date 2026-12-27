@@ -2,28 +2,26 @@ ClientConfig: {
 	DisplayName: 客户端配置
 
 	Headers: {
-		Maso: 永恒模式
+		Maso: "[i:FargowiltasSouls/EternityAdvisor] 永恒模式"
 		Patreon: "[i:FargowiltasSouls/RoombaPet] [c/ffffff:捐赠者物品]"
-	}
-
-	HideTogglerWhenInventoryIsClosed: {
-		Label: 只在开启物品栏时，才会显示饰品效果菜单
-		Tooltip: 如果开启，饰品效果菜单会在你关闭物品栏时自动隐藏
+		Graphics: "[i:FragmentStardust] 图形"
+		UI: "[i:LaserRuler] UI"
+		Misc: "[i:WhitePearl] 杂项"
 	}
 
 	ItemDisabledTooltip: {
 		Label: 在物品信息中显示效果被禁用
-		Tooltip: 开启时，若饰品有效果被饰品效果配置禁用，会有一条物品信息提示你
+		Tooltip: 开启时，若饰品有效果被饰品效果配置禁用，会有一条物品信息提示
 	}
 
-	ToggleSearchReset: {
-		Label: 饰品效果菜单关闭时重置搜索栏
-		Tooltip: ""
+	ItemBalanceTooltip: {
+		Label: 物品改动提示
+		Tooltip: 永恒模式改动的物品会有额外物品提示以解释改动
 	}
 
 	RainbowHealThreshold: {
-		Label: "[i:FargowiltasSouls/ConcentratedRainbowMatter] 自动使用治疗药水阈值（%）"
-		Tooltip: ""
+		Label: "[i:FargowiltasSouls/ConcentratedRainbowMatter] 自动使用治疗药水阈值"
+		Tooltip: 使用浓缩彩虹物质时，可调整自动恢复的阈值
 	}
 
 	PrecisionSealIsHold: {
@@ -31,49 +29,96 @@ ClientConfig: {
 		Tooltip: 如果关闭，你不再需要一直按住热键以开启精度模式。不在精度模式时，按下热键可以激活，再按一次即可取消。
 	}
 
-	OncomingMutantX: {
+	EternityMutantX: {
 		Label: 永恒模式图标水平位置
 		Tooltip: ""
 	}
 
-	OncomingMutantY: {
+	EternityMutantY: {
 		Label: 永恒模式图标竖直位置
 		Tooltip: ""
 	}
 
 	CooldownBars: {
 		Label: 冷却条
-		Tooltip: ""
+		Tooltip: 是否显示自定义的冷却条UI
 	}
 
 	CooldownBarsX: {
 		Label: 冷却条水平位置
-		Tooltip: ""
+		Tooltip: 冷却条横向偏移量（X）
 	}
 
 	CooldownBarsY: {
 		Label: 冷却条竖直位置
-		Tooltip: ""
+		Tooltip: 冷却条纵向偏移量（Y）
 	}
 
-	SkillMenuX: {
+	ActiveSkillMenuX: {
 		Label: 技能菜单水平位置
 		Tooltip: 离屏幕右侧的距离
 	}
 
-	SkillMenuY: {
+	ActiveSkillMenuY: {
 		Label: 技能菜单竖直位置
 		Tooltip: ""
 	}
 
 	PhotosensitivityMode: {
 		Label: 光敏模式
-		Tooltip: ""
+		Tooltip:
+			'''
+			禁用或降低某些图形效果的强度
+			如果遇到视觉效果过强的问题，请启用此功能
+			'''
+	}
+
+	WikiNotification: {
+		Label: 维基通知
+		Tooltip: 进入世界时发送关于维基百科的聊天讯息
+	}
+
+	CooldownBarInformationStyle: {
+		Label: 冷却条信息
+		Tooltip: 决定在冷却条上显示的额外信息
+	}
+
+	ParticleLimit: {
+		Label: 最大粒子限制
+		Tooltip:
+			'''
+			调整世界中同时存在的自定义粒子数量
+			如果您在游玩中遇到了视觉表现的问题，请调整此项
+			[c/FF232C:此数值过低会影响游戏体验，如导致某些敌人攻击难以察觉]
+			'''
+	}
+
+	ScreenshakeStrength: {
+		Label: 屏幕震动强度
+		Tooltip:
+			'''
+			调整此模组的屏幕震动效果的强度
+			如果你遇到与动态效果和/或视觉强度相关的问题，请调整此项
+			'''
+	}
+
+	AllowCameraEffects: {
+		Label: 启用相机效果
+		Tooltip:
+			'''
+			是否允许触发相机效果，如镜头平移或缩放
+			[c/FF232C:注意此效果不影响屏幕震动]
+			'''
+	}
+
+	MusicModNotification: {
+		Label: 音乐模组通知
+		Tooltip: 进入世界时发送关于音乐模组的聊天讯息
 	}
 }
 
 SoulConfig: {
-	DisplayName: 魂石设置
+	DisplayName: 服务端设置
 
 	Headers: {
 		Maso: 永恒模式
@@ -194,6 +239,46 @@ SoulConfig: {
 		Label: 多人重生限制
 		Tooltip: 选择在多人模式下BOSS战中的多次重生应该被禁用的模式
 	}
+
+	PatreonDragon: {
+		// Label: "[i:FargowiltasSouls/DragonSupportStaff] [c/ffffff:{$Mods.FargowiltasSouls.Items.DragonSupportStaff.DisplayName}]"
+		// Tooltip: ""
+	}
+
+	PatreonDogs: {
+		// Label: "[i:FargowiltasSouls/TigerFood] [c/ffffff:{$Mods.FargowiltasSouls.Items.TigerFood.DisplayName}]"
+		// Tooltip: ""
+	}
+
+	PatreonMadoka: {
+		// Label: "[i:FargowiltasSouls/FortissimoHairpin] [c/ffffff:Azureknight's set]"
+		// Tooltip: ""
+	}
+
+	PatreonRazor: {
+		// Label: "[i:FargowiltasSouls/RazorContainer] [c/ffffff:{$Mods.FargowiltasSouls.Items.RazorContainer.DisplayName}]"
+		// Tooltip: ""
+	}
+
+	PatreonVest: {
+		// Label: "[i:FargowiltasSouls/EulogistsDoomsdayScenario] [c/ffffff:{$Mods.FargowiltasSouls.Items.EulogistsDoomsdayScenario.DisplayName}]"
+		// Tooltip: ""
+	}
+
+	PatreonTopHat: {
+		// Label: "[i:FargowiltasSouls/VermillionTopHat] [c/ffffff:{$Mods.FargowiltasSouls.Items.VermillionTopHat.DisplayName}]"
+		// Tooltip: ""
+	}
+
+	PatreonRailgun: {
+		// Label: "[i:FargowiltasSouls/ScientificRailgun] [c/ffffff:{$Mods.FargowiltasSouls.Items.ScientificRailgun.DisplayName}]"
+		// Tooltip: ""
+	}
+
+	PatreonGlasses: {
+		// Label: "[i:FargowiltasSouls/StargazersSpectacles] [c/ffffff:{$Mods.FargowiltasSouls.Items.StargazersSpectacles.DisplayName}]"
+		// Tooltip: ""
+	}
 }
 
 RespawnPreventionSetting: {
@@ -211,6 +296,49 @@ RespawnPreventionSetting: {
 
 	Disabled: {
 		Label: 禁用
+		// Tooltip: ""
+	}
+}
+
+BalanceTooltipSetting: {
+	// Tooltip: ""
+
+	All: {
+		Label: 所有
+		// Tooltip: ""
+	}
+
+	Reworks: {
+		Label: 重做和机制改动
+		// Tooltip: ""
+	}
+
+	None: {
+		Label: 无
+		// Tooltip: ""
+	}
+}
+
+CooldownInformationStyle: {
+	// Tooltip: ""
+
+	Percentage: {
+		Label: 百分比
+		// Tooltip: ""
+	}
+
+	Ticks: {
+		Label: 帧
+		// Tooltip: ""
+	}
+
+	Both: {
+		Label: 所有
+		// Tooltip: ""
+	}
+
+	None: {
+		Label: 无
 		// Tooltip: ""
 	}
 }

@@ -1,0 +1,57 @@
+﻿
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
+using FargowiltasSouls.Content.Rarities;
+using FargowiltasSouls.Core.AccessoryEffectSystem;
+using FargowiltasSouls.Core.Toggler.Content;
+using Terraria;
+using Terraria.ModLoader;
+
+namespace FargowiltasSouls.Content.Items.Accessories.Eternity;
+
+public class NymphsPerfume : SoulsItem
+{
+    public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.NymphsPerfume.KEY;
+    public override bool Eternity => true;
+
+    public override void SetDefaults()
+    {
+        Item.width = 34;
+        Item.height = 40;
+        Item.accessory = true;
+        Item.rare = ModContent.RarityType<EternityRarity>();
+        Item.value = Item.sellPrice(0, 4);
+    }
+
+    public static void ActiveEffects(Player player, Item item)
+    {
+        player.buffImmune[ModContent.BuffType<HexedBuff>()] = true;
+        player.AddEffect<NymphPerfumeEffect>(item);
+    }
+
+    public override void UpdateAccessory(Player player, bool hideVisual)
+    {
+        ActiveEffects(player, Item);
+    }
+}
+public class NymphPerfumeEffect : AccessoryEffect
+{
+    public override Header ToggleHeader => Header.GetHeader<BionomicHeader>();
+    public override int ToggleItemType => ModContent.ItemType<NymphsPerfume>();
+    public override bool ExtraAttackEffect => true;
+    public override void PostUpdateEquips(Player player)
+    {
+        FargoSoulsPlayer modPlayer = player.FargoSouls();
+        modPlayer.NymphsPerfume = true;
+        player.IncrementCooldownTowards<NymphPerfumeEffect>(-1, 0);
+    }
+    public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
+    {
+        int healamount = 10;
+        if (player.GetCooldown<NymphPerfumeEffect>() <= 0 && player.statLife + healamount <= player.statLifeMax2 && !target.immortal && !player.moonLeech && target.canGhostHeal)
+        {
+            Projectile.NewProjectile(player.GetSource_EffectItem<NymphPerfumeEffect>(), target.Center, Vector2.Zero, ModContent.ProjectileType<NymphHeart>(), 0, 0, player.whoAmI, player.whoAmI, healamount);
+            player.SetCooldown<NymphPerfumeEffect>(600);
+        }
+    }
+}

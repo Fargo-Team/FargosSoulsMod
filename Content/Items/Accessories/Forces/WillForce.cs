@@ -1,81 +1,72 @@
-﻿using FargowiltasSouls.Content.Items.Accessories.Enchantments;
-using FargowiltasSouls.Content.Projectiles.Minions;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
-using System.Collections.Generic;
 using Terraria;
+using Terraria.DataStructures;
+using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Accessories.Forces
+namespace FargowiltasSouls.Content.Items.Accessories.Forces;
+
+public class WillForce : BaseForce
 {
-    public class WillForce : BaseForce
+    public override float DrawScaleMultiplier => 1.4f;
+    public override void SetStaticDefaults()
     {
-        public override List<AccessoryEffect> ActiveSkillTooltips =>
-            [AccessoryEffectLoader.GetEffect<GoldKeyEffect>()];
-        public override void SetStaticDefaults()
-        {
-            Enchants[Type] =
-            [
-                ModContent.ItemType<GoldEnchant>(),
-                ModContent.ItemType<PlatinumEnchant>(),
-                ModContent.ItemType<GladiatorEnchant>(),
-                ModContent.ItemType<RedRidingEnchant>(),
-                ModContent.ItemType<ValhallaKnightEnchant>()
-            ];
-        }
-        public override void UpdateInventory(Player player)
-        {
-            player.AddEffect<GoldToPiggy>(Item);
-        }
-        public override void UpdateVanity(Player player)
-        {
-            player.AddEffect<GoldToPiggy>(Item);
-        }
-        public override void UpdateAccessory(Player player, bool hideVisual)
-        {
-            SetActive(player);
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            player.AddEffect<WillEffect>(Item);
+        base.SetStaticDefaults();
+        Enchants[Type] =
+        [
+            ModContent.ItemType<GoldEnchant>(),
+            ModContent.ItemType<PlatinumEnchant>(),
+            ModContent.ItemType<GladiatorEnchant>(),
+            ModContent.ItemType<RedRidingEnchant>(),
+            ModContent.ItemType<ValhallaKnightEnchant>()
+        ];
 
-            // gladi
-            player.AddEffect<GladiatorBanner>(Item);
-            // gold
-            player.AddEffect<GoldToPiggy>(Item);
+        Main.RegisterItemAnimation(Item.type, new DrawAnimationVertical(8, 9));
+        ItemID.Sets.AnimatesAsSoul[Item.type] = true;
+    }
+    public override void UpdateAccessory(Player player, bool hideVisual)
+    {
+        SetActive(player);
+        FargoSoulsPlayer modPlayer = player.FargoSouls();
+        player.AddEffect<WillEffect>(Item);
+
+        // gladi
+        player.AddEffect<GladiatorBanner>(Item);
+        // gold
+        player.AddEffect<GoldEffect>(Item);
+        // platinum
+        modPlayer.PlatinumEffect = Item;
+        modPlayer.PlatinumVisual = !hideVisual;
+        // red riding
+        player.AddEffect<HuntressEffect>(Item);
+        player.AddEffect<RedRidingHuntressEffect>(Item);
+        // valhalla
+        player.FargoSouls().ValhallaEnchantActive = true;
+        player.AddEffect<ValhallaDashEffect>(Item);
+        SquireEnchant.SquireEffect(player, Item);
+
+        if (!player.HasEffect<WillEffect>())
+        {
+            player.AddEffect<GladiatorSpears>(Item);
             player.AddEffect<GoldEffect>(Item);
-            player.AddEffect<GoldKeyEffect>(Item);
-            // platinum
-            modPlayer.PlatinumEffect = Item;
-            // red riding
-            player.AddEffect<HuntressEffect>(Item);
-            player.AddEffect<RedRidingHuntressEffect>(Item);
-            // valhalla
-            player.FargoSouls().ValhallaEnchantActive = true;
-            player.AddEffect<ValhallaDash>(Item);
-            SquireEnchant.SquireEffect(player, Item);
-
-            if (!player.HasEffect<WillEffect>())
-            {
-                player.AddEffect<GladiatorSpears>(Item);
-                player.AddEffect<GoldEffect>(Item);
-                player.AddEffect<GoldKeyEffect>(Item);
-                player.AddEffect<RedRidingEffect>(Item);
-            }
-        }
-
-        public override void AddRecipes()
-        {
-            Recipe recipe = CreateRecipe();
-            foreach (int ench in Enchants[Type])
-                recipe.AddIngredient(ench);
-            recipe.AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"));
-            recipe.Register();
+            player.AddEffect<RedRidingEffect>(Item);
         }
     }
-    public class WillEffect : AccessoryEffect
+
+    public override void AddRecipes()
     {
-        public override Header ToggleHeader => null;
-        //public override int ToggleItemType => ModContent.ItemType<WillForce>();
-       
+        Recipe recipe = CreateRecipe();
+        foreach (int ench in Enchants[Type])
+            recipe.AddIngredient(ench);
+        recipe.AddTile<LuminiteOmniforgeTile>();
+        recipe.Register();
     }
+}
+public class WillEffect : AccessoryEffect
+{
+    public override Header ToggleHeader => null;
+    //public override int ToggleItemType => ModContent.ItemType<WillForce>();
+
 }

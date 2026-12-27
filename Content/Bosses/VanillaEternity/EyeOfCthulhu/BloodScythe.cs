@@ -1,0 +1,132 @@
+﻿using FargowiltasSouls.Core;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Terraria;
+using Terraria.Audio;
+using Terraria.GameContent;
+using Terraria.ID;
+using Terraria.ModLoader;
+
+namespace FargowiltasSouls.Content.Bosses.VanillaEternity.EyeOfCthulhu;
+
+public class BloodScythe : ModProjectile
+{
+    public ref float randomize => ref Projectile.ai[0];
+    public override string Texture => FargoTexture.Content.Bosses.VanillaEternity.EyeOfCthulhu.BloodScytheVanilla1.KEY;
+
+    public bool recolor => SoulConfig.Instance.BossRecolors && ModeHandler.EternityMode && Projectile.ai[2] != 1;
+    public override void SetStaticDefaults()
+    {
+        ProjectileID.Sets.TrailingMode[Type] = 1;
+        ProjectileID.Sets.TrailCacheLength[Type] = 20;
+    }
+
+    public override void SetDefaults()
+    {
+        Projectile.CloneDefaults(ProjectileID.DemonSickle);
+        Projectile.aiStyle = -1;
+        Projectile.hostile = true;
+        Projectile.friendly = false;
+        Projectile.DamageType = DamageClass.Generic;
+        Projectile.timeLeft = 300;
+        Projectile.tileCollide = false;
+        CooldownSlot = ImmunityCooldownID.General;
+
+        randomize = 0;
+    }
+
+    public override void AI()
+    {
+        if (Projectile.localAI[0] == 0)
+        {
+            Projectile.localAI[0] = 1;
+            SoundEngine.PlaySound(SoundID.Item8, Projectile.Center);
+        }
+        Projectile.rotation += 0.8f;
+        if (++Projectile.localAI[1] > 30 && Projectile.localAI[1] < 120)
+            Projectile.velocity *= 1.03f;
+
+        Vector2 offset = new Vector2(0, -20).RotatedBy(Projectile.rotation);
+        offset = offset.RotatedByRandom(MathHelper.Pi / 6);
+        int d = Dust.NewDust(Projectile.Center, 0, 0, recolor ? DustID.Vortex : DustID.BloodWater, 0f, 0f, 150);
+        Main.dust[d].position += offset;
+        float velrando = Main.rand.Next(20, 31) / 10;
+        Main.dust[d].velocity = Projectile.velocity / velrando;
+        Main.dust[d].noGravity = true;
+        Main.dust[d].scale = 1.2f;
+
+        if (!Projectile.active)
+        {
+            Main.dust[d].scale = 0f;
+        }
+
+        if (Projectile.timeLeft < 180)
+            Projectile.tileCollide = true;
+    }
+
+    public float WidthFunction(float completionRatio)
+    {
+        float baseWidth = Projectile.scale * Projectile.width * 1.3f;
+        return MathHelper.SmoothStep(baseWidth, 3.5f, completionRatio);
+    }
+
+    public Color ColorFunction(float completionRatio)
+    {
+        return Color.Lerp(recolor ? Color.Teal : Color.DarkRed, Color.Transparent, completionRatio) * 0.7f;
+    }
+
+
+    public override Color? GetAlpha(Color lightColor)
+    {
+        return Color.White;
+    }
+
+    private static Core.WrapperShaderData<ShaderEffect.Trails.BlobTrail.Parameters> Shader;
+    public override bool PreDraw(ref Color lightColor)
+    {
+        Shader ??= ShaderEffect.Trails.BlobTrail.CreateAutoloadPass();
+        Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+
+        Shader.Apply();
+
+        Main.graphics.GraphicsDevice.Textures[0] = TextureAssets.MagicPixel.Value;
+        Main.graphics.GraphicsDevice.SamplerStates[0] = SamplerState.PointWrap;
+        Main.graphics.GraphicsDevice.Textures[1] = FargoTexture.Trails.FadedStreak.Asset.Value;
+        Main.graphics.GraphicsDevice.SamplerStates[1] = SamplerState.LinearWrap;
+
+        FargoSoulsUtil.RenderTrail(Projectile.oldPos, WidthFunction, ColorFunction, Projectile.Size / 2, Shader.Shader, 15);
+
+        if (randomize == 0)
+        {
+            randomize += Main.rand.Next(1, 4);
+            Projectile.netUpdate = true;
+        }
+        Texture2D texture = recolor ? ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Content/Bosses/VanillaEternity/EyeOfCthulhu/" + "BloodScythe" + randomize).Value : ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Content/Bosses/VanillaEternity/EyeOfCthulhu/" + "BloodScytheVanilla" + randomize).Value;
+        Texture2D glowTexture = FargoTexture.Content.Projectiles.GlowRing.Asset.Value;
+
+        Vector2 glowDrawPosition = Projectile.Center + Projectile.velocity / 10f;
+        glowDrawPosition += Main.rand.NextVector2Circular(5, 5);
+
+        Main.EntitySpriteDraw(glowTexture, glowDrawPosition - Main.screenPosition, null, recolor ? Color.Teal : Color.DarkRed, Projectile.rotation, glowTexture.Size() * 0.5f, Projectile.scale * 0.8f, SpriteEffects.None, 0);
+        FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, texture: texture);
+        return false;
+    }
+
+    public override void OnKill(int timeLeft)
+    {
+        for (int i = 0; i < 4; i++)
+        {
+            int d = Dust.NewDust(Projectile.Center, 0, 0, DustID.SnowSpray, 0f, 0f, 150);
+            Main.dust[d].velocity = Main.rand.NextVector2Circular(5, 5);
+            Main.dust[d].noGravity = true;
+            Main.dust[d].scale = 2f;
+            Main.dust[d].color = Color.White;
+        }
+        base.OnKill(timeLeft);
+    }
+
+    public override void OnHitPlayer(Player target, Player.HurtInfo info)
+    {
+        target.AddBuff(BuffID.Bleeding, 180);
+    }
+}

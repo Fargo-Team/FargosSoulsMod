@@ -1,0 +1,32 @@
+﻿ 
+using FargowiltasSouls.Content.Items.Weapons.Lifelight;
+using Terraria;
+using Terraria.ModLoader;
+
+
+namespace FargowiltasSouls.Content.Buffs.Minions;
+
+public class ExpixiveBuff : ModBuff
+{
+    public override string Texture => FargoTexture.Content.Buffs.Minions.ExpixiveBuff.KEY;
+    public override void SetStaticDefaults()
+    {
+        Main.buffNoSave[Type] = true;
+        Main.buffNoTimeDisplay[Type] = true;
+    }
+
+    public override void Update(Player player, ref int buffIndex)
+    {
+        FargoSoulsPlayer modPlayer = player.FargoSouls();
+        if (player.ownedProjectileCounts[ModContent.ProjectileType<KamikazePixie>()] > 0) modPlayer.PixieMinion = true;
+        if (!modPlayer.PixieMinion)
+        {
+            player.DelBuff(buffIndex);
+            buffIndex--;
+        }
+        else
+        {
+            player.buffTime[buffIndex] = 18000;
+        }
+    }
+}

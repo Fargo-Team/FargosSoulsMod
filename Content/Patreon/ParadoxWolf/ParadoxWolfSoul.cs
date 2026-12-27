@@ -1,143 +1,135 @@
 ﻿using Fargowiltas.Common.Configs;
 using FargowiltasSouls.Content.UI.Elements;
-using Microsoft.Xna.Framework;
+using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Patreon.ParadoxWolf
+namespace FargowiltasSouls.Content.Patreon.ParadoxWolf;
+
+public class ParadoxWolfSoul : PatreonModItem
 {
-    public class ParadoxWolfSoul : PatreonModItem
+    public override void SetStaticDefaults()
     {
-        private int dashTime = 0;
-        private int dashCD = 0;
+        base.SetStaticDefaults();
+    }
 
-        public override void SetStaticDefaults()
+    public override void SetDefaults()
+    {
+        Item.width = 20;
+        Item.height = 20;
+        Item.accessory = true;
+        Item.rare = ItemRarityID.Pink;
+        Item.value = 100000;
+    }
+    public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
+    {
+        damageClass = DamageClass.Melee;
+        tooltipColor = null;
+        scaling = null;
+        return ParadoxWolfEffect.BaseDamage(Main.LocalPlayer);
+    }
+    public override void UpdateAccessory(Player player, bool hideVisual)
+    {
+        player.AddEffect<ParadoxWolfEffect>(Item);
+    }
+}
+
+public class ParadoxWolfEffect : AccessoryEffect
+{
+    public override Header ToggleHeader => null;
+    public static int BaseDamage(Player player) => (int)(50 * player.ActualClassDamage(DamageClass.Melee));
+    public override void PostUpdateEquips(Player player)
+    {
+        //on cooldown
+        if (player.GetCooldown<ParadoxWolfEffect>() > 0)
         {
-            base.SetStaticDefaults();
-            // DisplayName.SetDefault("Paradox Wolf Soul");
-            /* Tooltip.SetDefault(
-@"Double tap to dash through and damage enemies
-There is a cooldown of 3 seconds between uses"); */
+            if (player.whoAmI == Main.myPlayer)
+                CooldownBarManager.Activate("ParadoxCooldown", ModContent.Request<Texture2D>("FargowiltasSouls/Content/Patreon/ParadoxWolf/ParadoxWolfSoul").Value, Color.DarkRed,
+                    () => (float)player.GetCooldown<ParadoxWolfEffect>() / 180f, new(0, 3), activeFunction: player.HasEffect<ParadoxWolfEffect>);
+            player.IncrementCooldown<ParadoxWolfEffect>(-1);
+
+            return;
         }
 
-        public override void SetDefaults()
+        //no dash for you
+        if (player.mount.Active || player.grapCount > 0)
         {
-            Item.width = 20;
-            Item.height = 20;
-            Item.accessory = true;
-            Item.rare = ItemRarityID.Pink;
-            Item.value = 100000;
+            return;
         }
 
-        public override void UpdateAccessory(Player player, bool hideVisual)
+        //while dashing
+        if (player.IncrementCooldownTowards<ParadoxWolfEffect>(1, 0))
         {
-            //no dash for you
-            if (player.mount.Active)
+            player.position.Y = player.oldPosition.Y;
+            player.immune = true;
+            player.controlLeft = false;
+            player.controlRight = false;
+            player.controlJump = false;
+            player.controlDown = false;
+            player.controlUseItem = false;
+            player.controlUseTile = false;
+            player.controlHook = false;
+            player.controlMount = false;
+            player.itemAnimation = 0;
+            player.itemTime = 0;
+
+            //dash over
+            if (player.GetCooldown<ParadoxWolfEffect>() == 0)
             {
-                return;
+                player.velocity *= 0.5f;
+                player.dashDelay = 0;
+                player.SetCooldown<ParadoxWolfEffect>(180);
             }
 
-            //on cooldown
-            if (dashCD > 0)
+            return;
+        }
+
+        //checking for direction
+        int direction = 0;
+
+        if (Fargowiltas.Fargowiltas.DashKey.Current)
+        {
+            if (player.controlRight)
             {
-                if (player.whoAmI == Main.myPlayer)
-                    CooldownBarManager.Activate("ParadoxCooldown", ModContent.Request<Texture2D>("FargowiltasSouls/Content/Patreon/ParadoxWolf/ParadoxWolfSoul").Value, Color.DarkRed,
-                        () => (float)dashCD / 180f);
-                dashCD--;
-
-                if (dashCD == 0)
-                {
-                    double spread = 2 * Math.PI / 36;
-                    for (int i = 0; i < 36; i++)
-                    {
-                        Vector2 velocity = new Vector2(2, 2).RotatedBy(spread * i);
-
-                        int index2 = Dust.NewDust(player.Center, 0, 0, DustID.Obsidian, velocity.X, velocity.Y, 100);
-                        Main.dust[index2].noGravity = true;
-                        Main.dust[index2].noLight = true;
-                    }
-                }
-
-                return;
+                direction = 1;
             }
-
-            //while dashing
-            if (dashTime > 0)
+            else if (player.controlLeft)
             {
-                dashTime--;
-
-                player.position.Y = player.oldPosition.Y;
-                player.immune = true;
-                player.controlLeft = false;
-                player.controlRight = false;
-                player.controlJump = false;
-                player.controlDown = false;
-                player.controlUseItem = false;
-                player.controlUseTile = false;
-                player.controlHook = false;
-                player.controlMount = false;
-                player.itemAnimation = 0;
-                player.itemTime = 0;
-
-                //dash over
-                if (dashTime == 0)
-                {
-                    player.velocity *= 0.5f;
-                    player.dashDelay = 0;
-                    dashCD = 180;
-                }
-
-                return;
+                direction = -1;
             }
-
-            //checking for direction
-            int direction = 0;
-
-            if (Fargowiltas.Fargowiltas.DashKey.Current)
+        }
+        else if (!ModContent.GetInstance<FargoClientConfig>().DoubleTapDashDisabled)
+        {
+            if (player.controlRight && player.releaseRight)
             {
-                if (player.controlRight)
+                if (player.doubleTapCardinalTimer[2] > 0 && player.doubleTapCardinalTimer[2] != 15)
                 {
                     direction = 1;
                 }
-                else if (player.controlLeft)
+            }
+            //left
+            else if (player.controlLeft && player.releaseLeft)
+            {
+                if (player.doubleTapCardinalTimer[3] > 0 && player.doubleTapCardinalTimer[3] != 15)
                 {
                     direction = -1;
                 }
             }
-            else if (!ModContent.GetInstance<FargoClientConfig>().DoubleTapDashDisabled)
-            {
-                if (player.controlRight && player.releaseRight)
-                {
-                    if (player.doubleTapCardinalTimer[2] > 0 && player.doubleTapCardinalTimer[2] != 15)
-                    {
-                        direction = 1;
-                    }
-                }
-                //left
-                else if (player.controlLeft && player.releaseLeft)
-                {
-                    if (player.doubleTapCardinalTimer[3] > 0 && player.doubleTapCardinalTimer[3] != 15)
-                    {
-                        direction = -1;
-                    }
-                }
-            }
+        }
 
-            //do the dash
-            if (direction != 0)
-            {
-                player.velocity.X = 25 * (float)direction;
-                player.dashDelay = -1;
-                dashTime = 20;
+        //do the dash
+        if (direction != 0)
+        {
+            player.velocity.X = 25 * (float)direction;
+            player.dashDelay = -1;
+            player.SetCooldown<ParadoxWolfEffect>(-20);
 
-                Projectile.NewProjectile(player.GetSource_Accessory(Item), player.Center, new Vector2(player.velocity.X, 0), ModContent.ProjectileType<WolfDashProj>(), (int)(50 * player.ActualClassDamage(DamageClass.Melee)), 0f, player.whoAmI);
+            Projectile.NewProjectile(player.GetSource_EffectItem<ParadoxWolfEffect>(), player.Center, new Vector2(player.velocity.X, 0), ModContent.ProjectileType<WolfDashProj>(), BaseDamage(player), 0f, player.whoAmI);
 
-                SoundEngine.PlaySound(SoundID.NPCDeath8, player.Center);
-            }
+            SoundEngine.PlaySound(SoundID.NPCDeath8, player.Center);
         }
     }
 }

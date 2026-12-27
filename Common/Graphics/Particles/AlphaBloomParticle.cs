@@ -1,57 +1,67 @@
-﻿using Luminance.Core.Graphics;
+﻿using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria;
+using Terraria.Graphics.Renderers;
 
-namespace FargowiltasSouls.Common.Graphics.Particles
+namespace FargowiltasSouls.Common.Graphics.Particles;
+
+public class AlphaBloomParticle : BaseParticle
 {
-    public class AlphaBloomParticle : Particle
-	{
-        public override string AtlasTextureName => "FargowiltasSouls.AlphaBloom";
+    private static Asset<Texture2D> Texture => Core.AssetReferences.Common.Graphics.Particles.ParticleTextures.AlphaBloom.Asset;
+    public Vector2 StartScale;
 
-        public readonly Vector2 StartScale;
+    public Vector2 EndScale;
 
-        public readonly Vector2 EndScale;
+    public Color BloomColor;
 
-        public Color BloomColor;
-
-        public readonly bool UseBloom;
+    public bool UseBloom;
 
 
-        /// <summary>
-        /// The scale for a texture of size 100x100px.
-        /// </summary>
-        public virtual Vector2 DrawScale => Scale * 0.3f;
+    /// <summary>
+    /// The scale for a texture of size 100x100px.
+    /// </summary>
+    public virtual Vector2 DrawScale => Scale * 0.3f;
+    public static void Spawn(Vector2 position, Vector2 velocity, Color drawColor, Vector2 startScale, Vector2 endScale, int lifetime, bool useExtraBloom = false, Color? extraBloomColor = null)
+    {
+        AlphaBloomParticle p = GlobalParticlePools.AlphaBloomParticlePool.RequestParticle();
+        p.Position = position;
+        p.Velocity = velocity;
+        p.DrawColor = drawColor;
+        p.Scale = p.StartScale = startScale;
+        p.EndScale = endScale;
+        p.Lifetime = lifetime;
+        p.UseBloom = useExtraBloom;
+        p.ShouldDrawAdditively = true;
+        
+        extraBloomColor ??= Color.White;
 
-        public override BlendState BlendState => BlendState.NonPremultiplied;
+        p.BloomColor = extraBloomColor.Value;
+        GlobalParticleSystem.AddParticleToSystem(p, Layering.DrawLayer.AfterDusts);
+    }
+    public override void Update(ref ParticleRendererSettings settings)
+    {
+        base.Update(ref settings);
 
-        public AlphaBloomParticle(Vector2 position, Vector2 velocity, Color drawColor, Vector2 startScale, Vector2 endScale, int lifetime, bool useExtraBloom = false, Color? extraBloomColor = null)
-        {
-            Position = position;
-            Velocity = velocity;
-            DrawColor = drawColor;
-            Scale = StartScale = startScale;
-            EndScale = endScale;
-            Lifetime = lifetime;
-            UseBloom = useExtraBloom;
-            extraBloomColor ??= Color.White;
+        Opacity = MathHelper.Lerp(1f, 0f, FargoSoulsUtil.SineInOut(LifetimeCompletionRatio));
+        Scale = Vector2.Lerp(StartScale, EndScale, FargoSoulsUtil.SineInOut(LifetimeCompletionRatio));
+        Velocity *= 0.98f;
+    }
+    public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spriteBatch)
+    {
+        spriteBatch.End();
+        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
 
-            BloomColor = extraBloomColor.Value;
-        }
+        Color drawColor = ShouldDrawAdditively ? AdjustColorToAlphaZero(DrawColor * Opacity) : DrawColor * Opacity;
+        Color bloomColor = ShouldDrawAdditively ? AdjustColorToAlphaZero(BloomColor * 0.4f * Opacity) : BloomColor * 0.4f * Opacity;
 
-        public override void Update()
-        {
-            Opacity = MathHelper.Lerp(1f, 0f, FargoSoulsUtil.SineInOut(LifetimeRatio));
-            Scale = Vector2.Lerp(StartScale, EndScale, FargoSoulsUtil.SineInOut(LifetimeRatio));
-            Velocity *= 0.98f;
-        }
+        SpriteEffects direction = Direction == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+        spriteBatch.Draw(Texture.Value, Position - Main.screenPosition, null, drawColor, Rotation, Texture.Value.Size() / 2, DrawScale, direction, 0f);
 
-        public override void Draw(SpriteBatch spriteBatch)
-        {
-            spriteBatch.Draw(Texture, Position - Main.screenPosition, Frame, DrawColor * Opacity, Rotation, null, DrawScale, Direction.ToSpriteDirection());
+        if (UseBloom)
+            spriteBatch.Draw(Texture.Value, Position - Main.screenPosition, null, bloomColor, Rotation, Texture.Value.Size() / 2, DrawScale * 0.66f, direction, 0f);
 
-            if (UseBloom)
-                spriteBatch.Draw(Texture, Position - Main.screenPosition, null, BloomColor * 0.4f * Opacity, Rotation, null, DrawScale * 0.66f, Direction.ToSpriteDirection());
-        }
+        spriteBatch.ResetToDefault();
     }
 }

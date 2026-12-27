@@ -1,41 +1,39 @@
-using FargowiltasSouls.Content.Buffs.Souls;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
+using Fargowiltas.Content.Items.Tiles;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
-using FargowiltasSouls.Core.ModPlayers;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
+namespace FargowiltasSouls.Content.Items.Accessories.Enchantments;
+
+public class CrimsonEnchant : BaseEnchant
 {
-    public class CrimsonEnchant : BaseEnchant
+    public override void SetStaticDefaults()
     {
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-        }
+        base.SetStaticDefaults();
+    }
 
-        public override Color nameColor => new(200, 54, 75);
+    public override Color nameColor => new(200, 54, 75);
 
 
-        public override void SetDefaults()
-        {
-            base.SetDefaults();
+    public override void SetDefaults()
+    {
+        base.SetDefaults();
 
-            Item.rare = ItemRarityID.Green;
-            Item.value = 50000;
-        }
+        Item.rare = ItemRarityID.Green;
+        Item.value = 50000;
+    }
 
-        public override void UpdateAccessory(Player player, bool hideVisual)
-        {
-            player.AddEffect<CrimsonEffect>(Item);
-        }
+    public override void UpdateAccessory(Player player, bool hideVisual)
+    {
+        player.AddEffect<CrimsonEffect>(Item);
+    }
 
-        public override void AddRecipes()
-        {
-            CreateRecipe()
+    public override void AddRecipes()
+    {
+        CreateRecipe()
             .AddIngredient(ItemID.CrimsonHelmet)
             .AddIngredient(ItemID.CrimsonScalemail)
             .AddIngredient(ItemID.CrimsonGreaves)
@@ -43,43 +41,47 @@ namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
             .AddIngredient(ItemID.TheMeatball)
             .AddIngredient(ItemID.CrimsonHeart)
 
-            .AddTile(TileID.DemonAltar)
+            .AddTile<EnchantedTreeSheet>()
             .Register();
-        }
     }
-    public class CrimsonEffect : AccessoryEffect
+}
+public class CrimsonEffect : AccessoryEffect
+{
+    public override Header ToggleHeader => Header.GetHeader<NatureHeader>();
+    public override int ToggleItemType => ModContent.ItemType<CrimsonEnchant>();
+    public override void PostUpdateEquips(Player player)
     {
-        public override Header ToggleHeader => Header.GetHeader<NatureHeader>();
-        public override int ToggleItemType => ModContent.ItemType<CrimsonEnchant>();
-        public override void PostUpdateEquips(Player player)
-        {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.CrimsonRegenTime > (modPlayer.ForceEffect<CrimsonEnchant>() ? 420 * 2 : 420))
-            { //if its force effect, end at 14 seconds instead of 7
-                player.ClearBuff(ModContent.BuffType<CrimsonRegenBuff>());
-            }
-        }
-        public override void OnHurt(Player player, Player.HurtInfo info)
-        {
-            if (!HasEffectEnchant(player))
-                return;
-            //if was already healing, stop the heal and do nothing
-            if (player.HasBuff<CrimsonRegenBuff>())
-            {
-                player.ClearBuff(ModContent.BuffType<CrimsonRegenBuff>());
-            }
-            else
-            {
-                FargoSoulsPlayer modPlayer = player.FargoSouls();
-                if (info.Damage < 10)
-                    return; //ignore hits under 10 damage
-                modPlayer.CrimsonRegenTime = 0; //reset timer
-                float returnHeal = 0.5f; //% of damage given back
-                modPlayer.CrimsonRegenAmount = (int)(info.Damage * returnHeal); //50% return heal
+        if (player.HasBuff(BuffID.PotionSickness) || !player.HasEffectEnchant<CrimsonEffect>())
+            return;
+        player.moveSpeed += player.ForceEffect<CrimsonEffect>() ? 0.4f : 0.25f;
+    }
+    public override void OnHitNPCEither(Player player, NPC target, NPC.HitInfo hitInfo, DamageClass damageClass, int baseDamage, Projectile projectile, Item item)
+    {
+        if (player.HasBuff(BuffID.PotionSickness) || !player.HasEffectEnchant<CrimsonEffect>())
+            return;
 
-                player.AddBuff(ModContent.BuffType<CrimsonRegenBuff>(),
-                    modPlayer.ForceEffect<CrimsonEnchant>() ? 900 : 430); //should never reach that time lol. buff gets removed in buff itself after its done. sets to actual time so that it shows in buff properly
-            }
-        }
+        bool wiz = player.ForceEffect<CrimsonEffect>();
+
+        if (!wiz && !Main.rand.NextBool(4))
+            return;
+        if (wiz && !Main.rand.NextBool(2))
+            return;
+
+        int heal = wiz ? 3 : 2; // increase to buff how much health per proc
+        float mult = wiz ? 6.5f : 8f; // increase to nerf by decreasing cap
+
+        if (!target.Hostile() || !target.canGhostHeal)
+            return;
+
+        int lowestHealthCheck = player.statLifeMax2 - player.statLife;
+
+        heal = Math.Min(heal, lowestHealthCheck);
+
+        if (heal <= 0 || player.lifeSteal <= 0f || player.moonLeech)
+            return;
+
+        player.lifeSteal -= heal * mult;
+        if (player.whoAmI == Main.myPlayer)
+            Projectile.NewProjectile(player.GetSource_EffectItem<CrimsonEffect>(), target.Center, Vector2.Zero, ProjectileID.VampireHeal, 0, 0f, player.whoAmI, player.whoAmI, heal);
     }
 }

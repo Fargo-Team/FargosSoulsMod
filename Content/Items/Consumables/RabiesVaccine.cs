@@ -1,53 +1,38 @@
-﻿using Terraria;
+﻿ 
+using Terraria;
 using Terraria.ID;
-using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Consumables
+namespace FargowiltasSouls.Content.Items.Consumables;
+
+public class RabiesVaccine : SoulsItem
 {
-    public class RabiesVaccine : SoulsItem
+    public override string Texture => FargoTexture.Content.Items.Consumables.RabiesVaccine.KEY;
+
+    public override void SetDefaults()
     {
-        public override void SetStaticDefaults()
+        Item.width = 20;
+        Item.height = 20;
+        Item.rare = ItemRarityID.Orange;
+        Item.maxStack = Item.CommonMaxStack;
+        Item.useStyle = ItemUseStyleID.EatFood;
+        Item.useAnimation = 17;
+        Item.useTime = 17;
+        Item.consumable = true;
+        Item.UseSound = SoundID.Item3;
+    }
+
+    public override bool CanUseItem(Player player)
+    {
+        return !player.FargoSouls().RabiesVaccine;
+    }
+
+    public override bool? UseItem(Player player)
+    {
+        if (player.itemAnimation > 0 && player.itemTime == 0)
         {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
+            player.FargoSouls().RabiesVaccine = true;
         }
 
-        public override void SetDefaults()
-        {
-            Item.width = 20;
-            Item.height = 20;
-            Item.rare = ItemRarityID.Orange;
-            Item.maxStack = 1;
-            Item.useStyle = ItemUseStyleID.EatFood;
-            Item.useAnimation = 17;
-            Item.useTime = 17;
-            Item.consumable = true;
-            Item.UseSound = SoundID.Item3;
-        }
-
-        public override bool CanUseItem(Player player)
-        {
-            return !player.FargoSouls().RabiesVaccine;
-        }
-
-        public override bool? UseItem(Player player)
-        {
-            if (player.itemAnimation > 0 && player.itemTime == 0)
-            {
-                player.FargoSouls().RabiesVaccine = true;
-            }
-
-            return true;
-        }
-
-        public override void AddRecipes()
-        {
-            CreateRecipe()
-
-            .AddIngredient(ModContent.ItemType<RabiesShot>(), 30)
-
-            .AddTile(TileID.Bottles)
-
-            .Register();
-        }
+        return true;
     }
 }

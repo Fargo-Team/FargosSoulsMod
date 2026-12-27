@@ -1,119 +1,139 @@
-﻿using FargowiltasSouls.Content.Buffs.Masomode;
-using FargowiltasSouls.Content.Items.Accessories.Forces;
+﻿using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Common.Collections;
+using FargowiltasSouls.Content.Buffs.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.Xna.Framework;
 using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
+namespace FargowiltasSouls.Content.Items.Accessories.Enchantments;
+
+public class AshWoodEnchant : BaseEnchant
 {
-    public class AshWoodEnchant : BaseEnchant
+    public override void SetStaticDefaults()
     {
-        public override void SetStaticDefaults()
+        base.SetStaticDefaults();
+    }
+
+    public override Color nameColor => new(139, 116, 100);
+
+
+    public override void SetDefaults()
+    {
+        base.SetDefaults();
+
+        Item.rare = ItemRarityID.Blue;
+        Item.value = 10000;
+    }
+
+    public override void UpdateAccessory(Player player, bool hideVisual)
+    {
+        player.AddEffect<AshWoodEffect>(Item);
+        player.AddEffect<AshWoodFireballs>(Item);
+        player.lavaMax += 60 * 3;
+        if (player.lavaWet)
         {
-            base.SetStaticDefaults();
+            player.AddBuff(ModContent.BuffType<ObsidianLavaWetBuff>(), ObsidianEnchant.LavaWetTime);
         }
+    }
 
-        public override Color nameColor => new(139, 116, 100);
-
-
-        public override void SetDefaults()
-        {
-            base.SetDefaults();
-
-            Item.rare = ItemRarityID.Blue;
-            Item.value = 10000;
-        }
-        public static void PassiveEffect(Player player)
-        {
-            //player.FargoSouls().fireNoDamage = true;
-        }
-        public override void UpdateInventory(Player player) => PassiveEffect(player);
-        public override void UpdateVanity(Player player) => PassiveEffect(player);
-        public override void UpdateAccessory(Player player, bool hideVisual)
-        {
-            PassiveEffect(player);
-            player.AddEffect<AshWoodEffect>(Item);
-            player.AddEffect<AshWoodFireballs>(Item);
-        }
-
-
-
-        public override void AddRecipes()
-        {
-            CreateRecipe()
+    public override void AddRecipes()
+    {
+        CreateRecipe()
             .AddIngredient(ItemID.AshWoodHelmet)
             .AddIngredient(ItemID.AshWoodBreastplate)
             .AddIngredient(ItemID.AshWoodGreaves)
             .AddIngredient(ItemID.Fireblossom)
-            .AddIngredient(ItemID.SpicyPepper)
-            .AddIngredient(ItemID.Gel, 50)
-            .AddTile(TileID.DemonAltar)
+            .AddRecipeGroup("FargowiltasSouls:SpicyPepperOrPomegranate")
+            .AddIngredient(ItemID.LavaBucket)
+            .AddTile<EnchantedTreeSheet>()
             .Register();
-        }
     }
-    public class AshWoodEffect : AccessoryEffect
+    public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
     {
-        public override Header ToggleHeader => null;
+        Player player = Main.LocalPlayer;
+        scaling = FargoSoulsUtil.HighestDamageTypeScaling(player, player.HeldItem.damage + player.FindAmmo([player.HeldItem.useAmmo]).damage);
+        if (scaling < 0)
+            scaling = 0;
 
-        public override void PostUpdateEquips(Player player)
-        {
-            AshWoodEnchant.PassiveEffect(player);
-            player.buffImmune[ModContent.BuffType<OiledBuff>()] = true;
-            player.ashWoodBonus = true;
-        }
+        int softcapMult = (int)(player.ForceEffect<AshWoodFireballs>() ? 1.75 : 1);
+        if (scaling > 24 * softcapMult)
+            scaling = ((48 * softcapMult) + scaling) / 3;
+        scaling = (int)Math.Round((decimal)scaling, MidpointRounding.AwayFromZero);
+
+        damageClass = DamageClass.Generic;
+        tooltipColor = null;
+        return 100;
     }
-    public class AshWoodFireballs : AccessoryEffect
+}
+public class AshWoodEffect : AccessoryEffect
+{
+    public override Header ToggleHeader => null;
+
+    public override void PostUpdateEquips(Player player)
     {
-        public override Header ToggleHeader => Header.GetHeader<TerraHeader>();
-        public override int ToggleItemType => ModContent.ItemType<AshWoodEnchant>();
-        public override bool ExtraAttackEffect => true;
-        public override void PostUpdateEquips(Player player)
+        //player.buffImmune[ModContent.BuffType<OiledBuff>()] = true;
+        player.ashWoodBonus = true;
+    }
+    public static bool TriggerFromDebuffs(Player player)
+    {
+        for (int i = 0; i < Player.MaxBuffs; i++)
         {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            if (modPlayer.AshwoodCD > 0)
-                modPlayer.AshwoodCD--;
-        }
-        public override void TryAdditionalAttacks(Player player, int damage, DamageClass damageType)
-        {
-            if (!HasEffectEnchant(player))
-                return;
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            bool debuffed = false;
-            for (int i = 0; i < Player.MaxBuffs; i++)
+            int type = player.buffType[i];
+            if (type > 0 && Main.debuff[type] && SoulsBuffSets.Debuffs[type])
             {
-                int type = player.buffType[i];
-                if (type > 0 && type is not BuffID.PotionSickness or BuffID.ManaSickness or BuffID.WaterCandle && Main.debuff[type] && FargowiltasSouls.DebuffIDs.Contains(type))
-                    debuffed = true;
+                return true;
             }
-            if (modPlayer.AshwoodCD <= 0 && (debuffed || player.HasEffect<ObsidianProcEffect>()))
+        }
+        return false;
+    }
+}
+public class AshWoodFireballs : AccessoryEffect
+{
+    public override Header ToggleHeader => Header.GetHeader<TerraHeader>();
+    public override int ToggleItemType => ModContent.ItemType<AshWoodEnchant>();
+    public override bool ExtraAttackEffect => true;
+    public override void PostUpdateEquips(Player player)
+    {
+        player.IncrementCooldownTowards<AshWoodFireballs>(-1, 0);
+    }
+    public override void TryAdditionalAttacks(Player player, int damage, DamageClass damageType)
+    {
+        if (!HasEffectEnchant(player))
+            return;
+        FargoSoulsPlayer modPlayer = player.FargoSouls();
+        if (player.GetCooldown<AshWoodFireballs>() <= 0 && (AshWoodEffect.TriggerFromDebuffs(player) || player.lavaWet || modPlayer.LavaWet))
+        {
+            player.SetCooldown<AshWoodFireballs>(modPlayer.ForceEffect<AshWoodEnchant>() ? 20 : 35);
+
+            float softcapMult = 1.75f;
+            int effectItemType = EffectItem(player).type;
+            Item heldItem = player.HeldItem;
+            int ashwood = ModContent.ItemType<AshWoodEnchant>();
+            if (!player.ForceEffect<AshWoodFireballs>() && effectItemType == ashwood)
+                softcapMult = 1f;
+
+            float fireballDamage = damage;
+            if (heldItem != null && heldItem.IsWeaponWithDamageClass())
             {
-                modPlayer.AshwoodCD = modPlayer.ForceEffect<AshWoodEnchant>() ? 20 : player.HasEffect<ObsidianProcEffect>() ? 25 : 35;
+                fireballDamage = FargoSoulsUtil.HighestDamageTypeScaling(player, (int)fireballDamage) / player.ActualClassDamage(heldItem.DamageType);
+                if (fireballDamage > 24f * softcapMult)
+                    fireballDamage = (float)Math.Round(((48f * softcapMult) + fireballDamage) / 3f);
+            }
+            Vector2 vel = Vector2.Normalize(Main.MouseWorld - player.Center) * 17f;
+            vel = vel.RotatedByRandom(Math.PI / 10);
 
-                float softcapMult = 2f;
-                int effectItemType = EffectItem(player).type;
-                Item heldItem = player.HeldItem;
-                int ashwood = ModContent.ItemType<AshWoodEnchant>();
-                int obsidian = ModContent.ItemType<ObsidianEnchant>();
-                if (!player.ForceEffect<AshWoodFireballs>() && (effectItemType == ashwood || effectItemType == obsidian))
-                    softcapMult = 1f;
-
-                float fireballDamage = damage;
-                if (!modPlayer.TerrariaSoul && heldItem != null && heldItem.IsWeaponWithDamageClass())
+            if (player.whoAmI == Main.myPlayer)
+            {
+                int p = Projectile.NewProjectile(GetSource_EffectItem(player), player.Center, vel, ProjectileID.BallofFire, (int)fireballDamage, 1, Main.myPlayer);
+                if (p != Main.maxProjectiles)
                 {
-                    fireballDamage *= player.ActualClassDamage(DamageClass.Magic);
-                    if (fireballDamage > 30f * softcapMult)
-                    fireballDamage = (float)Math.Round(((60f * softcapMult) + fireballDamage) / 3f);
+                    Main.projectile[p].DamageType = DamageClass.Magic;
                 }
-                Vector2 vel = Vector2.Normalize(Main.MouseWorld - player.Center) * 17f;
-                vel = vel.RotatedByRandom(Math.PI / 10);
-
-                if (player.whoAmI == Main.myPlayer)
-                    Projectile.NewProjectile(GetSource_EffectItem(player), player.Center, vel, ProjectileID.BallofFire, (int)fireballDamage, 1, Main.myPlayer);
             }
+
         }
     }
 }

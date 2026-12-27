@@ -1,0 +1,37 @@
+﻿ 
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Rarities;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
+
+namespace FargowiltasSouls.Content.Items.Accessories.Eternity;
+
+public class MutantAntibodies : SoulsItem
+{
+    public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.MutantAntibodies.KEY;
+    public override bool Eternity => true;
+
+
+    public override void SetDefaults()
+    {
+        Item.width = 20;
+        Item.height = 20;
+        Item.accessory = true;
+        Item.rare = ModContent.RarityType<EternityRarity>();
+        Item.value = Item.sellPrice(0, 7);
+    }
+
+    public override void UpdateAccessory(Player player, bool hideVisual)
+    {
+        player.buffImmune[ModContent.BuffType<OceanicMaulBuff>()] = true;
+        player.FargoSouls().MutantAntibodies = true;
+
+        DamageClass damageClass = player.ProcessDamageTypeFromHeldItem();
+        player.GetDamage(damageClass) += 0.25f;
+
+        player.rabid = true; // ~0.75x life regen
+        if (player.mount.Active && player.mount.Type == MountID.CuteFishron)
+            player.dripping = true;
+    }
+}

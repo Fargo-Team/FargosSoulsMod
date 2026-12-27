@@ -1,2 +1,32 @@
 NEW UPDATE - V {ModVersion}
-- It's april
+
+- Wall of Flesh:
+- - HP 1.9x -> 2x, increased damage of reticle attack, Hungry damage 30 -> 60
+- - Hungries can be grazed
+- - Increased hungry cycle speed, +10 defense on detatched hungries
+- - Cycles two hungries at a time below 60% hp
+- - Increased amount of active hungries before hungry respawning stops from 4 to 7
+
+- Nekomi buildup timer increase per graze 60 -> 90 (decreased how often you have to graze to achieve peak buildup)
+
+- Dragon Snatcher:
+- - Base hp 2000 -> 2800, damage 40 -> 43
+- - Snatcher den amount: 3/3/4 -> 4/5/6 (small/medium/large world)
+
+- Added Snatcher aggro telegraph
+- Active skills with unequipped accessories are half opacity
+- Gutted Heart cd buff checks for solid tiles all around it instead of just below
+
+
+- Fixed Skeletron Prime in multiplayer (reenabled)
+- Fixed Betsy in multiplayer 
+- Fixed Twins in multiplayer
+- Fixed Brain of Cthulhu not eating creepers when there's too few to do attacks, improved p1 teleport netcode
+- Fixed Spider Enchant not working correctly in multiplayer
+- Fixed sickle texture error
+- Fixed Slimy Shield slam missing some hit checks
+- Fixed Warding tooltip in Hardmode not being updated
+- Lifelight: Fixed congregating crystal hitbox being twice as big
+- Fixed Precision Seal always drawing fullbright in Crafting Tree
+- Eridanus no longer tries to hit (invincible) Deviantt
+- Prevented Deviantt and the Tavernkeep from spawning in subworlds and disabled all environmental effects in subworlds

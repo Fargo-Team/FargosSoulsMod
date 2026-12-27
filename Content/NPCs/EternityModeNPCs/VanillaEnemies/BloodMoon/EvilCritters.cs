@@ -1,27 +1,25 @@
-﻿using FargowiltasSouls.Content.Buffs.Masomode;
+﻿using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Core.Globals;
 using FargowiltasSouls.Core.NPCMatching;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoon
+namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.BloodMoon;
+
+public class EvilCritters : EModeNPCBehaviour
 {
-    public class EvilCritters : EModeNPCBehaviour
+    public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchTypeRange(
+        NPCID.CorruptBunny,
+        NPCID.CrimsonBunny,
+        NPCID.CorruptGoldfish,
+        NPCID.CrimsonGoldfish
+    );
+
+    public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
     {
-        public override NPCMatcher CreateMatcher() => new NPCMatcher().MatchTypeRange(
-            NPCID.CorruptBunny,
-            NPCID.CrimsonBunny,
-            NPCID.CorruptGoldfish,
-            NPCID.CrimsonGoldfish
-        );
+        base.OnHitPlayer(npc, target, hurtInfo);
 
-        public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
-        {
-            base.OnHitPlayer(npc, target, hurtInfo);
-
-            target.AddBuff(ModContent.BuffType<SqueakyToyBuff>(), 120);
-        }
+        target.AddBuff(ModContent.BuffType<SqueakyToyBuff>(), 120);
     }
 }

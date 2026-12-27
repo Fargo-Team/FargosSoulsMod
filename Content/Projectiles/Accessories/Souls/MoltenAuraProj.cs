@@ -1,0 +1,117 @@
+﻿using Fargowiltas.Common.Configs;
+
+using FargowiltasSouls.Content.Items.Accessories.Enchantments;
+using FargowiltasSouls.Core.AccessoryEffectSystem;
+using Microsoft.Xna.Framework.Graphics;
+using Terraria;
+using Terraria.GameContent;
+using Terraria.ModLoader;
+
+namespace FargowiltasSouls.Content.Projectiles.Accessories.Souls;
+
+public class MoltenAuraProj : ModProjectile
+{
+    public override string Texture => FargoSoulsUtil.EmptyTexture;
+
+    public override Color? GetAlpha(Color lightColor) => lightColor * Projectile.Opacity;
+
+    public override void SetDefaults()
+    {
+        Projectile.width = 32;
+        Projectile.height = 32;
+        Projectile.friendly = false;
+        Projectile.penetrate = -1;
+        Projectile.scale = 1f;
+        Projectile.timeLeft = 60;
+        Projectile.ignoreWater = true;
+        Projectile.tileCollide = false;
+    }
+    public ref float FadeIn => ref Projectile.localAI[2];
+    public override void AI()
+    {
+        if (!Projectile.owner.IsWithinBounds(Main.maxPlayers))
+        {
+            Projectile.Kill();
+            return;
+        }
+        Player player = Main.player[Projectile.owner];
+        if (!player.Alive() || !player.HasEffect<MoltenEffect>())
+        {
+            Projectile.Kill();
+            return;
+        }
+        Projectile.Center = player.Center;
+        Projectile.timeLeft = 60;
+        Projectile.ai[0] = MoltenEffect.AuraSize(player);
+
+        bool fade = true;
+        foreach (var npc in Main.ActiveNPCs)
+        {
+            if (npc.Hostile() && !npc.dontTakeDamage && npc.DistanceSQ(Projectile.Center) < Projectile.ai[0] * Projectile.ai[0] * 4)
+            {
+                fade = false;
+                break;
+            }
+        }
+        if (fade)
+        {
+            if (FadeIn > 0)
+                FadeIn -= 1f / 120;
+            else
+                FadeIn = 0;
+
+        }
+        else
+        {
+            if (FadeIn < 1)
+                FadeIn += 1f / 30;
+            else
+                FadeIn = 1;
+        }
+    }
+    private static Core.WrapperShaderData<Core.AssetReferences.Assets.Effects.Shaders.MoltenEnchantShader.Parameters> Shader;
+    public override void Load()
+    {
+        Shader = Core.AssetReferences.Assets.Effects.Shaders.MoltenEnchantShader.CreateAutoloadPass();
+    }
+    public override bool PreDraw(ref Color lightColor)
+    {
+        if (!Projectile.owner.IsWithinBounds(Main.maxPlayers))
+        {
+            Projectile.Kill();
+            return false;
+        }
+
+        Vector2 auraPos = Projectile.Center;
+        float radius = Projectile.ai[0] / 4;
+        var target = Main.LocalPlayer;
+        var blackTile = TextureAssets.MagicPixel;
+        var diagonalNoise = FargoTexture.Noise.WavyNoise.Asset;
+        if (!blackTile.IsLoaded || !diagonalNoise.IsLoaded)
+            return false;
+        var maxOpacity = Projectile.Opacity * FadeIn * (target.HasEffectEnchant<MoltenEffect>() ? 1f : 0.12f) * ModContent.GetInstance<FargoClientConfig>().TransparentFriendlyProjectiles;
+
+        Main.spriteBatch.End();
+        Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+
+        Shader.Parameters.colorMult = 7.35f;
+        Shader.Parameters.time = Main.GlobalTimeWrappedHourly;
+        Shader.Parameters.radius = radius;
+        Shader.Parameters.anchorPoint = auraPos;
+        Shader.Parameters.screenPosition = Main.screenPosition;
+        Shader.Parameters.screenSize = Main.ScreenSize.ToVector2();
+        Shader.Parameters.maxOpacity = maxOpacity;
+
+        Shader.Apply();
+
+        Main.spriteBatch.GraphicsDevice.Textures[1] = diagonalNoise.Value;
+
+        Rectangle rekt = new(Main.screenWidth / 2, Main.screenHeight / 2, Main.screenWidth, Main.screenHeight);
+        Main.spriteBatch.Draw(blackTile.Value, rekt, null, default, 0f, blackTile.Value.Size() * 0.5f, 0, 0f);
+
+        Main.spriteBatch.End();
+        Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+        return false;
+    }
+
+}

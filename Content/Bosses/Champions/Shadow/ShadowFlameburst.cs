@@ -1,140 +1,111 @@
-using FargowiltasSouls.Content.Buffs.Masomode;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
-using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
+using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Bosses.Champions.Shadow
+namespace FargowiltasSouls.Content.Bosses.Champions.Shadow;
+
+public class ShadowFlameburst : ModProjectile
 {
-    public class ShadowFlameburst : ModProjectile
+    public override string Texture => FargoTexture.Content.Projectiles.Accessories.Souls.DarkArtistFireball.KEY;
+    public override void SetStaticDefaults()
     {
-        public override string Texture => "Terraria/Images/Projectile_664";
+        Main.projFrames[Type] = 4;
+    }
+    public override void SetDefaults()
+    {
+        Projectile.width = 14;
+        Projectile.height = 14;
+        Projectile.aiStyle = -1;
+        Projectile.hostile = true;
+        Projectile.timeLeft = 300;
+        Projectile.tileCollide = false;
+        Projectile.alpha = 255;
+        CooldownSlot = ImmunityCooldownID.Bosses;
+    }
 
-        public override void SetStaticDefaults()
+    public override void AI()
+    {
+        if (Projectile.localAI[0] == 0)
         {
-            // DisplayName.SetDefault("Flameburst");
+            for (int i = 0; i < 3; i++)
+            {
+                Dust d = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 3, Projectile.height / 3), DustID.DungeonWater, Scale: 2f);
+                d.noGravity = true;
+                d.velocity = Projectile.velocity.RotatedByRandom(0.3f) * Main.rand.NextFloat(0f, 10f);
+                d.SetDustTexture(DustID.FungiHit);
+            }
+        }
+        if (Projectile.Opacity < 1f)
+            Projectile.Opacity += 0.05f;
+        Projectile.Animate(4);
+        Projectile.rotation = Projectile.velocity.ToRotation();
+        Projectile.spriteDirection = Projectile.direction = Projectile.velocity.X.NonZeroSign();
+
+        if (++Projectile.localAI[0] > 30 && Projectile.localAI[0] < 120)
+        {
+            Projectile.velocity *= Projectile.ai[0];
         }
 
-        public override void SetDefaults()
+        if (Projectile.localAI[0] > 60 && Projectile.localAI[0] < 180)
         {
-            Projectile.width = 14;
-            Projectile.height = 14;
-            Projectile.aiStyle = -1;
-            Projectile.hostile = true;
-            Projectile.timeLeft = 300;
-
-            CooldownSlot = 1;
-        }
-
-        public override void AI()
-        {
-            if (Projectile.localAI[0] == 0)
+            if (Main.IsNPCActiveAndOneOfTypes(EModeGlobalNPC.championBoss, ModContent.NPCType<ShadowChampion>()))
             {
-                for (int i = 0; i < 5; i++)
-                {
-                    int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch,
-                        Projectile.velocity.X, Projectile.velocity.Y, 0, default, 1.5f);
-                    Main.dust[d].velocity *= 6f;
-                }
-            }
-
-            if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.championBoss, ModContent.NPCType<ShadowChampion>())
-                && Main.npc[EModeGlobalNPC.championBoss].localAI[3] > 1)
-            {
-                Projectile.tileCollide = false;
-            }
-
-            if (++Projectile.localAI[0] > 30 && Projectile.localAI[0] < 120)
-            {
-                Projectile.velocity *= Projectile.ai[0];
-            }
-
-            if (Projectile.localAI[0] > 60 && Projectile.localAI[0] < 180)
-            {
-                if (FargoSoulsUtil.BossIsAlive(ref EModeGlobalNPC.championBoss, ModContent.NPCType<ShadowChampion>()))
-                {
-                    float rotation = Projectile.velocity.ToRotation();
-                    Vector2 vel = Main.player[Main.npc[EModeGlobalNPC.championBoss].target].Center - Projectile.Center;
-                    float targetAngle = vel.ToRotation();
-                    Projectile.velocity = new Vector2(Projectile.velocity.Length(), 0f).RotatedBy(rotation.AngleLerp(targetAngle, Projectile.ai[1]));
-                }
-            }
-
-            Projectile.rotation = Projectile.velocity.ToRotation() + (float)Math.PI / 2;
-
-            int index = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height,
-                DustID.Torch, Projectile.velocity.X, Projectile.velocity.Y, 100, new Color(), 1.2f);
-            Main.dust[index].position = (Main.dust[index].position + Projectile.Center) / 2f;
-            Main.dust[index].noGravity = true;
-            Main.dust[index].velocity = Main.dust[index].velocity * 0.3f;
-            Main.dust[index].velocity = Main.dust[index].velocity - Projectile.velocity * 0.1f;
-        }
-
-        public override void OnKill(int timeLeft)
-        {
-            for (int i = 0; i < 15; i++)
-            {
-                int dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Smoke, 0f, 0f, 100, default, 3f);
-                Main.dust[dust].velocity *= 1.4f;
-            }
-
-            for (int i = 0; i < 10; i++)
-            {
-                int dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Torch, 0f, 0f, 100, default, 3.5f);
-                Main.dust[dust].noGravity = true;
-                Main.dust[dust].velocity *= 7f;
-                dust = Dust.NewDust(Projectile.position, Projectile.width,
-                    Projectile.height, DustID.Torch, 0f, 0f, 100, default, 1.5f);
-                Main.dust[dust].velocity *= 3f;
+                float rotation = Projectile.velocity.ToRotation();
+                Vector2 vel = Main.player[Main.npc[EModeGlobalNPC.championBoss].target].Center - Projectile.Center;
+                float targetAngle = vel.ToRotation();
+                Projectile.velocity = new Vector2(Projectile.velocity.Length(), 0f).RotatedBy(rotation.AngleLerp(targetAngle, Projectile.ai[1]));
             }
         }
 
-        public override void OnHitPlayer(Player target, Player.HurtInfo info)
+        if (Projectile.alpha <= 0 && Projectile.velocity.Length() > 3f)
         {
-            target.AddBuff(BuffID.Darkness, 300);
-            if (WorldSavingSystem.EternityMode)
-            {
-                target.AddBuff(ModContent.BuffType<ShadowflameBuff>(), 300);
-                target.AddBuff(BuffID.Blackout, 300);
-                target.AddBuff(BuffID.OnFire, 300);
-            }
+            Dust d = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(Projectile.width / 3, Projectile.height / 3), DustID.DungeonWater, Scale: 1f);
+            d.noGravity = true;
+            d.velocity *= -0.1f;
+            int desiredVanillaDustTexture = DustID.FungiHit;
+            int frameX = desiredVanillaDustTexture * 10 % 1000;
+            int frameY = desiredVanillaDustTexture * 10 / 1000 * 30 + Main.rand.Next(3) * 10;
+            d.frame = new Rectangle(frameX, frameY, 8, 8);
         }
+    }
 
-        public override Color? GetAlpha(Color lightColor)
+    public override void OnKill(int timeLeft)
+    {
+        SoundEngine.PlaySound(SoundID.DD2_FlameburstTowerShot, Projectile.Center);
+        int max = 12;
+        for (int i = 0; i < max; i++)
         {
-            return Color.White;
+            Vector2 vector6 = Vector2.UnitX.RotatedBy(Projectile.rotation) * 6f;
+            vector6 = vector6.RotatedBy((i - (max / 2 - 1)) * 6.28318548f / max, default) + Projectile.Center;
+            Vector2 vector7 = vector6 - Projectile.Center;
+            vector7.Y *= 0.4f;
+
+            int num228 = Dust.NewDust(vector6 + vector7, 0, 0, DustID.MagicMirror, 0f, 0f, 0, default, 2f);
+            Main.dust[num228].noGravity = true;
+            Main.dust[num228].velocity = vector7;
         }
+    }
 
-        public override bool PreDraw(ref Color lightColor)
-        {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
+    public override void OnHitPlayer(Player target, Player.HurtInfo info)
+    {
+        if (ModeHandler.EternityMode)
+            target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 300);
+        else target.AddBuff(BuffID.OnFire, 300);
+    }
 
-            Color color26 = lightColor;
-            color26 = Projectile.GetAlpha(color26);
+    public override Color? GetAlpha(Color lightColor) => Color.White * Projectile.Opacity;
 
-            SpriteEffects effects = Projectile.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-
-            for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
-            {
-                Color color27 = Color.White * Projectile.Opacity * 0.75f * 0.5f;
-                color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
-                Vector2 value4 = Projectile.oldPos[i];
-                float num165 = Projectile.oldRot[i];
-                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
-            }
-
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
-            return false;
-        }
+    public override bool PreDraw(ref Color lightColor)
+    {
+        Texture2D t = TextureAssets.Projectile[Type].Value;
+        SpriteEffects effect = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipVertically;
+        FargoSoulsUtil.GenericProjectileDraw(Projectile, lightColor, drawPos: Projectile.Center - Projectile.velocity.ToRotation().ToRotationVector2() * t.Width / 2, effects: effect);
+        return false;
     }
 }

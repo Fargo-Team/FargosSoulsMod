@@ -1,15 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace FargowiltasSouls.Core;
 
-namespace FargowiltasSouls.Core
+public enum RespawnPreventionSetting
 {
-    public enum RespawnPreventionSetting
-    {
-        Eternity,
-        Masochist,
-        Disabled
-    }
+    Eternity,
+    Masochist,
+    Disabled
 }

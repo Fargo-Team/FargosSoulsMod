@@ -1,13 +1,13 @@
 AbomBoss_April.DisplayName: Босс Джавиз
 
 AbomBoss: {
-	DisplayName: Выродокк
+	DisplayName: Отвратт
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.AbomBoss.DisplayName}"
-		SpawnInfo: Призывается с помощью [i:FargowiltasSouls/AbomsCurse]
-		DespawnMessage: Выродокк не смог найти достойного соперника...
-		KilledAllMessage: Выродокк уничтожил всех до единого.
+		SpawnInfo: Используйте [i:FargowiltasSouls/AbomsCurse].
+		DespawnMessage: Отвратт не смог найти достойного соперника...
+		KilledAllMessage: Отвратт уничтожил всех до единого.
 	}
 }
 
@@ -18,7 +18,7 @@ TrojanSquirrel: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.TrojanSquirrel.DisplayName}"
-		SpawnInfo: Призывается с помощью [i:FargowiltasSouls/SquirrelCoatofArms]
+		SpawnInfo: Используйте [i:FargowiltasSouls/SquirrelCoatofArms].
 		DespawnMessage: Троянская белка возвращается к своему беличьему клану...
 	}
 }
@@ -27,13 +27,13 @@ TrojanSquirrelArms.DisplayName: Троянская белка
 TrojanSquirrelHead.DisplayName: Троянская белка
 
 CosmosChampion: {
-	DisplayName: Эриданус, чемпион Космоса
+	DisplayName: Эридан, чемпион Космоса
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.CosmosChampion.DisplayName}"
-		SpawnInfo: Призывается с помощью [i:FargowiltasSouls/SigilOfChampions] в космосе.
-		DespawnMessage: Эриданус, чемпион Космоса возвращается к звёздам...
-		KilledAllMessage: Эриданус, чемпион Космоса поверг всех врагов.
+		SpawnInfo: Используйте [i:FargowiltasSouls/SigilOfChampions] в космосе.
+		DespawnMessage: Эридан, чемпион Космоса возвращается к звёздам...
+		KilledAllMessage: Эридан, чемпион Космоса поверг всех врагов.
 	}
 }
 
@@ -42,7 +42,7 @@ EarthChampion: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.EarthChampion.DisplayName}"
-		SpawnInfo: Призывается с помощью [i:FargowiltasSouls/SigilOfChampions] в преисподней.
+		SpawnInfo: Используйте [i:FargowiltasSouls/SigilOfChampions] в преисподней.
 		DespawnMessage: Чемпион Земли скрывается под магмой...
 	}
 }
@@ -56,7 +56,7 @@ LifeChampion: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.LifeChampion.DisplayName}"
-		SpawnInfo: Призывается с помощью [i:FargowiltasSouls/SigilOfChampions] в биоме освящения днём.
+		SpawnInfo: Используйте [i:FargowiltasSouls/SigilOfChampions] в освящении днём.
 		DespawnMessage: Чемпион Жизни угасает...
 	}
 }
@@ -66,7 +66,7 @@ NatureChampion: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.NatureChampion.DisplayName}"
-		SpawnInfo: Призывается с помощью [i:FargowiltasSouls/SigilOfChampions] в снежном биоме под землёй.
+		SpawnInfo: Используйте [i:FargowiltasSouls/SigilOfChampions] в тундре под землёй.
 		DespawnMessage: Чемпион Природы вновь впадает в спячку...
 	}
 }
@@ -78,8 +78,8 @@ ShadowChampion: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.ShadowChampion.DisplayName}"
-		SpawnInfo: Призывается с помощью [i:FargowiltasSouls/SigilOfChampions] в порче или багрянце ночью.
-		DespawnMessage: Чемпион Смерти растворяется в воздухе...
+		SpawnInfo: Используйте [i:FargowiltasSouls/SigilOfChampions] в порче или багрянце ночью.
+		DespawnMessage: Чемпион Смерти растворяется во тьме...
 	}
 }
 
@@ -90,7 +90,7 @@ SpiritChampion: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.SpiritChampion.DisplayName}"
-		SpawnInfo: Призывается с помощью [i:FargowiltasSouls/SigilOfChampions] в пустыне под землёй.
+		SpawnInfo: Используйте [i:FargowiltasSouls/SigilOfChampions] в пустыне под землёй.
 		DespawnMessage: Чемпион Духа исчезает в пустыне...
 	}
 }
@@ -102,7 +102,7 @@ TerraChampion: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.TerraChampion.DisplayName}"
-		SpawnInfo: Призывается с помощью [i:FargowiltasSouls/SigilOfChampions] под землёй.
+		SpawnInfo: Используйте [i:FargowiltasSouls/SigilOfChampions] под землёй.
 		DespawnMessage: Чемпион Терры исчезает в пещерах...
 	}
 }
@@ -111,23 +111,23 @@ TerraChampionBody.DisplayName: Чемпион Терры
 TerraChampionTail.DisplayName: Чемпион Терры
 
 TimberChampion: {
-	DisplayName: Чемпион Дерева
+	DisplayName: Чемпион Леса
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.TimberChampion.DisplayName}"
-		SpawnInfo: Призывается с помощью [i:FargowiltasSouls/SigilOfChampions] на поверхности днём.
-		DespawnMessage: Чемпион Дерева возвращается к своему беличьему клану...
+		SpawnInfo: Используйте [i:FargowiltasSouls/SigilOfChampions] на поверхности днём.
+		DespawnMessage: Чемпион Леса возвращается к своему беличьему клану...
 	}
 }
 
-TimberChampionHead.DisplayName: Чемпион Дерева
+TimberChampionHead.DisplayName: Чемпион Леса
 
 WillChampion: {
 	DisplayName: Чемпион Воли
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.WillChampion.DisplayName}"
-		SpawnInfo: Призывается с помощью [i:FargowiltasSouls/SigilOfChampions] в океане.
+		SpawnInfo: Используйте [i:FargowiltasSouls/SigilOfChampions] в океане.
 		DespawnMessage: Чемпион Воли возвращается в глубины...
 	}
 }
@@ -137,8 +137,8 @@ BrainClone.DisplayName: Мозг Ктулху
 BrainIllusion.DisplayName: Мозг Ктулху
 BrainIllusion2.DisplayName: Мозг Ктулху
 BrainIllusionAttack.DisplayName: Мозг Ктулху
-CreeperGutted.DisplayName: Выпотрошенный ползун
-CrystalLeaf.DisplayName: Кристальный лист
+CreeperGutted.DisplayName: Выпотрошенный зрящий
+CrystalLeaf.DisplayName: Спора Плантеры
 DetonatingBubble.DisplayName: Mods.FargowiltasSouls.NPCs.DetonatingBubble.DisplayName
 DetonatingBubbleEX.DisplayName: Взрывчатый пузырь
 GelatinSlime.DisplayName: Кристальный слизень
@@ -148,10 +148,11 @@ MutantBoss_April.DisplayName: Убийца богов Ярим
 
 MutantBoss: {
 	DisplayName: Мутант
+	SurviveText: Выживи!
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.MutantBoss.DisplayName}"
-		SpawnInfo: Киньте [i:FargowiltasSouls/AbominationnVoodooDoll] в лаву, когда Выродокк и Мутант присутствуют в мире.
+		SpawnInfo: Используйте [i:FargowiltasSouls/MutantsCurse].
 		DespawnMessage: Мутант вновь запечатывает свою мощь...
 		KilledAllMessage: Мутант истребил всех, кто попался под руку.
 	}
@@ -167,31 +168,31 @@ MutantBoss: {
 		Random5: Пусть сие будет начертано на их скудной могиле: пал от рук Мутанта.
 		Random6: Никто не достоин титула Вечного.
 		Random7: Вечная боль тебе суждена.
-		Random8: Ты не подходишь для Вечной Души.
+		Random8: Ты не подходишь для Вечной души.
 		Random9: Бойся моей мощи.
 		Random10: Проникатель дрожит...
 		Random11: На колени пред истинной мощью!
 		Random12: Сила сокрыта в глазах смотрящего. Абсолютная сила есть факт.
-		Random13: Стань свидетелем истинного катаклизма.
+		Random13: Лицезрей же истинный катаклизм.
 		Random14: Я скорее назову все цифры числа Пи, чем ты победишь меня.
 		Random15: Всё только началось.
 		Random16: Даже не пытайся уворачиваться.
 		Random17: Я тренировался ради такой битвы на протяжении веков.
-		Random18: Изничтожь слабых.
+		Random18: Изничтожить слабых.
 		Random19: Удача тебе не поможет.
 		Random20: Я наполню чашу твоей кровью.
 		Random21: В конце концов, вы все так малы. Только не я.
 		Random22: Я разорву тебя на неисчислимые кусочки!
 		Random23: Проклинаю тебя силой луны!
 		Random24: Это лишь часть моей силы!
-		Random25: Твоя “сила” никчёмна в сравнении со мной.
+		Random25: Твоя «сила» никчёмна в сравнении со мной.
 		Random26: Каждый удар, который ты получаешь, увеличивает мою мощь в гораздо больше раз, чем ты можешь себе представить.
 		Random27: Думаешь, ты можешь победить меня?
 		Random28: Я несравнимый. Я непобедимый.
 		Random29: Всё так или иначе превращается в пыль.
 		Random30: Готов ли ты взять на себя эту ношу?
 		Random31: ОТСЮДА НЕ ВЫБРАТЬСЯ!
-		Random32: Бог хочет, чтобы ты страдал, и Бог здесь я.
+		Random32: Бог хочет твоих страданий, и Бог здесь я.
 		Random33: Я нахожу тебя недостойным существовать!
 		Random34: Твоё последнее предназначение — это умереть.
 		Random35: Силы терры на моей стороне.
@@ -202,10 +203,10 @@ MutantBoss: {
 		Random40: Я УБЕЖУСЬ, ЧТОБЫ НЕ ОСТАЛОСЬ НИЧЕГО, ЧТО МОЖНО ПОХОРОНИТЬ!
 		Random41: ДАЖЕ ОГНИ САМОГО АДА НЕ СРАВНЯТСЯ!
 		Random42: Мне кажется, что твои клетки слишком далеко друг от друга. Не хочешь, чтобы я исправил это?
-		Random43: Я разорву даже твои атомы на части.
+		Random43: Я разорву каждый твой атом на части.
 		Random44: Ты как ребёнок, ревёшь пред вечным божеством.
 		Random45: Я окрашу эти души твоей кровью.
-		Random46: Созерцай мощь Террарии!
+		Random46: Узри мощь Террарии!
 		Random47: Узри силу самой вселенной!
 		Random48: Из ярчайшего огня, я выхожу победителем!
 		Random49: Забудь свои мечты о возвышении!
@@ -214,15 +215,15 @@ MutantBoss: {
 		Random52: Доживёшь ли ты, чтобы увидеть конец?
 		Random53: Было больно!
 		Random54: Меня нельзя поранить.
-		Random55: В дребезги словно стекло.
+		Random55: Вдребезги словно стекло.
 		Random56: Развеешься будто пепел.
-		Random57: Ослеплён собственным горем?
+		Random57: Неужели горе настолько слепит тебя?
 		Random58: Уже слышны крики твоих последующих смертей.
 		Random59: Они зовут меня Жестоким Божеством Вечности.
 		Random60: Также попробуй режим Сатаниста.
 		Random61: Даже Фарго не сможет достичь моей силы.
 		Random62: Всё это время ты платил мне фальшивыми деньгами. Это твоё наказание.
-		Random63: Что такое Тоухоу?
+		Random63: Что такое Тоху?
 		Random64: Все те деньги, что ты мне давал, лишь сделали меня сильнее.
 		Random65: Попробуй повертись с этим!!
 		Random66: ЭТО ЗАКОНЧИТСЯ СЕГОДНЯ!
@@ -230,8 +231,8 @@ MutantBoss: {
 		Random68: Я разрушу твоё бессмысленное существование.
 		Random69: Ты не проживёшь достаточно, чтобы поведать историй!
 		Random70: ТЫ ДУМАЕШЬ, У ТЕБЯ ЕСТЬ ШАНС ПРОТИВ МЕНЯ, ВЕЧНОГО? СПОСОБНОГО ИЗМЕНИТЬ ХОД СОБЫТИЙ? Я ВЕЧЕН, Я БЕССМЕРТЕН. ТЫ ПОДОБЕН МУРАВЬЮ НА УМИРАЮЩЕЙ ГОРЕ ПЕСКА, А Я ЕСТЬ ПАЛЯЩЕЕ СОЛНЦЕ. ТЕБЯ БУДЕТ ДЕЛИТЬ И РВАТЬ, ПОКА НЕ ОСТАНЕТСЯ НИЧЕГО КРОМЕ МЕЛКОГО ПЕПЛА И СВЕТА! КАЖДОЕ ТВОЕ ДЕЙСТВИЕ МЕРКНЕТ В СРАВНЕНИИ С МОЕЙ ВЕЧНОСТЬЮ! Я ДЕРЖУ КУЛАКИ ГОЛЕМА, ФАНТАЗМАТИЧЕСКИЙ ГЛАЗ, ВЬЮЩИЕСЯ ЛОЗЫ, БЕЗЖАЛОСТНУЮ ПЧЕЛУ, ГЕНИАЛЬНЫЙ МОЗГ, КРЫЛЬЯ ОХОТНИКА! ТЫ БУДЕШЬ СТЁРТ ИЗ ИСТОРИИ, НИЧТОЖНЫЙ ЧЕРВЬ!
-		Quote1: Отдай. Эту штуку, твои переключатели эффектов.
-		Quote2: Надеюсь, ты готов, чтобы принять страдания.
+		Quote1: Отдай-ка свои переключатели эффектов.
+		Quote2: Готовься принимать страдания.
 		Quote3: Время игр кончилось.
 		Quote4: Почувствую ярость Проникателя!
 		Quote5: Грах!
@@ -251,7 +252,7 @@ MutantBoss: {
 		Quote19: Если ты не увернёшься от этой атаки, то ты это заслужил.
 		Quote20: Почему я использую это?
 		Quote21: Сможешь поспеть?
-		Quote22: Неважно, сколько раз ты попытаешься сразить меня, ты никогда не победишь! Я жестокий бог вечности. Я владею ветвями Иггдрасиля и Рагнораком, закручивающейся серой Бедствия, нескончаемыми тенями Неприкосновенных Иструментов, Магиками с синим оттенком, святыми Духами тайных земель, парящей силой взошедшего Авалона, всесильным благослованием Высшего Смотрителя Новы, пробудившейся эссенцией потерянных Древних, всеобжигающим светом и тенью сияющего вселенского Разлома, деформирующими мир машинами и формирующими города инструментами Луи и космическим схождением, что прислушивается к Охоте Древних Богов!
+		Quote22: Неважно, сколько раз ты попытаешься сразить меня, ты никогда не победишь! Я жестокий бог вечности. Я владею ветвями Иггдрасиля и Рагнарёком, закручивающейся серой Бедствия, нескончаемыми тенями Неприкосновенных Иструментов, Магиками с синим оттенком, святыми Духами тайных земель, парящей силой взошедшего Авалона, всесильным благослованием Высшего Смотрителя Новы, пробудившейся эссенцией потерянных Древних, всеобжигающим светом и тенью сияющего вселенского Разлома, деформирующими мир машинами и формирующими города инструментами Луи и космическим схождением, что прислушивается к Охоте Древних Богов!
 		Quote23: Природа объединяется против тебя.
 		Quote24: Превосходящее нападение императрицы!
 		Quote25: Ты думал, я закончу на этом?
@@ -259,7 +260,7 @@ MutantBoss: {
 		Quote27: УМРИ, ГЛУПЫЙ ТЕРРАРИЕЦ! ГОВОРИЛИ О ТРЁХ ГИБИТЕЛЯХ, ТАК БЫТЬ МНЕ ЧЕТВЁРТЫМ, РАЗРУШИТЕЛЕМ РЕАЛЬНОСТИ! АД НЕ ПРИНИМАЕТ СБРОД ВРОДЕ ТЕБЯ, ПОТОМУ СТРАДАТЬ ТЕБЕ НАВЕКИ В МОЁМ ВЕЧНОМ НАТИСКЕ БЕСКОНЕЧНОЙ МОЩИ, ПОТЕНЦИАЛЕ ВЕЧНОСТЕЙ, РАСТЯНУТОМ ДО МАКСИМАЛЬНОГО АПОФЕОЗА! ТВОЯ ГНИЛАЯ ДУША БУДЕТ ПОГЛОЩЕНА ГЛУБЖЕ, ЧЕМ НИЖАЙШИЕ ПРЕДЕЛЫ АДА!
 		Quote28: Я КОНТРОЛИРУЮ СИЛУ, ПРИШЕДШУЮ С ДАЛЁКИХ ГРАНИЦ ВСЕЛЕННОЙ, ОБЪЕДИНЯЯ ИЗМЕРЕНИЯ, МАНИПУЛИРУЯ ТЕРРАРИЕЙ, ИЗНИЧТОЖАЯ МАЗОХИСТОВ И ОСУЖДАЯ НЕБЕСА! ВЕКАМИ Я ТРЕНИРОВАЛСЯ РАДИ ОДНОГО: ОЧИСТИТЬ МИР ОТ НЕДОСТОЙНЫХ, УБИТЬ СЛАБЫХ И ПРИПОДНЕСТИ ИСТИННУЮ МОЩЬ. В НАИВЫСОКИХ ПРЕДЕЛАХ РАЯ, МОЙ БРАТ УПРАВЛЯЛ НЕБЕСАМИ! СКОРО ВСЁ, ЧТО ЕСТЬ ТЕРРАРИЯ, ЛИШИТСЯ НЕДОСТОИНСТВА, И НАЧНЁТСЯ НОВАЯ ЭПОХА! ЭПОХА ВЕЛИКОГО! ЗОЛОТОЙ ВЕК, ГДЕ СУЩЕСТВУЮТ ЛИШЬ АБСОЛЮТНЫЕ СОЗДАНИЯ!СМЕРТЬ, АД, ПРИЛИВ; Я ЕСМЬ АЛЬФА И ОМЕГА, НАЧАЛО И КОНЕЦ! ВЕЛИКАЯ СИЛА; ОТКРОВЕНИЯ.АБСОЛЮТНОЕ СОЗДАНИЕ, АБСОЛЮТНАЯ ЧИСТОТА.
 		Quote29: СРЕДИ ГЛУПОЙ БОЛТОВНИ СМЕРТНОГО МИРА Я ДОСТИГ СИЛЫ, ЧТО КОГДА-ТО БЫЛА ИЗГНАНА НА КРАЙ ГАЛАКТИКИ! Я ПРЕПОДНОШУ БЕДСТВИЯ, КАТАСТРОФЫ И КАТАКЛИЗМЫ; КОСМИЧЕСКИЕ СИЛЫ, ПОЛУЧЕННЫЕ ИЗ ВЕЛИКОГО СЛОВА СУДЬБЫ. ЧУВСТВУЙ, КАК МОЯ ВЕЗДЕСУЩАЯ ЯРОСТЬ ЗАГОНЯЕТ ТЕБЯ ПОД ЗЕМЛЮ, ПОКА ФОРМИРОВАТЕЛЬ МИРОВ ЗАГОНЯЕТ ЕГО МИР В РЕАЛЬНОСТЬ!
-		Quote30: ЗРЕНИЕ СНАЙПЕРА ГАСНЕТ В СРАВНЕНИИ С МОИМ ВОСПРИЯТИЕМ МИРА! ЯРОСТЬ БЕРСЕРКА ЛИШЬ УКУС КОМАРА! БЕГЛЕЦ — ПОЛНЕЙШИЙ ТРУС, АРХИВОЛШЕБНИК — ПОЗЕР! МАСТЕРСТВО ПОЛЁТА, СТАЛЬНАЯ ВОЛЯ КОЛОССА; ДВЕ ЭЛЕМЕНТАРНЫХ КОНЦЕПЦИИ! КОЛДУН НЕ БОЛЕЕ КАРМАННОГО ФОКУСНИКА, ТРАУЛЕР — ЩЕПКА, В СРАВНЕНИИ С МОИМ МАСТЕРСТВОМ ЖИЗНИ? СВЕХЗВУКОВАЯ СКОРОСТЬ, ВРЕМЯ СКОРОСТИ СВЕТА! ВЕЛИКОЛЕПНЫЙ СВЕТ ИСПЕПЕЛИТ ТЕБЯ, ТЫ ЖАЛКОЕ ОТРОДЬЕ!!
+		Quote30: ЗРЕНИЕ СНАЙПЕРА ГАСНЕТ В СРАВНЕНИИ С МОИМ ВОСПРИЯТИЕМ МИРА! ЯРОСТЬ БЕРСЕРКА — ЛИШЬ УКУС КОМАРА! БЕГЛЕЦ — ПОЛНЕЙШИЙ ТРУС, АРХИВОЛШЕБНИК — ПОЗЕР! МАСТЕРСТВО ПОЛЁТА, СТАЛЬНАЯ ВОЛЯ КОЛОССА; ДВЕ ЭЛЕМЕНТАРНЫХ КОНЦЕПЦИИ! КОЛДУН НЕ БОЛЕЕ КАРМАННОГО ФОКУСНИКА, ТРАУЛЕР — ЩЕПКА, В СРАВНЕНИИ С МОИМ МАСТЕРСТВОМ ЖИЗНИ? СВЕХЗВУКОВАЯ СКОРОСТЬ, ВРЕМЯ СКОРОСТИ СВЕТА! ВЕЛИКОЛЕПНЫЙ СВЕТ ИСПЕПЕЛИТ ТЕБЯ, ТЫ ЖАЛКОЕ ОТРОДЬЕ!!
 		Quote31: АААААААААААААААААААААААААА
 		Quote32: Я не жалею ни о чём, что я сделал за своё существование!
 		Quote33: А, да... моё возрождение...
@@ -276,7 +277,7 @@ DeviBoss: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.DeviBoss.DisplayName}"
-		SpawnInfo: Призывается с помощью [i:FargowiltasSouls/DevisCurse]
+		SpawnInfo: Используйте [i:FargowiltasSouls/DevisCurse].
 		DespawnMessage: Девиантт наскучила эта битва...
 		KilledAllMessage: Девиантт довольна своим шоу любви.
 	}
@@ -290,22 +291,23 @@ DeviBoss: {
 		Accept3: Ай, к чёрту! Но это наш маленький секрет, ладно?
 		Reject1: Покажи, что ты силён, и я не буду против, но ни секундой раньше!
 		Reject2: Вот, забери обратно.
-		Reject3: А теперь же вернёмся к нашим баранам!
+		Reject3: А теперь, продолжим же наше выступление!
+		Maso: Пффф, кого я обманываю, не сдались мне твои деньги!
 	}
 }
 
 ShadowOrbNPC.DisplayName: Теневая сфера
 
-LifeChallenger: {
+Lifelight: {
 	DisplayName: Жизнесвет
 
 	BossChecklistIntegration: {
-		EntryName: "{$Mods.FargowiltasSouls.NPCs.LifeChallenger.DisplayName}"
-		SpawnInfo: Призывается с помощью [i:FargowiltasSouls/FragilePixieLamp] в биоме освящения днём.
+		EntryName: "{$Mods.FargowiltasSouls.NPCs.Lifelight.DisplayName}"
+		SpawnInfo: Используйте [i:FargowiltasSouls/CrystallineEffigy] в освящении днём.
 		DespawnMessage: Жизнесвет угасает...
 	}
 
-	FatherOfLies: It was a mistake to come here.
+	// FatherOfLies: It was a mistake to come here.
 }
 
 BanishedBaron: {
@@ -313,11 +315,13 @@ BanishedBaron: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.BanishedBaron.DisplayName}"
-		SpawnInfo: Призывается с помощью [i:FargowiltasSouls/MechLure] под водой в океане.
+		SpawnInfo: Используйте [i:FargowiltasSouls/MechLure] под водой в океане.
 		DespawnMessage: Бранный Барон опускается глубже на дно...
 	}
 
 	Slurp: лизь
+	Weather: Ураган
+	FablesTitle: Несовершенная мимикрия
 }
 
 CursedCoffin: {
@@ -325,12 +329,12 @@ CursedCoffin: {
 
 	BossChecklistIntegration: {
 		EntryName: "{$Mods.FargowiltasSouls.NPCs.CursedCoffin.DisplayName}"
-		SpawnInfo: Пробуждается с помощью [i:FargowiltasSouls/CoffinSummon] в особенной комнате в пирамиде
+		SpawnInfo: Одолейте 2 блуждающих души, сидящих в [i:FargowiltasSouls/CursedUrn] урнах в подземной пустыне, и сразитесь с ним в особенной комнате в пирамиде. Используйте [i:FargowiltasSouls/CursedArtifact], чтобы призвать его снова.
 		DespawnMessage: Скверный Саркофаг закапывается обратно в песчаные глубины...
 	}
 }
 
-CursedSpirit.DisplayName: Скверный дух
+CursedSpirit.DisplayName: Скверное скопление душ
 DetonatingBubbleNPC.DisplayName: Взрывчатый пузырь
 StardustMinion.DisplayName: Миньон звёздной пыли
 StardustDragon.DisplayName: Дракон звёздной пыли
@@ -343,20 +347,20 @@ EMode: {
 	Betsy2: НЕ ПОГГЕРС
 	Betsy3: MONKAS
 	Betsy4: ПОКАЖИ КРЫЛЬЯ
-	Betsy5: ВОЗДУШНОЕ ПРОКЛЯТИЕ POG
+	Betsy5: ВОЗДУШНОЕ ПРОКЛЯТЬЕ POG
 	Betsy6: НАСТОЯЩИЙ БОСС КОГДА?
 	Betsy7: "#НЕМОЙРЕЖИММАЗО"
-	Betsy8: АРМИЯ СТАРЦА ВСЁ РАВНО ПЛОХАЯ
+	Betsy8: АРМИЯ ДРЕВНИХ ВСЁ РАВНО КАЛ
 	Betsy9: ЗЛИСЬ БУРЛИ СПРАВЛЯЙСЯ
 	Betsy10: СТАНЬ РЕАЛЬНЫМ
 	Betsy11: СТАНЬ ФАЛЬШИВЫМ
-	Betsy12: POGGERS
+	Betsy12: ПОГГЕРС
 	Betsy13: ResidentSleeper
 	Betsy14: Если ты можешь это прочитать скажи 22
 	Betsy15: GuraSit
 	Betsy16: поиграй в каламити
 	Betsy17: поиграй в ториум
-	Betsy18: испытание хардкор 1хп когда?
+	Betsy18: хардкор на 1 хп когда?
 	Betsy19: теперь сделай это с медным коротким мечом
 	Betsy20: Зенит йо-йо?
 	Betsy21: ребят как мне победить лунного лорда
@@ -366,29 +370,103 @@ EMode: {
 	Betsy25: <Сообщение было удалено модератором>
 	Betsy26: <Пользователь {0} был забанен>
 	Betsy27: <Пользователь {0} был заглушён>
-	RegrowArms: "{0} отрастил свои руки вновь!"
+	RegrowArms: "{0} отрастил новые руки!"
 	GuardianForm: "{0} вошёл в форму стража темницы"
-	TwinsEndure: "{0} выдержал последний удар, чтобы сражаться вместе с братом!"
+	TwinsEndure: "{0} выдержал последний удар, чтобы продолжить сражаться вместе с братом!"
 	TwinsRevive: "{0} возродился!"
 	GelatinSubjects: Желатиновый субъект пробудился!
 	QueenBeeEnrage: "{$NPCName.QueenBee} свирепеет вне подземных джунглей!"
 }
 
 RoyalSubjectVertical.DisplayName: Королевский субъект
-GelatinBouncer.DisplayName: Отскакивающий слизень
+GelatinBouncer.DisplayName: Прыгучий слизень
 GelatinFlyer.DisplayName: Райский слизень
-CursedCoffinInactive.DisplayName: Загадочный Саркофаг
+CursedCoffinInactive.DisplayName: Загадочный саркофаг
 
 UnconsciousDeviantt: {
 	DisplayName: ???
 	Unconscious: ...
-	UnconsciousChatButton: Проверить пульс
-	Introduction: А? В порядке ли я? Полагаю, что мой запланированный трюк с падением с неба всё же выглядел больно. Я {0}, твой новый (и более крутой, нежели тот) гид! Но сперва возьми это, оно тебе явно пригодится!
+	Button1: Тыкнуть
+	Button2: Продолжить
+	Button3: Хорошо!
+	Hat1: Ай, ай-яй-яй, моя голова! Что не так со здешней гравитацией?
+	Hat2: П-подожди, а где?.. Э-э, эй, ты! Ты, кажется, обладаешь разумом. Помоги мне найти мою шляпу, и я награжу тебя!
+	HatReward: Вот ты где, Дуглас! Спасибо тебе. Я уже начала переживать, что этот гнусный Эридан похитил его... ты же знаешь про Эридана?
 }
 
 ReleasedMutant: {
 	DisplayName: ???
-	Chat: *зевок* ...почему ты меня разбудил? Большой слизень-монстр? ...ты про мою кровать? Ай, неважно... потом новую найду.
+	Chat: *зевок* ...кто посмел меня разбудить? Какой большой слизень-монстр? ...ты про мою кровать? Ай, забудь. Потом новую найду.
 	TalkToHim: Кто ты?
-	Introduction: Ты обо мне уже слышал. А ты кто такой? Не надо имён. Надо знать, сколько денег ты готов потратить на то, чем я торгую.
+	Introduction: Ты обо мне уже знаешь. А ты кто такой? Не надо имён. Надо знать, сколько денег ты потратишь на то, чем я торгую.
 }
+
+ReleasedAbom: {
+	DisplayName: ???
+	Chat: В порядке ли я? Что? А, это была часть моего плана! Который кое из-за кого провалился! Ой, неважно.
+	TalkToHim: Кто ты?
+	// Introduction: I kill people. I dont care about anything else. im just like get that fucking guy right now
+}
+
+Tyrantlion: {
+	DisplayName: Муравьиный лев-тиран
+
+	BossChecklistIntegration: {
+		EntryName: "{$Mods.FargowiltasSouls.NPCs.Tyrantlion.DisplayName}"
+		SpawnInfo: Подождите какое-то время в [i:Fargowiltas/ForbiddenScarab]песчаной буре или используйте [i:FargowiltasSouls/PortableAntColony].
+		DespawnMessage: Муравьиный лев-тиран закапывается обратно в песок...
+		KilledAllMessage: Муравьиный лев-тиран защитил свою колонию.
+	}
+}
+
+BloodPuddle.DisplayName: Кровавая лужица
+SoulVortex.DisplayName: Вихрь душ
+CactusMimic.DisplayName: Мимик-кактус
+BowlingSpit.DisplayName: Комок слюней
+TavernkeepPortal.DisplayName: Портал Этернии
+GoblinFlag.DisplayName: Флаг гоблинов
+GoblinBarrel.DisplayName: Бочка с гоблинами
+AbomCage.DisplayName: Отвратт в клетке
+VagrantSoul.DisplayName: Блуждающая душа
+ShadowMaster.DisplayName: Мастер теней
+Harpoyle.DisplayName: Гарпулья
+
+Escarghost: {
+	DisplayName: Эскардух
+
+	BossChecklistIntegration: {
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.Escarghost.DisplayName}"
+		SpawnInfo: Подождите какое-то время в [i:Fargowiltas/WeatherBalloon]метели или используйте [i:FargowiltasSouls/SlimyBranch].
+		DespawnMessage: Эскардух пропадает в тумане...
+		KilledAllMessage: Эскардух увёл всех в непроглядный туман.
+	}
+}
+
+Flonx.DisplayName: Флонкс
+Flunx.DisplayName: Фланкс
+GoblinFlagAura.DisplayName: Аура гоблинского флага
+SnowElemental.DisplayName: Снежный элементаль
+Wendidog.DisplayName: Вендипёс
+Chipmunk.DisplayName: Бурундук
+SquirrelSquire.DisplayName: Белка-оруженосец
+Bungus.DisplayName: Прыгрибок
+SquirrelMage.DisplayName: Белка-маг
+Beehive.DisplayName: Улей
+SquirrelBrute.DisplayName: Белка-вышибала
+
+DragonSnatcher: {
+	DisplayName: Драконий хвататель
+
+	BossChecklistIntegration: {
+		// EntryName: "{$Mods.FargowiltasSouls.NPCs.DragonSnatcher.DisplayName}"
+		SpawnInfo: Можно найти в берлогах в подземных джунглях или призвать с помощью [i:FargowiltasSouls/DragonSeed].
+		DespawnMessage: Драконий хвататель возвращается в свою берлогу...
+		KilledAllMessage: Драконий хвататель поглотил всех игроков.
+	}
+}
+
+BabySnatcher.DisplayName: Малыш-хвататель
+FaceMonsterHead.DisplayName: Лицевой монстр
+ChipmunkAcorn.DisplayName: Жёлудь
+BrokenHero.DisplayName: Сломанный меч
+Matthew.DisplayName: Дуглас

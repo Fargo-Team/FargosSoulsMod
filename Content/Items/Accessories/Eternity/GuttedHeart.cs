@@ -1,0 +1,100 @@
+﻿
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Buffs.Souls;
+using FargowiltasSouls.Content.Rarities;
+using FargowiltasSouls.Core.AccessoryEffectSystem;
+using FargowiltasSouls.Core.Toggler.Content;
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.Audio;
+using Terraria.ID;
+using Terraria.ModLoader;
+
+namespace FargowiltasSouls.Content.Items.Accessories.Eternity;
+
+public class GuttedHeart : SoulsItem
+{
+    public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.GuttedHeart.KEY;
+    public override bool Eternity => true;
+
+
+    public override void SetDefaults()
+    {
+        Item.width = 20;
+        Item.height = 20;
+        Item.accessory = true;
+        Item.rare = ModContent.RarityType<EternityRarity>();
+        Item.value = Item.sellPrice(0, 2);
+    }
+
+
+    public override void UpdateAccessory(Player player, bool hideVisual)
+    {
+        player.statLifeMax2 += player.statLifeMax / 10;
+        player.buffImmune[ModContent.BuffType<BloodthirstyBuff>()] = true;
+        player.AddEffect<GuttedHeartEffect>(Item);
+
+    }
+}
+public class GuttedHeartEffect : AccessoryEffect
+{
+    public override Header ToggleHeader => Header.GetHeader<PureHeartHeader>();
+    public override int ToggleItemType => ModContent.ItemType<GuttedHeart>();
+
+    private void ResetGutted(Player player)
+    {
+        player.FargoSouls().GuttedQuickswap = true;
+        player.AddBuff(ModContent.BuffType<GuttedHeartCDBuff>(), 10 * 60);
+    }
+    public override void PostUpdateEquips(Player player)
+    {
+        if (!player.FargoSouls().GuttedQuickswap)
+        {
+            if (player.HasBuff<GuttedHeartCDBuff>() && (player.buffTime[player.FindBuffIndex(ModContent.BuffType<GuttedHeartCDBuff>())] < 10 * 60))
+            {
+                ResetGutted(player);
+            }
+            else
+            {
+                ResetGutted(player);
+            }
+        }
+    }
+    public static bool HasBarrier(Player player) => player.HasEffect<GuttedHeartEffect>() && !player.FargoSouls().noDodge && !player.HasBuff(ModContent.BuffType<GuttedHeartCDBuff>());
+    public override void ModifyHitByProjectile(Player player, Projectile projectile, ref Player.HurtModifiers modifiers)
+    {
+        var modPlayer = player.FargoSouls();
+        if (HasBarrier(player) && FargoSoulsUtil.CanDeleteProjectile(projectile))
+        {
+            projectile.timeLeft = 0;
+            projectile.FargoSouls().canHurt = false; //so ml projs, etc. splash damage wont hurt
+
+            int cd = 60 * 60;
+            player.AddBuff(ModContent.BuffType<GuttedHeartCDBuff>(), cd);
+            modifiers.Null();
+            modifiers.DisableSound();
+
+            if (Main.myPlayer == player.whoAmI)
+                SoundEngine.PlaySound(SoundID.NPCDeath11, player.Center);
+
+            for (int i = 0; i < 70; i++)
+            {
+                Vector2 pos = player.Center + Main.rand.NextVector2Circular(30, 10);
+                Vector2 dif = pos - player.Center;
+                Dust.NewDust(pos, 0, 0, DustID.Blood, dif.X * Main.rand.NextFloat(0.05f, 0.1f), dif.Y * Main.rand.NextFloat(0.05f, 0.1f));
+            }
+
+            if (modPlayer.PureHeart && player.HasEffect<RottingHeartEaters>() && player.whoAmI == Main.myPlayer)
+            {
+                for (int i = 0; i < 7; i++)
+                {
+                    int p = Projectile.NewProjectile(player.GetSource_EffectItem<RottingHeartEaters>(), player.Center, -player.velocity.RotatedByRandom(MathHelper.PiOver2 * 2f) + Main.rand.NextVector2Circular(1f, 1f), ProjectileID.TinyEater, (int)(35 * player.ActualClassDamage(DamageClass.Generic)), 1.75f, player.whoAmI);
+                    if (p.IsWithinBounds(Main.maxProjectiles))
+                    {
+                        Main.projectile[p].DamageType = DamageClass.Default;
+                    }
+                }
+            }
+        }
+    }
+}

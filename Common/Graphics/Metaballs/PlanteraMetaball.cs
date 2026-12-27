@@ -1,104 +1,91 @@
-﻿using FargowiltasSouls.Core;
-using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
-using Microsoft.Xna.Framework;
+﻿using FargowiltasSouls.Common.Graphics.Layering;
 using Microsoft.Xna.Framework.Graphics;
-using System;
+using System.Collections.Generic;
 using Terraria;
-using Terraria.GameContent;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Common.Graphics.Metaballs
+namespace FargowiltasSouls.Common.Graphics.Metaballs;
+
+public class PlanteraMetaball : Metaball
 {
-    public class PlanteraMetaball : MetaballType
+    public override IEnumerable<Texture2D> LayerTextures => [FargoSoulsUtil.EModeRespritesActive? FargoTexture.Metaballs.LightBluePixel.Asset.Value : FargoTexture.Metaballs.LimeGreenPixel.Asset.Value];
+
+    public override Color EdgeColor(int drawLayer) => (FargoSoulsUtil.EModeRespritesActive ? Color.DeepSkyBlue : Color.LimeGreen) * 0.6f;
+
+    public override bool ShouldRender => PlanteraMetaballParticle.PlanteraMetaball.Count >= 1;
+
+    public override bool FixedToScreen => true;
+
+    public override DrawLayer[] DrawLayers => [DrawLayer.BeforeNPCs, DrawLayer.AfterNPCs];
+
+    public override Color DrawLayerColor(int layer) => Color.White * 0.33f;
+
+
+    internal override void Update()
     {
-        public override string MetaballAtlasTextureToUse => "FargowiltasSouls.MetaballBase";
+        foreach (var p in PlanteraMetaballParticle.PlanteraMetaball)
+            p.Update();
 
-        public override bool ShouldRender => ActiveParticleCount >= 1;
-
-        public override Color EdgeColor => SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode ? Color.DeepSkyBlue : Color.LimeGreen;
-
-        public override Func<Texture2D>[] LayerTextures =>
-        [
-        () => SoulConfig.Instance.BossRecolors && WorldSavingSystem.EternityMode ? ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Metaballs/LightBluePixel").Value : ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Metaballs/LimeGreenPixel").Value
-        ];
-
-        public override bool LayerIsFixedToScreen(int layerIndex) => true;
-
-        public override bool ShouldKillParticle(MetaballInstance particle) => particle.Size <= 4f;
-        public override bool DrawnManually => true;
-        public override void Load()
-        {
-            On_Main.DrawProjectiles += DrawMetaballs;
-            base.Load();
-        }
-
-        private static void DrawMetaballs(On_Main.orig_DrawProjectiles orig, Main self)
-        {
-            PlanteraMetaball metaball = ModContent.GetInstance<PlanteraMetaball>();
-            if (metaball.ShouldRender)
-            {
-                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-                for (int i = 0; i < metaball.LayerTargets.Count; i++)
-                {
-                    metaball.PrepareShaderForTarget(i);
-                    Main.spriteBatch.Draw((RenderTarget2D)metaball.LayerTargets[i], Main.screenLastPosition - Main.screenPosition, Color.White * 0.8f);
-                }
-                Main.spriteBatch.End();
-            }
-
-            orig(self);
-        }
-        public override void UpdateParticle(MetaballInstance particle)
-        {
-            particle.Velocity *= 0.99f;
-            particle.Size *= 0.955f;
-        }
+        PlanteraMetaballParticle.PlanteraMetaball.RemoveAll(p => p.Size <= 0.05f);
     }
 
-    public class PlanteraMetaballPink : MetaballType
+    internal override void PreDrawCallContent()
     {
-        public override string MetaballAtlasTextureToUse => "FargowiltasSouls.MetaballBase";
+        foreach (var p in PlanteraMetaballParticle.PlanteraMetaball)
+            p.Draw();
+    }
 
-        public override bool ShouldRender => ActiveParticleCount >= 1;
+    internal override void ClearInstances()
+    {
+        PlanteraMetaballParticle.PlanteraMetaball.Clear();
+    }
 
-        public override Color EdgeColor => Color.HotPink;
+}
 
-        public override Func<Texture2D>[] LayerTextures => new Func<Texture2D>[]
-        {
-        () => ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Metaballs/DarkPinkPixel").Value
-        };
+public class PlanteraMetaballPink : PlanteraMetaball
+{
+    public override Color EdgeColor(int drawLayer) => Color.HotPink * 0.6f;
 
-        public override bool LayerIsFixedToScreen(int layerIndex) => true;
+    public override IEnumerable<Texture2D> LayerTextures => [FargoTexture.Metaballs.DarkPinkPixel.Asset.Value];
+}
 
-        public override bool ShouldKillParticle(MetaballInstance particle) => particle.Size <= 4f;
-        public override bool DrawnManually => true;
-        public override void Load()
-        {
-            On_Main.DrawProjectiles += DrawMetaballs;
-            base.Load();
-        }
+public class PlanteraMetaballParticle
+{
+    internal static List<PlanteraMetaballParticle> PlanteraMetaball { get; private set; } = [];
+    public float Size;
+    public Vector2 Velocity;
+    public Vector2 Center;
 
-        private static void DrawMetaballs(On_Main.orig_DrawProjectiles orig, Main self)
-        {
-            var metaball = ModContent.GetInstance<PlanteraMetaballPink>();
-            if (metaball.ShouldRender)
-            {
-                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-                for (int i = 0; i < metaball.LayerTargets.Count; i++)
-                {
-                    metaball.PrepareShaderForTarget(i);
-                    Main.spriteBatch.Draw((RenderTarget2D)metaball.LayerTargets[i], Main.screenLastPosition - Main.screenPosition, Color.White * 0.8f);
-                }
-                Main.spriteBatch.End();
-            }
+    public bool BePink;
 
-            orig(self);
-        }
-        public override void UpdateParticle(MetaballInstance particle)
-        {
-            particle.Velocity *= 0.99f;
-            particle.Size *= 0.955f;
-        }
+    private PlanteraMetaballParticle(Vector2 center, Vector2 velocity, float size, bool pink = false)
+    {
+        Center = center;
+        Velocity = velocity;
+        Size = size;
+        BePink = pink;
+    }
+
+    public void Update()
+    {
+        Center += Velocity;
+        Velocity *= 0.99f;
+        Size *= 0.955f;
+    }
+
+    public static void SpawnParticle(Vector2 center, Vector2 velocity, float size, bool pink = false)
+    {
+        PlanteraMetaball.Add(new(center, velocity, size, pink));
+    }
+
+    public void Draw()
+    {
+        Texture2D baseTex = FargoTexture.Metaballs.BasicCircle.Asset.Value;
+        Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
+        if (BePink)
+            ModContent.GetInstance<PlanteraMetaballPink>().AddMetaballFill(new(baseTex, Center - Main.screenPosition, null, 0f, baseTex.Size() / 2f, Size, SpriteEffects.None), 1);
+        else
+            ModContent.GetInstance<PlanteraMetaball>().AddMetaballFill(new(baseTex, Center - Main.screenPosition, null, 0f, baseTex.Size() / 2f, Size, SpriteEffects.None), 1);
+        Main.spriteBatch.End();
     }
 }

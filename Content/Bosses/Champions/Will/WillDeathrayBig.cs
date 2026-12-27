@@ -1,197 +1,174 @@
-﻿
-
+﻿using System;
 using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Content.Buffs.Masomode;
+using FargowiltasSouls.Common.Graphics.Camera;
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
+using FargowiltasSouls.Content.Buffs.Eternity;
 using FargowiltasSouls.Content.Projectiles.Deathrays;
-using FargowiltasSouls.Core.Systems;
-using Luminance.Core.Graphics;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Bosses.Champions.Will
+namespace FargowiltasSouls.Content.Bosses.Champions.Will;
+
+public class WillDeathrayBig : BaseDeathray
 {
-    public class WillDeathrayBig : BaseDeathray
+    public override string Texture => "FargowiltasSouls/Content/Bosses/Champions/Will/WillDeathray";
+
+    public WillDeathrayBig() : base(20, hitboxModifier: ModeHandler.MasochistMode ? 1f : 0.75f, drawDistance: 3600, sheeting: TextureSheeting.Horizontal) { }
+
+    public override void SetStaticDefaults()
     {
-        public override string Texture => "FargowiltasSouls/Content/Bosses/Champions/Will/WillDeathray";
+        base.SetStaticDefaults();
+        Main.projFrames[Projectile.type] = 5;
+        ProjectileID.Sets.DrawScreenCheckFluff[Projectile.type] = 99999999;
+    }
 
-        public WillDeathrayBig() : base(20, hitboxModifier: WorldSavingSystem.MasochistModeReal ? 1f : 0.5f, drawDistance: 3600, sheeting: TextureSheeting.Horizontal) { }
+    public override void SetDefaults()
+    {
+        base.SetDefaults();
+        CooldownSlot = ImmunityCooldownID.Bosses;
+    }
 
-        public override void SetStaticDefaults()
+    public override bool? CanDamage()
+    {
+        return Projectile.scale == 10f;
+    }
+
+    public override void AI()
+    {
+        Projectile.damage = 12;
+        Vector2? vector78 = null;
+        if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
         {
-            base.SetStaticDefaults();
-
-            // DisplayName.SetDefault("Will Deathray");
-            Main.projFrames[Projectile.type] = 5;
+            Projectile.velocity = -Vector2.UnitY;
         }
 
-        public override bool? CanDamage()
+        if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
         {
-            return Projectile.scale == 10f;
+            Projectile.velocity = -Vector2.UnitY;
+        }
+        if (Projectile.localAI[0] == 0f)
+        {
+            SoundEngine.PlaySound(SoundID.DD2_BetsyWindAttack, new Vector2(Projectile.Center.X, Main.LocalPlayer.Center.Y));
+            SoundEngine.PlaySound(FargosSoundRegistry.BaronDashP2, new Vector2(Projectile.Center.X, Main.LocalPlayer.Center.Y));
+        }
+        float num801 = 10f;
+        Projectile.localAI[0] += 1f;
+        if (Projectile.localAI[0] >= maxTime)
+        {
+            Projectile.Kill();
+            return;
+        }
+        Projectile.scale = (float)Math.Sin(Projectile.localAI[0] * 3.14159274f / maxTime) * 1.5f * num801;
+        if (Projectile.scale > num801)
+        {
+            Projectile.scale = num801;
         }
 
-        public override void AI()
+        float num804 = Projectile.velocity.ToRotation() - 1.57079637f;
+        Projectile.rotation = num804;
+        num804 += 1.57079637f;
+        Projectile.velocity = num804.ToRotationVector2();
+        float num805 = 3f;
+        float num806 = Projectile.width;
+        Vector2 samplingPoint = Projectile.Center;
+        if (vector78.HasValue)
         {
-            Vector2? vector78 = null;
-            if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
-            {
-                Projectile.velocity = -Vector2.UnitY;
-            }
-            //NPC npc = FargoSoulsUtil.NPCExists(Projectile.ai[1], ModContent.NPCType<WillChampion>());
-            //if (npc == null)
-            //{
-            //    Projectile.Kill();
-            //    return;
-            //}
-            if (Projectile.velocity.HasNaNs() || Projectile.velocity == Vector2.Zero)
-            {
-                Projectile.velocity = -Vector2.UnitY;
-            }
-            if (Projectile.localAI[0] == 0f)
-            {
-                if (!Main.dedServ)
-                    SoundEngine.PlaySound(FargosSoundRegistry.Zombie104, new Vector2(Projectile.Center.X, Main.LocalPlayer.Center.Y));
-            }
-            float num801 = 10f;
-            Projectile.localAI[0] += 1f;
-            if (Projectile.localAI[0] >= maxTime)
-            {
-                Projectile.Kill();
-                return;
-            }
-            Projectile.scale = (float)Math.Sin(Projectile.localAI[0] * 3.14159274f / maxTime) * 1.5f * num801;
-            if (Projectile.scale > num801)
-            {
-                Projectile.scale = num801;
-            }
-            //float num804 = Projectile.velocity.ToRotation();
-            //num804 += Projectile.ai[0];
-            //Projectile.rotation = num804 - 1.57079637f;
-            float num804 = Projectile.velocity.ToRotation() - 1.57079637f; //npc.ai[3] - 1.57079637f + Projectile.ai[0];
-                                                                           //if (Projectile.ai[0] != 0f) num804 -= (float)Math.PI;
-            Projectile.rotation = num804;
-            num804 += 1.57079637f;
-            Projectile.velocity = num804.ToRotationVector2();
-            float num805 = 3f;
-            float num806 = Projectile.width;
-            Vector2 samplingPoint = Projectile.Center;
-            if (vector78.HasValue)
-            {
-                samplingPoint = vector78.Value;
-            }
-            float[] array3 = new float[(int)num805];
-            //Collision.LaserScan(samplingPoint, Projectile.velocity, num806 * Projectile.scale, 3000f, array3);
-            for (int i = 0; i < array3.Length; i++)
-                array3[i] = 4000f;
-            float num807 = 0f;
-            int num3;
-            for (int num808 = 0; num808 < array3.Length; num808 = num3 + 1)
-            {
-                num807 += array3[num808];
-                num3 = num808;
-            }
-            num807 /= num805;
-            float amount = 0.5f;
-            Projectile.localAI[1] = MathHelper.Lerp(Projectile.localAI[1], num807, amount);
-            Vector2 vector79 = Projectile.Center + Projectile.velocity * (Projectile.localAI[1] - 14f);
-            for (int num809 = 0; num809 < 2; num809 = num3 + 1)
-            {
-                float num810 = Projectile.velocity.ToRotation() + (Main.rand.NextBool(2) ? -1f : 1f) * 1.57079637f;
-                float num811 = (float)Main.rand.NextDouble() * 2f + 2f;
-                Vector2 vector80 = new((float)Math.Cos((double)num810) * num811, (float)Math.Sin((double)num810) * num811);
-                int num812 = Dust.NewDust(vector79, 0, 0, DustID.GoldFlame, vector80.X, vector80.Y, 0, default, 1f);
-                Main.dust[num812].noGravity = true;
-                Main.dust[num812].scale = 1.7f;
-                num3 = num809;
-            }
-            if (Main.rand.NextBool(5))
-            {
-                Vector2 value29 = Projectile.velocity.RotatedBy(1.5707963705062866, default) * ((float)Main.rand.NextDouble() - 0.5f) * Projectile.width;
-                int num813 = Dust.NewDust(vector79 + value29 - Vector2.One * 4f, 8, 8, DustID.GoldFlame, 0f, 0f, 100, default, 1.5f);
-                Dust dust = Main.dust[num813];
-                dust.velocity *= 0.5f;
-                Main.dust[num813].velocity.Y = -Math.Abs(Main.dust[num813].velocity.Y);
-            }
-            //DelegateMethods.v3_1 = new Vector3(0.3f, 0.65f, 0.7f);
-            //Utils.PlotTileLine(Projectile.Center, Projectile.Center + Projectile.velocity * Projectile.localAI[1], (float)Projectile.width * Projectile.scale, new Utils.PerLinePoint(DelegateMethods.CastLight));
+            samplingPoint = vector78.Value;
+        }
+        float[] array3 = new float[(int)num805];
+        for (int i = 0; i < array3.Length; i++)
+            array3[i] = 4000f;
+        float num807 = 0f;
+        int num3;
+        for (int num808 = 0; num808 < array3.Length; num808 = num3 + 1)
+        {
+            num807 += array3[num808];
+            num3 = num808;
+        }
+        num807 /= num805;
+        float amount = 0.5f;
+        Projectile.localAI[1] = MathHelper.Lerp(Projectile.localAI[1], num807, amount);
+        Projectile.position -= Projectile.velocity;
 
-            Projectile.position -= Projectile.velocity;
-
-            if (Main.LocalPlayer.active && !Main.dedServ)
-            {
-                FargoSoulsUtil.ScreenshakeRumble(5);
-
-                if (Projectile.localAI[0] < maxTime / 2)
-                {
-                    const int increment = 100;
-                    for (int i = 0; i < array3[0]; i += increment)
-                    {
-                        float offset = i + Main.rand.NextFloat(-increment, increment);
-                        Vector2 spawnPos = Projectile.position + Projectile.velocity * offset;
-                        if (Math.Abs(spawnPos.Y - Main.LocalPlayer.Center.Y) > Main.screenHeight * 0.75f)
-                            continue;
-                        int d = Dust.NewDust(spawnPos,
-                            Projectile.width, Projectile.height, DustID.GoldFlame, 0f, 0f, 0, default, 6f);
-                        Main.dust[d].noGravity = Main.rand.NextBool();
-                        Main.dust[d].velocity += Projectile.velocity.RotatedBy(MathHelper.PiOver2) * Main.rand.NextFloat(-6f, 6f);
-                        Main.dust[d].velocity *= Main.rand.NextFloat(1f, 3f);
-                    }
-                }
-            }
-
-            if (++Projectile.frame >= Main.projFrames[Projectile.type])
-                Projectile.frame = 0;
+        if (Main.LocalPlayer.active && !Main.dedServ)
+        {
+            CameraSystem.StartUniversalScreenshake(5, 5);
         }
 
-        public override void OnHitPlayer(Player target, Player.HurtInfo info)
+        if (Projectile.localAI[0] < maxTime / 2)
         {
-            if (WorldSavingSystem.EternityMode)
+            const int increment = 100;
+            for (int i = 0; i < array3[0]; i += increment)
             {
-                target.AddBuff(ModContent.BuffType<DefenselessBuff>(), 300);
-                target.AddBuff(ModContent.BuffType<MidasBuff>(), 300);
+                float offset = i + Main.rand.NextFloat(-increment, increment);
+                Vector2 spawnPos = Projectile.position + Projectile.velocity * offset;
+                if (Math.Abs(spawnPos.Y - Main.LocalPlayer.Center.Y) > Main.screenHeight * 0.75f)
+                    continue;
+                float spawnRange = Projectile.scale * 16f;
+                Vector2 pos = Projectile.position + Projectile.velocity * offset + Projectile.velocity.RotatedBy(MathHelper.PiOver2) * Main.rand.NextFloat(-spawnRange, spawnRange);
+                ParticleSpawnSettings p = new() { SpawnPosition = pos, Velocity = new((pos.X - Projectile.Center.X) * 0.05f, -5f), Scale = new(0.15f, 0.5f), Lifetime = Main.rand.Next(20, 41), AdjustToLightColor = false, DrawColor = Color.Lerp(Color.White, Color.Goldenrod, Main.rand.NextFloat(0.5f, 1f)) * 0.8f };
+                SparkParticleEmitter.SpawnGravitySpark(p, 0.2f);
+                /*int d = Dust.NewDust(Projectile.position + Projectile.velocity * offset + Projectile.velocity.RotatedBy(MathHelper.PiOver2) * Main.rand.NextFloat(-spawnRange, spawnRange),
+                    Projectile.width, Projectile.height, DustID.Firework_Yellow, Scale: 0.6f);
+                Main.dust[d].velocity.X += (Main.dust[d].position.X - Projectile.Center.X) * 0.05f;
+                Main.dust[d].velocity.Y -= 5f;*/
             }
-            target.AddBuff(BuffID.Bleeding, 300);
         }
 
-        public float WidthFunction(float _) => Projectile.width * Projectile.scale * (WorldSavingSystem.MasochistModeReal ? 2 : 1);
+        if (++Projectile.frame >= Main.projFrames[Projectile.type])
+            Projectile.frame = 0;
+    }
 
-        public static Color ColorFunction(float _) => new(253, 254, 32, 100);
+    public override void OnHitPlayer(Player target, Player.HurtInfo info)
+    {
+        if (ModeHandler.EternityMode)
+            target.AddBuff(ModContent.BuffType<DaybrokenBuff>(), 120);
+        else target.AddBuff(BuffID.OnFire, 300);
+    }
 
-        public override bool PreDraw(ref Color lightColor)
-        {
-            // This should never happen, but just in case.
-            if (Projectile.velocity == Vector2.Zero)
-                return false;
+    private static Core.WrapperShaderData<Core.AssetReferences.Assets.Effects.Shaders.BaronTornadoShader.Parameters> Shader;
+    public override bool PreDraw(ref Color lightColor)
+    {
+        var spriteBatch = Main.spriteBatch;
+        Vector2 basePos = Projectile.Center with { Y = Main.screenPosition.Y };
+        Vector2 position = basePos - Main.screenPosition;
+        int tornadoWidth = 600;
 
-            ManagedShader shader = ShaderManager.GetShader("FargowiltasSouls.WillBigDeathray");
+        var pixel = TextureAssets.MagicPixel.Value;
+        Rectangle frame = new((int)position.X - tornadoWidth / 2, (int)position.Y, tornadoWidth, Main.screenHeight);
+        Color color = Color.White;
 
-            // Get the laser end position.
-            Vector2 laserEnd = Projectile.Center + Projectile.velocity.SafeNormalize(Vector2.UnitY) * drawDistance;
+        Shader ??= Core.AssetReferences.Assets.Effects.Shaders.BaronTornadoShader.CreateAutoloadPass();
 
-            // Create 8 points that span across the draw distance from the projectile center.
+        spriteBatch.GraphicsDevice.Textures[1] = FargoTexture.Noise.TurbulentNoise.Asset.Value;
+        spriteBatch.GraphicsDevice.Textures[2] = FargoTexture.Noise.WavyNoise.Asset.Value;
+        spriteBatch.GraphicsDevice.SamplerStates[2] = SamplerState.LinearWrap;
 
-            // This allows the drawing to be pushed back, which is needed due to the shader fading in at the start to avoid
-            // sharp lines.
-            Vector2 initialDrawPoint = Projectile.Center - Projectile.velocity * 150f;
-            Vector2[] baseDrawPoints = new Vector2[8];
-            for (int i = 0; i < baseDrawPoints.Length; i++)
-                baseDrawPoints[i] = Vector2.Lerp(initialDrawPoint, laserEnd, i / (float)(baseDrawPoints.Length - 1f));
+        Color mainColor = Color.Lerp(Color.PaleGoldenrod, Color.Yellow, 0.3f);
 
-            // Set shader parameters. This one takes a fademap and a color.
+        Shader.Parameters.globalTime = Main.GlobalTimeWrappedHourly;
+        Shader.Parameters.opacity = 1f;
+        Shader.Parameters.mainColor = mainColor.ToVector4();
+        Shader.Parameters.widthMul = Projectile.scale * 0.05f * (ModeHandler.MasochistMode ? 1f : 0.75f);
+        Shader.Parameters.topMul = 1.1f;
 
-            // The laser should fade to this in the middle.
-            Color brightColor = new(252, 252, 192, 100);
-            shader.TrySetParameter("mainColor", brightColor);
-            // GameShaders.Misc["FargoswiltasSouls:MutantDeathray"].UseImage1(); cannot be used due to only accepting vanilla paths.
-            Texture2D fademap = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/ExtraTextures/Trails/WillStreak").Value;
-            FargoSoulsUtil.SetTexture1(fademap);
+        spriteBatch.End();
+        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, Main.Rasterizer, Shader.Shader, Main.GameViewMatrix.TransformationMatrix);
 
-            PrimitiveRenderer.RenderTrail(baseDrawPoints, new(WidthFunction, ColorFunction, Shader: shader), 30);
-            return false;
-        }
+        Shader.Apply();
+
+        Main.spriteBatch.Draw(pixel, frame, color);
+
+        spriteBatch.End();
+        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+
+        return false;
     }
 }

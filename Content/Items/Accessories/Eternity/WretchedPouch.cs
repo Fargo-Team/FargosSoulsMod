@@ -1,0 +1,127 @@
+﻿ 
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Projectiles.Accessories.BionomicCluster;
+using FargowiltasSouls.Content.Rarities;
+using FargowiltasSouls.Content.UI.Elements;
+using FargowiltasSouls.Core.AccessoryEffectSystem;
+using FargowiltasSouls.Core.Toggler.Content;
+using Microsoft.Xna.Framework;
+using System;
+using Terraria;
+using Terraria.Audio;
+using Terraria.ID;
+using Terraria.ModLoader;
+
+namespace FargowiltasSouls.Content.Items.Accessories.Eternity;
+
+[AutoloadEquip(EquipType.Waist)]
+public class WretchedPouch : SoulsItem
+{
+    public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.WretchedPouch.KEY;
+    public override bool Eternity => true;
+
+
+    public override void SetDefaults()
+    {
+        Item.width = 20;
+        Item.height = 20;
+        Item.accessory = true;
+        Item.rare = ModContent.RarityType<EternityRarity>();
+        Item.value = Item.sellPrice(0, 4);
+    }
+    public static void ActiveEffects(Player player, Item item)
+    {
+        player.buffImmune[BuffID.ShadowFlame] = true;
+        player.buffImmune[ModContent.BuffType<ShadowflameBuff>()] = true;
+
+        player.AddEffect<WretchedPouchEffect>(item);
+    }
+
+    public override void UpdateAccessory(Player player, bool hideVisual)
+    {
+        ActiveEffects(player, Item);
+    }
+    public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
+    {
+        damageClass = DamageClass.Magic;
+        tooltipColor = null;
+        scaling = null;
+        return (int)(280 * Main.LocalPlayer.ActualClassDamage(DamageClass.Magic)); //display max charge damage
+    }
+}
+public class WretchedPouchEffect : AccessoryEffect
+{
+    public override Header ToggleHeader => Header.GetHeader<LithosphericHeader>();
+    public override int ToggleItemType => ModContent.ItemType<WretchedPouch>();
+    public override bool ExtraAttackEffect => true;
+
+    public override void PostUpdate(Player player) // PostUpdate necessary to be after attack speed
+    {
+        if (player.HasEffect<LithosphericEffect>()) // combined
+            return;
+        const int MaxChargeTime = 60 * 8;
+
+        FargoSoulsPlayer modPlayer = player.FargoSouls();
+        if (player.HeldItem != null && player.HeldItem.damage > 0 && player.controlUseItem) // build up charges
+        {
+            player.IncrementCooldown<WretchedPouchEffect>(1 * player.FargoSouls().CachedAttackSpeed);
+
+            float charge = player.GetCooldown<WretchedPouchEffect>() / (float)MaxChargeTime;
+            charge = MathHelper.Clamp(charge, 0, 1);
+            int freq = 30 - (int)MathF.Round(29 * charge);
+
+            if (!modPlayer.SoulofTheMaster)
+                player.endurance -= 0.1f * charge;
+
+            if (Main.GameUpdateCount % freq == 0)
+            {
+                Dust d = Dust.NewDustPerfect(player.Center, DustID.Shadowflame, Scale: 2f);
+                d.noGravity = true;
+                d.velocity *= 5;
+                d.velocity += player.velocity;
+            }
+            if (player.whoAmI == Main.myPlayer)
+                CooldownBarManager.Activate("WretchedPouchCharge", FargoTexture.Content.Items.Accessories.Eternity.WretchedPouch.Asset.Value, Color.DarkMagenta,
+                    () => Main.LocalPlayer.GetCooldown<WretchedPouchEffect>() / (float)MaxChargeTime, new(1, -4), true, activeFunction: () => player.HasEffect<WretchedPouchEffect>());
+        }
+        else
+        {
+            // maximum charge: 8 seconds
+            float charge = player.GetCooldown<WretchedPouchEffect>() / (float)MaxChargeTime;
+            charge = MathHelper.Clamp(charge, 0, 1);
+            player.SetCooldown<WretchedPouchEffect>(0);
+            if (charge < 0.2f)
+                return;
+
+            if (player.whoAmI == Main.myPlayer)
+            {
+                Vector2 vel = player.Center.DirectionTo(Main.MouseWorld);
+
+                vel *= 11f;
+
+                SoundEngine.PlaySound(SoundID.Item103 with { Pitch = -0.1f}, player.Center);
+
+                int dam = 40 + (int)(40 * charge * 6);
+                dam = (int)(dam * player.ActualClassDamage(DamageClass.Magic));
+
+                void ShootTentacle(Vector2 baseVel, float variance, int aiMin, int aiMax)
+                {
+                    Vector2 speed = baseVel.RotatedBy(variance * (Main.rand.NextDouble() - 0.5));
+                    float ai0 = Main.rand.Next(aiMin, aiMax) * (1f / 1000f);
+                    if (Main.rand.NextBool())
+                        ai0 *= -1f;
+                    float ai1 = Main.rand.Next(aiMin, aiMax) * (1f / 1000f);
+                    if (Main.rand.NextBool())
+                        ai1 *= -1f;
+                    int p = Projectile.NewProjectile(GetSource_EffectItem(player), player.Center, speed, ModContent.ProjectileType<ShadowflameTentacle>(), dam, 4f, player.whoAmI, ai0, ai1);
+                }
+                ;
+
+                int max = (int)(charge * 16);
+                for (int i = 0; i < max; i++) //shoot everywhere
+                    ShootTentacle(vel, 1f, 30, 50);
+            }
+
+        }
+    }
+}

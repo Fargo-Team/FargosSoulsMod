@@ -1,0 +1,124 @@
+AeolusBootsAchievement: {
+	FriendlyName: Infinity +1 Boots
+	Description: Obtain the Aeolus Boots, the finest soles in all of the lands.
+}
+
+LifelightAchievement: {
+	FriendlyName: Heaven Piercer
+	Description: Defeat Lifelight, the Hallow's shiniest treasure hoarder.
+}
+
+CursedCoffinAchievement: {
+	FriendlyName: Tomb Raider
+	Description: Defeat the Cursed Coffin, the restless collection of countless souls.
+}
+
+EnchantmentAchievement: {
+	FriendlyName: Enchanted
+	Description: Obtain an Enchantment, a powerful embodiment of an armor set's true potential.
+}
+
+ForceAchievement: {
+	FriendlyName: Forceful
+	Description: Obtain a Force, an enhanced conglomeration of Enchantments.
+}
+
+SoulAchievement: {
+	FriendlyName: Spiritual
+	Description: Obtain a Soul, the culmination of a skill set for those most adept.
+}
+
+EridanusAchievement: {
+	FriendlyName: Underdog Upset
+	Description: Defeat Eridanus.
+}
+
+FirstEternityBossAchievement: {
+	FriendlyName: Long Road Ahead
+	Description: Defeat your first boss on Eternity Mode.
+}
+
+PenetratorAchievement: {
+	FriendlyName: New Boss in Town
+	Description: Obtain the Penetrator, a weapon forged of creation and destruction.
+}
+
+SparklingLoveAchievement: {
+	FriendlyName: With All Your Love
+	Description: Obtain the Sparkling Love, a weapon forged of adoration and heartbreak.
+}
+
+StyxGazerAchievement: {
+	FriendlyName: Laevateinn
+	Description: Obtain the Styx Gazer, a weapon forged of fear and trickery.
+}
+
+SwarmWeaponAchievement: {
+	FriendlyName: Test Your Might
+	Description: Using one of the potent energizers, craft yourself a weapon most powerful to add to your arsenal.
+}
+
+PerfectParryAchievement: {
+	FriendlyName: Dodging Is Optional
+	Description: Perfectly time your parry using Silver Enchant or similar and reap the benefits!
+}
+
+SuperAttackAchievement: {
+	FriendlyName: 632146P
+	Description: Unleash a powerful attack whilst wearing the Nekomi or Styx armor sets.
+}
+
+FiftyDeathToEternityBossAchievement: {
+	FriendlyName: Capability Conundrum
+	Description: Die fifty times to Eternity Mode bosses.
+}
+
+BanishedBaronAchievement: {
+	FriendlyName: Back For Blood
+	Description: Defeat the Banished Baron, an imperfect mimicry of shark kind.
+}
+
+MasochistCompletionAchievement: {
+	FriendlyName: Analgesia
+	Description: Embrace Masochism.
+}
+
+EternityCompletionAchievement: {
+	FriendlyName: Lemniscate
+	Description: Embrace Eternity.
+}
+
+TrojanSquirrelAchievement: {
+	FriendlyName: Smarter Than They Look
+	Description: Defeat the Trojan Squirrel, an imposing contraption composed of timbers from all over the land.
+}
+
+ReviveAchievement: {
+	FriendlyName: Down But Not Out
+	Description: Win a boss fight after having your life saved by a revive.
+}
+
+AbominationnAchievement: {
+	FriendlyName: Out of Season
+	Description: Defeat Abominationn, a terrifying presence carrying advanced weaponry and the power of weather itself.
+}
+
+DevianttAchievement: {
+	FriendlyName: Curtain Fall
+	Description: Defeat Deviantt, a young and eccentric performer and playwright during her grandest new play.
+}
+
+MutantAchievement: {
+	FriendlyName: Monstrosity
+	Description: Defeat Mutant, the last thing standing between you and your ascension towards eternal power.
+}
+
+SoulOfEternityAchievement: {
+	FriendlyName: Apotheosis
+	Description: Coalesce the Soul of Eternity.
+}
+
+FarceAchievement: {
+	FriendlyName: Farce
+	Description: Equip all of a Force's constituent Enchantments at once to show your commitment to the elements!
+}

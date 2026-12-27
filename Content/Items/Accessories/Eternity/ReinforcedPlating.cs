@@ -1,0 +1,51 @@
+﻿ 
+using FargowiltasSouls.Common.Collections;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Rarities;
+using FargowiltasSouls.Core.AccessoryEffectSystem;
+using Terraria;
+using Terraria.ModLoader;
+
+namespace FargowiltasSouls.Content.Items.Accessories.Eternity;
+
+public class ReinforcedPlating : SoulsItem
+{
+    public override string Texture => FargoTexture.Content.Items.Accessories.Eternity.ReinforcedPlating.KEY;
+    public override bool Eternity => true;
+
+
+    public override void SetDefaults()
+    {
+        Item.width = 20;
+        Item.height = 20;
+        Item.accessory = true;
+        Item.rare = ModContent.RarityType<EternityRarity>();
+        Item.value = Item.sellPrice(0, 4);
+        Item.defense = 4;
+    }
+
+    public override void UpdateAccessory(Player player, bool hideVisual)
+    {
+        player.buffImmune[ModContent.BuffType<DefenselessBuff>()] = true;
+        player.endurance += 0.04f;
+        player.noKnockback = true;
+        player.AddEffect<ReinforcedStats>(Item);
+    }
+}
+public class ReinforcedStats : AccessoryEffect
+{
+    public override Header ToggleHeader => null;
+    public override void PostUpdateEquips(Player player)
+    {
+        for (int i = 0; i < Player.MaxBuffs; i++)
+        {
+            int type = player.buffType[i];
+            if (type > 0 && Main.debuff[type] && SoulsBuffSets.Debuffs[type])
+            {
+                player.statDefense += 8;
+                player.endurance += 0.04f;
+                break;
+            }
+        }
+    }
+}

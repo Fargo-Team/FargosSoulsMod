@@ -1,39 +1,37 @@
-﻿using Microsoft.Xna.Framework;
-using Terraria;
+﻿using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Bosses.DeviBoss
+namespace FargowiltasSouls.Content.Bosses.DeviBoss;
+
+public class DeviRainHeart2 : DeviRainHeart
 {
-    public class DeviRainHeart2 : DeviRainHeart
+    public override string Texture => FargoTexture.Content.Projectiles.Eternity.Enemies.Vanilla.Cavern.FakeHeart.KEY;
+
+    public override void OnKill(int timeLeft)
     {
-        public override string Texture => "FargowiltasSouls/Content/Projectiles/Masomode/FakeHeart";
+        base.OnKill(timeLeft);
 
-        public override void OnKill(int timeLeft)
+        NPC npc = FargoSoulsUtil.NPCExists(Projectile.ai[1], ModContent.NPCType<DeviBoss>());
+        if (npc != null)
         {
-            base.OnKill(timeLeft);
-
-            NPC npc = FargoSoulsUtil.NPCExists(Projectile.ai[1], ModContent.NPCType<DeviBoss>());
-            if (npc != null)
+            if (FargoSoulsUtil.HostCheck)
             {
-                if (FargoSoulsUtil.HostCheck)
-                {
-                    SoundEngine.PlaySound(SoundID.Item21, Projectile.Center);
+                SoundEngine.PlaySound(SoundID.Item21, Projectile.Center);
 
-                    for (int i = 0; i < 5; i++)
+                for (int i = 0; i < 5; i++)
+                {
+                    float speed = 4f + i * 8f;
+                    int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, -Vector2.UnitY * speed, ModContent.ProjectileType<DeviHeart>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
+                    if (p != Main.maxProjectiles)
+                        Main.projectile[p].timeLeft = 20;
+
+                    if (Main.player[npc.target].Center.Y > Projectile.Center.Y)
                     {
-                        float speed = 4f + i * 8f;
-                        int p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, -Vector2.UnitY * speed, ModContent.ProjectileType<DeviHeart>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
+                        p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.UnitY * speed, ModContent.ProjectileType<DeviHeart>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
                         if (p != Main.maxProjectiles)
                             Main.projectile[p].timeLeft = 20;
-
-                        if (Main.player[npc.target].Center.Y > Projectile.Center.Y)
-                        {
-                            p = Projectile.NewProjectile(Terraria.Entity.InheritSource(Projectile), Projectile.Center, Vector2.UnitY * speed, ModContent.ProjectileType<DeviHeart>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
-                            if (p != Main.maxProjectiles)
-                                Main.projectile[p].timeLeft = 20;
-                        }
                     }
                 }
             }

@@ -1,335 +1,248 @@
-using FargowiltasSouls.Content.Buffs.Masomode;
-using FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEvents.Vortex;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using FargowiltasSouls.Core.Globals;
-using FargowiltasSouls.Core.Systems;
-using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using Terraria;
+using Terraria.GameContent.UI.BigProgressBar;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.ModLoader.IO;
 
-namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEvents
+namespace FargowiltasSouls.Content.NPCs.EternityModeNPCs.VanillaEnemies.LunarEvents;
+
+public abstract class LunarTowers : PillarBehaviour
 {
-    public abstract class LunarTowers : PillarBehaviour
+    public abstract int ShieldStrength { get; set; }
+    public abstract int MaxShieldStrength { get; }
+    public override void SetDefaults(NPC npc)
     {
-        public abstract int ShieldStrength { get; set; }
-
-        protected readonly int DebuffNotToInflict;
-        protected readonly int AuraDust;
-        public int AuraSize = 5000;
-
-        public abstract int MaxHP { get; }
-        public abstract int Damage { get; }
-
-        protected LunarTowers(int debuffNotToInflict, int auraDust)
+        npc.lifeMax *= 2;
+    }
+    public sealed override void AI(NPC npc)
+    {
+        if (Main.LocalPlayer.active && !Main.LocalPlayer.dead && !Main.LocalPlayer.ghost)
         {
-            DebuffNotToInflict = debuffNotToInflict;
-            AuraDust = auraDust;
+            if (npc.type == NPCID.LunarTowerSolar && Main.LocalPlayer.ZoneTowerSolar)
+                Main.LocalPlayer.AddBuff(ModContent.BuffType<SolarResonance>(), 2);
+            else if (npc.type == NPCID.LunarTowerVortex && Main.LocalPlayer.ZoneTowerVortex)
+                Main.LocalPlayer.AddBuff(ModContent.BuffType<VortexResonance>(), 2);
+            else if (npc.type == NPCID.LunarTowerNebula && Main.LocalPlayer.ZoneTowerNebula)
+                Main.LocalPlayer.AddBuff(ModContent.BuffType<NebulaResonance>(), 2);
+            else if (npc.type == NPCID.LunarTowerStardust && Main.LocalPlayer.ZoneTowerStardust)
+                Main.LocalPlayer.AddBuff(ModContent.BuffType<StardustResonance>(), 2);
         }
-        public abstract void ShieldsDownAI(NPC npc);
-
-        public int AttackTimer;
-        public int HealCounter;
-        public int AuraSync;
-        public bool SpawnedDuringLunarEvent = true;
-
-        public int Attack = 0;
-        public int OldAttack = 0;
-        public abstract List<int> RandomAttacks { get; }
-
-        public bool spawned;
-        public bool DeathAnimation = false;
-
-        public override void SetDefaults(NPC npc)
+        if (npc.dontTakeDamage && npc.life > npc.lifeMax / 2 && ShieldStrength > 0)
         {
-            base.SetDefaults(npc);
-            npc.lifeMax = MaxHP;
-            npc.damage = Damage;
-        }
-        public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
-        {
-            base.SendExtraAI(npc, bitWriter, binaryWriter);
-            if (!WorldSavingSystem.EternityMode)
+            if (npc.type == NPCID.LunarTowerVortex)
             {
-                return;
+                //npc.ai[1] = 300; // no little portal
             }
-            binaryWriter.Write7BitEncodedInt(AttackTimer);
-            binaryWriter.Write7BitEncodedInt(Attack);
-            bitWriter.WriteBit(SpawnedDuringLunarEvent);
-        }
-
-        public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
-        {
-            base.ReceiveExtraAI(npc, bitReader, binaryReader);
-            if (!WorldSavingSystem.EternityMode)
+            if (ShieldStrength <= NPC.ShieldStrengthTowerMax - MaxShieldStrength)
             {
-                return;
-            }
-            AttackTimer = binaryReader.Read7BitEncodedInt();
-            Attack = binaryReader.Read7BitEncodedInt();
-            SpawnedDuringLunarEvent = bitReader.ReadBit();
-        }
-
-        public override void OnFirstTick(NPC npc)
-        {
-            base.OnFirstTick(npc);
-            if (!WorldSavingSystem.EternityMode)
-            {
-                return;
-            }
-            if (npc.type == NPCID.LunarTowerStardust)
-            {
-                npc.ai[1] = 1000; //disable first tick vanilla constellation spawn
-            }
-            npc.buffImmune[BuffID.Suffocation] = true;
-            npc.buffImmune[ModContent.BuffType<ClippedWingsBuff>()] = true;
-        }
-        public bool AnyPlayerWithin(NPC npc, int range)
-        {
-            foreach (Player p in Main.player.Where(x => x.active && !x.dead))
-            {
-                if (npc.Distance(p.Center) <= range)
-                {
-                    return true;
-                }
-            }
-            return false;
-        }
-        public override void HitEffect(NPC npc, NPC.HitInfo hit)
-        {
-            if (npc.life < 0)
-            {
-                DeathAnimation = true;
-            }
-        }
-        public override void AI(NPC npc)
-        {
-            bool DontRunAI = npc.type == NPCID.LunarTowerSolar && (Attack == 1);//don't run vanilla AI during solar slam attack or fireball spit attack
-            if (!DontRunAI)
-            {
-                base.AI(npc);
-            }
-            if (!WorldSavingSystem.EternityMode || !SpawnedDuringLunarEvent)
-            {
-                return;
-            }
-            if (npc.type == NPCID.LunarTowerStardust)
-            {
-                npc.ai[1] = 1000; //disable vanilla constellation spawn
-            }
-            if (!spawned)
-            {
-                spawned = true;
-                SpawnedDuringLunarEvent = NPC.LunarApocalypseIsUp;
-                if (!SpawnedDuringLunarEvent)
-                    return;
-                npc.lifeMax = npc.life = MaxHP;
-                npc.damage = Damage;
-                npc.buffImmune[ModContent.BuffType<ClippedWingsBuff>()] = true;
+                ShieldStrength = 0;
                 npc.netUpdate = true;
-            }
-            //fix the funny where solar pillar rockets down when killed mid-dive attack
-            if (npc.dontTakeDamage && npc.velocity.Y > 1)
-                npc.velocity.Y = 1;
-
-            if (SpawnedDuringLunarEvent && ShieldStrength > NPC.LunarShieldPowerMax)
-                ShieldStrength = NPC.LunarShieldPowerMax;
-
-            void Aura(int debuff)
-            {
-                if (DebuffNotToInflict != debuff)
-                    EModeGlobalNPC.Aura(npc, AuraSize, debuff, dustid: AuraDust);
-            }
-
-            if (SpawnedDuringLunarEvent)
-            {
-                Aura(ModContent.BuffType<AtrophiedBuff>());
-                Aura(ModContent.BuffType<JammedBuff>());
-                Aura(ModContent.BuffType<ReverseManaFlowBuff>());
-                Aura(ModContent.BuffType<AntisocialBuff>());
-
-                if (++AuraSync > 60)
-                {
-                    AuraSync -= 600;
-                    NetSync(npc);
-                }
-            }
-
-            if (++HealCounter > 60)
-            {
-                HealCounter = 0;
-                npc.TargetClosest(false);
-                if (!npc.HasValidTarget || npc.Distance(Main.player[npc.target].Center) > AuraSize)
-                {
-                    const int heal = 5000;
-                    npc.life += heal;
-                    if (npc.life > npc.lifeMax)
-                        npc.life = npc.lifeMax;
-                    CombatText.NewText(npc.Hitbox, CombatText.HealLife, heal);
-                }
-            }
-            if (DeathAnimation)
-                return;
-            bool anyPlayersClose = AnyPlayerWithin(npc, AuraSize);
-            if (anyPlayersClose)
-            {
-                AttackTimer++;
-                npc.defense = npc.defDefense;
-            }
-            if (ShieldStrength <= 0)
                 npc.dontTakeDamage = false;
-
-            if (npc.dontTakeDamage && npc.life > npc.lifeMax / 2)
-            {
-                AuraSize = 5000;
-                if (anyPlayersClose)
-                {
-                    if (ShieldStrength <= 70) //at 70 shield, kill all shield and pillar enemies and go to attack phase
-                    {
-                        foreach (NPC n in Main.npc)
-                        {
-                            int[] IDs;
-                            switch (npc.type)
-                            {
-                                case NPCID.LunarTowerSolar:
-                                    IDs = Solar.SolarEnemies.SolarEnemyIDs;
-                                    break;
-                                case NPCID.LunarTowerVortex:
-                                    IDs = Vortex.VortexEnemies.VortexEnemyIDs;
-                                    break;
-                                case NPCID.LunarTowerNebula:
-                                    IDs = Nebula.NebulaEnemies.NebulaEnemyIDs;
-                                    break;
-                                case NPCID.LunarTowerStardust:
-                                    IDs = Stardust.StardustEnemies.StardustEnemyIDs;
-                                    break;
-                                default:
-                                    //something is very wrong. this ai shouldn't be running in the first place. leave
-                                    Mod.Logger.Warn($"Lunar Pillar eternity behavior: NPC type of {npc.TypeName} does not match any of the Pillars (why is this running?)");
-                                    return;
-                            }
-                            if (IDs.Contains(n.type))
-                            {
-                                n.StrikeInstantKill();
-                            }
-                        }
-                        ShieldStrength = 0;
-                        npc.netUpdate = true;
-                        npc.dontTakeDamage = false;
-                        NetSync(npc);
-                    }
-                }
-                if (npc.life < npc.lifeMax)
-                {
-                    npc.life = npc.lifeMax;
-                }
+                NetSync(npc);
             }
-            else if (!npc.dontTakeDamage)
+            if (npc.life < npc.lifeMax)
             {
-                if (AuraSize > 1500)
-                {
-                    AuraSize -= 40;
-                }
-                else
-                {
-                    AuraSize = 1500;
-                }
-                if (anyPlayersClose)
-                {
-                    /*
-                    //when shields down, if life is lower than threshhold, put shields back up, go to next non-attacking phase, and ignore rest of AI.
-                    if ((float)npc.life / npc.lifeMax < PhaseHealthRatio && Phase >= 0)
-                    {
-                        Phase = -(Phase + 1);
-                        AttackTimer = 0;
-                        SoundEngine.PlaySound(SoundID.NPCDeath58, npc.Center);
-                        ShieldStrength = NPC.LunarShieldPowerMax;
-                        return;
-                    }
-                    */
-                    ShieldsDownAI(npc);
-                }
-                else
-                {
-                    if (npc.type == NPCID.LunarTowerVortex)
-                    {
-                        if (Attack == (int)LunarTowerVortex.Attacks.VortexVortex)
-                        {
-                            EndAttack(npc);
-                            foreach (Projectile projectile in Main.projectile.Where(p => p.TypeAlive<VortexVortex>()))
-                            {
-                                projectile.Kill();
-                            }
-                        }
-                    }
-                }
+                npc.life = npc.lifeMax;
             }
         }
-
-        public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot)
+    }
+}
+public class LunarTowerGlobalNPC : GlobalNPC
+{
+    public override void Load()
+    {
+        On_NPC.DoDeathEvents += DoDeathEvents;
+    }
+    public static void DoDeathEvents(On_NPC.orig_DoDeathEvents orig, NPC self, Player closestPlayer)
+    {
+        if (ModeHandler.EternityMode) // prevent npcs from counting to pillar progress
         {
-            if (!npc.dontTakeDamage) return false; //disable contact damage while shield is up
-            return base.CanHitPlayer(npc, target, ref cooldownSlot);
-        }
-
-        public override void OnHitPlayer(NPC npc, Player target, Player.HurtInfo hurtInfo)
-        {
-            base.OnHitPlayer(npc, target, hurtInfo);
-
-            if (!WorldSavingSystem.EternityMode)
-            {
+            if (self.type is NPCID.SolarDrakomireRider or NPCID.SolarSpearman)
                 return;
-            }
-
-            target.AddBuff(ModContent.BuffType<CurseoftheMoonBuff>(), 600);
-        }
-
-        public override void ModifyHitByAnything(NPC npc, Player player, ref NPC.HitModifiers modifiers)
-        {
-            base.ModifyHitByAnything(npc, player, ref modifiers);
-
-            if (!WorldSavingSystem.EternityMode)
-            {
+            if (self.type is NPCID.VortexHornet or NPCID.VortexLarva)
                 return;
-            }
+        }
+        orig(self, closestPlayer);
+    }
+    public override void EditSpawnPool(IDictionary<int, float> pool, NPCSpawnInfo spawnInfo)
+    {
+        if (!ModeHandler.EternityMode)
+            return;
 
-            if (npc.Distance(player.Center) > AuraSize)
-            {
-                modifiers.Null();
-            }
-            else
-            {
-                modifiers.FinalDamage /= 2;
-            }
-        }
-        #region Help Methods
-        public void RandomAttack(NPC npc)
+        if (spawnInfo.Player.ZoneTowerSolar)
         {
-            npc.TargetClosest(false);
-            Attack = Main.rand.Next(RandomAttacks);
-            while (Attack == OldAttack)
-            {
-                Attack = Main.rand.Next(RandomAttacks);
-            }
-            OldAttack = Attack;
-            if (npc.life < npc.lifeMax * 0.3f && npc.type == NPCID.LunarTowerVortex)
-            {
-                Attack = (int)Vortex.LunarTowerVortex.Attacks.VortexVortex;
-            }
-            AttackTimer = 0;
-            npc.netUpdate = true;
-            NetSync(npc);
+            pool.Remove(0);
+            if (!NPC.AnyNPCs(NPCID.SolarCrawltipedeHead))
+                pool[NPCID.SolarCrawltipedeHead] = 1f;
+            pool[NPCID.SolarCorite] = 1f;
+            if (!NPC.AnyNPCs(NPCID.SolarDrakomireRider))
+                pool[NPCID.SolarDrakomireRider] = 1f;
+            pool[NPCID.SolarSolenian] = 1f;
+            pool[NPCID.SolarSroller] = 1f;
+
         }
-        public void EndAttack(NPC npc)
+
+        if (spawnInfo.Player.ZoneTowerVortex)
         {
-            npc.TargetClosest(false);
-            NetSync(npc);
-            Attack = 0;
-            AttackTimer = 0;
+            pool.Remove(0);
+            pool[NPCID.VortexRifleman] = 0.7f; // storm diver
+            pool[NPCID.VortexSoldier] = 0.7f; // vortexian
+            pool[NPCID.VortexHornetQueen] = 0.5f;
         }
-        #endregion
+
+        if (spawnInfo.Player.ZoneTowerNebula)
+        {
+            pool.Remove(0);
+            if (NPC.CountNPCS(NPCID.NebulaHeadcrab) < 3)
+                pool[NPCID.NebulaHeadcrab] = 1f; // brain suckler
+            if (NPC.CountNPCS(NPCID.NebulaBrain) < 2)
+                pool[NPCID.NebulaBrain] = 0.6f; // nebula floater
+            if (!NPC.AnyNPCs(NPCID.NebulaBeast))
+                pool[NPCID.NebulaBeast] = 0.6f; // evolution beast
+            if (NPC.CountNPCS(NPCID.NebulaSoldier) < 2)
+                pool[NPCID.NebulaSoldier] = 0.6f; // predictor
+        }
+
+        if (spawnInfo.Player.ZoneTowerStardust)
+        {
+            pool.Remove(0);
+            if (NPC.CountNPCS(NPCID.StardustCellBig) < 3)
+                pool[NPCID.StardustCellBig] = 1f;
+            if (NPC.CountNPCS(NPCID.StardustSoldier) < 2)
+                pool[NPCID.StardustSoldier] = 0.6f; // stargazer
+            if (NPC.CountNPCS(NPCID.StardustJellyfishBig) < 2)
+                pool[NPCID.StardustJellyfishBig] = 0.6f; // flow invader
+            if (NPC.CountNPCS(NPCID.StardustSpiderBig) < 1)
+                pool[NPCID.StardustSpiderBig] = 0.6f; // twinkle popper
+            if (NPC.CountNPCS(NPCID.StardustWormHead) < 1)
+                pool[NPCID.StardustWormHead] = 0.6f; // milkyway weaver
+        }
+    }
+    public override void EditSpawnRate(Player player, ref int spawnRate, ref int maxSpawns)
+    {
+        if (!ModeHandler.EternityMode)
+            return;
+        if (player.ZoneTowerSolar)
+        {
+            spawnRate = (int)(spawnRate * 1.25f);
+            maxSpawns = (int)(maxSpawns + 1) / 2;
+        }
+        if (player.ZoneTowerVortex)
+        {
+            spawnRate = (int)(spawnRate * 1.25f);
+            maxSpawns = (int)(maxSpawns + 1) / 2;
+            
+        }
+        if (player.ZoneTowerNebula)
+        {
+            spawnRate = (int)(spawnRate * 1.25f);
+            maxSpawns = (int)(maxSpawns + 1) / 2;
+        }
+
+        if (player.ZoneTowerStardust)
+        {
+            spawnRate = (int)(spawnRate * 1.25f);
+            maxSpawns = (int)(maxSpawns + 1) / 2;
+        }
+    }
+}
+public class LunarTowerHealthbars : ModSystem
+{
+    public static int SolarFlarePillarHealth => 25;
+    public static int VortexPillarHealth => 20;
+    public static int NebulaPillarHealth => 35;
+    public static int StardustPillarHealth => 35;
+    public static bool Condition => ModeHandler.EternityMode;
+    public override void Load()
+    {
+        On_SolarFlarePillarBigProgressBar.GetCurrentShieldValue += SolarFlare_GetCurrentShieldValue;
+        On_SolarFlarePillarBigProgressBar.GetMaxShieldValue += SolarFlare_GetMaxShieldValue;
+
+        On_VortexPillarBigProgressBar.GetCurrentShieldValue += Vortex_GetCurrentShieldValue;
+        On_VortexPillarBigProgressBar.GetMaxShieldValue += Vortex_GetMaxShieldValue;
+
+        On_NebulaPillarBigProgressBar.GetCurrentShieldValue += Nebula_GetCurrentShieldValue;
+        On_NebulaPillarBigProgressBar.GetMaxShieldValue += Nebula_GetMaxShieldValue;
+
+        On_StardustPillarBigProgressBar.GetCurrentShieldValue += Stardust_GetCurrentShieldValue;
+        On_StardustPillarBigProgressBar.GetMaxShieldValue += Stardust_GetMaxShieldValue;
+    }
+    public static float SolarFlare_GetCurrentShieldValue(On_SolarFlarePillarBigProgressBar.orig_GetCurrentShieldValue orig, SolarFlarePillarBigProgressBar self)
+    {
+        var ret = orig(self);
+        if (Condition)
+        {
+            ret -= NPC.ShieldStrengthTowerMax - SolarFlarePillarHealth;
+        }
+        return ret;
+    }
+    public static float SolarFlare_GetMaxShieldValue(On_SolarFlarePillarBigProgressBar.orig_GetMaxShieldValue orig, SolarFlarePillarBigProgressBar self)
+    {
+        var ret = orig(self);
+        if (Condition)
+        {
+            ret = SolarFlarePillarHealth;
+        }
+        return ret;
+    }
+
+    public static float Vortex_GetCurrentShieldValue(On_VortexPillarBigProgressBar.orig_GetCurrentShieldValue orig, VortexPillarBigProgressBar self)
+    {
+        var ret = orig(self);
+        if (Condition)
+        {
+            ret -= NPC.ShieldStrengthTowerMax - VortexPillarHealth;
+        }
+        return ret;
+    }
+    public static float Vortex_GetMaxShieldValue(On_VortexPillarBigProgressBar.orig_GetMaxShieldValue orig, VortexPillarBigProgressBar self)
+    {
+        var ret = orig(self);
+        if (Condition)
+        {
+            ret = VortexPillarHealth;
+        }
+        return ret;
+    }
+
+    public static float Nebula_GetCurrentShieldValue(On_NebulaPillarBigProgressBar.orig_GetCurrentShieldValue orig, NebulaPillarBigProgressBar self)
+    {
+        var ret = orig(self);
+        if (Condition)
+        {
+            ret -= NPC.ShieldStrengthTowerMax - NebulaPillarHealth;
+        }
+        return ret;
+    }
+    public static float Nebula_GetMaxShieldValue(On_NebulaPillarBigProgressBar.orig_GetMaxShieldValue orig, NebulaPillarBigProgressBar self)
+    {
+        var ret = orig(self);
+        if (Condition)
+        {
+            ret = NebulaPillarHealth;
+        }
+        return ret;
+    }
+
+    public static float Stardust_GetCurrentShieldValue(On_StardustPillarBigProgressBar.orig_GetCurrentShieldValue orig, StardustPillarBigProgressBar self)
+    {
+        var ret = orig(self);
+        if (Condition)
+        {
+            ret -= NPC.ShieldStrengthTowerMax - StardustPillarHealth;
+        }
+        return ret;
+    }
+    public static float Stardust_GetMaxShieldValue(On_StardustPillarBigProgressBar.orig_GetMaxShieldValue orig, StardustPillarBigProgressBar self)
+    {
+        var ret = orig(self);
+        if (Condition)
+        {
+            ret = StardustPillarHealth;
+        }
+        return ret;
     }
 }

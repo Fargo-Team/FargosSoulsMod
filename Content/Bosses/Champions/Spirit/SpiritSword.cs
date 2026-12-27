@@ -1,166 +1,164 @@
-using FargowiltasSouls.Content.Buffs.Masomode;
-using FargowiltasSouls.Core.Systems;
+using System;
+using System.Collections.Generic;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Bosses.Champions.Spirit
+namespace FargowiltasSouls.Content.Bosses.Champions.Spirit;
+
+public class SpiritSword : ModProjectile
 {
-    public class SpiritSword : ModProjectile
+    public override string Texture => FargoTexture.Content.Projectiles.Weapons.Minions.HallowSword.KEY;
+
+    public override void SetStaticDefaults()
     {
-        public override string Texture => "Terraria/Images/Item_368";
+        ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
+        ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+        ProjectileID.Sets.DontAttachHideToAlpha[Type] = true;
+    }
 
-        public override void SetStaticDefaults()
+    public override void SetDefaults()
+    {
+        Projectile.width = 30;
+        Projectile.height = 30;
+        Projectile.aiStyle = -1;
+        Projectile.hostile = true;
+        Projectile.timeLeft = 600;
+
+        Projectile.hide = true;
+        CooldownSlot = ImmunityCooldownID.Bosses;
+        Projectile.tileCollide = false;
+    }
+
+    public override void AI()
+    {
+        if (Projectile.localAI[0] == 0)
         {
-            // DisplayName.SetDefault("Spirit Sword");
-            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
-            ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+            Projectile.localAI[0] = Main.rand.NextBool() ? 1 : -1;
+            Projectile.rotation = Main.rand.NextFloat(0, (float)Math.PI * 2);
         }
 
-        public override void SetDefaults()
+        if (Projectile.ai[0] == 0)
         {
-            Projectile.width = 20;
-            Projectile.height = 20;
-            Projectile.aiStyle = -1;
-            Projectile.hostile = true;
-            Projectile.timeLeft = 600;
-
-            Projectile.scale = 1.5f;
-            Projectile.hide = true;
-            CooldownSlot = 1;
             Projectile.tileCollide = false;
-        }
+            Projectile.velocity -= new Vector2(Projectile.ai[1], 0).RotatedBy(Projectile.velocity.ToRotation());
+            Projectile.rotation += Projectile.velocity.Length() * .1f * Projectile.localAI[0];
 
-        public override void AI()
-        {
-            if (Projectile.localAI[0] == 0)
+            if (Projectile.velocity.Length() < 1)
             {
-                Projectile.localAI[0] = Main.rand.NextBool() ? 1 : -1;
-                Projectile.rotation = Main.rand.NextFloat(0, (float)Math.PI * 2);
-                Projectile.hide = false;
-            }
-
-            if (Projectile.ai[0] == 0)
-            {
-                Projectile.tileCollide = false;
-                Projectile.velocity -= new Vector2(Projectile.ai[1], 0).RotatedBy(Projectile.velocity.ToRotation());
-                Projectile.rotation += Projectile.velocity.Length() * .1f * Projectile.localAI[0];
-
-                if (Projectile.velocity.Length() < 1)
+                int p = Player.FindClosest(Projectile.Center, 0, 0);
+                if (p != -1)
                 {
-                    int p = Player.FindClosest(Projectile.Center, 0, 0);
-                    if (p != -1)
-                    {
-                        Projectile.velocity = Projectile.SafeDirectionTo(Main.player[p].Center) * 30;
-                        Projectile.ai[0] = 1f;
-                        Projectile.netUpdate = true;
+                    Projectile.velocity = Projectile.SafeDirectionTo(Main.player[p].Center) * 30;
+                    Projectile.ai[0] = 1f;
+                    Projectile.netUpdate = true;
 
-                        SoundEngine.PlaySound(SoundID.Item1, Projectile.Center);
-                    }
-                    Projectile.ai[1] = Main.rand.Next(2); //now used for deciding platform collision
+                    SoundEngine.PlaySound(SoundID.DD2_GoblinBomberThrow, Projectile.Center);
                 }
-            }
-            else
-            {
-                if (!Projectile.tileCollide && !Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height))
-                    Projectile.tileCollide = true;
-
-                if (Projectile.velocity != Vector2.Zero)
-                    Projectile.rotation = Projectile.velocity.ToRotation() + (float)Math.PI * .75f;
+                Projectile.ai[1] = Main.rand.Next(2); //now used for deciding platform collision
             }
         }
-
-        public override void OnKill(int timeLeft)
+        else
         {
-            SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
+            if (!Projectile.tileCollide && !Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height))
+                Projectile.tileCollide = true;
 
-            for (int i = 0; i < 16; ++i)
-            {
-                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GemTopaz, 0f, 0f, 0, default, 1f);
-                Main.dust[d].noGravity = true;
-                Main.dust[d].velocity *= 3f;
-                Main.dust[d].scale *= 1.3f;
-            }
-        }
-
-        public override bool OnTileCollide(Vector2 oldVelocity)
-        {
-            Projectile.localAI[0] = 2;
             if (Projectile.velocity != Vector2.Zero)
+                Projectile.rotation = Projectile.velocity.ToRotation() + (float)Math.PI * .75f;
+        }
+
+        if (Projectile.timeLeft < 30)
+        {
+            Projectile.Opacity -= 1f/30f;
+        }
+    }
+
+    public override void OnKill(int timeLeft)
+    {
+
+    }
+
+    public override bool OnTileCollide(Vector2 oldVelocity)
+    {
+        Projectile.localAI[0] = 2;
+        if (Projectile.velocity != Vector2.Zero)
+        {
+            Projectile.velocity = Vector2.Zero;
+
+            SoundEngine.PlaySound(SoundID.DD2_WitherBeastDeath with { Volume = 0.4f, Pitch = 0.5f, MaxInstances = 2, SoundLimitBehavior = SoundLimitBehavior.ReplaceOldest }, Projectile.Center);
+            for (int i = 0; i < 10; ++i)
             {
-                Projectile.velocity = Vector2.Zero;
-
-                SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
-
-                for (int i = 0; i < 10; ++i)
-                {
-                    int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.GemTopaz, 0f, 0f, 0, default, 1f);
-                    Main.dust[d].noGravity = true;
-                    Main.dust[d].velocity *= 1.5f;
-                    Main.dust[d].scale *= 0.9f;
-                }
+                int d = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.SparkForLightDisc, newColor: Color.White, Scale: 1.5f);
+                Main.dust[d].noGravity = true;
+                Main.dust[d].velocity *= 1.5f;
+                Main.dust[d].scale *= 0.9f;
             }
+        }
+        return false;
+    }
+
+    public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
+    {
+        width = 2;
+        height = 2;
+        fallThrough = Projectile.ai[1] == 0;
+        return base.TileCollideStyle(ref width, ref height, ref fallThrough, ref hitboxCenterFrac);
+    }
+
+    public override void OnHitPlayer(Player target, Player.HurtInfo info)
+    {
+        if (ModeHandler.EternityMode)
+        {
+            target.AddBuff(ModContent.BuffType<SmiteBuff>(), 600);
+        }
+    }
+
+    public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
+    {
+        behindNPCsAndTiles.Add(index);
+    }
+
+    public override bool PreDraw(ref Color lightColor)
+    {
+        if (Projectile.localAI[0] == 0)
             return false;
-        }
 
-        public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
+        Texture2D value = Projectile.localAI[0] == 1 ? FargoTexture.Content.Projectiles.Weapons.Minions.HallowSwordWizard.Asset.Value : TextureAssets.Projectile[Type].Value;
+        Texture2D glowValue = ModContent.Request<Texture2D>("FargowiltasSouls/Assets/Textures/Content/Projectiles/Weapons/Minions/" + "HallowSword" + (Projectile.localAI[0] == 1 ? "Wizard" : "") + "_glow").Value; int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
+        float rot = Projectile.rotation + MathHelper.PiOver4;
+        SpriteEffects dir = Projectile.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+
+        /*if (Projectile.localAI[0] != 2)
         {
-            width = 2;
-            height = 2;
-            fallThrough = Projectile.ai[1] == 0;
-            return base.TileCollideStyle(ref width, ref height, ref fallThrough, ref hitboxCenterFrac);
-        }
+            Main.spriteBatch.UseBlendState(BlendState.Additive);
+            for (int j = 0; j < 12; j++)
+            {
+                Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 2f * Projectile.scale;
+                Color glowColor = Color.Goldenrod;
 
-        public override void OnHitPlayer(Player target, Player.HurtInfo info)
+                Main.EntitySpriteDraw(value, Projectile.Center + afterimageOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, glowColor, rot, origin2, Projectile.scale, effects);
+            }
+            Main.spriteBatch.ResetToDefault();
+        }*/
+
+        for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
         {
-            if (WorldSavingSystem.EternityMode)
-            {
-                target.AddBuff(ModContent.BuffType<InfestedBuff>(), 360);
-                target.AddBuff(ModContent.BuffType<ClippedWingsBuff>(), 180);
-            }
+            Color oldColor = Color.White * Projectile.Opacity * 0.75f * 0.5f;
+            oldColor *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
+            Vector2 value4 = Projectile.oldPos[i] + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY);
+            float oldRot = Projectile.oldRot[i] + MathHelper.PiOver4;
+            Main.EntitySpriteDraw(value, value4, null, oldColor, oldRot, value.Size() / 2, Projectile.scale, dir, 0);
         }
 
-        public override bool PreDraw(ref Color lightColor)
-        {
-            Texture2D texture2D13 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-            int num156 = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value.Height / Main.projFrames[Projectile.type]; //ypos of lower right corner of sprite to draw
-            int y3 = num156 * Projectile.frame; //ypos of upper left corner of sprite to draw
-            Rectangle rectangle = new(0, y3, texture2D13.Width, num156);
-            Vector2 origin2 = rectangle.Size() / 2f;
+        Main.EntitySpriteDraw(value, Projectile.GetDrawPosition(), null, Projectile.GetAlpha(lightColor), rot, value.Size() / 2, Projectile.scale, dir, 0);
+        Main.EntitySpriteDraw(glowValue, Projectile.GetDrawPosition(), null, Projectile.GetAlpha(Color.White * Projectile.Opacity * Projectile.Opacity), rot, value.Size() / 2, Projectile.scale, dir, 0);
 
-            Color color26 = lightColor;
-            color26 = Projectile.GetAlpha(color26);
-
-            SpriteEffects effects = Projectile.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-
-            if (Projectile.localAI[0] != 2)
-            {
-                Main.spriteBatch.UseBlendState(BlendState.Additive);
-                for (int j = 0; j < 12; j++)
-                {
-                    Vector2 afterimageOffset = (MathHelper.TwoPi * j / 12).ToRotationVector2() * 2f * Projectile.scale;
-                    Color glowColor = Color.Goldenrod;
-
-                    Main.EntitySpriteDraw(texture2D13, Projectile.Center + afterimageOffset - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), rectangle, glowColor, Projectile.rotation, origin2, Projectile.scale, effects);
-                }
-                Main.spriteBatch.ResetToDefault();
-            }
-
-            for (int i = 0; i < ProjectileID.Sets.TrailCacheLength[Projectile.type]; i++)
-            {
-                Color color27 = Color.White * Projectile.Opacity * 0.75f * 0.5f;
-                color27 *= (float)(ProjectileID.Sets.TrailCacheLength[Projectile.type] - i) / ProjectileID.Sets.TrailCacheLength[Projectile.type];
-                Vector2 value4 = Projectile.oldPos[i];
-                float num165 = Projectile.oldRot[i];
-                Main.EntitySpriteDraw(texture2D13, value4 + Projectile.Size / 2f - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), color27, num165, origin2, Projectile.scale, effects, 0);
-            }
-
-            Main.EntitySpriteDraw(texture2D13, Projectile.Center - Main.screenPosition + new Vector2(0f, Projectile.gfxOffY), new Microsoft.Xna.Framework.Rectangle?(rectangle), Projectile.GetAlpha(lightColor), Projectile.rotation, origin2, Projectile.scale, effects, 0);
-            return false;
-        }
+        return false;
     }
 }

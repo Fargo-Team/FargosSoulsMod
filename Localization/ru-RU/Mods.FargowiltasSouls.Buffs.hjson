@@ -9,8 +9,8 @@ AccursedSarcophagusBuff: {
 }
 
 BabyAbomBuff: {
-	DisplayName: Малыш Вырод
-	Description: Кикфлип на косе
+	DisplayName: Мини Отти
+	Description: Жутко летает с косою в руках
 }
 
 BabySilhouetteBuff: {
@@ -20,32 +20,27 @@ BabySilhouetteBuff: {
 
 BiteSizeBaronBuff: {
 	DisplayName: Крохотный барон
-	Description: EX форма не идёт в комплекте
+	Description: EX-форма не идёт в комплекте
 }
 
 ChibiDeviBuff: {
 	DisplayName: Чиби Деви
-	Description: Она заинтересована в «вас»
+	Description: Болтает при любой возможности
 }
 
 MutantSpawnBuff: {
 	DisplayName: Отпрыск Мутанта
-	Description: Отпрыск Мутанта
+	Description: Да, всё равно придётся платить алименты
 }
 
 SeekerOfTreasuresBuff: {
 	DisplayName: Искатель сокровищ
-	Description: Дай ему несколько тысяч лет, чтобы вырасти
+	Description: Дайте ему несколько тысяч лет, чтобы вырасти
 }
 
 NibbleBuff: {
 	DisplayName: Ниббл
-	Description: Только один кусочек (пожалуйста)
-}
-
-MonkBuff: {
-	DisplayName: Медитация
-	Description: Ваш рывок Монаха готов
+	Description: Всего лишь один укус (пожалуйста)
 }
 
 ObsidianLavaWetBuff: {
@@ -55,12 +50,12 @@ ObsidianLavaWetBuff: {
 
 TitaniumDRBuff: {
 	DisplayName: Титановый щит
-	Description: Вы получаете дополнительное сопротивление урону и сопротивление многим дебаффам
+	Description: Дополнительное сопротивление урону и сопротивляемость многим ослаблениям
 }
 
 KingSlimeMinionBuff: {
-	DisplayName: Миниатюрный Король слизней
-	Description: Этот маленький Король слизней защитит тебя
+	DisplayName: Маленький Король слизней
+	Description: Маленький Король слизней защищает вас
 }
 
 DukeFishronBuff: {
@@ -69,8 +64,8 @@ DukeFishronBuff: {
 }
 
 RoombaPetBuff: {
-	DisplayName: Румба
-	Description: Эта румба следует за вами
+	DisplayName: Робот-пылесос
+	Description: Робот-пылесос следует за вами
 }
 
 DoveBuff: {
@@ -84,43 +79,43 @@ ChibiiRemiiBuff: {
 }
 
 PrimeMinionBuff: {
-	DisplayName: Миниатюрный Прайм
+	DisplayName: Мини-Прайм
 	Description: Скелетрон Прайм сражается за вас
 }
 
 FishMinionBuff: {
 	DisplayName: Рыба
-	Description: Эта рыба сражается за вас
+	Description: Рыба сражается за вас
 }
 
 CrimetroidBuff: {
-	DisplayName: Малыш Криметроид
-	Description: Малыш следует за вами
+	DisplayName: Дитя Криметроид
+	Description: Дитя следует за вами
 }
 
 BerserkerInstallBuff: {
 	DisplayName: Установка свирепости
-	Description: «Достань их! Берсерк!»
+	Description: «Порви их! Берсерк!»
 }
 
 BerserkerInstallCDBuff: {
 	DisplayName: Перезарядка свирепости
-	Description: Вы пока не можете впасть в неистовство
+	Description: Вы пока не можете впасть в свирепость
 }
 
 BetsyDashBuff: {
 	DisplayName: Рывок
-	Description: Вы двигаетесь на высокой скорости!
+	Description: Вы движетесь на высокой скорости!
 }
 
 AbomFangBuff: {
-	DisplayName: Клык мерзости
+	DisplayName: Отвратительный клык
 	Description: Сила режима Вечность подчиняет вас
 }
 
 AbomPresenceBuff: {
-	DisplayName: Мерзкое присутствие
-	Description: Защита, сопротивление урону и скорость восстановления здоровья снижены; эффекты дебаффа «Лунный укус»
+	DisplayName: Отвратительное присутствие
+	Description: Вы не можете похищать здоровье
 }
 
 BaronsBurdenBuff: {
@@ -134,8 +129,8 @@ BaronsBurdenBuff: {
 }
 
 DeviPresenceBuff: {
-	DisplayName: Аномальное присутствие
-	Description: Дружественные НИПы получают увеличенный урон
+	DisplayName: Девиантное присутствие
+	Description: Дружественные существа получают увеличенный урон
 }
 
 GrabbedBuff: {
@@ -145,67 +140,52 @@ GrabbedBuff: {
 
 MutantFangBuff: {
 	DisplayName: Клык Мутанта
-	Description: Сила Режима Вечность подчиняет вас
+	Description: Сила режима Вечность подчиняет вас
 }
 
 MutantPresenceBuff: {
 	DisplayName: Присутствие Мутанта
-	Description: Защита, сопротивление урону и регенерация здоровья снижены; снижен радиус грэйза; выключены некоторые переключаемые эффекты
+	Description: Получаемое здоровье и радиус грейза снижены, уклонения отключены
 }
 
-HellFireBuff: {
-	DisplayName: Адский огонь
-	Description: Mods.FargowiltasSouls.BuffDescription.HellFireBuff
+SoulBurnBuff: {
+	DisplayName: Огонь душ
+	// Description: Mods.FargowiltasSouls.BuffDescription.SoulBurnBuff
 }
 
 MagicalCleanseCDBuff: {
 	DisplayName: Перезарядка магического очищения
-	Description: Вы пока не можете очиститься от дебаффов
+	Description: Вы пока не можете снять с себя ослабления
 }
 
 AbomCooldownBuff: {
-	DisplayName: Перезарядка мерзости
+	DisplayName: Перезарядка Стикс
 	Description: Вы пока не можете выдержать ещё одну атаку
 }
 
 AbomRebirthBuff: {
-	DisplayName: Мерзкое перерождение
-	Description: Вы не можете умереть, пока не получите урон
+	DisplayName: Возрождение
+	Description: Вы не можете умереть не от прямых атак
 }
 
 AnticoagulationBuff: {
 	DisplayName: Несвёртываемость
-	Description: Вы теряете здоровье. При получении урона проливаете кровь, которую враги могут выпить, чтобы стать сильнее
-}
-
-AntisocialBuff: {
-	DisplayName: Необщительный
-	Description: У вас меньше друзей и урона хлыстов
-}
-
-AtrophiedBuff: {
-	DisplayName: Атрофированный
-	Description: Ваши мышцы деградируют
+	Description: При получении урона проливаете кровь, которая усиливает врагов
 }
 
 BerserkedBuff: {
-	DisplayName: Свирепый
-	Description: Увеличен урон и скорость атаки, снижена защита, и вы не можете себя контролировать
+	DisplayName: Свирепость
+	Description: Скорость атаки увеличена, защита снижена, вы неконтролируемо передвигаетесь
 }
 
 BloodDrinkerBuff: {
 	DisplayName: Кровопийца
-	Description: Урон увеличен на 30%
+	Description: Урон увеличен на 25%
 }
 
 BloodthirstyBuff: {
-	DisplayName: Кровожадный
-	Description: Значительно увеличивает частоту появления врагов
-}
-
-BrainOfConfusionBuff: {
-	DisplayName: Церебральный разлом
-	Description: Наносимый урон снижен на 30%
+	DisplayName: Кровожадность
+	Description: Скорость появления врагов увеличена
 }
 
 ClippedWingsBuff: {
@@ -213,37 +193,28 @@ ClippedWingsBuff: {
 	Description: Вы не можете использовать крылья или ракетные ботинки
 }
 
-CrippledBuff: {
-	DisplayName: Покалеченный
-	Description: Вы не можете бежать
-}
-
 CurseoftheMoonBuff: {
-	DisplayName: Проклятье луны
-	Description: Гнев луны поглощает вас
+	DisplayName: Проклятие Луны
+	Description: Гнев Луны поглощает вас, уменьшая защиту, сопротивление урону, урон и шанс крит. атаки
 }
 
 DefenselessBuff: {
-	DisplayName: Беззащитный
-	Description: Ваша защита полностью сломлена
+	DisplayName: Пробитие
+	Description: Получаемый урон снижает вашу защиту
+	DefenseLoss: -{0}
 }
 
 FlamesoftheUniverseBuff: {
-	DisplayName: Пламя Космоса
+	DisplayName: Пламя Вселенной
 	Description: Сами небеса судят вас
-}
-
-FlippedBuff: {
-	DisplayName: Перевёрнутый
-	Description: Силы гравитации изменили своё направление
 }
 
 HallowIlluminatedBuff: {
 	DisplayName: Освещение
 	Description:
 		'''
-		Увеличивает яркость и скорость появления существ
-		Увеличивает получаемый и наносимый урон в освещённых местах
+		Яркость и скорость появления существ увеличены
+		Получаемый и наносимый урон увеличены в освещённых местах
 		'''
 }
 
@@ -252,115 +223,54 @@ FusedBuff: {
 	Description:
 		'''
 		Сейчас вылетит бомба!
-		Стойте на месте 1 секунду, чтобы потушить фитиль
+		Коснитесь врага, чтобы передать ему бомбу!
 		'''
-}
-
-GodEaterBuff: {
-	DisplayName: Пожиратель богов
-	Description: Ваша душа проклята божественным гневом
-}
-
-GuiltyBuff: {
-	DisplayName: Чувство вины
-	Description: Ваше оружие затуплено виной от убийства невинных
 }
 
 HexedBuff: {
 	DisplayName: Сглаз
-	Description: Ваши атаки лечат врагов
-}
-
-HolyPriceBuff: {
-	DisplayName: Святая расплата
-	Description: Скорость атаки снижена на 30%
-}
-
-HypothermiaBuff: {
-	DisplayName: Гипотермия
-	Description: Дружественные снаряды замедлены, и вы получаете увеличенный урон от атак холодом
-}
-
-InfestedBuff: {
-	DisplayName: Заражённый
-	Description: Дальше только хуже
+	Description: Ваши атаки лечат сглазившего вас врага
 }
 
 IvyVenomBuff: {
 	DisplayName: Яд плюща
-	Description: Вы теряете здоровье, яд плюща станет нейротоксином на 20 секунде
-	Transform: Ваш яд плюща стал нейротоксином!!
+	Description: Вы теряете здоровье
 }
 
-JammedBuff: {
-	DisplayName: Заклинивший
-	Description: Ваше оружие дальнего боя неисправно
-}
-
-LethargicBuff: {
-	DisplayName: Вялый
-	Description: Ваше оружие медлительно
+BoneFractureBuff: {
+	DisplayName: Перелом
+	Description: Скорость использования предметов замедлена
 }
 
 LightningRodBuff: {
 	DisplayName: Громоотвод
-	Description: Вы притягиваете разряды молнии
+	Description: Вы притягиваете к себе молнии
 }
 
 LihzahrdBlessingBuff: {
 	DisplayName: Благословение ящщеров
-	Description: Включены провода и снижена частота появления врагов в храме джунглей
+	Description: В храме джунглей включены провода и снижена скорость появления врагов
 	Message: Свет алтаря пал на вас!
 }
 
-LihzahrdCurseBuff: {
-	DisplayName: Проклятье ящщеров
-	Description: Провода в храме джунглей выключены
-}
-
-LivingWastelandBuff: {
-	DisplayName: Живая пустошь
-	Description: Все вокруг вас начинают гнить
-}
-
-LoosePocketsBuff: {
-	DisplayName: Широкие карманы
-	Description: У вас могут забрать предметы
-}
-
-LovestruckBuff: {
-	DisplayName: Влюблённость
-	Description: Вы влюблены!
-}
-
 LowGroundBuff: {
-	DisplayName: Заземлённый
-	Description: Нет крюка, не можете стоять на платформах или жидкостях
+	DisplayName: Заземление
+	Description: Вы не можете пользоваться крюками или летающими ездовым питомцами, стоять на платформах или жидкостях
 }
 
 LowGroundEridanusBuff: {
-	DisplayName: Заземлённый
-	Description: Не можете стоять на платформах
+	DisplayName: Заземление
+	Description: Вы не можете стоять на платформах
 }
 
 MarkedforDeathBuff: {
-	DisplayName: Помеченный смертью
-	Description: Просто не получи урона
+	DisplayName: Метка смерти
+	Description: Получаемый урон увеличен
 }
 
 MidasBuff: {
-	DisplayName: Мидас
+	DisplayName: Проклятие Мидаса
 	Description: Вы роняете деньги при получении урона
-}
-
-MutantNibbleBuff: {
-	DisplayName: Укус Мутанта
-	Description: Вы не можете восстанавливать здоровье
-}
-
-NanoInjectionBuff: {
-	DisplayName: Нано-инъекция
-	Description: Регенерация здоровья и остальные характеристики снижены
 }
 
 NeurotoxinBuff: {
@@ -368,16 +278,26 @@ NeurotoxinBuff: {
 	Description: Ваше тело прекращает работу
 }
 
-NullificationCurseBuff: {
-	DisplayName: Проклятье нуллификации
-	Description: Лунный лорд переключает сопротивления к видам урона!
+PoweroftheCosmosBuff: {
+	DisplayName: Космический резонанс
+	Description:
+		'''
+		Класс оружия, совпадающий с фазой Лунного лорда, наносит в 1,75 раза больше урона!
+		Призываемые существа наносят половину урона, пока вы не держите призывательное оружие
+		'''
+	CombatText: x1,75 ед. {0} урона!
+	Melee: ближнего
+	Ranged: стрелкового
+	Magic: магического
+	Summon: призывательного
+	All: всего
 }
 
 OceanicMaulBuff: {
 	DisplayName: Терзания океана
-	Description: Защитные характеристики и максимальное здоровье обрезаны
-	LifeUp: +5 макс. здоровья
-	LifeDown: -5 макс. здоровья
+	Description: Ваши защитные характеристики обрезаны, вы теряете кровь
+	LifeUp: +5 к макс. запасу здоровья
+	LifeDown: -5 к макс. запасу здоровья
 }
 
 OceanicSealBuff: {
@@ -386,7 +306,7 @@ OceanicSealBuff: {
 }
 
 OiledBuff: {
-	DisplayName: Промасленный
+	DisplayName: Масло
 	Description: Вы получаете больше урона от огня
 }
 
@@ -395,24 +315,9 @@ PungentGazeBuff: {
 	Description: Mods.FargowiltasSouls.BuffDescription.PungentGazeBuff
 }
 
-PurgedBuff: {
-	DisplayName: Святочищенный
-	Description: Эффекты уворота не действуют
-}
-
-PurifiedBuff: {
-	DisplayName: Очищенный
-	Description: Вы чисты
-}
-
 RefreshedBuff: {
 	DisplayName: Освежение
-	Description: Увеличена мобильность и время полёта
-}
-
-ReverseManaFlowBuff: {
-	DisplayName: Обратный поток маны
-	Description: Ваши магические оружия ненадолго останавливает вашу ману
+	Description: Характеристики передвижения и время полёта увеличены
 }
 
 RottingBuff: {
@@ -437,13 +342,13 @@ ShadowflameBuff: {
 }
 
 SmiteBuff: {
-	DisplayName: Сражённый
-	Description: Регенерация здоровья снижена и вы получаете на 20% больше урона
+	DisplayName: Поражение
+	Description: Вы получаете больше урона, уклонения не действуют
 }
 
 SqueakyToyBuff: {
 	DisplayName: Игрушка-пищалка
-	Description: Ваше оружие стало вести себя словно игрушка-пищалка!
+	Description: Ваше оружие не наносит урона!
 }
 
 StunnedBuff: {
@@ -453,12 +358,7 @@ StunnedBuff: {
 
 SwarmingBuff: {
 	DisplayName: Рой
-	Description: Шершни атакуют со всех сторон!
-}
-
-ThiefCDBuff: {
-	DisplayName: Перезарядка воровства
-	Description: Ваши вещи пока не могут быть украдены
+	Description: Пчёлы атакуют со всех сторон!
 }
 
 UnluckyBuff: {
@@ -467,7 +367,7 @@ UnluckyBuff: {
 }
 
 UnstableBuff: {
-	DisplayName: Нестабильный
+	DisplayName: Нестабильность
 	Description: Вы не вписываетесь в эту реальность
 }
 
@@ -478,17 +378,17 @@ BigBrainMinionBuff: {
 
 BrainMinionBuff: {
 	DisplayName: Мозг Ктулху
-	Description: Миниатюрный Мозг Ктулху сражается за вас
+	Description: Маленький Мозг Ктулху сражается за вас
 }
 
 CrystalSkullBuff: {
-	DisplayName: Кристальный череп
-	Description: Кристальный череп защищает вас
+	DisplayName: Хрустальный череп
+	Description: Хрустальный череп защищает вас
 }
 
 EaterMinionBuff: {
 	DisplayName: Пожиратель миров
-	Description: Миниатюрный пожиратель миров сражается за вас
+	Description: Маленький Пожиратель миров сражается за вас
 }
 
 LunarCultistBuff: {
@@ -506,19 +406,9 @@ PlanterasChildBuff: {
 	Description: Дитя Плантеры защищает вас
 }
 
-ProbesBuff: {
-	DisplayName: Зонды
-	Description: Зонды защищают вас
-}
-
-PungentEyeballBuff: {
-	DisplayName: Едкий глаз
-	Description: Едкий глаз защищает вас
-}
-
-RainbowSlimeBuff: {
-	DisplayName: Радужный слизень
-	Description: Радужный слизень защищает вас
+LithosphericLanternBuff: {
+	DisplayName: Мрачный фонарь
+	Description: Мрачный фонарь защищает вас
 }
 
 SaucerMinionBuff: {
@@ -541,14 +431,14 @@ TrueEyesBuff: {
 	Description: Истинные глаза Ктулху защищают вас
 }
 
-TwinsEXBuff: {
-	DisplayName: Близнецы EX
+OmniscienceBuff: {
+	DisplayName: Всеведение
 	Description: Настоящие Близнецы сражаются за вас
 }
 
 MutantRebirthBuff: {
 	DisplayName: Перерождение Мутанта
-	Description: Воскрешение луча смерти перезаряжается
+	Description: Воскрешение с лучом смерти перезаряжается
 }
 
 BabyLifelightBuff: {
@@ -556,14 +446,9 @@ BabyLifelightBuff: {
 	Description: Узри же ангельский свет
 }
 
-BrokenShellBuff: {
+ShellSmashBuff: {
 	DisplayName: Разбитый панцирь
-	Description: Вы пока не можете воспользоваться панцирем
-}
-
-CrimsonRegenBuff: {
-	DisplayName: Багряное исцеление
-	Description: Ваша жизненная сила накапливается
+	Description: Скорость передвижения и атаки значительно увеличены
 }
 
 FirstStrikeBuff: {
@@ -572,12 +457,12 @@ FirstStrikeBuff: {
 }
 
 FossilReviveCDBuff: {
-	DisplayName: Возрождён
-	Description: Вы не можете возродиться снова
+	DisplayName: Последствия воскрешения
+	Description: Вы не можете воскреснуть вновь
 }
 
 FrozenBuff: {
-	DisplayName: Заморожен
+	DisplayName: Заморозка
 	Description: Вы не можете двигаться
 }
 
@@ -588,27 +473,17 @@ GoldenStasisBuff: {
 
 GoldenStasisCDBuff: {
 	DisplayName: Перезарядка золотого застоя
-	Description: Вы пока не можете озолотиться
-}
-
-HallowCooldownBuff: {
-	DisplayName: Перезарядка освящённого меча
-	Description: Ваш меч пока не может отразить выстрел
-}
-
-HuntressBleedBuff: {
-	DisplayName: Кровотечение охотницы
-	Description: Mods.FargowiltasSouls.BuffDescription.HuntressBleedBuff
-}
-
-HuntressCDBuff: {
-	DisplayName: Перезарядка дождя стрел
-	Description: Вы пока не можете вызвать дождь из стрел
+	Description: Вы пока не можете воспользоваться золотым панцирем
 }
 
 LeadPoisonBuff: {
 	DisplayName: Свинцовое отравление
 	Description: Mods.FargowiltasSouls.BuffDescription.LeadPoisonBuff
+}
+
+LeadPoisonSpreadBuff: {
+	DisplayName: Свинцовое отравление
+	Description: Mods.FargowiltasSouls.Buffs.LeadPoisonSpreadBuff.Description
 }
 
 MoltenAmplifyBuff: {
@@ -621,29 +496,9 @@ OriPoisonBuff: {
 	Description: Mods.FargowiltasSouls.BuffDescription.OriPoisonBuff
 }
 
-ShellHideBuff: {
-	DisplayName: Панцирь
-	Description: Все выстрелы блокируются
-}
-
-SnowstormCDBuff: {
-	DisplayName: Перезарядка снежной бури
-	Description: Вы пока не можете охладить всё вокруг
-}
-
 SolarFlareBuff: {
 	DisplayName: Солнечная вспышка
 	Description: Mods.FargowiltasSouls.BuffDescription.SolarFlareBuff
-}
-
-SuperBleedBuff: {
-	DisplayName: Кровавый гейзер
-	Description: Mods.FargowiltasSouls.BuffDescription.SuperBleedBuff
-}
-
-CorruptingBuff: {
-	DisplayName: Увядание
-	Description: Вы увядаете
 }
 
 TimeFrozenBuff: {
@@ -661,14 +516,9 @@ TitaniumCDBuff: {
 	Description: Вы заряжаете титановый щит
 }
 
-VortexCDBuff: {
-	DisplayName: Перезарядка вихря
-	Description: Вы пока не можете создать вихрь
-}
-
 SuperchargedBuff: {
-	DisplayName: Подзаряжен
-	Description: Увеличивает скорость передвижения на 20%, скорость атаки на 10%, также ваши атаки электризуют
+	DisplayName: Подзарядка
+	Description: Скорость передвижения на увеличена 20%, скорость атаки на 10%, а также ваши атаки бьют током
 }
 
 MoonBowBuff: {
@@ -676,29 +526,9 @@ MoonBowBuff: {
 	Description: Ваш лук усилен лунной магией
 }
 
-TribalCharmClickBuff: {
-	DisplayName: Амулет племени
-	Description: Получите на мгновение увеличенный урон, когда вы не зажимаете кнопку для атаки
-}
-
 TwinsInstallBuff: {
-	DisplayName: Установка близнецов
-	Description: Эффекты проклятья ада и ихора
-}
-
-WretchedHexBuff: {
-	DisplayName: Скверное заклинание
-	Description: Щупальца теневого пламени и значительно увеличенный урон, но значительно сниженная скорость и защита
-}
-
-CorruptedBuff: {
-	DisplayName: Увядающий
-	Description: Вы увяли
-}
-
-CorruptedBuffForce: {
-	DisplayName: Увядающий (Артефакт)
-	Description: Вы увяли
+	DisplayName: Насыщение близнецов
+	Description: Эффекты проклятого пекла и ихора
 }
 
 JungleMimicSummonBuff: {
@@ -708,12 +538,12 @@ JungleMimicSummonBuff: {
 
 GladiatorBuff: {
 	DisplayName: Сила гладиатора
-	Description: Увеличивает сопротивление урону и урон, даёт иммунитет к отбрасыванию, улучшает дождь копий
+	Description: Увеличение сопротивления урону, невосприимчивость к отбрасыванию, улучшение дождя копий
 }
 
 GladiatorSpiritBuff: {
 	DisplayName: Сила гладиатора
-	Description: +15% к сопротивлению урону, +30% к урону, даёт иммунитет к отбрасыванию, улучшает урон за попадания
+	Description: +10% к сопротивлению урону, невосприимчивость к отбрасыванию, улучшение урона за попадания
 }
 
 ROBBuff: {
@@ -724,17 +554,17 @@ ROBBuff: {
 }
 
 RainCDBuff: {
-	DisplayName: Перезарядка зонта Дождя
+	DisplayName: Перезарядка зонта дождя
 	Description: Ваш зонт ещё не готов
 }
 
 SublimationBuff: {
 	Description: Mods.FargowiltasSouls.Buffs.SublimationBuff.Description
-	DisplayName: Бафф сублимации
+	DisplayName: Сублимация
 }
 
 CoffinTossBuff: {
-	DisplayName: Бафф броска Саркофага
+	DisplayName: Бросок Саркофага
 	Description: ""
 }
 
@@ -744,23 +574,13 @@ HellFireMarkedBuff: {
 }
 
 MagicalCurseBuff: {
-	DisplayName: Бафф магического проклятья
+	DisplayName: Волшебное проклятие
 	Description: Mods.FargowiltasSouls.Buffs.MagicalCurseBuff.Description
 }
 
-MoonFangBuff: {
-	DisplayName: Клык луны
-	Description: Не можете восстанавливать здоровье
-}
-
 WitheredForceBuff: {
-	DisplayName: Бафф Артефакта Увядающий
+	DisplayName: Увядание
 	Description: Mods.FargowiltasSouls.Buffs.WitheredForceBuff.Description
-}
-
-TimberBleedBuff: {
-	DisplayName: Бафф Лесного Кровотечения
-	Description: Mods.FargowiltasSouls.Buffs.TimberBleedBuff.Description
 }
 
 EarthPoison: {
@@ -768,49 +588,39 @@ EarthPoison: {
 	Description: Mods.FargowiltasSouls.Buffs.EarthPoison.Description
 }
 
-WitheredBuff: {
-	DisplayName: Увядающий
-	Description: Mods.FargowiltasSouls.Buffs.WithereddBuff.Description
-}
-
-WitheredWizardBuff: {
-	DisplayName: Увядающий
-	Description: Mods.FargowiltasSouls.Buffs.WitheredWizardBuff.Description
-}
-
 MushroomPowerBuff: {
 	DisplayName: Сила грибов
-	Description: Увеличивает урон и шанс критического удара
+	Description: Урон и шанс критического удара увеличены
 }
 
 SolarBuff: {
 	DisplayName: Усиление солнца
-	Description: Увеличивает сопротивление урону
+	Description: Сопротивление урону увеличено на 5%
 }
 
 VortexBuff: {
 	DisplayName: Усиление вихря
-	Description: Увеличивает шанс критического удара
+	Description: Шанс критического удара увеличен на 15%
 }
 
 NebulaBuff: {
 	DisplayName: Усиление туманности
-	Description: Увеличивает регенерацию здоровья
+	Description: Ускорение регенерации здоровья
 }
 
 StardustBuff: {
 	DisplayName: Усиление звёздной пыли
-	Description: Увеличивает урон
+	Description: Урон увеличен на 15%
 }
 
 AmbrosiaBuff: {
 	DisplayName: Амброзия
-	Description: +30% к урону и ближней скорости атаки, +20% к сопротивлению урона, +2,5 ОЗ в секунду, миньоны могут наносить крит. урон
+	Description: +20% к урону, +8% к сопротивлению урона, регенерация здоровья ускорена
 }
 
 MutantDesperationBuff: {
 	DisplayName: Фантазматическая ярость
-	Description: Его последний рывок. Ты получаешь вдвое больше урона!
+	Description: Его последний рывок. Вы получаете вдвое больше урона!
 }
 
 TouhouHoardBuff: {
@@ -818,7 +628,214 @@ TouhouHoardBuff: {
 	Description: Мифические существа сражаются за вас
 }
 
+BleedingOutBuff: {
+	DisplayName: Кровотечение
+	Description: Вы быстро истекаете кровью!
+}
+
+SilverBuff: {
+	DisplayName: Усиление парирования
+	Description: Урон увеличен на 100%
+}
+
 GrabbedHarmlessBuff: {
 	DisplayName: В захвате
 	Description: Долбите по клавишам передвижения, чтобы выбраться!
+}
+
+DaybrokenBuff: {
+	DisplayName: Заря
+	Description: Вас испепеляет солнечными лучами
+}
+
+VortexStealthCDBuff: {
+	DisplayName: Перезарядка скрытности вихря
+	Description: Вы пока не можете войти в режим скрытности
+}
+
+ExpixiveBuff: {
+	DisplayName: Взрывофея
+	Description: Малые феи сражаются за вас до последнего
+}
+
+QuicksandBuff: {
+	DisplayName: Зыбучие пески
+	Description: Вы тонете
+}
+
+DragonSupportBuff: {
+	DisplayName: Та самая дракониха!
+	Description: Нет, ты не «хорошая дракоша», этот бафф полное [i:5395]
+}
+
+TigerFoodBuff: {
+	DisplayName: Рэмбо и Динго
+	Description: Друзья навсегда
+}
+
+EridinisBuff: {
+	DisplayName: Минидан
+	Description: Минидан следует за вами
+}
+
+BabyNatureBuff: {
+	DisplayName: Гидрёныш
+	Description: Гидрёныш следует за вами
+}
+
+MiniCoffinBuff: {
+	DisplayName: Карманный Саркофаг
+	Description: Карманный Саркофаг следит за вами
+}
+
+MiniTrojanSquirrelBuff: {
+	DisplayName: Троянская белка
+	Description: Миниатюрная робобелка следует за вами
+}
+
+BabyEarthBuff: {
+	DisplayName: Земля
+	Description: Ребёнка чемпиона Земли зовут... Земля?!
+}
+
+DynamiteSquirrelBuff: {
+	DisplayName: Белка с динамитом
+	Description: Белка с динамитом сражается за вас
+}
+
+GelatinMinionBuff: {
+	DisplayName: Желатиновый субъект
+	Description: Желатиновый субъект сражается за вас
+}
+
+BabyBaronBuff: {
+	DisplayName: Баронет Бранный
+	Description: Баронет следует за вами
+}
+
+DeerSinewBuff: {
+	DisplayName: Оленье сухожилие
+	Description:
+		'''
+		Позволяет совершать рывок без предназначенных для этого аксессуаров
+		Для этого дважды нажмите кнопку направления
+		При получении урона вы ненадолго получаете «Замедление»
+		Вы наносите x0,95 урона
+		Перечисленные эффекты аннулируются, если предмет отключён, или используется другой рывок
+		'''
+}
+
+AdeptBuffAllies: {
+	DisplayName: Знание
+	Description: Защита и шанс критического удара увеличены
+}
+
+FlonxMountBuff: {
+	DisplayName: Наездный флонкс
+	// Description: Mods.FargowiltasSouls.Buffs.FlonxMountBuff.Description
+}
+
+DestroyerWhipDebuff: {
+	DisplayName: Уничтожитель
+	// Description: Mods.FargowiltasSouls.Buffs.DestroyerWhipDebuff.Description
+}
+
+SoulMinionBuff: {
+	DisplayName: Дрейфующий дух
+	Description: Дрейфующий дух сражается за вас
+}
+
+GuttedHeartCDBuff: {
+	DisplayName: Перезарядка выпотрошенного сердца
+	Description: Ваш щит из зрящих восстанавливается
+}
+
+BeeDamageBuff: {
+	DisplayName: Бз-з-з-з-з
+	Description: Бз-з-з-з-з-з-з-з-з-з-з-з!!!
+}
+
+ShadowAmplifyBuff: {
+	DisplayName: Теневое усиление
+	// Description: Mods.FargowiltasSouls.Buffs.ShadowAmplifyBuff.Description
+}
+
+HiveDamageBuff: {
+	DisplayName: Бз-з-з-з-з
+	Description: Бз-з-з-з-з-з-з-з-з-з-з-з!!!
+}
+
+AdeptBuffUser: {
+	DisplayName: Знание
+	Description: Шанс критического призывательного удара увеличен
+}
+
+SkewerBleed: {
+	DisplayName: Кровотечение
+	Description: Вы истекаете кровью
+}
+
+NaturePoison: {
+	DisplayName: Яд Природы
+	// Description: Mods.FargowiltasSouls.Buffs.NaturePoison.Description
+}
+
+ChlorophyteSpored: {
+	DisplayName: Споры
+	// Description: Mods.FargowiltasSouls.Buffs.ChlorophyteSpored.Description
+}
+
+TrueEyeBuff: {
+	DisplayName: Глаз Вечности
+	Description: Глаз Вечности защищает вас
+}
+
+TailWhipDebuff: {
+	DisplayName: Урон хвостохлыста
+	// Description: Mods.FargowiltasSouls.Buffs.TailWhipDebuff.Description
+}
+
+ApprenticeEarthBuff: {
+	DisplayName: Проклятие ученика
+	Description: Сама Земля проклинает вас
+}
+
+ApprenticeBuff: {
+	DisplayName: Благословение ученика
+	Description: Ваше тело наполняется силой
+}
+
+ApprenticeWillBuff: {
+	DisplayName: Воля ученика
+	Description: Ваша броня ослаблена
+}
+
+OrganPileBuff: {
+	DisplayName: Куча органов
+	Description: Призрачные органы сражаются за вас
+}
+
+OrganBileBuff: {
+	DisplayName: Разъедание
+	Description: Защита уменьшена
+}
+
+NebulaResonance: {
+	DisplayName: Резонанс туманности
+	Description: Магический урон увеличен в 1,3 раза
+}
+
+SolarResonance: {
+	DisplayName: Резонанс солнца
+	Description: Ближний урон увеличен в 1,3 раза
+}
+
+StardustResonance: {
+	DisplayName: Резонанс звёздной пыли
+	Description: Призывательный урон увеличен в 1,3 раза
+}
+
+VortexResonance: {
+	DisplayName: Резонанс вихря
+	Description: Стрелковый урон увеличен в 1,3 раза
 }

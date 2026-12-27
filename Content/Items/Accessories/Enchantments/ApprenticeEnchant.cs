@@ -1,225 +1,129 @@
-﻿using FargowiltasSouls.Content.Items.Accessories.Forces;
-using FargowiltasSouls.Content.Projectiles;
+﻿using System.Collections.Generic;
+using System.Reflection;
+using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Content.Items.Accessories.Forces;
+using FargowiltasSouls.Content.Projectiles.Accessories.Souls;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using FargowiltasSouls.Core.Toggler.Content;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Microsoft.Xna.Framework;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Accessories.Enchantments
+namespace FargowiltasSouls.Content.Items.Accessories.Enchantments;
+
+public class ApprenticeEnchant : BaseEnchant
 {
-    public class ApprenticeEnchant : BaseEnchant
+    public override void SetStaticDefaults()
     {
-        public override void SetStaticDefaults()
+        base.SetStaticDefaults();
+    }
+
+    public override Color nameColor => new(93, 134, 166);
+
+    public override void SetDefaults()
+    {
+        base.SetDefaults();
+
+        Item.rare = ItemRarityID.LightPurple;
+        Item.value = 150000;
+    }
+
+    public override int DamageTooltip(out DamageClass damageClass, out Color? tooltipColor, out int? scaling)
+    {
+        damageClass = DamageClass.Generic;
+        tooltipColor = null;
+        scaling = null;
+        return ApprenticeSupport.BaseDamage(Main.LocalPlayer);
+    }
+
+    public override void SafeModifyTooltips(List<TooltipLine> tooltips)
+    {
+        base.SafeModifyTooltips(tooltips);
+        
+
+        FargoSoulsPlayer localSoulsPlayer = Main.LocalPlayer.FargoSouls();
+        if (localSoulsPlayer.ApprenticeForceList != null)
         {
-            base.SetStaticDefaults();
+            foreach (int force in localSoulsPlayer.ApprenticeForceList)
+            {
+                ModItem forceItem = ContentSamples.ItemsByType[force].ModItem;
+                if (forceItem != null)
+                    tooltips.Add(new TooltipLine(forceItem.Mod, "apprenticeforce", $"[i:{forceItem.Item.type}]: {Language.GetTextValue($"Mods.FargowiltasSouls.Items.{forceItem.Name}.ApprenticeEffect")}"));
+            }
         }
+    }
 
-        public override Color nameColor => new(93, 134, 166);
 
-        public override void SetDefaults()
-        {
-            base.SetDefaults();
+    public override void UpdateAccessory(Player player, bool hideVisual)
+    {
+        player.FargoSouls().ApprenticeEnchantActive = true;
+        player.AddEffect<ApprenticeSupport>(Item);
+    }
 
-            Item.rare = ItemRarityID.Pink;
-            Item.value = 150000;
-        }
-
-        public override void UpdateAccessory(Player player, bool hideVisual)
-        {
-            player.FargoSouls().ApprenticeEnchantActive = true;
-            player.AddEffect<ApprenticeSupport>(Item);
-        }
-
-        public override void AddRecipes()
-        {
-            CreateRecipe()
+    public override void AddRecipes()
+    {
+        CreateRecipe()
             .AddIngredient(ItemID.ApprenticeHat)
             .AddIngredient(ItemID.ApprenticeRobe)
             .AddIngredient(ItemID.ApprenticeTrousers)
-            .AddIngredient(ItemID.DD2FlameburstTowerT2Popper)
             //magic missile
             //ice rod
             //golden shower
             .AddIngredient(ItemID.BookStaff)
+            .AddIngredient(ItemID.GoldenShower)
             .AddIngredient(ItemID.ClingerStaff)
 
-            .AddTile(TileID.CrystalBall)
+            .AddTile<EnchantedTreeSheet>()
             .Register();
-        }
-
-        
-        public static MethodInfo ApprenticeShootMethod
-        {
-            get;
-            set;
-        }
-        public override void Load()
-        {
-            ApprenticeShootMethod = typeof(Player).GetMethod("ItemCheck_Shoot", LumUtils.UniversalBindingFlags);
-        }
-        public static void ApprenticeShoot(Player player, int playerWhoAmI, Item item, int weaponDamage)
-        {
-            object[] args = new object[] { playerWhoAmI, item, weaponDamage };
-            ApprenticeShootMethod.Invoke(player, args);
-;
-        }
-        
     }
-    public class ApprenticeSupport : AccessoryEffect
+
+
+}
+public class ApprenticeSupport : AccessoryEffect
+{
+    public override Header ToggleHeader => Header.GetHeader<ShadowHeader>();
+    public override int ToggleItemType => ModContent.ItemType<ApprenticeEnchant>();
+    public override bool ExtraAttackEffect => true;
+    public static List<int> Blacklist = [];
+    public static MethodInfo shootMethod;
+
+
+    public override void Load()
     {
-        public override Header ToggleHeader => Header.GetHeader<ShadowHeader>();
-        public override int ToggleItemType => ModContent.ItemType<ApprenticeEnchant>();
-        public override bool ExtraAttackEffect => true;
-        public static List<int> Blacklist = [];
-        public static MethodInfo shootMethod;
-        public override void Load()
+        //shootMethod = typeof(Player).GetMethod("ItemCheck_Shoot", BindingFlags.NonPublic | BindingFlags.Instance);
+        base.Load();
+    }
+    public static int BaseDamage(Player player) => FargoSoulsUtil.HighestDamageTypeScaling(player, player.ForceEffect<ApprenticeSupport>() ? 150 : 100);
+
+    public override void PostUpdateEquips(Player player)
+    {
+        FargoSoulsPlayer modPlayer = player.FargoSouls();
+        bool forceEffect = modPlayer.ForceEffect<ApprenticeEnchant>();
+
+        if (modPlayer.TerrariaSoul)
+            return;
+        bool darkArtist = EffectItem(player).type == ModContent.ItemType<DarkArtistEnchant>();
+
+        player.IncrementCooldownTowards<ApprenticeSupport>(-1, 0);
+
+        if (modPlayer.WeaponUseTimer > 0 && player.GetCooldown<ApprenticeSupport>() == 0)
         {
-            shootMethod = typeof(Player).GetMethod("ItemCheck_Shoot",  BindingFlags.NonPublic | BindingFlags.Instance);
-            base.Load();
-        }
-        public override void PostUpdateEquips(Player player)
-        {
-            FargoSoulsPlayer modPlayer = player.FargoSouls();
-            bool forceEffect = modPlayer.ForceEffect<ApprenticeEnchant>();
-            //update item cd
-            if (modPlayer.ApprenticeItemCD > 0)
-            {
-                modPlayer.ApprenticeItemCD--;
-            }
+            SoundEngine.PlaySound(SoundID.DD2_BetsyFireballShot, player.Center);
+            Vector2 vel = Vector2.Normalize(modPlayer.GetLocalMousePosition() - player.Center) * 35f;
+            int damage = darkArtist ? DarkArtistEnchant.BaseDamage(player) : BaseDamage(player);
 
-            if (player.controlUseItem)
-            {
+            int ai2 = darkArtist ? 1 : 0;
 
-                if (player.controlUseItem)
-                {
-                    Item item = player.HeldItem;
+            if (FargoSoulsUtil.HostCheck)
+                Projectile.NewProjectile(player.GetSource_EffectItem<ApprenticeSupport>(), player.Center, vel, ModContent.ProjectileType<ApprenticeFireball>(), damage, 5f, ai1: damage, ai2: ai2);
 
-                    //non weapons and weapons with no ammo begone
-                    if (item.damage <= 0 || !player.HasAmmo(item) || (item.mana > 0 && player.statMana < item.mana)
-                        || item.createTile != -1 || item.createWall != -1 || item.ammo != AmmoID.None || item.hammer != 0 || item.pick != 0 || item.axe != 0) return;
+            float cooldown = 60 * 3;
 
-                    int startingSlot = 0;
+            if (modPlayer.ApprenticeForceList.Contains(ModContent.ItemType<TimberForce>())) cooldown *= 0.8f;
 
-                    //first we need to find what slot the current weapon is
-                    for (int j = 0; j < 10; j++) //hotbar
-                    {
-                        Item item3 = player.inventory[j];
-
-                        if (item3.type == item.type)
-                        {
-                            startingSlot = j;
-                            break;
-                        }
-                    }
-
-                    int weaponsUsed = 0;
-                    int slot = startingSlot + 1;
-                    if (slot >= 10) // out of hotbar
-                        return;
-
-                    Item item2 = player.inventory[slot];
-
-                    if (item2 != null && item2.damage > 0 && item2.shoot > ProjectileID.None && item2.ammo <= 0 && item.type != item2.type && !item2.channel)
-                    {
-                        if (!player.HasAmmo(item2) || (item2.mana > 0 && player.statMana < item2.mana) || item2.sentry || ContentSamples.ProjectilesByType[item2.shoot].minion || Blacklist.Contains(item2.type))
-                            return;
-
-                        weaponsUsed++;
-                        if (weaponsUsed > 1)
-                            return;
-
-                        int itemCD = modPlayer.ApprenticeItemCD;
-
-                        if (itemCD > 0)
-                            return;
-
-                        if (!PlayerLoader.CanUseItem(player, item2) || !ItemLoader.CanUseItem(item2, player))
-                            return;
-
-                        Vector2 pos = new(player.Center.X + Main.rand.Next(-50, 50), player.Center.Y + Main.rand.Next(-50, 50));
-                        Vector2 velocity = Vector2.Normalize(Main.MouseWorld - pos);
-
-                        int projToShoot = item2.shoot;
-                        float speed = item2.shootSpeed;
-                        int damage = player.GetWeaponDamage(item2);
-                        float KnockBack = item2.knockBack;
-
-                        int itemtime = player.itemTime;
-                        int itemtimemax = player.itemTimeMax;
-                        shootMethod.Invoke(player, [player.whoAmI, item2, damage]);
-
-                        player.itemTime = itemtime;
-                        player.itemTimeMax = itemtimemax;
-                        //damage = (int)(damage * 0.75f);
-
-                        //FargoSoulsGlobalProjectile.ApprenticeDamageCap = damage;
-                        //ApprenticeEnchant.ApprenticeShoot(player, player.whoAmI, item2, damage);
-                        //FargoSoulsGlobalProjectile.ApprenticeDamageCap = 0;
-
-                        int divisor = 7;
-                        if (modPlayer.DarkArtistEnchantActive && forceEffect)
-                        {
-                            divisor = 3;
-                        }
-                        else if (modPlayer.DarkArtistEnchantActive || forceEffect)
-                        {
-                            divisor = 5;
-                        }
-
-                        if (!HasEffectEnchant(player))
-                            divisor = 10;
-
-                        modPlayer.ApprenticeItemCD = item2.useAnimation * divisor;
-
-                        if (item2.mana > 0)
-                        {
-                            if (player.CheckMana(item2.mana / 2, true, false))
-                            {
-                                player.manaRegenDelay = 300;
-                            }
-                        }
-                        if (item2.consumable)
-                        {
-                            item2.stack--;
-                        }
-
-                        //modPlayer.ApprenticeItemCD = item2.useAnimation * 4;
-                        //if (projToShoot == ProjectileID.RainbowFront || projToShoot == ProjectileID.RainbowBack) // prevent fucked up op interaction
-                        //{
-                        //    foreach (Projectile rainbow in Main.projectile.Where(p => (p.TypeAlive(ProjectileID.RainbowFront) || p.TypeAlive(ProjectileID.RainbowBack)) && p.owner == player.whoAmI))
-                        //        rainbow.Kill();
-                        //}
-                        //int p = Projectile.NewProjectile(player.GetSource_ItemUse(item), pos, Vector2.Normalize(velocity) * speed, projToShoot, damage, KnockBack, player.whoAmI);
-                        //Projectile proj = Main.projectile[p];
-
-                        //proj.FargoSouls().DamageCap = (int)MathHelper.Max(proj.FargoSouls().DamageCap, damage);
-                        //proj.noDropItem = true;
-
-                        return;
-                        /*
-                        int shoot = item2.shoot;
-                        if (shoot == 10) //purification powder
-                        {
-                            float speed;
-                            int damage;
-                            float kb;
-                            int usedAmmo;
-
-                            ItemLoader.ModifyShootStats(item2, player, ref pos, ref velocity, ref shoot, ref damage, ref item2.knockBack);
-                        }
-                        */
-                        //proj.usesLocalNPCImmunity = true;
-                        //proj.localNPCHitCooldown = 5;
-
-                    }
-                }
-            }
+            player.SetCooldown<ApprenticeSupport>(cooldown);
         }
     }
 }

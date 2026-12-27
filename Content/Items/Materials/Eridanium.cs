@@ -1,22 +1,24 @@
-﻿using Terraria;
-using Terraria.ID;
+﻿ 
+using FargowiltasSouls.Content.Rarities;
+using Terraria;
+using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Materials
+namespace FargowiltasSouls.Content.Items.Materials;
+
+public class Eridanium : SoulsItem, IFloatingLootItem
 {
-    public class Eridanium : SoulsItem
+    public override string Texture => FargoTexture.Content.Items.Materials.Eridanium.KEY;
+    public override void SetStaticDefaults()
     {
-        public override void SetStaticDefaults()
-        {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 30;
-        }
+        Item.ResearchUnlockCount = 30;
+    }
 
-        public override void SetDefaults()
-        {
-            Item.maxStack = 99;
-            Item.rare = ItemRarityID.Purple;
-            Item.width = 12;
-            Item.height = 12;
-            Item.value = Item.sellPrice(0, 5, 0, 0);
-        }
+    public override void SetDefaults()
+    {
+        Item.maxStack = Item.CommonMaxStack;
+        Item.rare = ModContent.RarityType<EridanusRarity>();
+        Item.width = 12;
+        Item.height = 12;
+        Item.value = Item.sellPrice(0, 5, 0, 0);
     }
 }

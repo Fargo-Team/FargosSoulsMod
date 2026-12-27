@@ -1,102 +1,106 @@
-﻿using FargowiltasSouls.Assets.Sounds;
-using FargowiltasSouls.Content.Projectiles.BossWeapons;
-using Microsoft.Xna.Framework;
+﻿using Fargowiltas.Content.Items.Summons.SwarmSummons.Energizers;
+using Fargowiltas.Content.Items.Tiles;
+using FargowiltasSouls.Assets.Sounds;
+using FargowiltasSouls.Content.Items.Materials;
+using FargowiltasSouls.Content.Items.Weapons.BossDrops;
+using FargowiltasSouls.Content.Projectiles.Weapons.SwarmDrops;
+using FargowiltasSouls.Content.Rarities;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops
+namespace FargowiltasSouls.Content.Items.Weapons.SwarmDrops;
+
+public class GeminiGlaives : SoulsItem
 {
-    public class GeminiGlaives : SoulsItem
+    #region Balancing
+
+    public static class RetiglaiveData
     {
-        private int lastThrown = 0;
+        public static int ID => ModContent.ProjectileType<Retiglaive>();
+        public static int SpeedMultiplier => 2;     // All other values should automatically account for this
+        public static float ThrowVelocity => 55 / SpeedMultiplier;
+        public static int ReturnTime => 50;
+        public static int BaseDamage => 300;
+        public static float EmpoweredShotMultiplier => 0.8f;
+        public static int UseTime => 60;
+        public static float Knockback => 3;
+        public static int OrbitingGlaiveCount => 5;
+        public static int OrbitTime => 420;
+        public static int OrbitDistance => 125;
+        public static int FireballFireRate => 40;
+    }
 
-        public override void SetStaticDefaults()
+    public static class SpazmaglaiveData
+    {
+        public static int ID => ModContent.ProjectileType<Spazmaglaive>();
+        public static int SpeedMultiplier => 2;     // All other values should automatically account for this
+        public static int BaseDamage => 300;
+        public static float EmpoweredDamageMultiplier => 1f;
+        public static float ThrowVelocity => 70 / SpeedMultiplier;
+        public static int ReturnTime => 60;
+        public static int UseTime => 60;
+        public static float Knockback => 3;
+        public static int RendTime => 90;
+        public static float EmpoweredRendTimeMultiplier => 1.5f;
+        public static int ImmunityFrames => 15;
+    }
+
+    #endregion
+
+    public override string Texture => FargoTexture.Content.Items.Weapons.SwarmDrops.GeminiGlaives.KEY;
+    public override void SetStaticDefaults() => ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
+    public override bool AltFunctionUse(Player player) => true;
+
+    public override void SetDefaults()
+    {
+        Item.damage = RetiglaiveData.BaseDamage;
+        Item.DamageType = DamageClass.Melee;
+        Item.width = 30;
+        Item.height = 30;
+        Item.useTime = RetiglaiveData.UseTime;
+        Item.useAnimation = RetiglaiveData.UseTime;
+        Item.noMelee = true;
+        Item.noUseGraphic = true;
+        Item.useStyle = ItemUseStyleID.Swing;
+        Item.knockBack = RetiglaiveData.Knockback;
+        Item.value = Item.sellPrice(0, 50);
+        Item.rare = ModContent.RarityType<AbominableRarity>();
+        Item.shootSpeed = RetiglaiveData.ThrowVelocity;
+        Item.shoot = RetiglaiveData.ID;
+        Item.UseSound = FargosSoundRegistry.GeminiReti with { Volume = 0.7f};
+        Item.autoReuse = true;
+    }
+
+    // public override LocalizedText Tooltip => smth;
+
+    public override bool CanUseItem(Player player)
+    {
+        Item.useTime = Item.useAnimation = player.altFunctionUse != ItemAlternativeFunctionID.ActivatedAndUsed ? RetiglaiveData.UseTime : SpazmaglaiveData.UseTime;
+        Item.UseSound = player.altFunctionUse != ItemAlternativeFunctionID.ActivatedAndUsed ? FargosSoundRegistry.GeminiReti with { Volume = 0.7f } : FargosSoundRegistry.GeminiSpaz with { Volume = 0.7f };
+        Item.useStyle = player.altFunctionUse != ItemAlternativeFunctionID.ActivatedAndUsed && player.ownedProjectileCounts[RetiglaiveData.ID] >= 5 ? ItemUseStyleID.Shoot : ItemUseStyleID.Swing;
+        return true;
+    }
+
+    public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
+    {
+        if (player.altFunctionUse == ItemAlternativeFunctionID.ActivatedAndUsed)
         {
-            Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 1;
-            ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
-            ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<OpticStaffEX>();
+            knockback *= SpazmaglaiveData.Knockback / RetiglaiveData.Knockback;
+            damage = (int)(damage * SpazmaglaiveData.BaseDamage / (float)RetiglaiveData.BaseDamage);
+            type = SpazmaglaiveData.ID;
+            velocity *= SpazmaglaiveData.ThrowVelocity / RetiglaiveData.ThrowVelocity;
         }
+    }
 
-        public override void SetDefaults()
-        {
-            Item.damage = 395;
-            Item.DamageType = DamageClass.Melee;
-            Item.width = 30;
-            Item.height = 30;
-            Item.useTime = 25;
-            Item.useAnimation = 25;
-            Item.reuseDelay = 25;
-            Item.noUseGraphic = true;
-            Item.useStyle = ItemUseStyleID.Swing;
-            Item.knockBack = 3;
-            Item.value = Item.sellPrice(0, 25);
-            Item.rare = ItemRarityID.Purple;
-            Item.shootSpeed = 20;
-            Item.shoot = ProjectileID.WoodenArrowFriendly;
-            Item.UseSound = null;
-            Item.autoReuse = true;
-        }
+    public override void AddRecipes()
+    {
+        CreateRecipe()
+        .AddIngredient<TwinRangs>()
+        .AddIngredient<EnergizerTwins>()
+        .AddIngredient<AbomEnergy>(10)
+        .AddTile<CrucibleCosmosSheet>()
 
-        public override bool AltFunctionUse(Player player)
-        {
-            return true;
-        }
-
-        public override bool CanUseItem(Player player)
-        {
-            //if (player.ownedProjectileCounts[ModContent.ProjectileType<Retiglaive>()] > 3)
-             //  return false;
-
-            //if (player.ownedProjectileCounts[ModContent.ProjectileType<Spazmaglaive>()] > 3)
-           // {
-           //     return false;
-           // }
-
-            if (player.altFunctionUse == 2)
-            {
-                Item.shoot = ModContent.ProjectileType<Retiglaive>();
-                Item.shootSpeed = 15f;
-                Item.UseSound = FargosSoundRegistry.GeminiReti with { Volume = 0.8f };
-            }
-            else 
-            {
-                Item.shoot = ModContent.ProjectileType<Spazmaglaive>();
-                Item.shootSpeed = 45f;
-                Item.UseSound = FargosSoundRegistry.GeminiSpaz with {Volume = 0.8f};
-            }
-            return true;
-        }
-
-        public override bool CanShoot(Player player) => player.ownedProjectileCounts[ModContent.ProjectileType<Retiglaive>()] <= 0 || player.ownedProjectileCounts[ModContent.ProjectileType<Spazmaglaive>()] <= 0;
-
-        /*public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
-        {
-            if (lastThrown != type)
-                damage = (int)(damage * 1.5); //additional damage boost for switching
-        }*/
-
-        public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
-        {
-            for (int i = -1; i <= 1; i++)
-            {
-                Projectile.NewProjectile(source, position, velocity.RotatedBy(MathHelper.ToRadians(30) * i), type, damage, knockback, player.whoAmI, lastThrown);
-            }
-
-            lastThrown = type;
-            return false;
-        }
-
-        public override void AddRecipes()
-        {
-            CreateRecipe()
-            .AddIngredient(null, "TwinRangs")
-            .AddIngredient(null, "AbomEnergy", 10)
-            .AddIngredient(ModContent.Find<ModItem>("Fargowiltas", "EnergizerTwins"))
-            .AddTile(ModContent.Find<ModTile>("Fargowiltas", "CrucibleCosmosSheet"))
-
-            .Register();
-        }
+        .Register();
     }
 }

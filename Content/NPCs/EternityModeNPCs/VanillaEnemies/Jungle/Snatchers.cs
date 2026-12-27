@@ -1,4 +1,6 @@
 
+using FargowiltasSouls.Common.Graphics.Particles.Emitters;
+using FargowiltasSouls.Common.Graphics.Particles.ParticleCore;
 using FargowiltasSouls.Common.Graphics.Verlet;
 using FargowiltasSouls.Common.Utilities;
 using FargowiltasSouls.Content.Buffs.Boss;
@@ -524,18 +526,37 @@ public class Snatchers : EModeNPCBehaviour
         if (npc.HasValidTarget)
         {
             Player target = Main.player[npc.target];
-            if (target.Distance(npc.Center) < 300)
+            if (AttackTimer == 0 && target.Distance(npc.Center) < 300)
             {
-                AttackState = AttackStates.Launching;
+                AttackTimer = 1;
+                SoundEngine.PlaySound(SoundID.NPCHit29 with { Pitch = -0.1f }, npc.Center);
+                
+                for (int i = 0; i < 6; i++)
+                {
+                    ParticleSpawnSettings settings = new() { SpawnPosition = npc.Center, Velocity = -Vector2.UnitY.RotatedByRandom(MathHelper.PiOver2 * 0.6f) * Main.rand.NextFloat(0.6f, 3f) * Side, DrawColor = Color.White, Scale = Vector2.One / 2, Lifetime = 38, Rotation = Main.rand.NextFloat(MathHelper.TwoPi) };
+                    SparkleParticleEmitter.SpawnSmallSparkle(settings, rotationSpeed: Main.rand.NextFloat(-0.08f, 0.08f));
+                }
+            }
+            if (AttackTimer > 0)
+            {
+                AttackTimer++;
+                JawOpenness = MathHelper.Lerp(JawOpenness, 0.5f, 0.08f);
+                if (AttackTimer > 45)
+                {
+                    AttackTimer = 0;
+                    AttackState = AttackStates.Launching;
+                }
             }
         }
+        else
+            AttackTimer = 0;
     }
     private void Launching(NPC npc)
     {
         ChainLength = (int)(sizeFactor * 0.8f);
         npc.damage = 0;
         AttackTimer++;
-        JawOpenness = MathHelper.Lerp(1, 0, AttackTimer / 10f);
+        JawOpenness = MathHelper.Lerp(0.5f, 0, AttackTimer / 10f);
         if (AttackTimer == 1)
             npc.velocity = new Vector2(0, -12 * Side);
         else

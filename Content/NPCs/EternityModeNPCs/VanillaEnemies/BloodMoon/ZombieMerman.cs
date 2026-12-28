@@ -78,7 +78,7 @@ public class ZombieMerman : EModeNPCBehaviour
         {
             if (Wet) //jumping out of the water
             {
-                float spd = Math.Clamp(3, -npc.velocity.Y, 10);
+                float spd = Math.Clamp(-npc.velocity.Y, 3f, 10f);
                 npc.velocity = new(0, -spd);
                 npc.ai[0] = 2;
                 Wet = false;
